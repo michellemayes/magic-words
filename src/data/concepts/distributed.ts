@@ -104,7 +104,7 @@ export const distributed: Concept[] = [
   {
     id: 'idempotency-keys',
     name: 'Idempotency Keys',
-    aka: ['request deduplication', 'safe retries', 'exactly-once effects'],
+    aka: ['request deduplication', 'safe retries', 'exactly-once effects', 'idempotency'],
     origin: 'Payments API practice; Stripe\'s implementation is the reference',
     domains: ['engineering'],
     intents: ['structure', 'diagnose'],
@@ -999,5 +999,31 @@ export const distributed: Concept[] = [
       'Compensation is visible to users and often to auditors. A refund is not the same as a charge that never happened, and the business needs to accept that difference.',
     related: ['saga-pattern', 'workflow-orchestration', 'partial-failure-handling', 'two-phase-commit-limits'],
     tags: ['distributed systems', 'transactions', 'rollback', 'business process'],
+  },
+
+  {
+    id: 'linearizability',
+    name: 'Linearizability',
+    aka: ['atomic consistency', 'strong consistency', 'linearizable reads', 'external consistency'],
+    origin: 'Maurice Herlihy and Jeannette Wing, 1990',
+    domains: ['engineering'],
+    intents: ['decide', 'critique'],
+    oneLiner:
+      'Every operation appears to take effect at one instant between its call and its return, so the whole system behaves like a single copy that respects real-time order.',
+    useWhen: [
+      'a client wrote a value, got success, and another client then read the old value',
+      'two nodes both believe they hold the lock',
+      'the database says strongly consistent and I do not know what that promises',
+      'our uniqueness check passed on two replicas at the same time',
+      'I need to know whether a stale read here is a bug or allowed',
+    ],
+    prompt:
+      'Decide where this system needs linearizable operations and check whether it has them. An operation is linearizable if it appears to happen atomically at some point between its invocation and its response, and once any client has seen a value, no later read anywhere returns an older one. Keep this separate from serializability, which is about transactions and says nothing about real time, and from sequential consistency, which drops the real-time requirement. List the operations that need it: leader election and leases, locks, uniqueness constraints, and anything where a stale read breaks an invariant. For each, say what our datastore actually guarantees, in its documented terms, including which read modes skip it. Then propose a test: record concurrent histories under faults such as partitions and clock skew, and run them through a linearizability checker.',
+    why:
+      'The definition by invocation and response pins down what "strongly consistent" usually leaves vague. Separating it from serializability catches the common mistake of assuming one implies the other.',
+    watchOut:
+      'It costs coordination on every operation and cannot stay available during a partition. Use it where an invariant needs it, not everywhere.',
+    related: ['cap-theorem', 'eventual-consistency', 'read-your-writes', 'quorum-consistency', 'distributed-locking-pitfalls'],
+    tags: ['distributed systems', 'consistency', 'correctness', 'replication', 'jepsen'],
   },
 ]

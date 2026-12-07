@@ -679,7 +679,7 @@ export const delivery: Concept[] = [
   {
     id: 'feature-flag-hygiene',
     name: 'Feature Flag Hygiene',
-    aka: ['toggle debt', 'flag lifecycle', 'kill switches'],
+    aka: ['toggle debt', 'flag lifecycle', 'kill switches', 'live-ops kill switch'],
     origin: 'Continuous delivery practice; Pete Hodgson\'s feature toggle taxonomy',
     domains: ['engineering'],
     intents: ['structure', 'plan'],

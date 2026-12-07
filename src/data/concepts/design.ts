@@ -326,4 +326,55 @@ export const design: Concept[] = [
     related: ['plain-language', 'error-message-design', 'empty-state-design', 'voice-profile', 'form-ux-validation'],
     tags: ['ux writing', 'copy', 'labels', 'error messages', 'content design'],
   },
+
+  {
+    id: 'information-scent',
+    name: 'Information Scent',
+    aka: ['information foraging', 'link scent', 'navigation cues', 'pogo-sticking'],
+    origin: 'Information Foraging Theory, Peter Pirolli and Stuart Card at Xerox PARC',
+    domains: ['design', 'research'],
+    intents: ['diagnose', 'critique'],
+    oneLiner:
+      'People decide where to click by how strongly a label or cue predicts what they are looking for, and when that signal is weak they bounce back, guess, or leave.',
+    useWhen: [
+      'users click into a section, back out, and try the next one',
+      'people cannot find a page that is right there in the menu',
+      'search is used for everything because nobody trusts the navigation',
+      'the labels make sense to us and nobody else',
+      'analytics show lots of short visits that go straight back',
+    ],
+    prompt:
+      'Audit how well this navigation signals where things are. Start from the top five tasks users come here to do, phrased in their words rather than ours. For each, walk the path from the entry page and, at every choice point, rate how strongly the visible label predicts the destination for someone holding that goal: strong, weak or misleading. Flag internal jargon, clever names, generic labels like Resources or Solutions, and labels that overlap so two links both look plausible. For every weak point give a rewritten label using the user\'s words, or a short descriptor under the link. Finish with how to measure it: a first-click test on these tasks, and back-button rate from each page.',
+    why:
+      'Rating each choice point against a specific task in the user\'s words turns "the navigation is confusing" into a list of labels to fix, and first-click success is a cheap test that predicts whether people complete the task.',
+    watchOut:
+      'Scent depends on the goal. A label can be strong for one task and misleading for another, so test with the tasks that matter, not in the abstract.',
+    related: ['information-architecture', 'ux-microcopy', 'think-aloud-usability-test', 'five-second-test', 'progressive-disclosure-ui'],
+    tags: ['navigation', 'ux research', 'labels', 'findability', 'information architecture'],
+  },
+
+  {
+    id: 'progressive-disclosure-ui',
+    name: 'Progressive Disclosure in Interfaces',
+    aka: ['progressive disclosure', 'advanced settings', 'staged disclosure', 'show more'],
+    origin: 'Interaction design principle, long advocated by the Nielsen Norman Group',
+    domains: ['design', 'product'],
+    intents: ['structure', 'prioritize'],
+    oneLiner:
+      'Show what most people need up front and move the rest one deliberate step away, so the common path is simple and the powerful options are still there.',
+    useWhen: [
+      'the settings screen has forty options and new users freeze',
+      'power users want every control and everyone else is overwhelmed',
+      'the form asks for everything at once',
+      'we keep adding features and the screen keeps getting worse',
+    ],
+    prompt:
+      'Restructure this screen so the common path is simple and advanced options are one step away. List every control and estimate, from usage data if we have it, what share of users touch it. Split them into a primary layer that covers what most people need most of the time and a secondary layer behind a clearly labelled entry point. Keep it to two layers, since anything that needs a third usually belongs on its own screen. For the secondary layer, write the label of the link or button that leads to it so people who need it can predict what is inside. Then check three failure cases: a frequent task that ended up hidden, a setting whose effect is invisible because it lives behind a collapsed section, and defaults that are wrong for most users and so force everyone into the advanced layer.',
+    why:
+      'Sorting by actual usage rather than by what feels basic is what makes the split right. The two-layer limit and the label for the entry point stop it from becoming a maze of nested toggles.',
+    watchOut:
+      'If most people open the advanced section, the split is wrong. Hiding things is not the same as simplifying them.',
+    related: ['progressive-disclosure', 'hicks-law', 'information-scent', 'visual-hierarchy', 'empty-state-design'],
+    tags: ['ui', 'complexity', 'settings', 'onboarding', 'layout'],
+  },
 ]
