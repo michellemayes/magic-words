@@ -52,7 +52,7 @@ export const diagnosis: Concept[] = [
   {
     id: 'binary-search-debugging',
     name: 'Binary Search Debugging',
-    aka: ['bisection', 'git bisect', 'halving the search space', 'wolf fence'],
+    aka: ['bisection', 'git bisect', 'halving the search space', 'wolf fence', 'bisecting regressions'],
     origin: 'Classic technique; formalised by git bisect',
     domains: ['engineering'],
     intents: ['diagnose'],

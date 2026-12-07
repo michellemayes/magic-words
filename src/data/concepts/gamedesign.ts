@@ -82,7 +82,7 @@ export const gameDesign: Concept[] = [
       'Listing the conditions separately turns a vague "make it engaging" into checks a designer can act on. Asking for deliberate rests stops the advice from becoming constant intensity, which tires players out.',
     watchOut:
       'Flow is a state the player reaches, not a feature you can add. Different players need different challenge levels, so one tuned curve will miss some of them.',
-    related: ['difficulty-curve-pacing', 'mastery-curve', 'rubber-banding', 'desirable-difficulties'],
+    related: ['difficulty-curve-pacing', 'mastery-curve', 'rubber-banding-difficulty', 'desirable-difficulties'],
     tags: ['game design', 'psychology', 'engagement', 'challenge', 'pacing'],
   },
 
@@ -330,13 +330,13 @@ export const gameDesign: Concept[] = [
       'Rating challenge and emotion separately catches levels that are hard but dull or easy but tense. The rising sawtooth gives a target shape, and checking against quit data stops the plot from being wishful.',
     watchOut:
       'Designers who have played a level hundreds of times rate it too easy. Get the ratings from fresh testers where possible.',
-    related: ['flow-state', 'mastery-curve', 'rubber-banding', 'teach-by-doing'],
+    related: ['flow-state', 'mastery-curve', 'rubber-banding-difficulty', 'teach-by-doing'],
     tags: ['game design', 'level design', 'pacing', 'difficulty', 'balance'],
   },
 
   {
-    id: 'rubber-banding',
-    name: 'Rubber-Banding',
+    id: 'rubber-banding-difficulty',
+    name: 'Rubber-Banding (Difficulty)',
     aka: ['dynamic difficulty adjustment', 'DDA', 'catch-up mechanics', 'adaptive difficulty', 'comeback mechanics'],
     origin: 'Racing and arcade game design; dynamic difficulty adjustment is the broader term',
     domains: ['games', 'design'],
@@ -382,7 +382,7 @@ export const gameDesign: Concept[] = [
       'Working out the rough expected value exposes choices that are not really choices. Tying the answer to the player\'s current situation and checking the cost of failure are what keep the decision alive across a whole game.',
     watchOut:
       'If the cost of failure is too high, players will exploit save systems or avoid risk altogether. If it is too low, nothing feels at stake.',
-    related: ['meaningful-choice', 'variable-reward', 'expected-value', 'rubber-banding'],
+    related: ['meaningful-choice', 'variable-reward', 'expected-value', 'rubber-banding-difficulty'],
     tags: ['game design', 'decisions', 'balance', 'tension', 'rewards'],
   },
 
@@ -597,7 +597,7 @@ export const gameDesign: Concept[] = [
       'Framing a landmark at key moments is what makes it pull, and the requirement for a unique silhouette at distance is often missed. Checking landmarks work for orientation as well as attraction gives them a second job.',
     watchOut:
       'Too many landmarks compete and none of them pull. Keep one dominant landmark per area and make the others clearly smaller.',
-    related: ['breadcrumbing', 'golden-path-level-design', 'points-of-interest-density', 'visual-hierarchy'],
+    related: ['breadcrumbing', 'golden-path-level-design', 'points-of-interest-density', 'visual-hierarchy', 'wayfinding'],
     tags: ['game design', 'level design', 'navigation', 'wayfinding', 'open world'],
   },
 
@@ -649,7 +649,7 @@ export const gameDesign: Concept[] = [
       'Requiring each cue to be visible from the last is the core of a working trail. Looking for things that pull attention the wrong way finds the cause of many navigation problems that more cues would not fix.',
     watchOut:
       'Obvious trails remove the satisfaction of finding the way. Use the lightest touch that works in playtesting.',
-    related: ['weenie-landmarks', 'signifiers', 'golden-path-level-design', 'information-scent'],
+    related: ['weenie-landmarks', 'signifiers', 'golden-path-level-design', 'information-scent', 'wayfinding', 'waypoint-markers'],
     tags: ['game design', 'level design', 'navigation', 'guidance', 'wayfinding'],
   },
 
@@ -675,7 +675,7 @@ export const gameDesign: Concept[] = [
       'Locating the first enjoyable moment and counting text screens gives concrete targets. The returning-player check is often forgotten and addresses a second group of players who struggle with the start.',
     watchOut:
       'Optimising the first session for retention metrics alone can front-load rewards and hollow out the rest of the game. Watch later retention too.',
-    related: ['teach-by-doing', 'progressive-disclosure-ui', 'empty-state-design', 'difficulty-curve-pacing'],
+    related: ['teach-by-doing', 'progressive-disclosure-ui', 'empty-state-design', 'difficulty-curve-pacing', 'contextual-prompts'],
     tags: ['game design', 'onboarding', 'tutorial', 'retention', 'new players'],
   },
 
@@ -734,7 +734,7 @@ export const gameDesign: Concept[] = [
       'The four-way classification gives a vocabulary to sort options beyond in-world or overlay. Tying the move to readability in the hardest conditions stops immersion winning at the expense of usability.',
     watchOut:
       'Diegetic interfaces can be harder to read and less accessible. They work best in slower, atmospheric games and when the information is simple.',
-    related: ['signifiers', 'visual-hierarchy', 'accessibility-audit', 'environmental-storytelling'],
+    related: ['signifiers', 'visual-hierarchy', 'accessibility-audit', 'environmental-storytelling', 'contextual-prompts'],
     tags: ['game design', 'ui', 'hud', 'immersion', 'interface'],
   },
 

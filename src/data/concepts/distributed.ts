@@ -104,7 +104,7 @@ export const distributed: Concept[] = [
   {
     id: 'idempotency-keys',
     name: 'Idempotency Keys',
-    aka: ['request deduplication', 'safe retries', 'exactly-once effects'],
+    aka: ['request deduplication', 'safe retries', 'exactly-once effects', 'idempotency'],
     origin: 'Payments API practice; Stripe\'s implementation is the reference',
     domains: ['engineering'],
     intents: ['structure', 'diagnose'],

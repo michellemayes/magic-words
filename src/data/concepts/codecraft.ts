@@ -479,7 +479,7 @@ export const codecraft: Concept[] = [
   {
     id: 'assertions-and-invariants',
     name: 'Assertions and Invariants',
-    aka: ['executable assumptions', 'internal consistency checks', 'crash early'],
+    aka: ['executable assumptions', 'internal consistency checks', 'crash early', 'invariants'],
     origin: 'Design by contract lineage; Pragmatic Programmer practice',
     domains: ['engineering'],
     intents: ['structure', 'diagnose'],

@@ -129,7 +129,7 @@ export const performance: Concept[] = [
   {
     id: 'regression-benchmarking',
     name: 'Performance Regression Testing',
-    aka: ['perf CI', 'benchmark gating', 'continuous performance testing'],
+    aka: ['perf CI', 'benchmark gating', 'continuous performance testing', 'regression gate'],
     origin: 'Continuous integration practice extended to performance',
     domains: ['engineering'],
     intents: ['plan', 'diagnose'],
@@ -454,7 +454,7 @@ export const performance: Concept[] = [
   {
     id: 'cache-hierarchy-locality',
     name: 'Cache Locality',
-    aka: ['mechanical sympathy', 'data-oriented design', 'cache lines'],
+    aka: ['mechanical sympathy', 'data-oriented design', 'cache lines', 'structure of arrays'],
     origin: 'Computer architecture fundamentals; Martin Thompson\'s mechanical sympathy writing',
     domains: ['engineering'],
     intents: ['diagnose', 'structure'],
@@ -479,7 +479,7 @@ export const performance: Concept[] = [
   {
     id: 'allocation-reduction',
     name: 'Allocation Reduction',
-    aka: ['garbage reduction', 'object pooling', 'zero-allocation paths'],
+    aka: ['garbage reduction', 'object pooling', 'zero-allocation paths', 'memory pools'],
     origin: 'Managed runtime performance practice',
     domains: ['engineering'],
     intents: ['diagnose', 'structure'],

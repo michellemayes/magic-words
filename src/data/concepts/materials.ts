@@ -660,7 +660,7 @@ export const materials: Concept[] = [
       'Stating up front that the gaps are inherent stops time being spent on tuning that cannot fix them, and points the effort at fades and fallbacks. The temporal check catches the smearing that only shows in motion.',
     watchOut:
       'It is most noticeable exactly where it fails: on large flat floors and water seen at a low angle. Plan a fallback before relying on it.',
-    related: ['hybrid-reflections', 'reflection-probes', 'planar-reflections', 'glossy-reflections'],
+    related: ['hybrid-reflections', 'reflection-probes', 'planar-reflections', 'glossy-reflections', 'screen-space-gi'],
     tags: ['rendering', 'reflections', 'screen space', 'post-processing', 'graphics'],
   },
 
@@ -718,7 +718,7 @@ export const materials: Concept[] = [
   {
     id: 'reflection-probes',
     name: 'Reflection Probes',
-    aka: ['reflection probes / box projection', 'cubemaps', 'environment maps', 'box projection', 'parallax-corrected cubemaps', 'image-based lighting'],
+    aka: ['reflection probes / box projection', 'cubemaps', 'environment maps', 'box projection', 'parallax-corrected cubemaps'],
     origin: 'Real-time image-based lighting; parallax-corrected cubemaps became common in games in the early 2010s',
     domains: ['games', 'engineering'],
     intents: ['structure', 'diagnose'],
@@ -737,7 +737,7 @@ export const materials: Concept[] = [
       'Matching projection volumes to walls is the step that stops reflections sliding. The brightness normalisation and specular occlusion fix is what stops dark areas glowing, which is the most common complaint with probes.',
     watchOut:
       'Probes cannot reflect moving objects or local detail. They are a fallback and a base layer, not a full reflection solution.',
-    related: ['hybrid-reflections', 'screen-space-reflections', 'glossy-reflections', 'fresnel-effect'],
+    related: ['hybrid-reflections', 'screen-space-reflections', 'glossy-reflections', 'fresnel-effect', 'light-probes', 'image-based-lighting'],
     tags: ['rendering', 'reflections', 'image-based lighting', 'level design', 'graphics'],
   },
 

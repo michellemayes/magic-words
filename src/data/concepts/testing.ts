@@ -805,7 +805,7 @@ export const testing: Concept[] = [
   {
     id: 'snapshot-testing',
     name: 'Snapshot Testing',
-    aka: ['inline snapshots', 'serialised output tests'],
+    aka: ['inline snapshots', 'serialised output tests', 'golden tests'],
     origin: 'Jest, Facebook, 2016; lineage from approval testing',
     domains: ['engineering'],
     intents: ['structure', 'critique'],
@@ -830,7 +830,7 @@ export const testing: Concept[] = [
   {
     id: 'visual-regression-testing',
     name: 'Visual Regression Testing',
-    aka: ['screenshot diffing', 'perceptual diff testing'],
+    aka: ['screenshot diffing', 'perceptual diff testing', 'golden image testing'],
     origin: 'Widespread frontend practice; tools such as BackstopJS and Percy',
     domains: ['engineering', 'design'],
     intents: ['diagnose', 'structure'],

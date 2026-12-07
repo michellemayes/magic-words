@@ -99,7 +99,7 @@ export const gameUx: Concept[] = [
       'Sizing every device to the slowest hardware, and planning for overruns, is what keeps the mask from breaking on the machines that need it most. Ending early on fast hardware stops the trick becoming a fixed tax on everyone else.',
     watchOut:
       'Players learn the pattern. Too many identical squeeze points or elevators become a joke, and backtracking through them doubles the cost. Vary the devices and keep them short where loading allows.',
-    related: ['predictive-prefetching', 'perceived-performance', 'skeleton-vs-spinner', 'wayfinding'],
+    related: ['predictive-prefetching', 'perceived-performance', 'skeleton-vs-spinner', 'wayfinding', 'asset-streaming'],
     tags: ['level design', 'loading', 'streaming', 'immersion', 'game design'],
   },
 
@@ -229,7 +229,7 @@ export const gameUx: Concept[] = [
       'Testing with the HUD switched off shows whether the space itself communicates, which a marker hides. The reorientation check covers the moments after combat or cutscenes, where players most often lose the route.',
     watchOut:
       'Over-signposting, such as yellow paint on every climbable ledge, can feel patronising and break immersion. Match the strength of the cues to how much exploration the design wants.',
-    related: ['minimap-and-compass', 'waypoint-markers', 'information-scent', 'visual-hierarchy'],
+    related: ['minimap-and-compass', 'waypoint-markers', 'information-scent', 'visual-hierarchy', 'weenie-landmarks', 'breadcrumbing', 'golden-path-level-design'],
     tags: ['level design', 'navigation', 'environment', 'game design', 'landmarks'],
   },
 
@@ -411,7 +411,7 @@ export const gameUx: Concept[] = [
       'Showing key settings at first launch reaches players before an inaccessible intro locks them out. Requiring redundant cues rather than colour filters fixes the root problem, and ranking by players unblocked turns a long checklist into a plan.',
     watchOut:
       'Many of these, especially remapping and redundant cues, are cheap when designed in and expensive when added late. Test with disabled players, not only against a checklist.',
-    related: ['accessibility-audit', 'contextual-prompts', 'legibility-at-distance', 'impact-frame'],
+    related: ['accessibility-audit', 'contextual-prompts', 'legibility-at-distance', 'impact-frame', 'screen-shake', 'motion-blur'],
     tags: ['accessibility', 'inclusive design', 'settings', 'controls', 'subtitles'],
   },
 

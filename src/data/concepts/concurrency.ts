@@ -29,7 +29,7 @@ export const concurrency: Concept[] = [
   {
     id: 'race-condition-diagnosis',
     name: 'Race Condition Diagnosis',
-    aka: ['check-then-act', 'time-of-check to time-of-use', 'interleaving bugs'],
+    aka: ['check-then-act', 'time-of-check to time-of-use', 'interleaving bugs', 'race condition'],
     origin: 'Concurrent programming fundamentals; TOCTOU from security literature',
     domains: ['engineering'],
     intents: ['diagnose', 'critique'],

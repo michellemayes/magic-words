@@ -2731,7 +2731,8 @@ var diagnosis = [
 			"bisection",
 			"git bisect",
 			"halving the search space",
-			"wolf fence"
+			"wolf fence",
+			"bisecting regressions"
 		],
 		origin: "Classic technique; formalised by git bisect",
 		domains: ["engineering"],
@@ -6079,6 +6080,81 @@ var design = [
 			"error messages",
 			"content design"
 		]
+	},
+	{
+		id: "information-scent",
+		name: "Information Scent",
+		aka: [
+			"information foraging",
+			"link scent",
+			"navigation cues",
+			"pogo-sticking"
+		],
+		origin: "Information Foraging Theory, Peter Pirolli and Stuart Card at Xerox PARC",
+		domains: ["design", "research"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "People decide where to click by how strongly a label or cue predicts what they are looking for, and when that signal is weak they bounce back, guess, or leave.",
+		useWhen: [
+			"users click into a section, back out, and try the next one",
+			"people cannot find a page that is right there in the menu",
+			"search is used for everything because nobody trusts the navigation",
+			"the labels make sense to us and nobody else",
+			"analytics show lots of short visits that go straight back"
+		],
+		prompt: "Audit how well this navigation signals where things are. Start from the top five tasks users come here to do, phrased in their words rather than ours. For each, walk the path from the entry page and, at every choice point, rate how strongly the visible label predicts the destination for someone holding that goal: strong, weak or misleading. Flag internal jargon, clever names, generic labels like Resources or Solutions, and labels that overlap so two links both look plausible. For every weak point give a rewritten label using the user's words, or a short descriptor under the link. Finish with how to measure it: a first-click test on these tasks, and back-button rate from each page.",
+		why: "Rating each choice point against a specific task in the user's words turns \"the navigation is confusing\" into a list of labels to fix, and first-click success is a cheap test that predicts whether people complete the task.",
+		watchOut: "Scent depends on the goal. A label can be strong for one task and misleading for another, so test with the tasks that matter, not in the abstract.",
+		related: [
+			"information-architecture",
+			"ux-microcopy",
+			"think-aloud-usability-test",
+			"five-second-test",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"navigation",
+			"ux research",
+			"labels",
+			"findability",
+			"information architecture"
+		]
+	},
+	{
+		id: "progressive-disclosure-ui",
+		name: "Progressive Disclosure in Interfaces",
+		aka: [
+			"progressive disclosure",
+			"advanced settings",
+			"staged disclosure",
+			"show more"
+		],
+		origin: "Interaction design principle, long advocated by the Nielsen Norman Group",
+		domains: ["design", "product"],
+		intents: ["structure", "prioritize"],
+		oneLiner: "Show what most people need up front and move the rest one deliberate step away, so the common path is simple and the powerful options are still there.",
+		useWhen: [
+			"the settings screen has forty options and new users freeze",
+			"power users want every control and everyone else is overwhelmed",
+			"the form asks for everything at once",
+			"we keep adding features and the screen keeps getting worse"
+		],
+		prompt: "Restructure this screen so the common path is simple and advanced options are one step away. List every control and estimate, from usage data if we have it, what share of users touch it. Split them into a primary layer that covers what most people need most of the time and a secondary layer behind a clearly labelled entry point. Keep it to two layers, since anything that needs a third usually belongs on its own screen. For the secondary layer, write the label of the link or button that leads to it so people who need it can predict what is inside. Then check three failure cases: a frequent task that ended up hidden, a setting whose effect is invisible because it lives behind a collapsed section, and defaults that are wrong for most users and so force everyone into the advanced layer.",
+		why: "Sorting by actual usage rather than by what feels basic is what makes the split right. The two-layer limit and the label for the entry point stop it from becoming a maze of nested toggles.",
+		watchOut: "If most people open the advanced section, the split is wrong. Hiding things is not the same as simplifying them.",
+		related: [
+			"progressive-disclosure",
+			"hicks-law",
+			"information-scent",
+			"visual-hierarchy",
+			"empty-state-design"
+		],
+		tags: [
+			"ui",
+			"complexity",
+			"settings",
+			"onboarding",
+			"layout"
+		]
 	}
 ];
 // src/data/concepts/steering.ts
@@ -6513,7 +6589,8 @@ var steering = [
 			"output-contract",
 			"interview-me-first",
 			"negative-space-prompting",
-			"work-breakdown-structure"
+			"work-breakdown-structure",
+			"progressive-disclosure-ui"
 		],
 		tags: [
 			"prompting",
@@ -7838,7 +7915,11 @@ var testing = [
 	{
 		id: "snapshot-testing",
 		name: "Snapshot Testing",
-		aka: ["inline snapshots", "serialised output tests"],
+		aka: [
+			"inline snapshots",
+			"serialised output tests",
+			"golden tests"
+		],
 		origin: "Jest, Facebook, 2016; lineage from approval testing",
 		domains: ["engineering"],
 		intents: ["structure", "critique"],
@@ -7868,7 +7949,11 @@ var testing = [
 	{
 		id: "visual-regression-testing",
 		name: "Visual Regression Testing",
-		aka: ["screenshot diffing", "perceptual diff testing"],
+		aka: [
+			"screenshot diffing",
+			"perceptual diff testing",
+			"golden image testing"
+		],
 		origin: "Widespread frontend practice; tools such as BackstopJS and Percy",
 		domains: ["engineering", "design"],
 		intents: ["diagnose", "structure"],
@@ -8243,6 +8328,44 @@ var testing = [
 			"production",
 			"observability",
 			"release"
+		]
+	},
+	{
+		id: "vacuous-truth",
+		name: "Vacuously True",
+		aka: [
+			"vacuous truth",
+			"vacuous pass",
+			"empty domain",
+			"test that cannot fail"
+		],
+		origin: "Logic: a claim about every member of an empty set, or an implication whose condition never holds, is true by default",
+		domains: ["engineering", "research"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "A check that passes because there was nothing to check, such as a loop over an empty list or a rule whose condition never holds, is true and tells you nothing.",
+		useWhen: [
+			"the tests are green and the feature is plainly broken",
+			"the assertion is inside a loop and I am not sure the loop ever runs",
+			"the alert has never fired, which is either great or suspicious",
+			"every row passed validation and I do not know how many rows there were",
+			"the spec holds but I suspect it is trivially satisfied"
+		],
+		prompt: "Find the checks here that pass because there was nothing to check. Look for assertions inside loops or filters that may receive an empty collection; tests that never reach an assertion because of an early return, a swallowed exception, or an async call nobody awaited; mocks that replace the code under test; conditions of the form \"if X then Y\" where X is never true in the test data; alerts on metrics that are missing rather than zero; and formal properties whose precondition is unreachable. For each check, show that it can fail: break the code or data on purpose and confirm it goes red. Where a check ranges over a collection, also assert that the collection is not empty and report how many items were checked.",
+		why: "Asking for proof that each check can fail is the direct test for vacuity, and asserting a non-zero count turns a silent empty pass into a visible failure.",
+		watchOut: "Sometimes an empty set is the correct answer, such as no errors in the log. In that case, assert separately that the source was read at all.",
+		related: [
+			"mutation-testing",
+			"test-oracle-problem",
+			"falsification-test",
+			"tla-spec-review",
+			"assertion-roulette"
+		],
+		tags: [
+			"testing",
+			"logic",
+			"false confidence",
+			"assertions",
+			"verification"
 		]
 	}
 ];
@@ -9645,7 +9768,8 @@ var distributed = [
 		aka: [
 			"request deduplication",
 			"safe retries",
-			"exactly-once effects"
+			"exactly-once effects",
+			"idempotency"
 		],
 		origin: "Payments API practice; Stripe's implementation is the reference",
 		domains: ["engineering"],
@@ -10862,6 +10986,44 @@ var distributed = [
 			"transactions",
 			"rollback",
 			"business process"
+		]
+	},
+	{
+		id: "linearizability",
+		name: "Linearizability",
+		aka: [
+			"atomic consistency",
+			"strong consistency",
+			"linearizable reads",
+			"external consistency"
+		],
+		origin: "Maurice Herlihy and Jeannette Wing, 1990",
+		domains: ["engineering"],
+		intents: ["decide", "critique"],
+		oneLiner: "Every operation appears to take effect at one instant between its call and its return, so the whole system behaves like a single copy that respects real-time order.",
+		useWhen: [
+			"a client wrote a value, got success, and another client then read the old value",
+			"two nodes both believe they hold the lock",
+			"the database says strongly consistent and I do not know what that promises",
+			"our uniqueness check passed on two replicas at the same time",
+			"I need to know whether a stale read here is a bug or allowed"
+		],
+		prompt: "Decide where this system needs linearizable operations and check whether it has them. An operation is linearizable if it appears to happen atomically at some point between its invocation and its response, and once any client has seen a value, no later read anywhere returns an older one. Keep this separate from serializability, which is about transactions and says nothing about real time, and from sequential consistency, which drops the real-time requirement. List the operations that need it: leader election and leases, locks, uniqueness constraints, and anything where a stale read breaks an invariant. For each, say what our datastore actually guarantees, in its documented terms, including which read modes skip it. Then propose a test: record concurrent histories under faults such as partitions and clock skew, and run them through a linearizability checker.",
+		why: "The definition by invocation and response pins down what \"strongly consistent\" usually leaves vague. Separating it from serializability catches the common mistake of assuming one implies the other.",
+		watchOut: "It costs coordination on every operation and cannot stay available during a partition. Use it where an invariant needs it, not everywhere.",
+		related: [
+			"cap-theorem",
+			"eventual-consistency",
+			"read-your-writes",
+			"quorum-consistency",
+			"distributed-locking-pitfalls"
+		],
+		tags: [
+			"distributed systems",
+			"consistency",
+			"correctness",
+			"replication",
+			"jepsen"
 		]
 	}
 ];
@@ -12400,7 +12562,8 @@ var performance = [
 		aka: [
 			"perf CI",
 			"benchmark gating",
-			"continuous performance testing"
+			"continuous performance testing",
+			"regression gate"
 		],
 		origin: "Continuous integration practice extended to performance",
 		domains: ["engineering"],
@@ -12822,7 +12985,8 @@ var performance = [
 		aka: [
 			"mechanical sympathy",
 			"data-oriented design",
-			"cache lines"
+			"cache lines",
+			"structure of arrays"
 		],
 		origin: "Computer architecture fundamentals; Martin Thompson's mechanical sympathy writing",
 		domains: ["engineering"],
@@ -12856,7 +13020,8 @@ var performance = [
 		aka: [
 			"garbage reduction",
 			"object pooling",
-			"zero-allocation paths"
+			"zero-allocation paths",
+			"memory pools"
 		],
 		origin: "Managed runtime performance practice",
 		domains: ["engineering"],
@@ -16025,7 +16190,8 @@ var concurrency = [
 		aka: [
 			"check-then-act",
 			"time-of-check to time-of-use",
-			"interleaving bugs"
+			"interleaving bugs",
+			"race condition"
 		],
 		origin: "Concurrent programming fundamentals; TOCTOU from security literature",
 		domains: ["engineering"],
@@ -16312,7 +16478,9 @@ var concurrency = [
 			"lock-contention",
 			"read-write-locks",
 			"retry-with-backoff",
-			"priority-inversion"
+			"priority-inversion",
+			"liveness",
+			"deadlock-freedom"
 		],
 		tags: [
 			"concurrency",
@@ -17007,6 +17175,82 @@ var concurrency = [
 			"verification",
 			"concurrency",
 			"testing"
+		]
+	},
+	{
+		id: "liveness",
+		name: "Liveness",
+		aka: [
+			"liveness properties",
+			"safety versus liveness",
+			"progress guarantees",
+			"something good eventually happens"
+		],
+		origin: "Leslie Lamport's split of program properties into safety and liveness; formalised by Alpern and Schneider",
+		domains: ["engineering"],
+		intents: ["structure", "critique"],
+		oneLiner: "Safety says nothing bad ever happens and liveness says something good eventually does, and a system that does nothing at all satisfies every safety property.",
+		useWhen: [
+			"every check passes and the system still sometimes just hangs",
+			"our spec says what must never happen and nothing about what must happen",
+			"a request can wait forever and no test would ever notice",
+			"the protocol is correct but I cannot say it ever finishes",
+			"we proved it never corrupts data but not that it makes progress"
+		],
+		prompt: "State the correctness properties of this system as two separate lists. Safety properties: things that must never happen, each one violated by a finite sequence of steps you could show me. Liveness properties: things that must eventually happen, such as every request gets a response, every lock is eventually released, every enqueued job eventually runs. For each liveness property, say what fairness it relies on, for example that a ready worker eventually gets scheduled or a message is eventually delivered if resent, and whether we actually have that guarantee. Then convert each one into a bounded version we can monitor, with a deadline, because an unbounded eventually cannot be observed in production. Finish with the path where the system is safe because it stopped doing anything.",
+		why: "Separating the lists exposes the common gap: specs and tests that only say what must not happen. Asking for the fairness assumption behind each liveness property is where the real bugs hide.",
+		watchOut: "No finite test can prove a liveness property, only fail to find a violation. Bounded deadlines are a practical stand-in, not the same claim.",
+		related: [
+			"deadlock-freedom",
+			"livelock-and-starvation",
+			"tla-spec-review",
+			"formal-model-checking",
+			"assertions-and-invariants"
+		],
+		tags: [
+			"concurrency",
+			"formal methods",
+			"correctness",
+			"progress",
+			"specification"
+		]
+	},
+	{
+		id: "deadlock-freedom",
+		name: "Deadlock Freedom",
+		aka: [
+			"lock ordering",
+			"coffman conditions",
+			"circular wait",
+			"deadlock avoidance"
+		],
+		origin: "Coffman, Elphick and Shoshani's four necessary conditions for deadlock, 1971",
+		domains: ["engineering"],
+		intents: ["structure", "critique"],
+		oneLiner: "Prove that no reachable state has a cycle of participants each waiting on another, usually by breaking one of the four conditions every deadlock needs.",
+		useWhen: [
+			"we fixed one hang by reordering locks and I do not trust that it is the last",
+			"two services occasionally wait on each other forever",
+			"adding a new lock somewhere made the system freeze under load",
+			"the goroutines all block and nothing panics",
+			"I want to know this cannot hang, not just that it has not yet"
+		],
+		prompt: "Show that this code cannot deadlock, or find where it can. List every resource a participant can wait on: locks, semaphores, channel sends and receives, connection pool slots, database row locks, and calls to other services that block. Draw the wait-for relationships as a graph. A deadlock needs all four Coffman conditions: mutual exclusion, hold and wait, no preemption, and circular wait. For each place we hold one resource while waiting on another, say which condition we break. The usual choice is a single global order for acquiring resources, enforced in code rather than by convention, or timeouts that release everything and retry. Flag lock acquisitions inside callbacks or across await points, where the order is hard to see. Finish with how we check it continuously, such as a lock-order checker in tests.",
+		why: "Listing every kind of wait, not only mutexes, catches deadlocks through pools, channels and remote calls. Naming the condition each design breaks turns \"be careful with locks\" into an argument you can check.",
+		watchOut: "Freedom from deadlock does not mean progress. Timeouts and retries can turn a deadlock into a livelock, so check liveness separately.",
+		related: [
+			"liveness",
+			"livelock-and-starvation",
+			"database-deadlocks",
+			"lock-contention",
+			"formal-model-checking"
+		],
+		tags: [
+			"concurrency",
+			"locks",
+			"deadlock",
+			"correctness",
+			"design"
 		]
 	}
 ];
@@ -17924,7 +18168,8 @@ var delivery = [
 		aka: [
 			"toggle debt",
 			"flag lifecycle",
-			"kill switches"
+			"kill switches",
+			"live-ops kill switch"
 		],
 		origin: "Continuous delivery practice; Pete Hodgson's feature toggle taxonomy",
 		domains: ["engineering"],
@@ -18928,7 +19173,8 @@ var codecraft = [
 		aka: [
 			"executable assumptions",
 			"internal consistency checks",
-			"crash early"
+			"crash early",
+			"invariants"
 		],
 		origin: "Design by contract lineage; Pragmatic Programmer practice",
 		domains: ["engineering"],
@@ -19779,6 +20025,7 @@ var frontend = [
 		id: "perceived-performance",
 		name: "Perceived Performance",
 		aka: [
+			"perceived latency",
 			"felt speed",
 			"response time psychology",
 			"progressive display"
@@ -19815,7 +20062,8 @@ var frontend = [
 		aka: [
 			"skeleton screens",
 			"spinners",
-			"progress indication"
+			"progress indication",
+			"placeholders"
 		],
 		origin: "Interface design practice; skeleton screens popularised by Luke Wroblewski",
 		domains: ["design", "engineering"],
@@ -20253,7 +20501,9 @@ var frontend = [
 		aka: [
 			"browser error reporting",
 			"crash reporting",
-			"source maps in production"
+			"source maps in production",
+			"crash dumps",
+			"minidumps"
 		],
 		origin: "Frontend operations practice",
 		domains: ["engineering"],
@@ -23642,6 +23892,9973 @@ var mlSystems = [
 		]
 	}
 ];
+// src/data/concepts/gamefeel.ts
+var gameFeel = [
+	{
+		id: "coyote-time",
+		name: "Coyote Time",
+		aka: [
+			"input forgiveness",
+			"ledge grace period",
+			"grace window",
+			"ledge forgiveness"
+		],
+		origin: "Platformer game design; named for the cartoon coyote who runs off a cliff and only falls once he notices",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Keep accepting an input for a few frames after the moment it technically stopped being valid, so the game honours what the player meant rather than what the frame counter says.",
+		useWhen: [
+			"players swear they pressed jump and the character just fell off the edge",
+			"the controls are technically correct and still feel unfair",
+			"people insist they tapped the button right before it disappeared",
+			"the game feels stiff and punishing at the edges of every action",
+			"testers blame themselves for misses that feel like the game's fault"
+		],
+		prompt: "Audit this interaction for input forgiveness. List every action whose validity depends on a precise moment: jumping off a ledge, landing, a button that hides or moves, a timed window. For each, add two grace windows and give them in milliseconds and in frames at our frame rate. A late window, which keeps the action valid for a short time after the condition ended, such as still allowing a jump just after walking off a platform. An early window, or input buffer, which remembers an input pressed just before it became valid and fires it the moment it can. Start around 80 to 150 ms and tune by playtest, not by feel at the desk. Then state what each window must not allow: double jumps, an action firing twice, or forgiveness that a skilled player can exploit in a way that breaks the design.",
+		variants: [{
+			label: "App and web interfaces",
+			prompt: "Apply input forgiveness to this interface. Find the places where a click or tap can land just after the target changed: buttons that move as content loads, menus that close on a slight overshoot, toasts that vanish under the cursor. Give each a grace period or a hover-intent delay, and say how long."
+		}],
+		why: "Naming both the late window and the input buffer, with a number in frames, gets a concrete mechanic instead of \"make the controls more responsive\". Asking what the window must not allow keeps the forgiveness from becoming an exploit.",
+		watchOut: "Too much grace reads as floaty, and players notice when they can jump from thin air. Windows also interact with each other, so tune them together.",
+		related: [
+			"hitstop",
+			"perceived-performance",
+			"fitts-law",
+			"principle-of-least-astonishment",
+			"input-buffering"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"input",
+			"controls",
+			"forgiveness"
+		]
+	},
+	{
+		id: "hitstop",
+		name: "Hitstop",
+		aka: [
+			"hit pause",
+			"hitlag",
+			"freeze frames",
+			"impact pause"
+		],
+		origin: "Fighting and action game design",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Freeze or slow the action for a handful of frames at the instant a hit lands, so contact registers as weight instead of the attack passing straight through.",
+		useWhen: [
+			"attacks connect but feel like swinging at air",
+			"the combat has no weight even with good sound and particles",
+			"heavy and light hits feel the same",
+			"players cannot tell whether they actually hit anything"
+		],
+		prompt: "Add a short freeze at the moment of impact to this game's hits. For each attack type, give the freeze length in frames at our frame rate, scaled to the strength of the hit, with light hits around two to four frames and the heaviest several times longer. Say what freezes: usually both attacker and target, while camera shake, particles and sound keep playing so the pause reads as impact rather than a stutter. Say how input works during the freeze, buffered so the next move fires when it ends, and whether the freeze is global or local to the two characters. Then flag where it must be shortened or dropped: rapid multi-hit attacks where pauses stack into slowdown, and online play where a freeze has to stay in sync between players.",
+		why: "Scaling the pause by strength and keeping effects running through it are the two details that make it read as weight. Input buffering during the freeze stops it from making controls feel laggy.",
+		watchOut: "Pauses add up. A long combo with a freeze on every hit can slow the game more than anyone intended, so cap the total.",
+		related: [
+			"impact-frame",
+			"coyote-time",
+			"perceived-performance",
+			"screen-shake",
+			"juice"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"combat",
+			"juice",
+			"feedback"
+		]
+	},
+	{
+		id: "impact-frame",
+		name: "Impact Frame",
+		aka: [
+			"contact frame",
+			"hit flash",
+			"smear frame",
+			"sakuga impact"
+		],
+		origin: "Japanese animation, where a stylised frame marks the moment of contact; borrowed by game VFX",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Mark the single instant of contact with one or a few exaggerated frames, such as inverted colour, high contrast or abstract shapes, so the eye registers the peak before motion resumes.",
+		useWhen: [
+			"the big moment in the animation goes by without anyone noticing it",
+			"the climax of the effect feels flat compared to the build-up",
+			"every frame of the animation has the same intensity",
+			"the finishing blow looks like any other hit"
+		],
+		prompt: "Find the moments in this animation or effect that deserve a marked instant of contact, and design one for each. Pick only the peaks, since emphasis on every beat is emphasis on none. For each, describe the frame or frames: duration in frames, the treatment such as colour inversion, a flat high-contrast silhouette, a white flash, radial lines or a smear, and what happens immediately before and after so it has contrast to work against. Say how it pairs with sound and with any freeze on the hit. Then check photosensitivity: no more than three flashes in any one-second period, avoid saturated red flashes, and offer a reduced-motion setting that swaps the flash for something gentler.",
+		why: "Restricting it to peaks and asking for the frames on either side keeps it from turning into constant noise. The flash limit is one most people forget until review.",
+		watchOut: "Full-screen flashes are a seizure risk. Treat the three-flashes-per-second limit as a hard rule, not a style choice.",
+		related: [
+			"hitstop",
+			"visual-hierarchy",
+			"accessibility-audit"
+		],
+		tags: [
+			"animation",
+			"game feel",
+			"vfx",
+			"emphasis",
+			"motion"
+		]
+	},
+	{
+		id: "input-buffering",
+		name: "Input Buffering",
+		aka: [
+			"jump buffering",
+			"jump buffer",
+			"input queue",
+			"buffered input",
+			"early input window"
+		],
+		origin: "Fighting game and platformer design",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Remember a button press made slightly too early and perform it the first frame it becomes legal, so the player is not punished for being a fraction ahead of the game.",
+		useWhen: [
+			"I press jump just before landing and nothing happens",
+			"combos drop even though I am sure I hit the next button",
+			"the controls eat inputs when I mash",
+			"the character ignores what I press while an attack is still finishing",
+			"players have to wait for the animation to end before pressing anything"
+		],
+		prompt: "Add an input buffer to this game. List every state where the player can press a button that is not yet allowed: in the air before landing, during an attack's recovery, during a freeze on hit, during a menu transition. For each, say whether the press is stored, how long it is kept in milliseconds and in frames at our frame rate (a starting point is 4 to 10 frames), and what happens when it expires. Decide what the buffer holds: only the most recent press, or a short queue, and which actions win if two are buffered. Store the press as an event with a timestamp, not as a \"button is held\" check, so a tap that is already released still counts. Then say what the buffer must not do: fire an action the player has since changed their mind about, for example by pressing a different direction, or let a held button repeat an action the player only meant once.",
+		why: "Storing a timestamped press event rather than polling the held state is the detail most first implementations miss, and it is why short taps get dropped. Asking what cancels a buffered input stops the buffer from doing things the player no longer wants.",
+		watchOut: "Long buffers make the game act on stale intent, which feels just as wrong as dropped inputs. Pair it with the late window from coyote time and tune both together.",
+		related: [
+			"coyote-time",
+			"hitstop",
+			"animation-cancelling",
+			"perceived-performance"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"input",
+			"controls",
+			"forgiveness"
+		]
+	},
+	{
+		id: "screen-shake",
+		name: "Screen Shake",
+		aka: [
+			"camera shake",
+			"trauma",
+			"trauma-based shake",
+			"camera trauma",
+			"shake trauma model"
+		],
+		origin: "Action game feedback; the trauma model was presented by Squirrel Eiserloh in his GDC talk on juicing cameras with math",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Briefly jolt the camera on big events, ideally driven by a single decaying trauma value so shakes stack sensibly and fade smoothly instead of jittering at random.",
+		useWhen: [
+			"explosions look like they happen to someone else",
+			"the camera wobble looks jittery and cheap",
+			"several hits at once make the camera go completely crazy",
+			"big impacts have no physical punch on screen",
+			"players complain the camera shaking makes them feel sick"
+		],
+		prompt: "Design camera shake for this game using a trauma model. Keep one trauma value between 0 and 1. Events add to it (give an amount for each event type, so a small hit adds little and an explosion adds a lot), it is clamped at 1, and it decays linearly over time. Drive the actual shake from trauma squared or cubed, not trauma itself, so small amounts are barely visible and large ones are dramatic. Sample smooth noise such as Perlin noise over time for each axis, rather than a new random number each frame, so the motion reads as a shake rather than jitter. Say which axes move: translation, and rotation around the view axis, which often reads better in 2D. Apply the shake as an offset on top of the camera's normal position, never by moving the camera itself, so it cannot drift. Then give an accessibility setting that scales or disables it, and list moments where it must stay off, such as menus and precise aiming.",
+		why: "Squaring trauma and sampling smooth noise are the two non-obvious steps that turn shake from random jitter into something that scales with the event. Applying it as an offset prevents the common bug where the camera ends up somewhere else.",
+		watchOut: "Shake is one of the most common motion sickness triggers. Ship the slider, and keep shake low in first person where the whole view moves.",
+		related: [
+			"hitstop",
+			"impact-frame",
+			"camera-damping",
+			"juice",
+			"accessibility-audit"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"camera",
+			"juice",
+			"feedback"
+		]
+	},
+	{
+		id: "camera-look-ahead",
+		name: "Camera Look-Ahead",
+		aka: [
+			"camera lead",
+			"look-ahead",
+			"forward focus",
+			"camera offset in movement direction",
+			"projected focus"
+		],
+		origin: "Side-scrolling camera design, surveyed in Itay Keren's \"Scroll Back\" talk and article on side-scroller cameras",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Shift the camera ahead of the player in the direction they are moving or aiming, so they see what they are about to run into rather than what they have already passed.",
+		useWhen: [
+			"enemies appear on screen too late to react to",
+			"the player is always dead centre and half the screen shows where I have been",
+			"running fast means I keep hitting things I could not see",
+			"the camera snaps sideways every time I turn around"
+		],
+		prompt: "Add look-ahead to this game's camera. Decide what drives the lead: movement velocity, facing direction, aim direction, or a mix, and say how far ahead the camera goes at full speed, as a fraction of the screen. Ease the lead in and out rather than snapping, and add hysteresis so a quick turn or a single step back does not swing the camera across the screen: the lead should only flip after the player has committed to the new direction for a short time or distance. Handle vertical lead separately from horizontal, since jumping should not throw the view up and down; many platformers only move vertically when the player lands on a new height. Then list where look-ahead must be overridden: at level edges, in rooms with a fixed framing, and when a boss or point of interest should stay in view.",
+		why: "Hysteresis on direction change and separate vertical rules are what keep the camera from swinging, which is the usual complaint once a basic lead is added.",
+		watchOut: "Too much lead puts the character near the screen edge and makes close-range action hard to read. Lead in first person is usually unnecessary.",
+		related: [
+			"camera-damping",
+			"screen-shake",
+			"visual-hierarchy"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"camera",
+			"platformer",
+			"framing"
+		]
+	},
+	{
+		id: "camera-damping",
+		name: "Camera Damping",
+		aka: [
+			"camera smoothing",
+			"camera lag",
+			"smooth follow",
+			"critically damped spring",
+			"camera dead zone",
+			"camera window"
+		],
+		origin: "Real-time camera practice in games and control systems",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Have the camera follow its target with controlled lag, using a spring or exponential smoothing and a dead zone, so it feels steady without losing the player.",
+		useWhen: [
+			"the camera is glued to the character and every tiny movement shakes the view",
+			"the camera feels laggy and swims behind the player",
+			"the follow behaves differently at 30 and 144 frames per second",
+			"the view stutters when the character moves at speed",
+			"the camera overshoots and wobbles when the player stops"
+		],
+		prompt: "Review and fix how this camera follows its target. First add a dead zone or camera window: a region in which the target can move without the camera moving at all. Outside it, smooth the follow. If the code does \"position = lerp(position, target, k)\" every frame, replace it with a frame-rate-independent form such as lerp(position, target, 1 - exp(-rate * dt)), or a critically damped spring, and explain why a fixed factor per frame behaves differently at different frame rates. Give the smoothing as a time constant or half-life in seconds rather than an unexplained factor. Say whether the camera updates after the target has moved in the same frame, since updating before or in a different update loop causes visible stutter. Use separate settings per axis if horizontal and vertical need different feel, and say what snaps instantly, such as a respawn or a cut.",
+		why: "Naming the exp(-rate * dt) form and the update order targets the two bugs behind most camera stutter and frame-rate-dependent lag. Asking for a half-life gives a tunable number instead of a magic constant.",
+		watchOut: "Heavy smoothing is a substitute for good framing only up to a point. If players fight the camera, the dead zone or lead is usually wrong, not the damping.",
+		related: [
+			"camera-look-ahead",
+			"screen-shake",
+			"magic-numbers-constants",
+			"easing-curves"
+		],
+		tags: [
+			"game feel",
+			"camera",
+			"smoothing",
+			"frame rate",
+			"programming"
+		]
+	},
+	{
+		id: "movement-curves",
+		name: "Acceleration and Deceleration Curves",
+		aka: [
+			"acceleration curve",
+			"deceleration curve",
+			"friction curve",
+			"movement curves",
+			"ground friction",
+			"time to top speed",
+			"turnaround speed"
+		],
+		origin: "Platformer and character controller design",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Shape how fast a character reaches top speed, stops and turns around, as separately tuned values, because those few frames decide whether movement feels snappy, slippery or heavy.",
+		useWhen: [
+			"the character feels like it is on ice",
+			"movement is twitchy and starts at full speed instantly",
+			"turning around feels sluggish",
+			"I overshoot every small platform",
+			"the character stops dead the moment I let go and it looks robotic"
+		],
+		prompt: "Tune this character's ground movement with separate curves for each phase. Give each as a time in frames at our frame rate as well as a rate: time from standing to top speed, time from top speed to stop when input is released, and time to reverse direction when the player pushes the other way. Make the turnaround its own value, usually faster than stopping, because players expect to reverse quickly. Say whether each phase is linear or curved, and whether small stick deflection gives slower top speed. Give the same set for other surfaces, such as ice or mud, as multipliers rather than new code paths. Then check the result against the level: can the player stop on the smallest platform, and line up a jump without overshooting? Report the values in a table so a designer can change them without reading code.",
+		why: "Separating turnaround from deceleration is the instruction people forget, and it is where most \"slippery\" complaints come from. Stating times in frames makes the feel something designers can compare and tune.",
+		watchOut: "Realistic inertia often plays worse than it looks. Tune for control first and add weight through animation and sound if needed.",
+		related: [
+			"air-control",
+			"momentum-preservation",
+			"weight-and-heft",
+			"magic-numbers-constants"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"movement",
+			"controls",
+			"platformer"
+		]
+	},
+	{
+		id: "air-control",
+		name: "Air Control",
+		aka: [
+			"aerial steering",
+			"mid-air control",
+			"air acceleration",
+			"air strafing"
+		],
+		origin: "Platformer and first-person shooter movement design",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "Decide how much the player can steer once they leave the ground, from none to full, since it trades realism and commitment against precision and forgiveness.",
+		useWhen: [
+			"once I jump I cannot correct anything and miss the platform",
+			"the character changes direction in mid-air like it has a jetpack",
+			"jumping feels unfair because you are locked in on takeoff",
+			"mid-air movement feels completely different from walking"
+		],
+		prompt: "Define the in-air movement rules for this character. Give air acceleration, air deceleration and air turnaround as fractions of the ground values, and say whether top speed in the air is capped at the speed the player jumped with. State whether releasing the stick in the air keeps horizontal speed or bleeds it off, since many games keep it and players rely on that. Decide whether the player can reverse direction fully in the air, and whether some actions, such as a wall jump or a dash, temporarily remove control so the move cannot be cancelled by holding the stick. Explain the design intent: committed jumps for a deliberate, weighty game, or high control for precision platforming. Then test against the hardest jump in the level and say whether the values make it fair.",
+		why: "Asking whether control is locked after specific moves catches the common bug where holding the stick cancels a wall jump. Tying values to design intent keeps the answer from being a random number.",
+		watchOut: "Air control interacts with momentum. If speed carries through jumps, unlimited air acceleration can become an exploit, as strafe-jumping did in Quake-engine games.",
+		related: [
+			"movement-curves",
+			"variable-jump-height",
+			"momentum-preservation",
+			"coyote-time"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"movement",
+			"jumping",
+			"platformer"
+		]
+	},
+	{
+		id: "variable-jump-height",
+		name: "Variable Jump Height",
+		aka: [
+			"short hop",
+			"jump cut",
+			"release to cut jump",
+			"hold for higher jump",
+			"analogue jump"
+		],
+		origin: "Platformer design, a staple since the 8-bit era",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Let the player control jump height by how long they hold the button, usually by cutting upward speed or raising gravity when the button is released.",
+		useWhen: [
+			"every jump is the same height and I keep hitting my head",
+			"there is no way to do a small hop",
+			"the jump feels like a fixed animation rather than something I control",
+			"tapping and holding the button do exactly the same thing"
+		],
+		prompt: "Implement variable jump height for this character. Pick one method and explain it: on release, multiply upward velocity by a factor such as 0.5, or switch to a higher gravity until the apex. Give the minimum jump height from a single-frame tap and the maximum from a full hold, in tiles or metres, and check that both are useful in the level. Only apply the cut while the character is still rising, so releasing on the way down does nothing. Decide what happens when a jump is buffered or triggered by coyote time and the button is already released by the time it fires: it should give the short jump, not the full one. Exclude jumps the player did not start, such as springs, bounces off enemies or knockback, unless the design wants them cut too. Give all values as named constants.",
+		why: "The buffered-and-already-released case and the exclusion of springs and knockback are the edge cases that produce strange jumps in testing. Asking for both extremes in level units checks the range is actually used.",
+		watchOut: "A very low minimum jump makes accidental taps feel weak. Some games read the hold for a few frames before committing.",
+		related: [
+			"apex-hang",
+			"fast-fall",
+			"input-buffering",
+			"coyote-time"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"jumping",
+			"platformer",
+			"controls"
+		]
+	},
+	{
+		id: "apex-hang",
+		name: "Apex Hang",
+		aka: [
+			"gravity modulation",
+			"hang time",
+			"falling gravity multiplier",
+			"asymmetric gravity",
+			"jump arc tuning"
+		],
+		origin: "Platformer design; defining a jump by height and time to apex was set out in Kyle Pittman's GDC talk \"Building a Better Jump\"",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Change gravity across the jump, lighter near the peak and heavier on the way down, so the arc feels controlled at the top and decisive on landing.",
+		useWhen: [
+			"the jump feels floaty",
+			"the character drifts down like a balloon",
+			"jumping feels like a perfect parabola and somehow wrong",
+			"there is no time to line up at the top of the jump",
+			"I cannot change the jump without breaking every level"
+		],
+		prompt: "Rework this jump by defining it in terms designers can reason about: jump height and time to reach the apex, then derive gravity and initial velocity from them (gravity = 2 * height / time squared, initial velocity = 2 * height / time). Use a different gravity for the fall, usually stronger, by defining a separate time to fall from the apex. Add an apex band: when vertical speed is close to zero and the button is held, reduce gravity for a few frames so the player has a moment to aim. Cap fall speed with a terminal velocity. Give every value in frames or seconds at our frame rate and in tiles, and show the resulting horizontal jump distance at top run speed. Then list which level gaps and heights depend on these values, so a change can be checked.",
+		why: "Deriving gravity from height and time to apex turns jump tuning into two understandable numbers instead of guessing at gravity. The extra fall gravity and the apex band are what remove floatiness while keeping control at the peak.",
+		watchOut: "Every change to the arc changes which gaps are possible. Keep a test level with the critical jumps and re-run it after each tweak.",
+		related: [
+			"variable-jump-height",
+			"fast-fall",
+			"air-control",
+			"magic-numbers-constants"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"jumping",
+			"gravity",
+			"platformer"
+		]
+	},
+	{
+		id: "fast-fall",
+		name: "Fast Fall",
+		aka: [
+			"fastfall",
+			"fast falling",
+			"down to drop faster",
+			"dive"
+		],
+		origin: "Platform fighter and platformer design",
+		domains: ["games", "design"],
+		intents: ["structure"],
+		oneLiner: "Let the player press down in the air to fall faster on demand, giving them control over the descent and not only the rise.",
+		useWhen: [
+			"I spend too long waiting to come back down",
+			"there is no way to get to the ground quickly after a jump",
+			"advanced players want more control over landing timing",
+			"aerial attacks are hard to time because the descent is always the same"
+		],
+		prompt: "Add a player-triggered faster fall to this character. Say how it is triggered: tapping or holding down while in the air, and whether only after the apex or at any time. Say what it does: set fall speed straight to a higher value, or raise gravity, and give the new terminal velocity as a multiple of the normal one. Decide whether it can be cancelled, and how it interacts with a drop-through platform input, since both often use down and must not fight each other. Check analogue sticks: a slight downward tilt while running off a ledge should not trigger it, so require a firm flick or a threshold. Then give the landing feedback that makes it read: a heavier sound, a little dust, perhaps a short squash on landing.",
+		why: "The conflict with drop-through platforms and accidental triggering from a slight tilt are the two problems that show up as soon as players try it.",
+		watchOut: "In games with mostly casual players a fast fall can go unused. It earns its place when timing landings matters, as in combat or speed-running.",
+		related: [
+			"apex-hang",
+			"variable-jump-height",
+			"dead-zones-response-curves",
+			"squash-and-stretch"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"jumping",
+			"platformer",
+			"controls"
+		]
+	},
+	{
+		id: "corner-correction",
+		name: "Corner Correction",
+		aka: [
+			"corner nudge",
+			"ledge nudge",
+			"head bump correction",
+			"collision forgiveness"
+		],
+		origin: "Platformer design; Celeste is a frequently cited example",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "When the player clips the corner of a block by a few pixels, quietly slide them around it instead of stopping them dead.",
+		useWhen: [
+			"I hit my head on the corner of a ceiling and the jump stops",
+			"the jump fails because I was one pixel off",
+			"dashing into the edge of a platform stops me cold",
+			"collisions feel pixel-perfect in a bad way"
+		],
+		prompt: "Add corner correction to this character controller. When the character moves up into a ceiling and the overlap is only at the edge, within a small number of pixels (a starting point is a few pixels at our art resolution), shift them sideways just enough to clear the corner and keep their vertical speed. Do the same when moving horizontally into the lip of a platform during a jump or dash: nudge them up onto it if they are only a few pixels short. Only correct in the direction that clears the obstacle, never into another wall, and test the nudged position for collision before applying it. Then list where it must not apply, such as narrow gaps meant to be precise, and say how to visualise the correction in a debug mode so it can be tuned.",
+		why: "Requiring a collision check on the nudged position and a debug view stops the correction from pushing the player into walls, which is the bug that makes teams remove it.",
+		watchOut: "Too large a correction is visible and makes collisions feel inconsistent. Keep it small enough that players never notice it happening.",
+		related: [
+			"coyote-time",
+			"input-buffering",
+			"step-offset"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"collision",
+			"forgiveness",
+			"platformer"
+		]
+	},
+	{
+		id: "step-offset",
+		name: "Step Offset",
+		aka: [
+			"step-up",
+			"step height",
+			"max step height",
+			"stair stepping",
+			"step climb"
+		],
+		origin: "Character controller practice; exposed as a setting in common engines such as Unity and Unreal",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Let a walking character climb small ledges and stairs automatically up to a set height, so tiny bumps in the geometry do not stop them.",
+		useWhen: [
+			"the character gets stuck on a tiny bump in the floor",
+			"walking up stairs is jittery or impossible",
+			"the player catches on the edge of every kerb and rug",
+			"stairs need a hidden ramp to be walkable"
+		],
+		prompt: "Set up step-up handling for this character controller. Give the maximum step height in world units and relate it to the character's size and the level's standard stair height. Describe the method: detect a blocking obstacle at foot level, check there is room above it for the character, then move them up and onto it. Smooth the camera and the visual mesh over the step so the view does not jump on every stair, while the collision position moves instantly. Make sure stepping down is handled too, by snapping to the ground when the drop is within the step height, so the character does not briefly become airborne going downstairs. Then list places where stepping must not happen, such as ledges meant to need a jump, and how designers can mark them.",
+		why: "Separating the instant collision move from the smoothed visual and camera, and handling the step down, are the two details that stop stairs from feeling juddery.",
+		watchOut: "A large step height lets players walk up things meant to block them. Check level boundaries and climbable-looking props after changing it.",
+		related: [
+			"slope-handling",
+			"corner-correction",
+			"camera-damping"
+		],
+		tags: [
+			"game feel",
+			"character controller",
+			"collision",
+			"movement",
+			"level design"
+		]
+	},
+	{
+		id: "slope-handling",
+		name: "Slope Handling",
+		aka: [
+			"slope limit",
+			"walkable floor angle",
+			"ground snapping",
+			"slope sliding",
+			"slope speed"
+		],
+		origin: "Character controller practice in 2D and 3D games",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Decide how a character moves on angled ground: what counts as walkable, how speed changes, and how they stay attached to the surface going downhill.",
+		useWhen: [
+			"the character bounces down hills instead of running down them",
+			"running uphill is much slower or faster than it should be",
+			"the player slides off gentle ramps",
+			"the character can climb walls by jumping into them repeatedly",
+			"walking over the top of a hill launches me into the air"
+		],
+		prompt: "Define slope behaviour for this character controller. Give the maximum walkable angle and say what happens beyond it: slide, block, or allow with a speed penalty. Project movement onto the ground plane so the character moves along the slope at the intended speed, then decide deliberately whether uphill and downhill speeds differ. Add ground snapping: when moving over a crest or downhill, stick the character to the surface within a small distance so they do not go briefly airborne, and turn snapping off when they jump. Make sure jumping on a steep slope does not let them climb an unwalkable wall by repeated jumps. Say how the character's visual orientation follows the slope, and how slope affects the jump direction. Then give a test course of slopes at several angles to check each rule.",
+		why: "Ground snapping and the repeated-jump wall climb are the two slope bugs almost every controller ships with first. Asking for a test course turns feel into something checkable.",
+		watchOut: "Physics-based characters fight slope rules. If you use a rigidbody controller, expect to override friction and gravity on slopes explicitly.",
+		related: [
+			"step-offset",
+			"movement-curves",
+			"momentum-preservation"
+		],
+		tags: [
+			"game feel",
+			"character controller",
+			"movement",
+			"collision",
+			"physics"
+		]
+	},
+	{
+		id: "animation-cancelling",
+		name: "Animation Cancelling",
+		aka: [
+			"animation canceling",
+			"cancel windows",
+			"move cancelling",
+			"interruptible frames",
+			"recovery cancelling"
+		],
+		origin: "Fighting and action game design",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Allow specific actions to interrupt an animation at defined frames, so the game stays responsive while the commitment of each action remains a deliberate design choice.",
+		useWhen: [
+			"once I start an attack I am stuck watching it play out",
+			"the combat feels sluggish even though the animations look great",
+			"players found a way to skip the slow part of every move",
+			"dodging cannot interrupt anything so I get hit unfairly"
+		],
+		prompt: "Design the cancel rules for this game's actions. Break each action into startup, active and recovery frames at our frame rate. For each, list which other actions can interrupt it and from which frame, as a table: for example a dodge can cancel recovery but not startup, and an attack can chain into the next only after it connects. State the cost each action is supposed to carry, such as risk on a whiff or a stamina cost, and check that no cancel removes that cost. Decide whether cancels are allowed only on hit or also on a miss. Say how inputs pressed before a cancel window opens are buffered. Then check every pair for loops, where two moves cancel into each other forever, and say how the animation blends so a cancel does not pop visually.",
+		why: "A frame table of who can cancel what, plus the check that no cancel removes an action's cost, turns a vague responsiveness complaint into a balance-aware design. The loop check catches infinite combos early.",
+		watchOut: "Cancels that exist only because of an animation bug become part of the game once players find them. Decide which accidental cancels to keep as features before launch.",
+		related: [
+			"input-buffering",
+			"hitstop",
+			"telegraphing",
+			"state-pattern"
+		],
+		tags: [
+			"game design",
+			"combat",
+			"animation",
+			"responsiveness",
+			"controls"
+		]
+	},
+	{
+		id: "animation-principles",
+		name: "Twelve Principles of Animation",
+		aka: [
+			"animation principles",
+			"anticipation",
+			"follow-through",
+			"overlapping action",
+			"overshoot",
+			"Disney principles"
+		],
+		origin: "Frank Thomas and Ollie Johnston, \"The Illusion of Life: Disney Animation\" (1981)",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Use the classic animation principles, especially anticipation, follow-through, overlapping action and overshoot, to make motion read clearly and feel alive.",
+		useWhen: [
+			"the animation is technically smooth but looks lifeless",
+			"everything starts and stops at once and looks robotic",
+			"the character moves like a puppet",
+			"the UI transitions look mechanical",
+			"it is hard to tell what the character is about to do"
+		],
+		prompt: "Critique this animation against the twelve principles of animation, focusing on the ones that matter most in a game: anticipation, follow-through and overlapping action, overshoot and settle, slow in and slow out, arcs, and timing. For each, say where it is missing and what to add, with frame counts at our frame rate. Then adjust for interactivity: anticipation delays the action the player asked for, so keep it short on player moves (a few frames, or move it into the recovery of the previous action) and generous on enemy attacks, where it warns the player. Put follow-through and overlap on secondary parts such as hair, cloth and weapons, so they can continue after the main body is already free to act. List any principle that would cost responsiveness and how to keep the look without the delay.",
+		why: "The twist for games is that anticipation on the player's own actions costs responsiveness, while on enemies it is essential. Moving follow-through onto secondary parts keeps the look without locking controls.",
+		watchOut: "Film timing applied to player characters makes controls feel late. Judge every added frame of player anticipation by how it plays, not by how it looks in the editor.",
+		related: [
+			"squash-and-stretch",
+			"easing-curves",
+			"telegraphing",
+			"animation-cancelling"
+		],
+		tags: [
+			"animation",
+			"game feel",
+			"motion",
+			"principles",
+			"character"
+		]
+	},
+	{
+		id: "squash-and-stretch",
+		name: "Squash and Stretch",
+		aka: [
+			"squash & stretch",
+			"jelly deformation",
+			"volume-preserving scale",
+			"landing squash"
+		],
+		origin: "One of the twelve principles of animation from Disney's animators",
+		domains: ["games", "design"],
+		intents: ["structure"],
+		oneLiner: "Deform an object along its motion, stretching when it moves fast and squashing on impact while keeping its volume, so it reads as flexible and alive.",
+		useWhen: [
+			"the character looks stiff when it jumps and lands",
+			"the bouncing ball looks like a rigid disc",
+			"landings have no impact",
+			"the sprite feels like a cardboard cutout"
+		],
+		prompt: "Add squash and stretch to this game's key motions. For each event, such as jump takeoff, peak, landing, hit and a button press in the UI, give the scale on each axis and how many frames it lasts at our frame rate. Preserve volume: if height scales by a factor, width scales by roughly its inverse. Scale around the correct pivot, usually the feet for a landing, so the character does not appear to sink into or float above the ground. Drive it from the event, such as landing speed, so a big fall squashes more than a small hop. Ease back to normal with a little overshoot. Apply it to the visual only, never the collision shape. Then say how strong it should be for the art style, since subtle values suit realistic art and large values suit cartoon styles.",
+		why: "The pivot at the feet and keeping it off the collision shape are the two details that stop it from causing visual or gameplay bugs. Scaling by landing speed makes it informative rather than decorative.",
+		watchOut: "Strong squash on a realistic character looks wrong. Match the amount to the style, and keep it off text and icons the player must read.",
+		related: [
+			"animation-principles",
+			"easing-curves",
+			"juice",
+			"impact-frame"
+		],
+		tags: [
+			"animation",
+			"game feel",
+			"juice",
+			"motion",
+			"deformation"
+		]
+	},
+	{
+		id: "easing-curves",
+		name: "Easing Curves",
+		aka: [
+			"easing functions",
+			"tweening",
+			"ease in out",
+			"interpolation curves",
+			"Penner easing",
+			"motion curves"
+		],
+		origin: "Animation practice; Robert Penner's easing equations became the standard set used by most tweening libraries",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Choose the curve a value follows as it changes over time, so movement accelerates and settles naturally instead of moving at constant speed.",
+		useWhen: [
+			"the menus slide in like a robot",
+			"motion starts and stops abruptly",
+			"things move at a constant speed and look cheap",
+			"the bounce in the animation looks wrong",
+			"transitions feel slow even though they are short"
+		],
+		prompt: "Review every animated transition in this game or interface and assign an easing curve and duration to each. Use ease-out for things entering or responding to the player, so they react immediately and settle, ease-in for things leaving, and ease-in-out for things moving from one place to another on screen. Avoid ease-in on anything triggered by player input, since it delays visible response. Use overshoot, such as back or elastic curves, sparingly and only where the style supports it. Give durations in milliseconds, keep frequent transitions short, and make durations scale with distance where objects travel different lengths. Collect the curves into a small named set so the whole game moves consistently. Then flag interrupted animations: say how a tween that is cancelled halfway continues from its current value rather than jumping.",
+		why: "The rule against ease-in on player-triggered motion and the interrupted-tween check are the parts that affect responsiveness. A small named set keeps the motion language consistent.",
+		watchOut: "Elaborate curves on every element make an interface feel busy and slow. Respect reduced-motion settings for large movements.",
+		related: [
+			"animation-principles",
+			"perceived-performance",
+			"camera-damping",
+			"squash-and-stretch"
+		],
+		tags: [
+			"animation",
+			"motion",
+			"ui",
+			"game feel",
+			"tweening"
+		]
+	},
+	{
+		id: "root-motion",
+		name: "Root Motion",
+		aka: [
+			"animation-driven movement",
+			"root bone motion",
+			"in-place versus root motion",
+			"motion extraction"
+		],
+		origin: "Character animation practice in 3D game engines",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Move the character using the motion recorded in the animation's root bone rather than code, trading control responsiveness for movement that matches the animation exactly.",
+		useWhen: [
+			"the feet slide across the floor while walking",
+			"the character moves but the animation does not match the speed",
+			"attacks lunge forward in the animation but the character stays put",
+			"the controls feel heavy since we switched to animation-driven movement",
+			"networked characters drift out of sync with their animation"
+		],
+		prompt: "Decide where this game should use root motion and where code should drive movement. For each kind of movement, such as locomotion, attacks, dodges, climbing and cutscenes, say which approach fits and why: root motion matches feet and body exactly, while code-driven movement responds instantly and is easier to tune. A common split is code-driven locomotion with root motion for attacks and set-piece moves. For root motion, say how it is blended with player input, how collisions stop it, and how it interacts with slopes and steps. For code-driven movement, say how the animation playback speed is matched to actual speed to avoid foot sliding. Then cover networking: which side computes the motion, and how it is kept in sync.",
+		why: "Asking for a per-movement decision instead of a global switch leads to the common hybrid, and the networking and collision questions are where root motion usually causes trouble later.",
+		watchOut: "Root motion locomotion can make controls feel delayed, because the character only moves as fast as the animation allows. Test responsiveness before committing.",
+		related: [
+			"motion-matching",
+			"inverse-kinematics",
+			"movement-curves",
+			"animation-cancelling"
+		],
+		tags: [
+			"animation",
+			"character controller",
+			"movement",
+			"3d",
+			"game engine"
+		]
+	},
+	{
+		id: "motion-matching",
+		name: "Motion Matching",
+		aka: [
+			"pose matching",
+			"motion database search",
+			"data-driven locomotion"
+		],
+		origin: "Developed at Ubisoft and presented by Simon Clavet at GDC 2016, used for For Honor",
+		domains: ["games", "engineering"],
+		intents: ["decide", "structure"],
+		oneLiner: "Instead of a hand-built animation state machine, search a large database of motion capture every few frames for the clip whose pose and future trajectory best match what the player wants.",
+		useWhen: [
+			"our locomotion state machine has become an unmaintainable web of transitions",
+			"starts, stops and turns look canned no matter how many blends we add",
+			"we have hours of motion capture and no good way to use it",
+			"the character pivots unnaturally when changing direction"
+		],
+		prompt: "Evaluate whether this project should use motion matching for locomotion. Explain the method: at a regular interval, build a query from the current pose (such as foot positions and velocities) and the desired future trajectory from player input, then find the closest frame in an animation database and blend to it. Say what data it needs: unstructured motion capture covering starts, stops, turns and speeds, often captured as long \"dance cards\" of movement. List the costs: capture volume, memory, search time per frame and tools for tuning feature weights. Compare it with a state machine plus blend spaces for our scope. If we proceed, say how the desired trajectory is generated from input so responsiveness is not lost, and how to debug a bad match.",
+		why: "Naming the query, the trajectory and the data requirement makes the evaluation concrete. Asking how input becomes a trajectory addresses the main risk, which is that the character moves naturally but responds late.",
+		watchOut: "Without a large, well-covered database, motion matching looks worse than a good state machine. It is a pipeline decision as much as a code one.",
+		related: [
+			"root-motion",
+			"inverse-kinematics",
+			"procedural-animation",
+			"build-vs-buy"
+		],
+		tags: [
+			"animation",
+			"locomotion",
+			"motion capture",
+			"character",
+			"game engine"
+		]
+	},
+	{
+		id: "inverse-kinematics",
+		name: "Inverse Kinematics",
+		aka: [
+			"IK",
+			"foot planting",
+			"foot IK",
+			"two-bone IK",
+			"look-at IK",
+			"hand IK"
+		],
+		origin: "Robotics, adopted for character animation",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Work out joint angles from where a hand or foot needs to be, so characters plant feet on uneven ground, grip objects and look at targets.",
+		useWhen: [
+			"the feet float above the stairs or sink into slopes",
+			"hands do not line up with the weapon or the ledge",
+			"the character stares straight ahead while talking to someone beside them",
+			"the feet slide while the character stands still"
+		],
+		prompt: "Add inverse kinematics where this character needs to meet the world. For feet: trace down from each foot to find the ground, place the foot at the hit point aligned to the surface normal, and lower the pelvis by the amount needed so the lower foot can reach, otherwise the leg stretches. Blend the effect in and out by speed and state, usually full when standing and reduced when running or in the air. For hands, use IK to hold weapons and props with both hands and to grab ledges. For the head and eyes, use a look-at with angle limits so the neck never twists past what is natural. Say which solver suits each case, such as two-bone IK for limbs, and how it is ordered relative to the base animation. List where IK should switch off to avoid popping.",
+		why: "Lowering the pelvis and blending IK by speed are the steps that separate convincing foot planting from stretched legs and jittering feet.",
+		watchOut: "IK traces on noisy collision make feet jitter. Smooth the targets over time and use simplified collision for foot traces.",
+		related: [
+			"procedural-animation",
+			"root-motion",
+			"motion-matching",
+			"slope-handling"
+		],
+		tags: [
+			"animation",
+			"ik",
+			"character",
+			"3d",
+			"procedural"
+		]
+	},
+	{
+		id: "procedural-animation",
+		name: "Procedural Animation",
+		aka: [
+			"runtime animation",
+			"procedural locomotion",
+			"physics-based animation",
+			"code-driven animation"
+		],
+		origin: "Real-time animation practice in games and simulation",
+		domains: ["games", "engineering"],
+		intents: ["decide", "ideate"],
+		oneLiner: "Generate or adjust motion with code at runtime, from simple springs on secondary parts to full legged locomotion, so movement reacts to the actual situation.",
+		useWhen: [
+			"creatures with many legs would need hundreds of hand-made animations",
+			"the character never reacts to the terrain it walks on",
+			"canned animations look repetitive",
+			"tails, antennae and cloth hang stiff no matter what the body does"
+		],
+		prompt: "Identify where procedural animation would help this game and design it. Separate three levels: secondary motion on top of authored animation, such as springs on tails, ears and cables; adjustments to authored animation, such as leaning into turns, IK foot placement and aiming; and fully procedural motion, such as legs that step to targets chosen from the body's movement. For each candidate, give the method, the parameters a designer tunes, and how it is kept stable at different frame rates. Explain how procedural layers blend with authored animation, and when the authored pose should win. Then list failure modes to test: jitter at low frame rates, limbs crossing, and unusual states such as standing on a moving platform.",
+		why: "Breaking it into three levels keeps the answer from defaulting to \"do everything procedurally\", and the frame rate and failure-mode questions are what keep runtime animation from looking broken.",
+		watchOut: "Procedural motion can feel weightless without animator input. Keep artists in the loop for timing and posing.",
+		related: [
+			"inverse-kinematics",
+			"active-ragdoll",
+			"motion-matching",
+			"camera-damping"
+		],
+		tags: [
+			"animation",
+			"procedural",
+			"character",
+			"physics",
+			"programming"
+		]
+	},
+	{
+		id: "active-ragdoll",
+		name: "Ragdoll and Active Ragdoll",
+		aka: [
+			"ragdoll",
+			"ragdoll physics",
+			"powered ragdoll",
+			"physical animation",
+			"physics-driven character"
+		],
+		origin: "Physics-based character animation in games",
+		domains: ["games", "engineering"],
+		intents: ["decide", "structure"],
+		oneLiner: "Simulate a character as linked physical bodies, either limp on death or powered by joint motors that try to follow an animation, so it reacts to forces in the world.",
+		useWhen: [
+			"every death animation looks the same",
+			"hits do not physically move the character",
+			"characters fall through stairs and play an animation in mid-air",
+			"bodies twitch and fold into impossible shapes after death",
+			"we want characters to stumble and recover rather than play a canned reaction"
+		],
+		prompt: "Design physics-driven character behaviour for this game. Decide between a passive ragdoll, which takes over when the character dies or is knocked out, and an active ragdoll, where joint motors drive the physical body toward the animated pose so it can be pushed and still recover. For a passive ragdoll, describe the handover: match velocities from the animation so the body does not snap, set joint limits per joint, and add damping so bodies settle instead of jittering. For an active ragdoll, give the motor strength per body region, how it weakens on a hit and recovers, and how balance is kept. Describe the return to animation, such as a get-up blended from the ragdoll pose. Then cover performance: how many ragdolls can run at once and when they freeze or sleep.",
+		why: "Matching velocities at handover and setting per-joint limits and damping are the steps that stop the snapping and twitching that make ragdolls look cheap.",
+		watchOut: "Active ragdolls are hard to make controllable. If precise movement matters, keep the gameplay body animation-driven and use physics as a visual layer.",
+		related: [
+			"procedural-animation",
+			"inverse-kinematics",
+			"hitstop",
+			"weight-and-heft"
+		],
+		tags: [
+			"animation",
+			"physics",
+			"ragdoll",
+			"character",
+			"combat"
+		]
+	},
+	{
+		id: "juice",
+		name: "Juice",
+		aka: [
+			"game juice",
+			"juiciness",
+			"game feel polish",
+			"juice it or lose it"
+		],
+		origin: "Popularised by the GDC talk \"Juice It or Lose It\" by Martin Jonasson and Petri Purho",
+		domains: ["games", "design"],
+		intents: ["ideate", "critique"],
+		oneLiner: "Add generous, layered feedback such as motion, particles, sound and camera effects to every player action, so the game feels alive and satisfying even with the same rules.",
+		useWhen: [
+			"the game works but feels lifeless",
+			"the prototype is fun on paper but nobody smiles playing it",
+			"actions feel like changing numbers in a spreadsheet",
+			"the game feels like a placeholder even after the art went in"
+		],
+		prompt: "Do a feedback pass on this game. List each player action and each important game event, and for each give what happens on screen and in sound at the moment it occurs: motion such as squash or recoil, particles, camera shake, a pause on impact, a sound, a change in colour or scale. Prioritise the actions players do most often, since they carry most of the feel. Make each effect proportional to how much the event matters, so the big moments stand out from routine ones. Then check readability: can a player still see the important information during the busiest moment? Give an intensity setting or a way to turn effects off. Finally, describe a before-and-after test: play with all of it disabled, then with it on, and note which additions changed how the game feels and which only added noise.",
+		why: "Scaling effects to the importance of the event and the disabled-versus-enabled comparison keep the pass from becoming uniform noise. Starting with the most frequent actions points the work where it matters.",
+		watchOut: "Juice cannot fix a dull core mechanic, and too much of it hides information and tires players. Treat it as amplification, not a substitute.",
+		related: [
+			"feedback-layering",
+			"screen-shake",
+			"hitstop",
+			"squash-and-stretch",
+			"visual-hierarchy",
+			"impact-frame"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"feedback",
+			"polish",
+			"juice"
+		]
+	},
+	{
+		id: "feedback-layering",
+		name: "Feedback Layering",
+		aka: [
+			"multimodal feedback",
+			"redundant feedback",
+			"sound visual haptic feedback",
+			"cross-modal feedback"
+		],
+		origin: "Game feel and interaction design practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Signal each important event through several channels at once, such as sound, visuals and vibration, timed together so they read as one event and no single channel is required.",
+		useWhen: [
+			"players miss important events when they are looking elsewhere",
+			"the hit sound plays a moment after the flash and it feels off",
+			"deaf or hard-of-hearing players cannot tell when they are being attacked",
+			"with the sound off the game is much harder to play",
+			"some events have great audio and nothing visual"
+		],
+		prompt: "Map the feedback for this game's important events across channels. Make a table with a row per event, such as taking damage, landing a hit, low health, an enemy alert or a pickup, and columns for visual, audio, haptic and interface. Fill in what each channel does, and mark events that rely on only one channel. For anything the player must react to, make sure at least two channels carry it, so players who cannot hear, see colour well or feel vibration still get it. Check timing: say whether all layers fire on the same frame, and fix anything that lags, since a sound even slightly after its visual reads as a separate event. Give each event a clear priority so that when many happen at once, the important ones are not drowned out.",
+		why: "The rule that anything the player must react to uses two channels, and the frame-sync check, turn layering into an accessibility and readability tool rather than decoration.",
+		watchOut: "Every layer adds to sensory load. More channels on every minor event makes the important ones harder to notice.",
+		related: [
+			"juice",
+			"haptic-feedback",
+			"accessibility-audit",
+			"visual-hierarchy"
+		],
+		tags: [
+			"game design",
+			"feedback",
+			"accessibility",
+			"audio",
+			"game feel"
+		]
+	},
+	{
+		id: "haptic-feedback",
+		name: "Haptic Feedback",
+		aka: [
+			"haptics",
+			"rumble",
+			"controller vibration",
+			"force feedback",
+			"HD rumble",
+			"adaptive triggers",
+			"trigger resistance"
+		],
+		origin: "Controller and device design, from rumble motors to voice-coil haptics such as Nintendo's HD Rumble and the PlayStation 5 DualSense's adaptive triggers",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Use vibration and trigger resistance to convey touch, such as impacts, textures and tension, designed as deliberately as sound rather than as a generic buzz.",
+		useWhen: [
+			"the controller buzzes the same way for everything",
+			"vibration is so constant players turn it off",
+			"pulling the trigger feels identical for every weapon",
+			"we support a new controller and its features feel bolted on"
+		],
+		prompt: "Design the haptics for this game. List the events that deserve vibration and give each a pattern: intensity, duration in milliseconds, envelope and, where the hardware supports it, frequency, so a heavy landing feels low and a gravel surface feels fine and grainy. Treat silence as part of the design, keeping continuous rumble rare so events stand out. Use left and right motors or actuators to convey direction where possible. If the controller has adaptive triggers, define the resistance profile for each relevant action, such as a bow string that tightens, and say what happens when the action is not available. Provide fallbacks for controllers with simpler motors. Give an intensity slider and an off switch, and make sure nothing relies on haptics alone.",
+		why: "Asking for patterns with envelopes, deliberate silence and per-controller fallbacks produces haptics that carry information rather than noise.",
+		watchOut: "Strong vibration drains batteries and can be uncomfortable or painful for some players. Strong trigger resistance can tire hands in long sessions, so let players reduce it.",
+		related: [
+			"feedback-layering",
+			"juice",
+			"accessibility-audit"
+		],
+		tags: [
+			"game design",
+			"haptics",
+			"controllers",
+			"feedback",
+			"hardware"
+		]
+	},
+	{
+		id: "aim-assist",
+		name: "Aim Assist",
+		aka: [
+			"aim magnetism",
+			"bullet magnetism",
+			"aim slowdown",
+			"sticky aim",
+			"aim friction",
+			"target snapping",
+			"auto-aim"
+		],
+		origin: "Console shooter design for analogue sticks",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Help analogue-stick players hit targets by slowing, pulling or bending their aim near enemies, tuned so it feels like skill rather than the game playing itself.",
+		useWhen: [
+			"aiming with a controller feels impossible next to mouse players",
+			"players overshoot targets with the stick",
+			"shots that looked on target keep missing",
+			"the auto-aim is so strong it feels like cheating"
+		],
+		prompt: "Design aim assistance for this game's controller players. Break it into separate components and give each a strength and range: slowdown, which reduces sensitivity when the reticle is over or near a target; pull or rotation assist, which moves the view to follow a target the player is already tracking; and magnetism, which bends shots toward a target after firing. Make assistance scale with distance and only apply while the player is giving input, so it never aims for a player who is not touching the stick. Say how it chooses between several targets and how it avoids dragging the view off a target the player is deliberately moving away from. Decide whether it applies against human opponents and how strength differs by input device. Give debug visualisation so testers can see when it is active.",
+		why: "Splitting assist into slowdown, pull and magnetism makes each tunable, and requiring player input keeps it from feeling automatic. The multi-target and moving-away rules are where assist feels wrong.",
+		watchOut: "Aim assist across input types in competitive play is contentious. Be transparent with players and consider separate settings or matchmaking by input.",
+		related: [
+			"dead-zones-response-curves",
+			"coyote-time",
+			"accessibility-audit",
+			"fitts-law"
+		],
+		tags: [
+			"game design",
+			"shooter",
+			"controls",
+			"aiming",
+			"accessibility"
+		]
+	},
+	{
+		id: "dead-zones-response-curves",
+		name: "Dead Zones and Response Curves",
+		aka: [
+			"dead zone",
+			"deadzone",
+			"stick response curve",
+			"sensitivity curve",
+			"turn rate",
+			"look acceleration",
+			"radial dead zone",
+			"input curve"
+		],
+		origin: "Analogue controller input handling",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Shape raw analogue stick and trigger input with dead zones, curves and turn-rate rules, so small motions give fine control, large ones give speed, and worn sticks do not drift.",
+		useWhen: [
+			"the camera drifts slowly when nobody is touching the stick",
+			"aiming is either too twitchy or too slow and nothing in between",
+			"diagonal movement is faster or snaps to eight directions",
+			"small corrections to aim are impossible",
+			"turning around takes forever with the controller"
+		],
+		prompt: "Review how this game processes analogue stick input. Use a radial dead zone on the stick vector, not separate per-axis dead zones, which snap diagonals toward the axes, and rescale the remaining range so output starts at zero just outside the dead zone instead of jumping. Add an outer dead zone so full output is reachable on worn sticks. Apply a response curve, such as exponential, so small deflections give fine control and large ones give speed, and give the curve as a formula. For camera turning, give the maximum turn rate in degrees per second, and consider a ramp that increases turn speed after the stick has been held at full deflection for a moment. Make dead zone, sensitivity and curve player settings. Then check movement separately from camera, since the same curve rarely suits both.",
+		why: "The radial-versus-axial dead zone and rescaling after it are the two fixes most games need, and they are invisible to anyone who has not read about them. Separating camera from movement avoids one compromise curve for both.",
+		watchOut: "Stick hardware varies a lot. Test on several controllers, including worn ones, before choosing defaults.",
+		related: [
+			"aim-assist",
+			"movement-curves",
+			"accessibility-audit",
+			"magic-numbers-constants"
+		],
+		tags: [
+			"game feel",
+			"input",
+			"controllers",
+			"aiming",
+			"camera"
+		]
+	},
+	{
+		id: "telegraphing",
+		name: "Telegraphing",
+		aka: [
+			"readability",
+			"attack tells",
+			"wind-up",
+			"enemy tells",
+			"combat readability",
+			"signposting attacks"
+		],
+		origin: "Action game and combat design",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Give every threat a clear warning before it hits, through pose, sound, colour or timing, so players lose to their own mistakes rather than to surprises.",
+		useWhen: [
+			"players say they died to something they never saw coming",
+			"enemy attacks feel cheap and random",
+			"testers cannot tell which attacks to block and which to dodge",
+			"the boss is hard but nobody understands why they lost",
+			"in a crowded fight it is impossible to tell who is about to hit me"
+		],
+		prompt: "Audit this game's threats for readability. For each enemy attack or hazard, list the warning the player gets, the warning time in frames at our frame rate before it can hit, and which channels carry it: pose, a distinct sound, a colour or flash, a ground marker. Check that each attack is distinguishable from the others at a glance, especially attacks that need different responses such as a block versus a dodge. Make warning length fit the difficulty and the distance at which the attack happens, and keep the same kind of tell meaning the same thing across all enemies. Look at crowded scenes: say what happens when several enemies telegraph at once and how many may attack together. Mark off-screen threats with a sound or an edge indicator. Finally, flag tells that only work with sound or only with colour.",
+		why: "Asking for warning frames per attack and consistent meaning across enemies turns \"cheap\" into a measurable list. The crowded-scene and off-screen checks cover where readability fails in practice.",
+		watchOut: "Very long tells make enemies trivial. Difficulty should come from combining readable attacks, not from hiding them.",
+		related: [
+			"animation-principles",
+			"feedback-layering",
+			"visual-hierarchy",
+			"accessibility-audit"
+		],
+		tags: [
+			"game design",
+			"combat",
+			"readability",
+			"enemies",
+			"fairness"
+		]
+	},
+	{
+		id: "weight-and-heft",
+		name: "Weight and Heft",
+		aka: [
+			"heft",
+			"weightiness",
+			"heaviness",
+			"sense of mass",
+			"feeling of weight"
+		],
+		origin: "Game feel and animation practice",
+		domains: ["games", "design"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Make characters, weapons and objects feel as heavy as they look by combining movement curves, animation timing, camera, sound and impact feedback, not by physics alone.",
+		useWhen: [
+			"the giant robot moves like a paper cutout",
+			"the huge hammer feels like swinging a stick",
+			"the character feels floaty and has no mass",
+			"heavy and light weapons feel the same",
+			"objects bounce around like they are made of cardboard"
+		],
+		prompt: "Diagnose why this character, weapon or object does not feel as heavy as intended, and propose changes across every layer. Movement: slower acceleration and turn-around, and a short commitment once moving. Animation: longer anticipation, overshoot and settle, and secondary motion that lags. Impact: a pause on hit, camera shake scaled to mass, and a landing squash. Camera: slight dip or shake on footsteps for very large things. Sound: low-frequency content and a distinct tail. Physics: mass ratios when it collides with other objects. For each change, say what it costs in responsiveness, and keep the player's own inputs responsive even when the character is heavy, for example by putting weight in the follow-through rather than the startup. Then rank the changes by impact on feel per unit of control lost.",
+		why: "Listing every layer stops the answer from reaching only for physics values, and ranking by feel gained per unit of control lost keeps weight from making the game unplayable.",
+		watchOut: "Weight often fights responsiveness. Heavy feel on the player character needs more care than on enemies or props.",
+		related: [
+			"movement-curves",
+			"hitstop",
+			"animation-principles",
+			"screen-shake"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"animation",
+			"physics",
+			"feedback"
+		]
+	},
+	{
+		id: "momentum-preservation",
+		name: "Momentum Preservation",
+		aka: [
+			"momentum conservation",
+			"speed carry",
+			"velocity carry-over",
+			"speed tech",
+			"keeping speed between moves"
+		],
+		origin: "Platformer and movement-shooter design",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "Decide which transitions keep the player's speed, such as jumping, landing, sliding or wall-jumping, so fast movement flows from one action into the next instead of resetting.",
+		useWhen: [
+			"every jump kills my speed",
+			"landing from a slide stops the character dead",
+			"movement feels like a series of disconnected actions",
+			"speedrunners found a way to go much faster than intended",
+			"there is no reward for skilful movement"
+		],
+		prompt: "Define how this game carries momentum between movement actions. Make a table of transitions, such as run to jump, jump to land, land to slide, slide to jump, wall contact to wall jump, and dash to fall, and for each say whether horizontal and vertical speed are kept, scaled, capped or reset. Make the rules intentional: decide what top speed the game should allow and how a skilled player reaches it, and which actions are meant to build speed. Look for chains that add speed every cycle and say whether to cap them or keep them as advanced technique. Check that levels still work at the highest achievable speed, not only at run speed. Then give feedback that shows the player they are keeping momentum, such as trails, sound pitch or camera field of view.",
+		why: "A transition table makes speed rules explicit, and the check for chains that add speed every cycle catches exploits before speedrunners do. It also forces a decision on which exploits become features.",
+		watchOut: "High-speed movement can break level design and camera framing. Decide early whether speed tech is part of the game.",
+		related: [
+			"movement-curves",
+			"air-control",
+			"slope-handling",
+			"camera-look-ahead"
+		],
+		tags: [
+			"game design",
+			"game feel",
+			"movement",
+			"speed",
+			"platformer"
+		]
+	}
+];
+// src/data/concepts/gamedesign.ts
+var gameDesign = [
+	{
+		id: "core-loop",
+		name: "Core Loop",
+		aka: [
+			"gameplay loop",
+			"compulsion loop",
+			"moment-to-moment loop",
+			"inner loop"
+		],
+		origin: "Game design practice, especially free-to-play and live-service design",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "The short cycle of actions a player repeats most often, such as act, get a result, use the result to act again, which carries most of the time spent in the game.",
+		useWhen: [
+			"the game has lots of features but nobody can say what you actually do minute to minute",
+			"players try it once and do not come back for a second session",
+			"every playtest stalls at the same point after the first few minutes",
+			"the pitch is full of systems but the first ten minutes are boring",
+			"we keep adding content and the moment-to-moment play still feels thin"
+		],
+		prompt: "Describe the core loop of this game as a cycle of three to five verbs, where the output of the last step feeds the first, and give how long one turn of the cycle takes in seconds. Then test it: is each step fun on its own if you strip away rewards and progression, or is a step only there to get to the next one? Mark any step that is pure waiting or menu work. Check that the loop produces something the player wants to spend, and that spending it changes how the next turn plays, not just a number. If a turn takes longer than a minute or two, find the smaller loop inside it, because that is the one that has to feel good. Finally, list which existing features sit outside the loop and do not feed it.",
+		variants: [{
+			label: "Apps and products",
+			prompt: "Map the core loop of this product as the short cycle a returning user repeats: trigger, action, result, and what brings them back. Say how long one cycle takes, which step adds value on its own, and which step exists only to get to the next."
+		}],
+		why: "Asking whether each step is fun with rewards stripped out separates a loop that plays well from one held together by progression. Timing a turn in seconds forces the real loop into view instead of a feature list.",
+		watchOut: "Loop diagrams look tidy on any game, including bad ones. A diagram is a hypothesis about where time goes, so check it against playtest recordings.",
+		related: [
+			"meta-loop",
+			"variable-reward",
+			"flow-state",
+			"flywheel-effect"
+		],
+		tags: [
+			"game design",
+			"loops",
+			"retention",
+			"structure",
+			"gameplay"
+		]
+	},
+	{
+		id: "meta-loop",
+		name: "Meta Loop",
+		aka: [
+			"outer loop",
+			"metagame progression",
+			"meta progression",
+			"session loop"
+		],
+		origin: "Game design practice, particularly live-service and roguelite design",
+		domains: ["games", "product"],
+		intents: ["structure", "plan"],
+		oneLiner: "The slower cycle that wraps around the core loop, such as upgrades, unlocks, base building or season goals, giving each session a purpose beyond the moment.",
+		useWhen: [
+			"each run is fun but there is no reason to start another one",
+			"players finish a session and feel like nothing carried over",
+			"the progression system feels bolted on top of the actual game",
+			"unlocks exist but nobody notices or cares when they get one",
+			"long-term players run out of goals after the first week"
+		],
+		prompt: "Lay out the loops of this game by timescale: the moment-to-moment loop in seconds, the session loop in minutes, and the long loop across days or weeks. For each outer loop, name what it consumes from the loop inside it and what it gives back that changes how the inner loop plays. Flag any progression that only raises numbers without opening new choices, because players stop noticing those. Check that a player can name their next goal at the end of any session. Then check the reverse dependency: if the outer loop rewards are removed, does the inner loop still stand up, or has the meta progression become the only reason to play? Point out where it does, and say what to strengthen in the core instead.",
+		why: "Organising by timescale and asking what each loop feeds back stops the meta from becoming a separate game. The reverse check catches the case where progression papers over a weak core.",
+		watchOut: "A strong meta loop can carry a weak core for a while and then collapse when the rewards run out. Permanent power progression also makes balance harder over time.",
+		related: [
+			"core-loop",
+			"collections-completionism",
+			"intrinsic-extrinsic-motivation",
+			"mastery-curve"
+		],
+		tags: [
+			"game design",
+			"loops",
+			"progression",
+			"retention",
+			"live service"
+		]
+	},
+	{
+		id: "flow-state",
+		name: "Flow",
+		aka: [
+			"flow state",
+			"flow channel",
+			"in the zone",
+			"optimal experience"
+		],
+		origin: "Psychologist Mihaly Csikszentmihalyi's research on optimal experience; applied to games through the idea of a flow channel between boredom and anxiety",
+		domains: ["games", "design"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "The state of full absorption that happens when challenge matches skill, goals are clear and feedback is immediate, so attention narrows and time seems to pass differently.",
+		useWhen: [
+			"players say it is fun in bursts and then tedious for long stretches",
+			"testers keep getting pulled out by menus and loading in the middle of play",
+			"some players are bored while others in the same build are stressed",
+			"people lose track of what they are supposed to be doing",
+			"the game never gets anyone properly absorbed"
+		],
+		prompt: "Assess this game, level or task against the conditions for absorbed play. For each, point to where it holds and where it breaks: a clear goal at every moment, feedback within a second of each action, challenge that sits just above the player's current skill, and a sense of control. List every interruption that breaks concentration during play, such as unskippable cutscenes, inventory juggling, loading or modal pop-ups, and say which can move to natural pauses. Do not aim for the player to be absorbed all the time: identify where the design deliberately lets tension drop so players can rest, and whether those rests are placed between challenges rather than in the middle of them. Then say how the design handles players whose skill is well above or below the target.",
+		why: "Listing the conditions separately turns a vague \"make it engaging\" into checks a designer can act on. Asking for deliberate rests stops the advice from becoming constant intensity, which tires players out.",
+		watchOut: "Flow is a state the player reaches, not a feature you can add. Different players need different challenge levels, so one tuned curve will miss some of them.",
+		related: [
+			"difficulty-curve-pacing",
+			"mastery-curve",
+			"rubber-banding-difficulty",
+			"desirable-difficulties"
+		],
+		tags: [
+			"game design",
+			"psychology",
+			"engagement",
+			"challenge",
+			"pacing"
+		]
+	},
+	{
+		id: "emergent-gameplay",
+		name: "Emergent Gameplay",
+		aka: [
+			"emergence",
+			"emergent behaviour",
+			"unscripted play",
+			"player-discovered solutions"
+		],
+		origin: "Game design, drawing on the idea of emergence from complex systems: simple rules interacting to produce behaviour nobody wrote directly",
+		domains: ["games", "design"],
+		intents: ["ideate", "structure"],
+		oneLiner: "Situations and solutions that arise from simple rules interacting, rather than from content the designers scripted one case at a time.",
+		useWhen: [
+			"every puzzle has exactly one solution and players find it boring",
+			"we keep writing special cases and the content never feels like enough",
+			"players do the same thing every time because nothing else works",
+			"the game is predictable after the first hour",
+			"we want stories players tell each other, not just the ones we wrote"
+		],
+		prompt: "Look at the rules in this game and find where unscripted outcomes could come from. List the objects and systems, and for each, the properties other systems can read or change, such as flammable, conductive, heavy, noisy or visible. Build a matrix of which systems affect which, and point out the empty cells where an interaction would be cheap to add and would create new options. Prefer a few rules that apply everywhere over many that apply in one place, and flag any special-case scripting that breaks a general rule, because players will notice the exception. Then name the unwanted outcomes the interactions could produce, such as soft-locks, trivial solutions or runaway chain reactions, and say how to contain them without removing the interaction.",
+		why: "The interaction matrix makes the source of emergence concrete and shows where it is cheap to add. Flagging exceptions to general rules matters because a single inconsistency teaches players to stop experimenting.",
+		watchOut: "Emergence makes testing harder and can break intended challenges. Budget time for players finding solutions that skip whole sections.",
+		related: [
+			"systemic-design",
+			"sandbox-toybox",
+			"player-expression",
+			"second-order-thinking"
+		],
+		tags: [
+			"game design",
+			"systems",
+			"emergence",
+			"simulation",
+			"creativity"
+		]
+	},
+	{
+		id: "systemic-design",
+		name: "Systemic Design",
+		aka: [
+			"systemic games",
+			"immersive sim design",
+			"simulation-driven design",
+			"rules over scripts"
+		],
+		origin: "Game design, associated with immersive sims and simulation-heavy games",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Building game behaviour from general rules that apply consistently to everything, so objects and characters respond to the world rather than to scripted triggers.",
+		useWhen: [
+			"fire burns this crate but not the identical one next to it",
+			"enemies only react to the player and ignore everything else happening around them",
+			"every new feature needs bespoke scripting to work in each level",
+			"players try something logical and the game just does not respond",
+			"designers spend most of their time patching one-off interactions"
+		],
+		prompt: "Review this game's architecture for consistent rules. Inventory the stimuli the world produces, such as sound, light, damage, fire and movement, and the receivers that respond to them, including the player, AI, objects and the environment. For each pair, say whether the response is driven by a shared rule or a scripted exception. Propose the shared data that would make it general: tags or properties on objects, and a messaging or event model that lets any system notify any other without knowing about it. Make AI react to the same stimuli the player can create, so the player can use the world against them. Then estimate the cost honestly: what extra testing, debugging tools and performance budget the general version needs compared with the scripted one.",
+		variants: [{
+			label: "Existing scripted game",
+			prompt: "Find the three scripted interactions in this game that players most often try to repeat elsewhere and fail. For each, describe the general rule that would make it work everywhere, what data it needs, and what it would break."
+		}],
+		why: "Separating stimuli from receivers turns \"make it systemic\" into a buildable model. Asking for the testing and performance cost keeps the advice honest, since systemic games are expensive to debug.",
+		watchOut: "Systemic designs are harder to direct. Story beats and set pieces may need to opt out of the rules, and each opt-out should be visible to the team.",
+		related: [
+			"emergent-gameplay",
+			"affordance",
+			"observer-pattern",
+			"ambient-life"
+		],
+		tags: [
+			"game design",
+			"systems",
+			"architecture",
+			"ai",
+			"simulation"
+		]
+	},
+	{
+		id: "affordance",
+		name: "Affordance",
+		aka: [
+			"perceived affordance",
+			"action possibility",
+			"what an object invites you to do"
+		],
+		origin: "Coined by psychologist James J. Gibson in ecological psychology; brought into design by Don Norman in The Design of Everyday Things",
+		domains: ["games", "design"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "The actions an object or space actually makes possible for a particular person, which design should make obvious from how the thing looks and behaves.",
+		useWhen: [
+			"players walk past the ledge they are meant to climb",
+			"people try to open doors that are just decoration",
+			"testers keep trying an action the game does not support",
+			"an object looks interactive but nothing happens when you use it",
+			"players never discover a mechanic unless someone tells them"
+		],
+		prompt: "Audit the interactive objects in this scene or interface for what they let the player do and what they appear to let the player do. Make two lists: real actions that are not apparent from the object's shape, size or behaviour, and apparent actions that do not work, such as a ladder that cannot be climbed or a door that never opens. Treat the second list as the more urgent one, because each false promise teaches players to stop trying things. For each item, propose a fix to the object itself, its geometry, scale, material or animation, before reaching for a prompt or highlight. Check the actions are consistent: if one crate can be broken, every crate that looks the same must break. Note any affordances that depend on the player's body or controller, such as reach or input device.",
+		why: "Separating hidden actions from false promises makes the audit useful, and ranking false promises higher reflects how quickly they kill experimentation. Fixing the object before adding a prompt avoids covering the screen in markers.",
+		watchOut: "People often use \"affordance\" when they mean the visual cue for it. If the issue is the cue, signifiers is the sharper term.",
+		related: [
+			"signifiers",
+			"discoverability-secrets",
+			"principle-of-least-astonishment",
+			"systemic-design"
+		],
+		tags: [
+			"game design",
+			"interaction design",
+			"usability",
+			"level design",
+			"perception"
+		]
+	},
+	{
+		id: "signifiers",
+		name: "Signifiers",
+		aka: [
+			"visual cues",
+			"interaction cues",
+			"yellow paint",
+			"climbable marking",
+			"hint colour"
+		],
+		origin: "Don Norman, who introduced the term in later writing to separate the perceivable cue from the affordance itself",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Perceivable cues, such as a colour, a mark, a sound or a shape, that tell the player where an action is possible and what it will do.",
+		useWhen: [
+			"players cannot tell which walls they can climb",
+			"people complain the yellow paint everywhere is patronising",
+			"every interactable has a different kind of marker",
+			"testers miss the one grab point that matters in the scene",
+			"the hint colour is also used on things you cannot use"
+		],
+		prompt: "Write a cue language for this game. List each class of action the player can take in the world, such as climb, break, grab, open and talk, and assign each one a single consistent cue: a colour, a material, a shape, a sound or a light. Reserve each cue for its action alone, and find every place in the current art where that cue appears on something non-interactive, because one false positive undoes the rule. Prefer cues that belong in the world, such as worn handholds, scuff marks or a light source, over abstract outlines, and use louder cues only where players get stuck in testing. Say how the cues work for colour-blind players and in low light. Then state when each cue is introduced so players learn it before they need it.",
+		why: "Assigning one cue per action and banning it everywhere else is the rule teams miss, and it is why some markings work and others get ignored. Starting with in-world cues and escalating only on evidence avoids the patronising-paint problem.",
+		watchOut: "Strong cues reduce exploration and can make spaces feel like an obstacle course. Some players want them gone, so consider an option to tone them down.",
+		related: [
+			"affordance",
+			"breadcrumbing",
+			"visual-hierarchy",
+			"accessibility-audit"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"visual language",
+			"usability",
+			"readability"
+		]
+	},
+	{
+		id: "discoverability-secrets",
+		name: "Discoverability and Secrets",
+		aka: [
+			"hidden content",
+			"secret areas",
+			"easter eggs",
+			"optional discovery",
+			"hidden depth"
+		],
+		origin: "Game and level design practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Deciding deliberately what every player should find, what attentive players should find, and what only the most curious will find, then placing clues to match.",
+		useWhen: [
+			"nobody found the hidden area we spent weeks on",
+			"the secrets are so obvious they do not feel like secrets",
+			"players complain they missed an important upgrade they did not know existed",
+			"there is no reward for poking around off the main route",
+			"people only find the extras by looking up a guide"
+		],
+		prompt: "Sort the content in this level or game into three tiers: what every player must find, what an attentive player should find, and what only a determined explorer will find. Put each piece in a tier and check that nothing required for progress or for a fair difficulty curve sits in the top tier. For each optional secret, describe the clue that hints at it: a crack in the wall, a ledge just out of reach, a sound, an odd shape on the map. Make sure a clue exists, because secrets with no hint feel arbitrary once found. Check that the reward fits the effort and is something the player can show or use, not just a number. Then say what the game teaches early about how secrets look, so later ones reward attention rather than wall-humping.",
+		why: "The tiering stops essential items from being hidden by accident, which is the most common complaint. Requiring a clue for every secret is the difference between a satisfying find and a random one.",
+		watchOut: "Data on how many players find a secret is the only real test. Designers always overestimate how obvious their clues are.",
+		related: [
+			"affordance",
+			"collections-completionism",
+			"points-of-interest-density",
+			"information-scent"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"exploration",
+			"secrets",
+			"rewards"
+		]
+	},
+	{
+		id: "variable-reward",
+		name: "Variable Reward",
+		aka: [
+			"variable-ratio reinforcement",
+			"random rewards",
+			"loot drops",
+			"reward schedule",
+			"intermittent reinforcement"
+		],
+		origin: "Behavioural psychology, from B. F. Skinner's work on reinforcement schedules; adopted in game and product design",
+		domains: ["games", "product"],
+		intents: ["structure", "critique"],
+		oneLiner: "Rewards that arrive unpredictably in size or timing, which sustain repeated behaviour more strongly than fixed rewards, for good and for ill.",
+		useWhen: [
+			"opening the chest feels the same every time",
+			"loot never surprises anyone",
+			"players stop playing once they know exactly what they will get",
+			"we need to know if our drop rates are fun or just grindy",
+			"someone asked whether our reward system is manipulative"
+		],
+		prompt: "Review the reward structure of this game. For each reward source, describe what varies (amount, rarity, kind, timing) and what is fixed, and say whether the player can predict roughly what is coming. Recommend keeping a guaranteed floor so no session ends empty-handed, and a pity timer or bad-luck protection that caps the worst-case wait, stated in attempts. Make the odds visible to players. Then run an ethics check: flag any place where random rewards are bought with real money, where the next reward is always just out of reach, or where stopping play feels like losing something. For each flagged item, say whether it serves the player's enjoyment or only the time and money they spend, and propose a less compulsive alternative.",
+		why: "Asking for a floor and a capped worst case turns randomness into surprise rather than frustration. Building the ethics check into the prompt stops the model from optimising engagement without asking whether the player benefits.",
+		watchOut: "This is the mechanism behind compulsion loops and gambling-like loot boxes. Paid random rewards are regulated or restricted in some countries, and designs that work by making stopping uncomfortable harm players even when they are legal.",
+		related: [
+			"core-loop",
+			"intrinsic-extrinsic-motivation",
+			"risk-vs-reward",
+			"goodharts-law"
+		],
+		tags: [
+			"game design",
+			"rewards",
+			"psychology",
+			"ethics",
+			"monetisation"
+		]
+	},
+	{
+		id: "intrinsic-extrinsic-motivation",
+		name: "Intrinsic vs Extrinsic Motivation",
+		aka: [
+			"self-determination theory",
+			"overjustification effect",
+			"autonomy competence relatedness",
+			"player motivation"
+		],
+		origin: "Self-determination theory, developed by psychologists Edward Deci and Richard Ryan; applied to games through player motivation research",
+		domains: ["games", "research"],
+		intents: ["diagnose", "reframe"],
+		oneLiner: "The difference between doing something because the activity is satisfying in itself and doing it for an outside reward, and how outside rewards can crowd out the inner reasons.",
+		useWhen: [
+			"players only do the activity while it gives experience points",
+			"adding achievements made people enjoy the game less",
+			"engagement drops the moment the event rewards end",
+			"people grind the optimal route even though they say it is boring",
+			"we are not sure whether players actually like the thing or just the prize"
+		],
+		prompt: "Separate the reasons players have for each main activity in this game into intrinsic ones, such as curiosity, mastery, creativity and play with others, and extrinsic ones, such as points, unlocks, ranks and timed rewards. Use the three needs from self-determination theory to check the intrinsic side: autonomy (real choice over what to do), competence (a felt sense of getting better) and relatedness (connection to other people). Then look for places where an extrinsic reward pushes players toward the most efficient option over the most enjoyable one, because players will optimise the fun out of a game if the rewards tell them to. For each, suggest changing the reward to follow the enjoyable behaviour, making it informational rather than controlling, or removing it.",
+		why: "Naming the three needs gives concrete checks instead of a vague call for intrinsic motivation. The point about players optimising the fun away is the non-obvious failure that rewards create, and the prompt asks for fixes to it directly.",
+		watchOut: "Extrinsic rewards are not bad in themselves. They help players start something unfamiliar. The problem is rewards that replace the reason to play rather than introducing it.",
+		related: [
+			"variable-reward",
+			"meta-loop",
+			"player-agency",
+			"goodharts-law"
+		],
+		tags: [
+			"game design",
+			"psychology",
+			"motivation",
+			"rewards",
+			"player research"
+		]
+	},
+	{
+		id: "mastery-curve",
+		name: "Mastery Curve",
+		aka: [
+			"skill ceiling",
+			"skill floor",
+			"easy to learn hard to master",
+			"Bushnell's law",
+			"depth"
+		],
+		origin: "Game design; the ideal of a game being easy to learn and hard to master is often attributed to Atari founder Nolan Bushnell",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "How a player's skill grows over time, from the first moment it clicks to the furthest point of expertise, and whether the game keeps rewarding improvement all the way along.",
+		useWhen: [
+			"experienced players say there is nothing left to get better at",
+			"new players bounce before they understand what is going on",
+			"the best players and average players get the same results",
+			"everyone settles on one strategy and stops improving",
+			"the game is either trivial or impenetrable depending on who you ask"
+		],
+		prompt: "Map the skill progression of this game. Describe the skill floor, the minimum a new player needs to have fun, and list what stands between a first-time player and that point. Then describe the stages of expertise above it, and for each, the specific technique or knowledge that separates it from the stage below, and how the game rewards the step. Mark places where improvement stops paying off, such as a dominant strategy, a mechanic with no execution depth, or randomness that swamps skill. Distinguish depth, meaningful decisions that keep revealing themselves, from complexity, rules the player has to learn; recommend adding depth without adding rules where possible. Finally, say how a player can see that they are improving.",
+		why: "Listing the techniques that separate each stage turns \"add depth\" into design work. The depth versus complexity distinction stops the model from proposing more systems when the real need is more interesting decisions within existing ones.",
+		watchOut: "A high skill ceiling can widen the gap between new and expert players in matchmaking. Plan how they will be kept apart, or how the gap will be narrowed.",
+		related: [
+			"difficulty-curve-pacing",
+			"flow-state",
+			"deliberate-practice",
+			"player-expression"
+		],
+		tags: [
+			"game design",
+			"skill",
+			"depth",
+			"progression",
+			"competitive"
+		]
+	},
+	{
+		id: "difficulty-curve-pacing",
+		name: "Difficulty Curve and Pacing",
+		aka: [
+			"difficulty curve",
+			"pacing",
+			"intensity curve",
+			"tension and release",
+			"sawtooth difficulty"
+		],
+		origin: "Game and level design practice, borrowing tension and release from film and music",
+		domains: ["games", "design"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "How challenge and intensity rise and fall across a level or the whole game, shaped so the player is pushed, given relief, and pushed further.",
+		useWhen: [
+			"players quit at the same level every time",
+			"the middle of the game drags",
+			"it is exhausting with no breathing room",
+			"the final boss is easier than the level before it",
+			"people say the game got hard out of nowhere"
+		],
+		prompt: "Plot the intensity of this level or game over time. List each section in order with an estimated duration and a rating from one to ten for challenge, and separately for emotional intensity. Look for a sawtooth shape: each peak followed by a drop to a lower point that still sits above the previous low, so the trend rises while the player gets rest. Flag flat stretches, sudden jumps where more than one new demand arrives at once, and peaks that come too early. Check each new mechanic is introduced in a low-pressure moment before it is tested under pressure. Then compare the plot with quit points or death counts from playtest data if we have it, and say where they disagree, since the data wins.",
+		variants: [{
+			label: "Talks, courses and documents",
+			prompt: "Plot the intensity of this talk, course or document section by section: how demanding each part is and how much energy it carries. Find flat stretches and sudden jumps, and reorder or add breathing room so demand rises in steps with rest between them."
+		}],
+		why: "Rating challenge and emotion separately catches levels that are hard but dull or easy but tense. The rising sawtooth gives a target shape, and checking against quit data stops the plot from being wishful.",
+		watchOut: "Designers who have played a level hundreds of times rate it too easy. Get the ratings from fresh testers where possible.",
+		related: [
+			"flow-state",
+			"mastery-curve",
+			"rubber-banding-difficulty",
+			"teach-by-doing"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"pacing",
+			"difficulty",
+			"balance"
+		]
+	},
+	{
+		id: "rubber-banding-difficulty",
+		name: "Rubber-Banding (Difficulty)",
+		aka: [
+			"dynamic difficulty adjustment",
+			"DDA",
+			"catch-up mechanics",
+			"adaptive difficulty",
+			"comeback mechanics"
+		],
+		origin: "Racing and arcade game design; dynamic difficulty adjustment is the broader term",
+		domains: ["games", "design"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Adjusting difficulty, or the gap between players, while the game runs, so whoever is behind catches up and whoever is ahead is held back.",
+		useWhen: [
+			"the AI cars magically catch up no matter how well you drive",
+			"once someone takes the lead the match is decided",
+			"struggling players get stuck and give up",
+			"the AI feels like it is cheating",
+			"whoever is losing has no way back into the game"
+		],
+		prompt: "Design a catch-up system for this game. First say what it is for: keeping a match close, keeping a single player from getting stuck, or keeping a group together. List the adjustment levers available, such as AI speed or accuracy, item drops, enemy count, resource rates or hints, and for each, whether a player is likely to notice it. Prefer levers that help the trailing player over ones that punish the leader, and avoid adjustments that make a skilled player's good play feel wasted. Specify the signal that triggers adjustment, how fast it reacts and how strong it can get, with a cap. Then say whether to tell players about it, offer it as an option, or keep it hidden, and what happens when a player discovers a hidden system.",
+		why: "Starting with the purpose decides which levers fit. Sorting levers by whether players notice them, and preferring help to punishment, addresses the \"AI is cheating\" complaint, which is the main way these systems fail.",
+		watchOut: "Players who find hidden adjustment often feel their wins were not earned. Some players also lose deliberately to trigger help, so test for that exploit.",
+		related: [
+			"difficulty-curve-pacing",
+			"flow-state",
+			"risk-vs-reward",
+			"feedback-loop-effects"
+		],
+		tags: [
+			"game design",
+			"difficulty",
+			"balance",
+			"ai",
+			"multiplayer"
+		]
+	},
+	{
+		id: "risk-vs-reward",
+		name: "Risk vs Reward",
+		aka: [
+			"risk-reward tradeoff",
+			"push your luck",
+			"high risk high reward",
+			"gamble mechanics"
+		],
+		origin: "Game design practice, related to expected value in decision theory",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Offering options where the bigger payoff demands accepting a bigger chance of loss, so the player's appetite for danger becomes a real decision.",
+		useWhen: [
+			"there is always one obviously correct option",
+			"players never take the dangerous path because it is not worth it",
+			"playing safe is always optimal so nobody tries anything",
+			"the game has no tense moments where something is on the line",
+			"the optional challenges give rewards nobody wants"
+		],
+		prompt: "Find the decisions in this game where the player could choose between a safe option and a risky one, and add them where they are missing. For each, state the reward, the risk and the probability or skill check involved, and work out roughly whether the expected value favours risk, safety or neither. Aim for close calls that depend on the player's situation, such as current health, resources or how far from a checkpoint they are. Make the risk readable before the choice, so a loss feels like the player's decision rather than a hidden penalty. Check the cost of failure: losing a few seconds is not much risk, while losing a whole hour of progress makes most players stop taking risks at all. Then say how to vary the balance across the game so the same choice does not always have the same answer.",
+		why: "Working out the rough expected value exposes choices that are not really choices. Tying the answer to the player's current situation and checking the cost of failure are what keep the decision alive across a whole game.",
+		watchOut: "If the cost of failure is too high, players will exploit save systems or avoid risk altogether. If it is too low, nothing feels at stake.",
+		related: [
+			"meaningful-choice",
+			"variable-reward",
+			"expected-value",
+			"rubber-banding-difficulty"
+		],
+		tags: [
+			"game design",
+			"decisions",
+			"balance",
+			"tension",
+			"rewards"
+		]
+	},
+	{
+		id: "meaningful-choice",
+		name: "Meaningful Choice",
+		aka: [
+			"interesting decisions",
+			"a series of interesting decisions",
+			"dominant strategy",
+			"false choice"
+		],
+		origin: "Game design; often linked to Sid Meier's description of a game as a series of interesting decisions",
+		domains: ["games", "design"],
+		intents: ["critique", "decide"],
+		oneLiner: "A decision where every option is viable, the outcome is noticeable, and the right answer depends on the situation, so choosing actually says something.",
+		useWhen: [
+			"everyone picks the same build",
+			"the dialogue options all lead to the same place",
+			"the upgrade menu has one clear best choice every time",
+			"players skip through choices without thinking",
+			"branching paths feel cosmetic"
+		],
+		prompt: "Audit the decisions in this game. For each one, check four things. Does every option have a situation where it is the best pick? Does the player know enough to choose with intent, without knowing the outcome for certain? Is the result visible soon enough that the player connects it to the choice? Does it close off some possibilities, since a choice with no cost is not one? Flag dominant options, cosmetic branches and choices where the information needed is hidden. For each, propose a fix: change the tradeoff, add situational value, surface the consequences, or remove the choice if it is not worth having. Also suggest where to cut choices, because many trivial decisions dilute the important ones.",
+		variants: [{
+			label: "Narrative branching",
+			prompt: "Review the narrative choices in this script. For each, say what the player believes they are choosing between, what actually changes, and when they find out. Flag choices where the outcome is identical, and suggest which ones should change something visible later."
+		}],
+		why: "The four checks break a vague goal into tests a reviewer can apply option by option. Suggesting cuts as well as fixes is the instruction people leave out, and it keeps the remaining choices weighty.",
+		watchOut: "Not every moment needs a choice. Players like stretches with no decisions to make, and too many options can stall them.",
+		related: [
+			"risk-vs-reward",
+			"player-agency",
+			"hicks-law",
+			"opportunity-cost"
+		],
+		tags: [
+			"game design",
+			"decisions",
+			"balance",
+			"narrative",
+			"choice"
+		]
+	},
+	{
+		id: "player-agency",
+		name: "Player Agency",
+		aka: [
+			"agency",
+			"sense of control",
+			"player intention",
+			"ownership of outcomes"
+		],
+		origin: "Game design and interactive narrative theory",
+		domains: ["games", "design"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "The player's sense that their intentions shape what happens, which needs both real influence and outcomes they can see were caused by them.",
+		useWhen: [
+			"players say they feel like they are just watching",
+			"the story happens to the player rather than with them",
+			"nothing the player does seems to matter",
+			"the cutscenes make the character do things the player would never choose",
+			"people feel railroaded"
+		],
+		prompt: "Assess how much this game lets the player's intentions shape outcomes. Walk through a typical session and mark each moment as player-driven, where the player decides and sees the result; scripted, where the outcome is fixed whatever they do; or illusory, where it looks like a choice but is not. For each scripted or illusory moment, say whether it feels earned or whether it undercuts something the player chose earlier. Check the cutscenes and dialogue for moments where the character acts against what the player has been doing, which damages agency more than a lack of choice. Then suggest where to give control back, and where to keep scripting but make it clear in advance so the player does not feel tricked.",
+		why: "The three-way marking shows where agency is actually lost, and the point about characters acting against the player picks out a common and easily missed cause. Allowing scripted moments that are signalled keeps the advice practical.",
+		watchOut: "More branching is not the only way to give agency. Players also feel it through how they play, and full branching gets very expensive.",
+		related: [
+			"meaningful-choice",
+			"player-expression",
+			"intrinsic-extrinsic-motivation",
+			"environmental-storytelling"
+		],
+		tags: [
+			"game design",
+			"narrative",
+			"agency",
+			"player experience",
+			"interactivity"
+		]
+	},
+	{
+		id: "player-expression",
+		name: "Player Expression",
+		aka: [
+			"self-expression",
+			"playstyle",
+			"build variety",
+			"customisation",
+			"personal style"
+		],
+		origin: "Game design practice",
+		domains: ["games", "design"],
+		intents: ["ideate", "structure"],
+		oneLiner: "Room in the game for players to show who they are or how they like to play, through style, builds, routes, creations or appearance.",
+		useWhen: [
+			"everyone's character ends up looking the same",
+			"there is only one way to play well",
+			"players do not share clips or screenshots because there is nothing personal to show",
+			"two players describing their games would describe the same thing",
+			"the customisation options are there but nobody uses them"
+		],
+		prompt: "Find the ways players can make this game their own. Sort them into appearance (how things look), playstyle (how they approach challenges), creation (what they build or make) and performance (how they show skill). For each, say whether other players can see it and whether it changes how the game plays. Expression nobody sees and that does nothing tends to go unused. Look for places where the balance quietly forces one playstyle, and propose ways for several to stay viable. Suggest at least one form of expression that other players encounter in normal play, such as visible gear, a signature move, a shared creation or a recorded run. Then check it fits the game's tone and does not undercut readability, such as in competitive play.",
+		why: "The four categories widen the search beyond cosmetics. Checking whether expression is seen by others identifies which options will actually be used, and the readability check prevents customisation that hurts competitive play.",
+		watchOut: "Expression can conflict with readability. In competitive games, silhouettes and team colours have to stay clear whatever the player chooses.",
+		related: [
+			"player-agency",
+			"sandbox-toybox",
+			"photo-mode",
+			"social-presence"
+		],
+		tags: [
+			"game design",
+			"customisation",
+			"creativity",
+			"playstyle",
+			"community"
+		]
+	},
+	{
+		id: "sandbox-toybox",
+		name: "Sandbox and Toybox",
+		aka: [
+			"sandbox game",
+			"toybox",
+			"software toy",
+			"open-ended play",
+			"toy before game"
+		],
+		origin: "Game design; Will Wright described SimCity as a software toy rather than a game",
+		domains: ["games", "design"],
+		intents: ["ideate", "structure"],
+		oneLiner: "A design that gives players tools and a space to play with, rather than goals to complete, so the fun comes from the toys first and objectives are optional or added later.",
+		useWhen: [
+			"players do not know what to do when we take the objectives away",
+			"the mechanics are only fun when there is a quest marker",
+			"people ask for a creative mode",
+			"testers have the most fun messing about between missions",
+			"we want players to make their own goals"
+		],
+		prompt: "Test whether this game's mechanics are fun as toys. For each main tool or system, describe what a player would do with it in an empty space with no objective, and how long that stays interesting. A good toy responds to input in ways that invite another try, and gives different results for different input. Mark tools that only make sense in the context of a goal. Then design the space: what materials, objects or creatures make the toys more interesting, and what boundaries keep play focused. Finally, suggest light goals that grow out of what players already try, rather than tasks that pull them away from it, and say how the game shows players the possibilities without dictating them.",
+		why: "The empty-space test checks whether a mechanic is fun on its own, which is the foundation of a sandbox. Asking for goals that grow out of player behaviour stops objectives from crowding out the play that makes the sandbox worth having.",
+		watchOut: "Pure sandboxes leave some players lost. Most successful ones offer optional goals or a starting direction for people who want one.",
+		related: [
+			"emergent-gameplay",
+			"player-expression",
+			"systemic-design",
+			"core-loop"
+		],
+		tags: [
+			"game design",
+			"sandbox",
+			"open world",
+			"creativity",
+			"toys"
+		]
+	},
+	{
+		id: "environmental-storytelling",
+		name: "Environmental Storytelling",
+		aka: [
+			"world storytelling",
+			"storytelling through space",
+			"implied narrative",
+			"set dressing story",
+			"mise-en-scène"
+		],
+		origin: "Theme park design; discussed for games by Imagineer Don Carson, who wrote about applying theme park lessons to game worlds",
+		domains: ["games", "writing"],
+		intents: ["structure", "ideate"],
+		oneLiner: "Telling story through the arrangement of the space itself, such as objects, damage, layout and traces of past events, so players piece it together by looking.",
+		useWhen: [
+			"all the story comes from cutscenes and audio logs",
+			"the rooms look nice but say nothing about who lived there",
+			"players skip the lore text",
+			"the world feels like a set built for the player",
+			"we want players to discover the story rather than be told it"
+		],
+		prompt: "Add story to this space through what players see. Pick the events that happened here before the player arrived, and for each, describe the physical traces it would leave: objects moved, damage, wear, signs of a hurried exit, things left behind. Arrange them so the cause comes into view before the effect, or so the effect provokes a question the next room answers. Put the strongest scene where the player's view naturally falls on entering, then reward closer looking with smaller details. Avoid writing the meaning on a note next to it. Then check every element against the world's logic: who put it there, and why is it still there? Remove anything only placed for the player.",
+		why: "Ordering traces so cause and effect create a question is what turns props into a story. The \"who put it there\" check strips out staged scenes that make a world feel artificial.",
+		watchOut: "Subtle storytelling is missed by many players. Make sure nothing essential to the main story relies only on it.",
+		related: [
+			"ambient-life",
+			"show-dont-tell",
+			"world-bible",
+			"weenie-landmarks"
+		],
+		tags: [
+			"game design",
+			"narrative",
+			"level design",
+			"worldbuilding",
+			"environment art"
+		]
+	},
+	{
+		id: "ambient-life",
+		name: "Ambient Life",
+		aka: [
+			"living world",
+			"background NPCs",
+			"ambient behaviour",
+			"world simulation",
+			"crowd life"
+		],
+		origin: "Open-world and simulation game design",
+		domains: ["games", "design"],
+		intents: ["ideate", "structure"],
+		oneLiner: "Background activity, such as people, animals, weather and machines going about their business, that makes the world feel like it continues without the player.",
+		useWhen: [
+			"the town looks beautiful but feels dead",
+			"NPCs just stand there waiting for the player",
+			"nothing moves unless the player is involved",
+			"the world feels like a stage set",
+			"crowds all do the same three animations"
+		],
+		prompt: "Design background life for this area. List the characters, creatures and objects that would plausibly be here, and give each a small set of behaviours driven by needs or schedules rather than idle loops, such as working, eating, sheltering from rain or avoiding danger. Make some of them react to the player and to each other in small ways, like stepping aside, glancing over or fleeing a fight. Vary timing and animation so repetition is not obvious, and say how many distinct behaviours are needed before patterns become visible. Then set the budget: how many agents run at full detail near the player, how behaviour simplifies at distance, and what happens off-screen so returning players see consequences.",
+		why: "Driving behaviour from needs and schedules, and having agents react to each other, produces life rather than decoration. Setting the level-of-detail budget keeps the idea buildable.",
+		watchOut: "Ambient life is expensive in performance and in bugs. A few well-chosen reactive details often beat a large crowd of mindless walkers.",
+		related: [
+			"daily-rhythm-routines",
+			"environmental-storytelling",
+			"systemic-design",
+			"social-presence"
+		],
+		tags: [
+			"game design",
+			"open world",
+			"npc",
+			"ai",
+			"atmosphere"
+		]
+	},
+	{
+		id: "points-of-interest-density",
+		name: "Points of Interest Density",
+		aka: [
+			"POI density",
+			"content density",
+			"something to do around every corner",
+			"open world spacing"
+		],
+		origin: "Open-world level design practice",
+		domains: ["games", "design"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "How closely spaced the things worth stopping for are in an open space, measured in travel time, so the world is neither empty nor cluttered.",
+		useWhen: [
+			"the map is huge and empty",
+			"there is a question mark every twenty metres and it feels like a checklist",
+			"travelling between places is boring",
+			"players fast travel everywhere",
+			"open areas feel either barren or crowded"
+		],
+		prompt: "Measure the spacing of interesting things in this map in travel time, not distance, at the player's normal movement speed. List the points of interest, classify them as major, minor or ambient, and give the typical time between each class. Look for dead zones where nothing new comes into view for too long, and clusters so dense that nothing feels special. Check that something interesting is visible on the horizon from most places, so the player always has a next thing to head for. Vary the kinds of content so neighbouring points are not the same activity. Then say how density should change with movement speed, since a mount or vehicle needs wider spacing, and where emptiness is deliberate, for mood or contrast.",
+		why: "Measuring in travel time links density to how it feels to play and accounts for faster movement. Requiring something visible on the horizon addresses why players fast travel everywhere.",
+		watchOut: "Filling space with repeated activities makes the world feel like a list of chores. Variety matters more than count.",
+		related: [
+			"weenie-landmarks",
+			"discoverability-secrets",
+			"difficulty-curve-pacing",
+			"golden-path-level-design"
+		],
+		tags: [
+			"game design",
+			"open world",
+			"level design",
+			"exploration",
+			"pacing"
+		]
+	},
+	{
+		id: "weenie-landmarks",
+		name: "Weenie (Visual Landmark)",
+		aka: [
+			"weenie",
+			"landmarks",
+			"navigation magnet",
+			"visual anchor",
+			"wayfinding landmark"
+		],
+		origin: "Walt Disney and Imagineering; a weenie is a tall visual landmark, such as the castle at the end of Main Street, that draws visitors through a park",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "A large, distinctive landmark visible from afar that pulls the player towards it and helps them keep their bearings without a map.",
+		useWhen: [
+			"players stare at the minimap the whole time",
+			"nobody knows where to go when they enter a new area",
+			"every part of the level looks the same",
+			"testers get lost and turn back the way they came",
+			"we want people to head somewhere without a quest marker"
+		],
+		prompt: "Design landmarks for this map or level. Choose one dominant landmark per region that is visible from most of it, with a unique silhouette that reads at distance and in any lighting. Place it where you want players to go, and frame it at key moments, such as when they first enter the region or crest a hill, using gaps in terrain, buildings or foliage. Add smaller secondary landmarks so players can orient themselves within the region. Check each landmark tells players where they are as well as where to go, so it works for returning players too. Then walk the route and note where the main landmark is hidden; decide whether that is deliberate or a gap that needs a closer guide.",
+		why: "Framing a landmark at key moments is what makes it pull, and the requirement for a unique silhouette at distance is often missed. Checking landmarks work for orientation as well as attraction gives them a second job.",
+		watchOut: "Too many landmarks compete and none of them pull. Keep one dominant landmark per area and make the others clearly smaller.",
+		related: [
+			"breadcrumbing",
+			"golden-path-level-design",
+			"points-of-interest-density",
+			"visual-hierarchy",
+			"wayfinding"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"navigation",
+			"wayfinding",
+			"open world"
+		]
+	},
+	{
+		id: "golden-path-level-design",
+		name: "Golden Path (Level Design)",
+		aka: [
+			"main path",
+			"intended route",
+			"critical route through a level",
+			"happy path through the level"
+		],
+		origin: "Level design practice",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "The route through a level that the designer intends most players to take, built and tested first, with optional branches hung off it.",
+		useWhen: [
+			"nobody can agree what the intended route through this level is",
+			"testers wander into optional areas and think they are lost",
+			"the level was built from the outside in and does not flow",
+			"we cannot tell whether players are taking the route we planned",
+			"side areas are more interesting than the main route"
+		],
+		prompt: "Define the intended route through this level. Write it as a sequence of beats, each with the location, what the player does, what they learn or feel, and roughly how long it takes. Build and test this route before the optional spaces. Make the way forward distinguishable from optional branches through light, width, landmarks or movement, so players know when they have left it. Check each optional branch returns to the main route or makes its dead end obvious, and that branches reward the detour. Then compare the planned route with heatmaps or recordings of real players, mark where they leave it unintentionally, and say whether to fix the level or accept the new route.",
+		why: "Writing beats with timing turns the route into a plan the team can build and test. Making the main route distinguishable from branches, and comparing it with real paths, are the steps that stop the level from feeling either lost or linear.",
+		watchOut: "An over-signposted main route makes a level feel linear. Leave space for players to choose, especially in exploration games.",
+		related: [
+			"breadcrumbing",
+			"weenie-landmarks",
+			"difficulty-curve-pacing",
+			"user-journey-mapping"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"navigation",
+			"planning",
+			"playtesting"
+		]
+	},
+	{
+		id: "breadcrumbing",
+		name: "Breadcrumbing",
+		aka: [
+			"breadcrumbs",
+			"leading lines",
+			"guiding the player",
+			"pickup trail",
+			"path guidance"
+		],
+		origin: "Level design practice",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Leading the player step by step with a chain of small cues, such as pickups, light, sound or shapes in the environment, each visible from the last.",
+		useWhen: [
+			"players miss the exit even though it is right there",
+			"testers do not notice the vent they need to crawl through",
+			"people get stuck in a room and backtrack",
+			"we do not want a quest marker but players need guidance",
+			"players overshoot the turn into the side path"
+		],
+		prompt: "Add guidance to this route so a player can follow it without a marker. Walk the route and at each decision point, note where the player's eye falls and what they would see next. Place a cue so the next one is visible from it, using a sequence like collectibles, light pools, contrasting colour, lines in the architecture, sound sources, or characters moving the right way. Use stronger cues at points where testers got stuck, and lighter ones elsewhere. Check what pulls attention the wrong way, such as a bright light on a dead end, and fix it. Then say how the cues fade out as the player learns the game's visual language, so later areas need fewer of them.",
+		why: "Requiring each cue to be visible from the last is the core of a working trail. Looking for things that pull attention the wrong way finds the cause of many navigation problems that more cues would not fix.",
+		watchOut: "Obvious trails remove the satisfaction of finding the way. Use the lightest touch that works in playtesting.",
+		related: [
+			"weenie-landmarks",
+			"signifiers",
+			"golden-path-level-design",
+			"information-scent",
+			"wayfinding",
+			"waypoint-markers"
+		],
+		tags: [
+			"game design",
+			"level design",
+			"navigation",
+			"guidance",
+			"wayfinding"
+		]
+	},
+	{
+		id: "ftue",
+		name: "First-Time User Experience (FTUE)",
+		aka: [
+			"FTUE",
+			"new player experience",
+			"NPE",
+			"game onboarding",
+			"tutorial flow",
+			"first session"
+		],
+		origin: "Game and product design practice, especially mobile and live-service games",
+		domains: ["games", "product"],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Everything a new player meets in the first minutes and sessions, designed so they understand the game, feel competent and want to come back.",
+		useWhen: [
+			"most players drop off before the end of the tutorial",
+			"the first ten minutes are all text boxes",
+			"new players do not understand what the game is about after the first session",
+			"people quit before reaching the fun part",
+			"returning after a break leaves players lost"
+		],
+		prompt: "Review the first session of this game minute by minute. For each minute, note what the player does, what they are taught and what they feel. Mark where they first do something enjoyable, and aim to bring that earlier, ideally within the first minute or two of control. Count every screen of text, every forced stop and every system introduced, and move anything not needed for the first session later. Check that the first session ends with a hook: a goal, an unresolved question or a new unlock that gives a reason to return. Look at the drop-off data by step if we have it and rank the steps by loss. Also plan for returning players: what they need reminding of after a long break, and how to offer it without forcing a full tutorial again.",
+		why: "Locating the first enjoyable moment and counting text screens gives concrete targets. The returning-player check is often forgotten and addresses a second group of players who struggle with the start.",
+		watchOut: "Optimising the first session for retention metrics alone can front-load rewards and hollow out the rest of the game. Watch later retention too.",
+		related: [
+			"teach-by-doing",
+			"progressive-disclosure-ui",
+			"empty-state-design",
+			"difficulty-curve-pacing",
+			"contextual-prompts"
+		],
+		tags: [
+			"game design",
+			"onboarding",
+			"tutorial",
+			"retention",
+			"new players"
+		]
+	},
+	{
+		id: "teach-by-doing",
+		name: "Teach by Doing",
+		aka: [
+			"learning by playing",
+			"tutorial through level design",
+			"World 1-1 method",
+			"invisible tutorial",
+			"safe practice space"
+		],
+		origin: "Level design practice, often illustrated by the opening level of Super Mario Bros.",
+		domains: ["games", "learning"],
+		intents: ["structure", "explain"],
+		oneLiner: "Teaching a mechanic by building a situation where the player discovers it through action, safely, before it is tested under pressure.",
+		useWhen: [
+			"players skip the tutorial text and then do not know how to play",
+			"the tutorial is a list of instructions that nobody remembers",
+			"people forget mechanics they were told about an hour ago",
+			"testers get killed by a mechanic the first time they see it",
+			"the game explains things the player has not needed yet"
+		],
+		prompt: "Redesign how this game teaches its mechanics so players learn by doing. For each mechanic, design a four-step sequence: introduce it in a safe space where failure costs nothing; let the player use it in a simple situation where it is the obvious answer; combine it with something they already know; then test it under pressure. Use level layout, enemy placement and object design to make the right action the natural one, and only add a prompt where testers still miss it. Make the first encounter forgiving: no instant death and a fast retry. Space mechanics so only one new idea arrives at a time. Then check that each mechanic is used again soon after it is learnt, since one use is not enough to retain it.",
+		variants: [{
+			label: "Software onboarding",
+			prompt: "Redesign this product's onboarding so users learn by doing a real task. For each feature, set up a safe first use with sample data, where mistakes are easily undone, then a real use. Cut any instruction that the interface could show by itself."
+		}],
+		why: "The four-step sequence gives a structure for building tutorial spaces, and the instruction to reuse each mechanic soon after it is taught addresses the forgetting problem that one-off tutorials create.",
+		watchOut: "Some mechanics, especially abstract systems or controls with no visual hint, need explanation. Do not hide essential information for the sake of purity.",
+		related: [
+			"ftue",
+			"difficulty-curve-pacing",
+			"worked-example-fading",
+			"scaffolding-zpd"
+		],
+		tags: [
+			"game design",
+			"tutorial",
+			"level design",
+			"learning",
+			"onboarding"
+		]
+	},
+	{
+		id: "diegetic-ui",
+		name: "Diegetic UI",
+		aka: [
+			"in-world UI",
+			"diegetic interface",
+			"non-diegetic HUD",
+			"spatial UI",
+			"HUD-less design"
+		],
+		origin: "Film theory term diegesis, meaning what exists within the story world, applied to game interfaces",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Interface elements that exist inside the game world, such as a health bar on the character's suit or a map the character holds, rather than drawn on top of the screen.",
+		useWhen: [
+			"the HUD is cluttered and breaks immersion",
+			"we want to remove the HUD but players need the information",
+			"the interface does not feel like part of the world",
+			"the health bar covers the action",
+			"players miss vital information because they are watching the world, not the corners of the screen"
+		],
+		prompt: "Classify each piece of information this game shows the player as one of four types: diegetic (exists in the world and the character can see it), spatial (placed in the 3D world but not part of the story), meta (screen effects tied to the character's state, such as blood at the edges) or non-diegetic (a standard overlay). For each, say how often the player needs it and how urgently. Move information into the world only when it stays readable at a glance in every situation, including combat, low light and fast movement; keep critical, fast-changing values on screen if moving them would slow the player down. For anything moved into the world, say how it stays legible, and add an option to bring back a standard HUD for players who need it.",
+		why: "The four-way classification gives a vocabulary to sort options beyond in-world or overlay. Tying the move to readability in the hardest conditions stops immersion winning at the expense of usability.",
+		watchOut: "Diegetic interfaces can be harder to read and less accessible. They work best in slower, atmospheric games and when the information is simple.",
+		related: [
+			"signifiers",
+			"visual-hierarchy",
+			"accessibility-audit",
+			"environmental-storytelling",
+			"contextual-prompts"
+		],
+		tags: [
+			"game design",
+			"ui",
+			"hud",
+			"immersion",
+			"interface"
+		]
+	},
+	{
+		id: "social-presence",
+		name: "Social Presence",
+		aka: [
+			"asynchronous multiplayer",
+			"ambient multiplayer",
+			"sense of others",
+			"shared world feeling",
+			"player messages"
+		],
+		origin: "Communication research on the sense of being with others in mediated interaction; applied to online game design",
+		domains: ["games", "design"],
+		intents: ["ideate", "structure"],
+		oneLiner: "The feeling that other real people share the world, created through traces, signals and light interaction even when players never talk directly.",
+		useWhen: [
+			"the online mode feels like playing alone with extra lag",
+			"players do not notice that others are in the same world",
+			"we want community without voice chat and its moderation problems",
+			"the game feels lonely",
+			"players want to help each other but have no way to"
+		],
+		prompt: "Design ways for players to feel each other's presence in this game without depending on open chat. Consider traces left behind (messages, markers, structures, ghosts of past runs), live signals (seeing others at a distance, shared events), and light interaction (gestures, helping, trading, cooperative actions). For each, say how strongly it signals a real person and how it could be abused. Prefer limited, structured communication, such as preset phrases, emotes or symbols, which convey a lot while making harassment hard. Make helping easy and visible, and let players see when something they left helped someone. Then outline the moderation, reporting and privacy settings each feature needs, including how players can turn it off.",
+		why: "Separating traces, signals and interaction widens the options well beyond chat. Asking for abuse risks and structured communication up front builds safety into the design rather than adding it later.",
+		watchOut: "Any channel between players will be abused by someone. Assume it, design for it, and give players control over what they see.",
+		related: [
+			"ambient-life",
+			"player-expression",
+			"intrinsic-extrinsic-motivation",
+			"photo-mode"
+		],
+		tags: [
+			"game design",
+			"multiplayer",
+			"community",
+			"social",
+			"online"
+		]
+	},
+	{
+		id: "collections-completionism",
+		name: "Collections and Completionism",
+		aka: [
+			"collectibles",
+			"completion percentage",
+			"100 percent completion",
+			"achievement hunting",
+			"compendium"
+		],
+		origin: "Game design practice",
+		domains: ["games", "product"],
+		intents: ["structure", "critique"],
+		oneLiner: "Sets of things to gather and track, with visible progress towards completion, which give some players a strong reason to explore and keep playing.",
+		useWhen: [
+			"players finish the story and stop playing",
+			"there is a lot to find but no way to see what is left",
+			"the collectibles are just scattered tokens",
+			"some players love hunting everything and others resent it",
+			"we want to reward exploration without changing the main game"
+		],
+		prompt: "Design or review the collections in this game. For each set, say what it is, how many items it holds, where they come from, and what having it means beyond a number: lore, a cosmetic, a gameplay change, or a record of something the player did. Make progress visible with silhouettes or gaps that hint at what is missing and where to look. Make each item a reason to visit a place or try an activity, rather than a token placed along existing routes. Check the last few items are not gated behind luck, very rare drops or a short-lived event, since that turns completion into frustration. Then check the main game never requires completion, and say how the game tells completionists it is okay to stop.",
+		why: "Asking what each item means beyond a number separates satisfying collections from filler. The rule about the last few items is what keeps completion achievable rather than a grind.",
+		watchOut: "Time-limited collectibles create fear of missing out, which some players experience as pressure rather than fun. Be cautious about combining collections with paid random rewards.",
+		related: [
+			"discoverability-secrets",
+			"meta-loop",
+			"variable-reward",
+			"replayability"
+		],
+		tags: [
+			"game design",
+			"collectibles",
+			"progression",
+			"rewards",
+			"exploration"
+		]
+	},
+	{
+		id: "daily-rhythm-routines",
+		name: "Daily Rhythm and Day-Night Routines",
+		aka: [
+			"day-night cycle",
+			"NPC schedules",
+			"real-time clock",
+			"time of day systems",
+			"daily routines"
+		],
+		origin: "Game design; real-time clocks and character schedules appear in life simulations and role-playing games such as Animal Crossing and The Legend of Zelda: Majora's Mask",
+		domains: ["games", "design"],
+		intents: ["structure", "ideate"],
+		oneLiner: "Cycles of time in the game, such as day and night, daily routines or real-world clocks, that change what happens and when, giving the world a rhythm.",
+		useWhen: [
+			"the world looks the same at every hour",
+			"NPCs are always in the same spot no matter when you visit",
+			"there is no reason to come back to a place later",
+			"players want things to look forward to each session",
+			"the time of day is just a lighting change"
+		],
+		prompt: "Design time cycles for this game. Decide the length of a day in real minutes, or whether it follows the real clock, and justify the choice. List what changes across the cycle beyond lighting: which characters are where and what they are doing, which creatures, events, shops or dangers appear, and what becomes possible or impossible. Give each major character a simple schedule so players can learn and plan around it. Make sure no essential progress depends on a narrow window the player can miss repeatedly, and give a way to wait or skip time. If tied to the real clock, plan for players who can only play at certain hours, and avoid punishing missed days, since that turns a rhythm into an obligation.",
+		why: "Asking for changes beyond lighting makes time matter to play. The checks on narrow windows and missed days stop a routine that should be inviting from becoming a chore.",
+		watchOut: "Daily login rewards and streaks that punish missing a day exploit loss aversion. They can raise short-term numbers while making the game feel like an obligation.",
+		related: [
+			"ambient-life",
+			"meta-loop",
+			"points-of-interest-density",
+			"collections-completionism"
+		],
+		tags: [
+			"game design",
+			"time",
+			"simulation",
+			"npc",
+			"world"
+		]
+	},
+	{
+		id: "photo-mode",
+		name: "Photo Mode",
+		aka: [
+			"virtual photography",
+			"screenshot mode",
+			"free camera mode",
+			"capture mode"
+		],
+		origin: "Game feature design; common in console and PC games with a strong visual identity",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "A paused or slowed state where players control a free camera and image settings to compose and capture shots of the game.",
+		useWhen: [
+			"players keep asking for a way to hide the HUD for screenshots",
+			"our screenshots on social media all look the same",
+			"people are using debug cameras and mods to take pictures",
+			"we want players to share the game's look",
+			"the world is beautiful but nobody stops to look at it"
+		],
+		prompt: "Specify a photo capture feature for this game. Cover the camera (free movement within a radius of the player, collision, field of view, focal length, roll), image controls (exposure, depth of field with focus distance, filters, vignette, grain), subject controls (hide HUD, hide the player or companions, poses and expressions) and the output (resolution, aspect ratios including vertical for phones, and direct sharing). Define the limits that protect the game: the camera radius so it cannot reveal unfinished areas or spoilers, which moments it is disabled in, and how it behaves in multiplayer when time cannot pause. Add accessibility support for the controls, and list the engineering risks, such as streaming in detail for distant views.",
+		why: "Listing camera, image, subject and output controls produces a complete spec. The limits on radius and disabled moments are the details teams miss until players show them unfinished geometry and spoilers.",
+		watchOut: "Free cameras expose every shortcut in the art: missing backfaces, low-detail distant models, and areas never meant to be seen. Budget time for clean-up.",
+		related: [
+			"player-expression",
+			"social-presence",
+			"diegetic-ui",
+			"replayability"
+		],
+		tags: [
+			"game design",
+			"camera",
+			"feature design",
+			"community",
+			"sharing"
+		]
+	},
+	{
+		id: "replayability",
+		name: "Replayability",
+		aka: [
+			"replay value",
+			"run variety",
+			"new game plus",
+			"procedural variety",
+			"longevity"
+		],
+		origin: "Game design practice",
+		domains: ["games", "design"],
+		intents: ["diagnose", "ideate"],
+		oneLiner: "Reasons for a player to play again after finishing, from variation in content and outcomes to new goals, harder modes or different ways to play.",
+		useWhen: [
+			"nobody plays a second time after finishing",
+			"every run plays out the same way",
+			"players say the game is fun but once was enough",
+			"the procedural generation does not make runs feel different",
+			"we want the game to last longer without making more levels"
+		],
+		prompt: "Assess why someone would play this game again. Sort the sources into variation (randomised layouts, items or encounters), choice (builds, characters, branches, playstyles), mastery (scores, speedruns, harder modes) and social (playing with or against others). For each, say whether it changes the decisions a player makes or only the surface, since a random layout that plays the same is not real variety. Find the strongest source and suggest how to deepen it rather than adding thin versions of all four. Check that a second play starts quickly, with a way to skip what has already been seen. Then say how the game shows a player who has finished what is still left to try.",
+		why: "Asking whether variation changes decisions rather than surface filters out the procedural content that looks different and plays the same. Deepening the strongest source avoids spreading effort over shallow features.",
+		watchOut: "Not every game needs to be replayed. A short game that is played once and remembered can be better than a long one stretched for the sake of hours played.",
+		related: [
+			"emergent-gameplay",
+			"mastery-curve",
+			"meaningful-choice",
+			"collections-completionism"
+		],
+		tags: [
+			"game design",
+			"replay value",
+			"procedural generation",
+			"longevity",
+			"variety"
+		]
+	}
+];
+// src/data/concepts/gameux.ts
+var gameUx = [
+	{
+		id: "instant-feedback",
+		name: "Instant Feedback",
+		aka: [
+			"input acknowledgement",
+			"same-frame response",
+			"button-to-response feedback",
+			"feedback on rejected input"
+		],
+		origin: "Game feel and interaction design practice; builds on human-computer interaction research into response times",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Every input gets a visible or audible response on the next frame or so, even when the action itself takes longer or is refused, so the player never wonders whether the press registered.",
+		useWhen: [
+			"I press the button and nothing seems to happen for a moment",
+			"players mash the button because they are not sure it worked",
+			"pressing an ability on cooldown does nothing at all",
+			"the menu feels dead even though it is fast",
+			"the attack starts but the controls still feel laggy"
+		],
+		prompt: "Audit this game for input acknowledgement. List every input the player can make, in gameplay and in menus, and for each record how many frames pass between the press and the first change the player can see or hear. Separate acknowledgement from result: the action may need wind-up, a network round trip or a loading step, but something should respond within a frame or two, such as a sound, a button depress, the first frame of an anticipation pose, or a highlight. Pay special attention to rejected inputs: an ability on cooldown, a locked door, an unaffordable item or a menu option that is unavailable must answer with a clear refusal, a different sound and a brief shake or flash, never silence. Measure with a frame capture or a high-speed phone video of the controller and screen together, not by feel. Finish with the inputs where the delay is in the pipeline itself, such as buffering or vsync, which no amount of feedback will hide.",
+		why: "Splitting acknowledgement from result lets slow actions still feel responsive. The rule about rejected inputs catches the silent failures that make players think the controller is broken, and filming the controller and screen together gives a real number instead of an argument.",
+		watchOut: "Feedback that promises an outcome the game then reverses, such as a hit sound before the server rejects the hit, erodes trust. Acknowledge the press, not the result, when the result is uncertain.",
+		related: [
+			"perceived-performance",
+			"optimistic-ui",
+			"hitstop",
+			"coyote-time"
+		],
+		tags: [
+			"game feel",
+			"feedback",
+			"input",
+			"responsiveness",
+			"controls"
+		]
+	},
+	{
+		id: "debounce-throttle",
+		name: "Debounce and Throttle",
+		aka: [
+			"debouncing",
+			"throttling",
+			"rate limiting input",
+			"leading edge versus trailing edge",
+			"input auto-repeat"
+		],
+		origin: "Electronics, where mechanical switches bounce and need debouncing; adopted by interface and game programming",
+		domains: [
+			"engineering",
+			"games",
+			"design"
+		],
+		intents: ["decide", "structure"],
+		oneLiner: "Control how often a burst of events triggers work: debounce waits for the burst to stop, throttle caps the rate during it, and the choice of edge decides whether the user feels a delay.",
+		useWhen: [
+			"the search box fires a request on every keystroke",
+			"double clicking the buy button charged the player twice",
+			"holding the stick scrolls the menu far too fast to stop on anything",
+			"the save button feels laggy since we stopped it firing twice",
+			"resizing the window makes everything stutter"
+		],
+		prompt: "For each event source in this interface or game, decide between debounce and throttle and specify the settings. Debounce, which waits until events stop for a set time, suits work where only the final value matters: search as you type, autosave, window resize. Throttle, which allows at most one call per interval, suits continuous streams where regular updates matter: scroll, pointer or stick movement, position updates sent over the network. For each, give the interval in milliseconds and choose the edge. Use the leading edge for buttons and other discrete actions, so the first press fires immediately and repeats are ignored, because a trailing debounce on a button adds its whole delay to every press. For debounced input that can run continuously, set a maximum wait so a fast typist still sees results. Flush pending calls when the field loses focus or the screen closes, so the last value is not dropped. For held directional input in menus, use an initial delay before repeating, then a steady repeat rate.",
+		why: "Most debounce bugs come from the wrong edge, not the wrong mechanism. Insisting on leading edge for buttons, a maximum wait, and a flush on close removes the three usual complaints: laggy buttons, results that never appear while typing, and lost final edits.",
+		watchOut: "Debouncing a payment or purchase button in the interface is not protection against double charges. The server still needs an idempotent operation, because retries and second devices bypass the client.",
+		related: [
+			"instant-feedback",
+			"idempotency-keys",
+			"client-data-fetching-strategy",
+			"perceived-performance"
+		],
+		tags: [
+			"input",
+			"events",
+			"performance",
+			"frontend",
+			"game programming"
+		]
+	},
+	{
+		id: "predictive-prefetching",
+		name: "Predictive Prefetching",
+		aka: [
+			"prefetching",
+			"preloading the next screen",
+			"speculative loading",
+			"intent-based preloading"
+		],
+		origin: "Interface and game streaming practice",
+		domains: ["games", "engineering"],
+		intents: ["plan", "structure"],
+		oneLiner: "Load what the player is likely to need next during idle time, using signals of intent, so the wait has already happened by the time they ask.",
+		useWhen: [
+			"opening the inventory takes a second every single time",
+			"the next level only starts loading when the player walks through the door",
+			"switching tabs in the menu shows a spinner for content we could have guessed",
+			"the game hitches when the player turns a corner into a new area"
+		],
+		prompt: "Design a prefetching plan for this game or app. List the transitions players make most often and the signals that predict each one before it happens: the cursor or focus resting on a menu item, the player approaching a door or facing a direction, the last screen they visited, the usual next step in a flow. For each, say what to load, when the signal fires, and how much memory and bandwidth it may use. Give prefetches a lower priority than anything the player has actually requested, make them cancellable when the prediction turns out wrong, and cap how many run at once. Say what gets evicted to make room. Skip prefetching on metered or slow connections and on low-memory devices, and say how that is detected. Finish with the measurement that shows whether it works: the hit rate of predictions, and the wait players actually experience at each transition before and after.",
+		why: "Tying each prefetch to a concrete intent signal keeps it from becoming load-everything. Low priority, cancellation and a hit-rate measure are what stop speculative work from slowing down the requests that are real.",
+		watchOut: "Wrong predictions cost memory, battery and data, and on consoles the memory budget is fixed. A prefetch that evicts what the player is about to return to makes things worse.",
+		related: [
+			"lazy-vs-eager-loading",
+			"perceived-performance",
+			"loading-masking",
+			"client-data-fetching-strategy"
+		],
+		tags: [
+			"loading",
+			"performance",
+			"streaming",
+			"responsiveness",
+			"prediction"
+		]
+	},
+	{
+		id: "loading-masking",
+		name: "Loading Masking",
+		aka: [
+			"masked loading",
+			"loading corridor",
+			"elevator loading",
+			"squeeze-through gap",
+			"hidden loading screen"
+		],
+		origin: "Console level design and streaming practice; well-known examples include long elevator rides and narrow gaps the player must squeeze through",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "Hide unavoidable loading behind something the player is doing anyway, such as a corridor, an elevator, a slow door or a squeeze through a gap, so the game streams the next area without a loading screen.",
+		useWhen: [
+			"we have a loading screen between every area and it breaks immersion",
+			"players walk through a door and the game freezes for a second",
+			"the next area pops in or appears with blurry textures",
+			"the elevator ride is fine on fast hardware and painfully long on slow hardware"
+		],
+		prompt: "Plan how this game hides loading between areas. For each transition, choose a masking device: a winding corridor that blocks sightlines, an elevator or lift, a door that opens slowly, a narrow gap the player squeezes through, a crawlspace, a cutscene or a fade. Estimate how long each must last on the slowest target hardware, and design the space so the previous area can be unloaded once it is out of sight. Make the device pay its way with something to see or hear, such as dialogue, a view, or environmental story, so it does not read as padding. Then handle variable load times: let the device end as soon as loading finishes on fast hardware rather than at a fixed length, and define what happens if loading overruns, such as a door that stays shut a moment longer or a character line that buys time, rather than a hitch or a frozen frame. Finish by listing transitions where a plain fade or loading screen is the honest choice.",
+		why: "Sizing every device to the slowest hardware, and planning for overruns, is what keeps the mask from breaking on the machines that need it most. Ending early on fast hardware stops the trick becoming a fixed tax on everyone else.",
+		watchOut: "Players learn the pattern. Too many identical squeeze points or elevators become a joke, and backtracking through them doubles the cost. Vary the devices and keep them short where loading allows.",
+		related: [
+			"predictive-prefetching",
+			"perceived-performance",
+			"skeleton-vs-spinner",
+			"wayfinding",
+			"asset-streaming"
+		],
+		tags: [
+			"level design",
+			"loading",
+			"streaming",
+			"immersion",
+			"game design"
+		]
+	},
+	{
+		id: "gestalt-principles",
+		name: "Gestalt Principles",
+		aka: [
+			"gestalt grouping",
+			"proximity and similarity",
+			"figure-ground",
+			"common region",
+			"common fate"
+		],
+		origin: "Gestalt psychology, developed by Max Wertheimer, Wolfgang Köhler and Kurt Koffka in the early twentieth century",
+		domains: ["design", "games"],
+		intents: ["critique", "structure"],
+		oneLiner: "People see elements as belonging together when they are close, look alike, share a container, line up or move together, so layout communicates structure whether you intend it to or not.",
+		useWhen: [
+			"people read the label as belonging to the wrong field",
+			"the HUD looks like a scatter of unrelated widgets",
+			"the settings screen feels cluttered even though nothing is extra",
+			"players think two different buttons do the same thing because they look identical",
+			"the enemy blends into the background in busy scenes"
+		],
+		prompt: "Audit this screen or HUD using Gestalt grouping. First write down the functional groups: which elements belong together because they relate to the same thing. Then describe the visual groups a newcomer would see, using proximity, similarity of colour, shape and size, common region such as a shared panel, alignment and continuity, and common fate, meaning elements that animate or move together. List every place where the two disagree: a label closer to the neighbouring control than to its own, unrelated items styled the same, related items split across panels, or HUD parts that animate together but mean different things. For each mismatch, give a fix that changes spacing or styling before adding borders or boxes. Apply one rule throughout: the gap between groups must be clearly larger than the gap within a group. Finally check figure and ground for anything the player must spot quickly, such as enemies, pickups or interactable objects, against the busiest backgrounds the game has.",
+		why: "Comparing functional groups with perceived groups turns a vague sense of clutter into specific mismatches. The between-group gap rule and the preference for spacing over boxes fix most layouts without adding visual noise.",
+		watchOut: "The principles describe perception, not taste, and they compete: strong colour similarity can override proximity. Check the result with people who have not seen the screen before.",
+		related: [
+			"visual-hierarchy",
+			"five-second-test",
+			"information-architecture",
+			"heuristic-evaluation"
+		],
+		tags: [
+			"visual design",
+			"layout",
+			"perception",
+			"hud",
+			"grouping"
+		]
+	},
+	{
+		id: "recognition-over-recall",
+		name: "Recognition over Recall",
+		aka: [
+			"recognition rather than recall",
+			"knowledge in the world",
+			"reduce memory load",
+			"control reminders"
+		],
+		origin: "Cognitive psychology; one of Jakob Nielsen's ten usability heuristics",
+		domains: ["design", "games"],
+		intents: ["critique", "structure"],
+		oneLiner: "Show people the options, controls and information they need at the moment they need it, rather than expecting them to remember it from earlier.",
+		useWhen: [
+			"players come back after a week and have no idea what they were doing",
+			"nobody remembers the combo we taught in the tutorial",
+			"people have to write down the crafting recipes on paper",
+			"users must remember a code from one screen to type into another",
+			"the controls screen is the only place the inputs are listed"
+		],
+		prompt: "Find every place in this interface or game where the user must remember something instead of being shown it. Look for: inputs taught once and never shown again, codes or names carried from one screen to another, recipes and requirements only visible elsewhere, objectives buried in a menu, and abbreviations or icons explained only in a tutorial. For each, propose how to put the information in front of the user at the point of use, such as a button prompt, a tooltip, a recent-items list, a requirement shown on the item itself, or a summary on return. Then run a returning-user check: write what someone who stopped for two weeks needs to recall to carry on, and make sure the game or app tells them, through a recap, a current objective or recent history. Finally say which reminders should fade once the user shows mastery and come back after a long break or repeated failure, so experts are not nagged.",
+		why: "The returning-user check catches the most common failure, since designers test with fresh memories and players do not. Reminders that fade with mastery and return after a gap resolve the usual objection that prompts clutter the screen.",
+		watchOut: "Showing everything all the time trades a memory problem for a clutter problem. Show information where and when it is used, not permanently.",
+		related: [
+			"heuristic-evaluation",
+			"progressive-disclosure-ui",
+			"contextual-prompts",
+			"hicks-law"
+		],
+		tags: [
+			"usability",
+			"memory",
+			"onboarding",
+			"interface",
+			"heuristics"
+		]
+	},
+	{
+		id: "consistency-and-standards",
+		name: "Consistency and Standards",
+		aka: [
+			"internal consistency",
+			"external consistency",
+			"platform conventions",
+			"confirm and cancel buttons"
+		],
+		origin: "One of Jakob Nielsen's ten usability heuristics; console platform conventions and certification requirements",
+		domains: ["design", "games"],
+		intents: ["critique", "structure"],
+		oneLiner: "The same action should look and work the same everywhere in the product, and match the conventions of the platform, so people can carry what they learned from one place to the next.",
+		useWhen: [
+			"back is a different button on different screens",
+			"players keep pressing the wrong button to confirm",
+			"the same icon means two different things in two menus",
+			"every screen in the game was designed by a different person and it shows",
+			"testers on one console say the menus feel backwards"
+		],
+		prompt: "Check this interface or game for consistency, internal and external. Internal: build an inventory of recurring actions and elements, such as confirm, cancel, back, close, delete, pick up, interact and the main icons and colours, and for each list every place it appears and how it is triggered and shown. Flag every variant and recommend one standard. Pay particular attention to colour meanings, since a colour used for rarity in one place and for danger in another will be misread. External: list the conventions of each target platform and input device that players already know, such as which face button confirms and which cancels, where the pause or options button goes, how system menus open, and the platform holder's certification requirements, and flag where we break them. For every deliberate break, write why it is worth the cost of relearning. Finish with the rules to record in a style guide so new screens stay consistent.",
+		why: "An inventory of each recurring action across every screen produces evidence instead of taste. Separating internal from external consistency, and requiring a reason for each deliberate break, stops a team copying one platform's button layout onto every other.",
+		watchOut: "Consistency serves learnability, not uniformity for its own sake. Two things that behave differently should look different, even if that breaks a visual pattern.",
+		related: [
+			"principle-of-least-astonishment",
+			"heuristic-evaluation",
+			"design-system-governance",
+			"mental-model"
+		],
+		tags: [
+			"usability",
+			"conventions",
+			"heuristics",
+			"interface",
+			"platforms"
+		]
+	},
+	{
+		id: "mental-model",
+		name: "Mental Model",
+		aka: [
+			"user mental model",
+			"conceptual model",
+			"system image",
+			"designer model versus user model"
+		],
+		origin: "Kenneth Craik introduced the idea in 1943; Don Norman applied it to design in The Design of Everyday Things",
+		domains: ["design", "games"],
+		intents: ["diagnose", "reframe"],
+		oneLiner: "People act on their own internal picture of how a system works, which is built only from what the system shows them, so problems come from the gap between that picture and how the system really works.",
+		useWhen: [
+			"players keep doing something that makes perfect sense to them and is wrong",
+			"testers invent rules about the game that do not exist",
+			"everyone thinks the stealth system works differently from how it does",
+			"users are surprised by results that follow the rules exactly",
+			"adding more tutorial text has not fixed the confusion"
+		],
+		prompt: "Find the gaps between how this system works and how players think it works. First write the designer's model: the real rules, in plain sentences. Then gather the players' models: in playtests or interviews, ask people to explain how a mechanic works and to predict what will happen before they act, and record their wording. Note superstitions, rules they believe that do not exist. List each mismatch and trace it to what the game shows them, its feedback, visuals, names and numbers, since that is all players can build a model from. For each mismatch, recommend one of three fixes and say why: change the system to match the model players already have, change what the system shows so the right model forms, or accept the mismatch because it is harmless. Prefer the first two over tutorial text, which players skip and forget.",
+		why: "Asking players to predict before acting reveals their model directly, rather than inferring it from failures. Tracing each mismatch to what the game shows points at feedback and presentation, which is usually where the fix is, instead of more instructions.",
+		watchOut: "Players do not need the full model, only one accurate enough to make good decisions. Exposing every formula can overload people who were doing fine.",
+		related: [
+			"think-aloud-usability-test",
+			"principle-of-least-astonishment",
+			"consistency-and-standards",
+			"ladder-of-inference"
+		],
+		tags: [
+			"usability",
+			"cognition",
+			"playtesting",
+			"game design",
+			"feedback"
+		]
+	},
+	{
+		id: "wayfinding",
+		name: "Wayfinding",
+		aka: [
+			"environmental navigation",
+			"landmarks",
+			"leading lines",
+			"breadcrumbing",
+			"weenie"
+		],
+		origin: "Architecture and urban planning, notably Kevin Lynch's The Image of the City (1960); applied in level design and theme park design",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Help players know where they are and where to go using the environment itself, through landmarks, light, sightlines, paths and distinct districts, rather than relying on markers and maps.",
+		useWhen: [
+			"players get lost and wander in circles",
+			"testers walk straight past the way forward",
+			"every corridor looks the same so nobody knows where they are",
+			"people only navigate by staring at the minimap",
+			"players cannot find their way back to the hub"
+		],
+		prompt: "Review this level or map for navigation through the environment. Use Lynch's five elements: paths, edges, districts, nodes and landmarks. Name the landmarks visible from most of the space and check that each one is unique and seen from the decision points that need it. Check that districts look clearly different in colour, lighting, architecture or sound, so players know which part they are in. At each decision point, say what draws the eye toward the intended route: light, colour, a contrasting object, motion, framing, or leading lines in the geometry, and whether the critical path is visibly different from optional branches. Then run a test with the HUD, map and markers switched off: mark where testers hesitate, turn back or get lost, and fix those spots in the environment before adding any interface. Finish with how players reorient after a fight, a cutscene or a fall, since that is when people lose their bearings.",
+		why: "Testing with the HUD switched off shows whether the space itself communicates, which a marker hides. The reorientation check covers the moments after combat or cutscenes, where players most often lose the route.",
+		watchOut: "Over-signposting, such as yellow paint on every climbable ledge, can feel patronising and break immersion. Match the strength of the cues to how much exploration the design wants.",
+		related: [
+			"minimap-and-compass",
+			"waypoint-markers",
+			"information-scent",
+			"visual-hierarchy",
+			"weenie-landmarks",
+			"breadcrumbing",
+			"golden-path-level-design"
+		],
+		tags: [
+			"level design",
+			"navigation",
+			"environment",
+			"game design",
+			"landmarks"
+		]
+	},
+	{
+		id: "minimap-and-compass",
+		name: "Minimap and Compass",
+		aka: [
+			"minimap",
+			"compass bar",
+			"radar",
+			"navigation HUD",
+			"north-up versus rotating map"
+		],
+		origin: "HUD design practice in action and open-world games",
+		domains: ["games", "design"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose an on-screen orientation aid, such as a minimap, a compass strip or nothing, by what players need to know at a glance, without pulling their eyes away from the world.",
+		useWhen: [
+			"players spend the whole game watching the corner of the screen",
+			"nobody looks at the scenery because they follow the map",
+			"the map in the corner is so cluttered with icons it is useless",
+			"people get turned around when the map rotates",
+			"we cannot decide whether the game needs a radar at all"
+		],
+		prompt: "Decide the orientation aid for this game. Start from what the player needs at a glance during play: their facing, nearby threats, the direction to an objective, or the layout around them. Then compare options against those needs: a minimap, a compass strip at the top of the screen, a radar that shows only threats, an in-world map the character holds, or nothing. For a minimap, decide north-up or player-rotated and justify it, set the zoom and the radius, and limit which icons may appear, with a priority order for when they overlap. For a compass strip, decide which markers it shows and how it shows height differences. Then address the cost: an aid that answers every question becomes the place players look instead of the world. Give options to scale, simplify or hide it, and say whether it should fade during exploration and return in combat. Check it at the safe area edge, on a small screen, and for colour-blind readability.",
+		why: "Starting from what the player needs at a glance, and naming the cost of watching the map instead of the world, frames this as a design trade-off rather than a default feature. Icon limits and a priority order are the details that keep minimaps readable.",
+		watchOut: "Removing the aid without improving the environment just makes players lost. The world has to carry the information the HUD stops showing.",
+		related: [
+			"wayfinding",
+			"waypoint-markers",
+			"visual-hierarchy",
+			"safe-area"
+		],
+		tags: [
+			"hud",
+			"navigation",
+			"interface",
+			"game design",
+			"orientation"
+		]
+	},
+	{
+		id: "waypoint-markers",
+		name: "Waypoint Markers",
+		aka: [
+			"objective markers",
+			"quest markers",
+			"map pins",
+			"navigation markers",
+			"off-screen indicators"
+		],
+		origin: "HUD design practice in action and open-world games",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "On-screen indicators that point to objectives or points of interest, which need clear rules for when they show, how they behave off screen and at the edges, and when to step back.",
+		useWhen: [
+			"the screen is covered in floating icons",
+			"players follow the arrow and ignore the world we built",
+			"the objective marker points through a wall and players get stuck",
+			"the arrow on the edge of the screen jitters back and forth",
+			"players cannot mark places they want to come back to"
+		],
+		prompt: "Specify the marker system for this game. Define the marker types, such as main objective, optional objective, player-placed pin, teammate and point of interest, and give each a distinct shape as well as a colour. For each, say when it appears and when it hides: by distance, by whether the objective is visible, by the player's choice, and whether only the active objective shows. Specify the behaviour that commonly breaks: clamping to the screen edge with an arrow when the target is off screen, without jitter at the boundary; scaling or fading with distance; showing distance and height difference; and what happens when markers overlap. Decide whether the marker points in a straight line or along a walkable route, because a straight line through walls sends players into dead ends. Let players place their own pins. Finish with options to show fewer markers or none, and say how the world must carry the information when they are off.",
+		why: "Edge clamping, overlap and route-versus-straight-line are where marker systems usually fail in play. Asking how the world carries the information with markers off keeps the system from replacing the level design.",
+		watchOut: "Markers are an easy fix for confusing levels, and once players have them they stop reading the environment. Treat them as a backup for wayfinding, not a substitute.",
+		related: [
+			"wayfinding",
+			"minimap-and-compass",
+			"visual-hierarchy",
+			"gestalt-principles"
+		],
+		tags: [
+			"hud",
+			"navigation",
+			"objectives",
+			"interface",
+			"game design"
+		]
+	},
+	{
+		id: "contextual-prompts",
+		name: "Contextual Prompts",
+		aka: [
+			"interaction prompts",
+			"button prompts",
+			"context-sensitive prompts",
+			"press to interact",
+			"input glyphs"
+		],
+		origin: "Game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Show the input for an action only when and where the action is available, using the glyph of the device the player is holding, so players know what they can do right now.",
+		useWhen: [
+			"players do not realise they can open that door",
+			"the game shows keyboard keys while I am using a controller",
+			"the press-to-interact prompt flickers when I stand at the edge of its range",
+			"two objects are close together and I keep picking up the wrong one",
+			"the prompt covers the thing I am trying to look at"
+		],
+		prompt: "Design the contextual prompt system for this game. For each interactable, define when the prompt appears: range, facing angle, line of sight, and whether the action is possible right now. Add hysteresis, a slightly larger range for hiding than for showing, so the prompt does not flicker at the boundary. When several interactables are in range, define how one is chosen, such as the one nearest the centre of the screen or the camera's aim, and how the player can tell which one will be used. Show the glyph for the device currently in use, switching immediately when the player changes device, and respect remapped controls so the prompt shows the button that actually does it. Distinguish press, hold and repeated press visually, and show hold progress. Say where prompts sit, attached to the object or fixed on the HUD, and make sure they never hide the object. Finish with when prompts should fade for actions the player has clearly learned.",
+		why: "Hysteresis, target selection between nearby objects, and glyphs that follow both the active device and remapping are the three details that cause most prompt bugs. Distinguishing press from hold avoids a common source of failed inputs.",
+		watchOut: "Prompts on everything turn the world into a checklist and spoil discovery. Reserve them for actions the player cannot otherwise guess.",
+		related: [
+			"recognition-over-recall",
+			"instant-feedback",
+			"game-accessibility-options",
+			"fitts-law"
+		],
+		tags: [
+			"hud",
+			"input",
+			"prompts",
+			"interface",
+			"controls"
+		]
+	},
+	{
+		id: "controller-focus-navigation",
+		name: "Controller Focus Navigation",
+		aka: [
+			"gamepad menu navigation",
+			"spatial navigation",
+			"focus states",
+			"D-pad navigation",
+			"directional focus"
+		],
+		origin: "Console and television interface practice",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "With a gamepad or remote there is no pointer, so exactly one element always has focus and every direction press must move it somewhere predictable, which is a spatial problem rather than a tab order.",
+		useWhen: [
+			"pressing down in the menu jumps to a button on the other side of the screen",
+			"I opened a submenu and when I came back the cursor was at the top again",
+			"there is a button on the screen that I cannot reach with the stick",
+			"I cannot tell which option is selected against the background",
+			"the menu works with a mouse and is a mess with a controller"
+		],
+		prompt: "Audit this interface for controller navigation. For every screen, map each focusable element and what up, down, left and right do from it, and flag any press that goes somewhere surprising, does nothing without feedback, or leaves an element unreachable. Specify explicit neighbours where automatic spatial navigation guesses wrong, especially in irregular layouts and between panels. Decide where focus starts on each screen, and make sure returning to a screen restores focus to the element the player left, not to the top. Decide where lists wrap and where they stop. Make the focused element obvious against every background it can appear on, using more than colour, such as scale, outline or motion. Check that focus never lands on hidden, disabled or off-screen elements, that a scrolling list keeps the focused item in view, and that shoulder buttons switch tabs consistently. Check that switching between mouse and controller mid-screen hands focus over cleanly.",
+		why: "Mapping every direction from every element finds the jumps and dead ends that a quick play-through misses. Restoring focus on return is the detail most often forgotten and the one players notice most in deep menus.",
+		watchOut: "Spatial navigation and keyboard tab order are different models. A screen that passes a keyboard audit can still be unusable with a stick, so test each input on its own.",
+		related: [
+			"keyboard-navigation",
+			"focus-management",
+			"gestalt-principles",
+			"consistency-and-standards"
+		],
+		tags: [
+			"controller",
+			"menus",
+			"navigation",
+			"interface",
+			"console"
+		]
+	},
+	{
+		id: "legibility-at-distance",
+		name: "Legibility at Distance",
+		aka: [
+			"10-foot UI",
+			"readable text on TV",
+			"couch distance",
+			"text size for handheld",
+			"minimum text size"
+		],
+		origin: "Television and console interface practice, often called designing for the ten-foot experience",
+		domains: ["games", "design"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Size and style text and icons for the worst real viewing condition, a small TV across a room or a handheld screen, not the large monitor the team works on.",
+		useWhen: [
+			"the subtitles are unreadable from the sofa",
+			"the text looks fine on my monitor and tiny on the handheld",
+			"players lean towards the TV to read item descriptions",
+			"white text disappears over bright snow and sky",
+			"reviewers complained that the font is too small"
+		],
+		prompt: "Review this game's text and icons for readability in real viewing conditions. Define the worst cases for our platforms: a small TV at typical sofa distance, and a handheld screen held in the hand, where the same interface is rendered smaller. Check every text style against those, including subtitles, item descriptions, tooltips, HUD numbers and button prompts, and flag anything below the minimum sizes required or recommended by each platform holder. Check contrast against the brightest and busiest backgrounds the text can appear over, and add an outline, drop shadow or backing plate where it fails. Check the font for thin strokes, tight spacing and easily confused characters. Check numbers players read in a hurry, such as health and ammo, from across a room. Then specify a text size option that scales the interface without breaking layout, and test it at the largest setting. Finish with the test procedure: view on the actual hardware at the actual distance, not as a screenshot on a desktop monitor.",
+		why: "Defining the worst viewing case per platform and testing on real hardware at real distance catches problems that never appear at a desk. Checking text over the brightest backgrounds finds the subtitle failures players complain about most.",
+		watchOut: "Scaling everything up crowds the screen and pushes against the safe area. A text size option with a layout that reflows usually works better than one large default.",
+		related: [
+			"safe-area",
+			"visual-hierarchy",
+			"game-accessibility-options",
+			"accessibility-audit"
+		],
+		tags: [
+			"typography",
+			"readability",
+			"console",
+			"hud",
+			"accessibility"
+		]
+	},
+	{
+		id: "safe-area",
+		name: "Safe Area",
+		aka: [
+			"title safe",
+			"action safe",
+			"overscan",
+			"safe zone",
+			"screen notch and rounded corners"
+		],
+		origin: "Broadcast television, where edges of the picture could be cut off by the set; carried into console and mobile interface design",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Keep essential interface inside the region every display will actually show, allowing for TV overscan, phone notches, rounded corners and system gesture areas.",
+		useWhen: [
+			"the health bar is cut off on some TVs",
+			"the score is hidden behind the camera notch on some phones",
+			"buttons in the corner clash with the swipe-home gesture",
+			"the HUD looks fine on the dev kit and clipped at a friend's house",
+			"on an ultrawide monitor the HUD is stretched to the far edges"
+		],
+		prompt: "Make this game's interface respect safe areas on every target. Separate full-bleed content, such as backgrounds and the game world, which should fill the screen, from essential interface, such as the HUD, text, prompts and buttons, which must stay inside the safe area. For consoles, read the system safe-area setting, or offer an in-game calibration screen with a frame the player adjusts until it sits at the edge of their TV, and lay out the HUD relative to that rather than to the raw screen edge. For mobile, use the platform's safe-area insets for notches, rounded corners and home indicators, keep touch controls clear of system gesture zones, and handle each orientation. For PC, decide how the HUD anchors on ultrawide and very tall aspect ratios, with an option to keep it near the centre. Check what moves when the safe area changes: anchored elements should slide in, not scale or overlap. Finish with a test list of devices and settings, including the smallest safe area allowed.",
+		why: "Separating full-bleed content from essential interface stops the common over-correction of shrinking the whole game. An in-game calibration screen and aspect-ratio anchoring cover the cases that platform defaults miss.",
+		watchOut: "Modern TVs often show the full picture, so the problem is easy to miss in the office. Treat certification requirements as the floor, and test with the safe area set to its smallest.",
+		related: [
+			"legibility-at-distance",
+			"responsive-breakpoints",
+			"minimap-and-compass",
+			"visual-hierarchy"
+		],
+		tags: [
+			"hud",
+			"layout",
+			"console",
+			"mobile",
+			"display"
+		]
+	},
+	{
+		id: "game-accessibility-options",
+		name: "Game Accessibility Options",
+		aka: [
+			"control remapping",
+			"subtitles and captions",
+			"colour-blind modes",
+			"motion comfort",
+			"difficulty assists"
+		],
+		origin: "Game accessibility practice, including the Game Accessibility Guidelines and platform holders' accessibility guidelines",
+		domains: ["games", "design"],
+		intents: ["critique", "plan"],
+		oneLiner: "Give players ways to adjust controls, text, audio, colour, motion and difficulty to suit their bodies and senses, so more people can play and finish the game.",
+		useWhen: [
+			"a player with one hand cannot play because the controls are fixed",
+			"deaf players miss warnings that only exist as sound",
+			"colour-blind testers cannot tell the teams apart",
+			"some players get motion sick within ten minutes",
+			"players cannot hold a button down for as long as the game requires"
+		],
+		prompt: "Plan accessibility options for this game. Cover these areas. Controls: full remapping on every input device, including menus, with toggle as an alternative to hold and an option to replace rapid button presses. Text and audio: subtitles on by default or offered at first launch, with speaker names, adjustable size and a background, plus captions or visual indicators for sounds that matter to play, such as footsteps and warnings, and separate volume sliders. Colour: never use colour alone to carry meaning; add shape, pattern or icon, and treat colour-blind filters as an extra, not the fix. Motion: options for field of view, camera shake, motion blur, head bob and flashing effects. Difficulty and timing: assists such as slower speed, extended timers, aim help and skippable sections, without locking content. Show the most important settings at first launch, before any intro or tutorial, so players can make the game playable before it starts. Rank the list by how many players each item unblocks and how cheap it is if designed in now.",
+		why: "Showing key settings at first launch reaches players before an inaccessible intro locks them out. Requiring redundant cues rather than colour filters fixes the root problem, and ranking by players unblocked turns a long checklist into a plan.",
+		watchOut: "Many of these, especially remapping and redundant cues, are cheap when designed in and expensive when added late. Test with disabled players, not only against a checklist.",
+		related: [
+			"accessibility-audit",
+			"contextual-prompts",
+			"legibility-at-distance",
+			"impact-frame",
+			"screen-shake",
+			"motion-blur"
+		],
+		tags: [
+			"accessibility",
+			"inclusive design",
+			"settings",
+			"controls",
+			"subtitles"
+		]
+	},
+	{
+		id: "game-localisation",
+		name: "Game Localisation",
+		aka: [
+			"localization",
+			"l10n",
+			"localisation QA",
+			"LQA",
+			"culturalisation",
+			"pseudo-localisation"
+		],
+		origin: "Game publishing practice",
+		domains: ["games", "engineering"],
+		intents: ["plan", "critique"],
+		oneLiner: "Adapting a game for each language and region covers text, voice, fonts, art with words in it, and content that may need to change for culture or age rating, not just translating strings.",
+		useWhen: [
+			"the German build has text spilling out of every button",
+			"Japanese characters show up as empty boxes",
+			"the translated voice lines are longer than the animations",
+			"there is English text painted into the textures",
+			"a symbol in the game caused trouble in one country"
+		],
+		prompt: "Plan localisation for this game. Start a pseudo-localised build early, with every string replaced by longer text and accented or non-Latin characters, to find hard-coded text, overflow and missing glyphs before translators start. Give translators context for every string: a screenshot or description, who is speaking to whom, a character limit, and what each placeholder will contain. Check fonts and glyph coverage for every target script, including the size of font atlases for Chinese, Japanese and Korean. Find text baked into textures, videos and UI art and plan how it will be replaced. For voice-over, decide which languages get full voice, subtitles only or a mix, and how timing works when translated lines are longer than the animation or cinematic, such as flexible timing or lip sync per language. Plan a cultural and ratings review per region covering symbols, gestures, maps, religious references and content that rating boards treat differently. Finish with a schedule: a string freeze date, how late changes are handled, and a localisation testing pass on real builds in every language.",
+		why: "A pseudo-localised build finds the structural problems weeks before translation, when they are cheap to fix. Voice timing, text inside art and per-region content review are the game-specific costs that software internationalisation checklists leave out.",
+		watchOut: "Late script changes multiply across every language and every recorded voice. Without a string freeze and change tracking, localisation becomes the release bottleneck.",
+		related: [
+			"internationalization",
+			"legibility-at-distance",
+			"game-accessibility-options",
+			"ux-microcopy"
+		],
+		tags: [
+			"localisation",
+			"translation",
+			"voice-over",
+			"release",
+			"game production"
+		]
+	}
+];
+// src/data/concepts/netcode.ts
+var netcode = [
+	{
+		id: "client-side-prediction",
+		name: "Client-Side Prediction",
+		aka: [
+			"client prediction",
+			"local prediction",
+			"predicted movement",
+			"input prediction"
+		],
+		origin: "Popularised by QuakeWorld in 1996; documented in Valve's Source multiplayer networking articles and Yahn Bernier's paper on latency compensating methods",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Run the local player's own inputs through the simulation immediately instead of waiting for the server, so movement responds at once while the server stays the authority.",
+		useWhen: [
+			"my character only moves after a delay that matches my ping",
+			"online the controls feel like steering a boat",
+			"everything is smooth on LAN and sluggish over the internet",
+			"the player waits a round trip before seeing their own jump",
+			"pressing fire does nothing for a moment when playing on a far server"
+		],
+		prompt: "Add client-side prediction to this player controller. Split the simulation into the parts the client may predict (its own movement, its own firing animation and sound, cooldown display) and the parts it must not (damage, deaths, pickups, anything that changes another player), and say why for each. Tag every input with a sequence number and keep a ring buffer of inputs and the predicted state after each, sized for the worst round trip we support. The predicted step must call exactly the same movement code with the same inputs and fixed timestep as the server, so list everything that code reads which might differ on the client: the frame delta, random numbers, physics queries against objects the client sees in a different place. For each, say how it is made identical or excluded. Then say what the client shows when a predicted action turns out to be rejected, for example a shot that played its effect but did no damage.",
+		why: "Requiring shared movement code and listing what it reads is the instruction most designs skip, and it is where mispredictions come from. Deciding up front what is never predicted keeps the client from showing kills or pickups the server then takes back.",
+		watchOut: "Prediction makes your own actions immediate while everyone else is still late, so it moves the disagreement rather than removing it. It needs reconciliation to be correct and lag compensation for hits to feel fair.",
+		related: [
+			"server-reconciliation",
+			"authoritative-server",
+			"entity-interpolation",
+			"optimistic-ui",
+			"fixed-timestep"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"latency",
+			"prediction",
+			"game networking"
+		]
+	},
+	{
+		id: "server-reconciliation",
+		name: "Server Reconciliation",
+		aka: [
+			"prediction correction",
+			"replay unacknowledged inputs",
+			"client reconciliation",
+			"rewind and replay"
+		],
+		origin: "Client-server game networking practice; the name was popularised by Gabriel Gambetta's Fast-Paced Multiplayer articles",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "When an authoritative state arrives for an older input, reset the predicted player to it and replay every input the server has not yet processed, so corrections land without discarding recent input.",
+		useWhen: [
+			"my character snaps back a step every time a server update arrives",
+			"the player jitters slightly even with no packet loss",
+			"corrections from the server undo what I pressed in the last fraction of a second",
+			"when the server disagrees the player teleports instead of settling"
+		],
+		prompt: "Write the reconciliation step for this predicted client. Each server update must say the last input sequence number it applied and the authoritative state after it. On receipt: discard buffered inputs up to that number, compare the authoritative state with the predicted state we stored for that same input, and if they differ beyond a small tolerance, set the state to the authoritative one and replay the remaining inputs in order with the same fixed timestep. Then keep the correction off the screen where possible: apply it to the simulation at once but blend the rendered position towards it over a few frames, and snap only beyond a distance threshold. Give the tolerance and the blend duration with reasons. Add a counter of corrections per minute and the size of each, because a correction rate above near zero on a clean connection is a determinism bug, not a networking one.",
+		why: "Comparing against the stored prediction for the same input, rather than the current state, is the detail that makes it correct. Separating the simulation correction from the visual blend, and counting corrections, turns snapping from a feeling into a number you can chase.",
+		watchOut: "Replay costs a full simulation step per buffered input on every update, which adds up at high ping and high tick rates. Keep the player step cheap and isolated from the rest of the world.",
+		related: [
+			"client-side-prediction",
+			"network-rubber-banding",
+			"simulation-determinism",
+			"authoritative-server"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"prediction",
+			"correction",
+			"game networking"
+		]
+	},
+	{
+		id: "network-rubber-banding",
+		name: "Rubber-Banding (Network)",
+		aka: [
+			"rubberbanding",
+			"warping",
+			"snapping back",
+			"network snap-back"
+		],
+		origin: "Player term for the symptom in online games; also used, separately, for catch-up AI in racing games",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "A character is pulled back to an earlier position because client and server disagreed and the correction was shown raw; treat it as a symptom with several distinct causes.",
+		useWhen: [
+			"I keep getting pulled back to where I was a second ago",
+			"other players skate forward and then jump back",
+			"it only happens on wifi or when the connection hiccups",
+			"running into a door or another player makes me snap backwards",
+			"players complain about lag even though ping looks fine"
+		],
+		prompt: "Diagnose the snap-backs in this game as a set of separate causes, not one. For each, say what evidence would confirm it and how to collect it: client prediction diverges from the server because movement code reads something non-deterministic; the server rejects moves through a speed or anti-cheat check the client does not run; packet loss or a burst of late packets leaves the server without inputs, so it simulates the player standing still; extrapolation of another player runs too far and is then corrected; collisions with moving objects the client sees in a different place from the server; and corrections applied to the rendered position with no smoothing. Ask me for, or add, logging that records each correction with its size, the input sequence number and which cause fired. Then propose fixes in order of how often each cause occurs in the logs, not in order of how easy they are.",
+		why: "The word covers at least five unrelated faults. Forcing a cause-by-cause breakdown with evidence stops the usual move of adding smoothing, which hides the symptom and keeps the cause. The server running out of inputs is the cause people most often miss.",
+		watchOut: "Smoothing every correction makes the game feel floaty and lets real desyncs grow. Fix the cause first and smooth only what remains.",
+		related: [
+			"server-reconciliation",
+			"client-side-prediction",
+			"jitter-buffer",
+			"differential-diagnosis"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"debugging",
+			"corrections",
+			"game networking"
+		]
+	},
+	{
+		id: "entity-interpolation",
+		name: "Entity Interpolation",
+		aka: [
+			"snapshot interpolation",
+			"interpolation delay",
+			"remote entity smoothing",
+			"render in the past"
+		],
+		origin: "Client-server shooter practice; described in Valve's Source multiplayer networking documentation, where the default interpolation delay is 100 ms",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Render other players slightly in the past, between two server snapshots already received, so their motion is smooth instead of jumping each time a packet arrives.",
+		useWhen: [
+			"other players stutter and teleport while my own character is smooth",
+			"enemies move in little jumps that match the network update rate",
+			"remote characters look fine until one packet is lost, then freeze and leap",
+			"the opponents on screen are not where the server says they are"
+		],
+		prompt: "Set up interpolation for remote entities in this client. Keep a buffer of timestamped server snapshots per entity and render each at the synchronised server clock minus a fixed delay, interpolating between the two snapshots that surround that time. Size the delay from data: at least two snapshot intervals plus typical jitter, so one lost packet still leaves a pair to interpolate between, and give the number for our send rate. Say what happens when the buffer runs dry: hold, extrapolate for a short capped time, then hold. Interpolate positions linearly and rotations by the shortest arc, and treat discrete state such as weapon switches and teleports as events applied at their tick rather than blended. Then state the cost: every remote entity is shown this far in the past, which the server must account for when it judges hits, so list what in our game that affects.",
+		why: "Deriving the delay from send rate and jitter, rather than picking a number, is what keeps one lost packet from causing a freeze. Calling out teleports and discrete state avoids the classic bug of characters sliding across the map after a respawn.",
+		watchOut: "The delay is real latency on everything you see of other players. Without lag compensation on the server, players learn to lead targets by their ping plus the interpolation delay.",
+		related: [
+			"dead-reckoning",
+			"lag-compensation",
+			"jitter-buffer",
+			"game-clock-synchronization"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"interpolation",
+			"smoothing",
+			"game networking"
+		]
+	},
+	{
+		id: "dead-reckoning",
+		name: "Dead Reckoning",
+		aka: [
+			"extrapolation",
+			"motion extrapolation",
+			"projective velocity blending",
+			"predicting remote players"
+		],
+		origin: "Navigation term for estimating position from a known position, speed and heading; adopted for networked simulation in SIMNET and the DIS protocol (IEEE 1278)",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Project where a remote entity is now from its last known position, velocity and acceleration, and correct smoothly when the next real update arrives.",
+		useWhen: [
+			"with interpolation the other cars are always visibly behind where they really are",
+			"we cannot afford to send position updates every frame for every vehicle",
+			"remote players freeze in place when packets stop arriving",
+			"fast vehicles overshoot corners and then snap back"
+		],
+		prompt: "Design extrapolation for remote entities in this game. Per entity type, say which state we extrapolate from (position, velocity, acceleration, turn rate) and the motion model, since vehicles, projectiles and walking characters need different ones. Set a maximum extrapolation time after which the entity stops and waits, and justify it from how far the entity can deviate in that time. When a new update arrives, do not snap: blend from the extrapolated path to the new one over a short time, keeping velocity continuous so it does not read as a jolt. Then use the same model on the sender to save bandwidth: the owner runs the receiver's extrapolation and sends an update only when the real state drifts from it by more than a threshold, plus a periodic heartbeat. Finish with where extrapolation is the wrong choice in our game, such as characters that can stop or turn instantly.",
+		why: "The sender-side threshold is the half people forget, and it turns the motion model into a bandwidth saving as well as a smoothing method. Capping extrapolation time and naming entities that turn instantly prevents the overshoot the technique is known for.",
+		watchOut: "People change direction faster than any physics model predicts, so extrapolated characters look wrong more often than extrapolated vehicles. Most shooters interpolate players and extrapolate only briefly as a fallback.",
+		related: [
+			"entity-interpolation",
+			"network-bandwidth-budget",
+			"network-rubber-banding",
+			"client-side-prediction"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"extrapolation",
+			"vehicles",
+			"game networking"
+		]
+	},
+	{
+		id: "lag-compensation",
+		name: "Lag Compensation",
+		aka: [
+			"server-side rewind",
+			"backward reconciliation",
+			"hit registration rewind",
+			"favour the shooter",
+			"rewind"
+		],
+		origin: "Yahn Bernier's paper on latency compensating methods in client/server game protocols (Valve, 2001) and Valve's Source multiplayer networking documentation",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "When the server checks a shot, rewind other players to where the shooter saw them, accounting for latency and interpolation delay, so aiming at what is on screen hits.",
+		useWhen: [
+			"I had the crosshair right on him and the shot did not count",
+			"players have to aim ahead of moving targets by an amount that depends on ping",
+			"I got killed after I was already behind the wall",
+			"hit registration feels random in online matches"
+		],
+		prompt: "Add lag compensation to hit detection on this server. Keep a history of every player's hitboxes per tick, long enough for the maximum latency we will compensate. When a shot arrives, work out the time the shooter saw: the tick of the command minus the shooter's interpolation delay, and say exactly how the client sends this so it cannot be forged to arbitrary values. Rewind the other players' hitboxes to that time, test the shot, then restore them. Cap the rewind window and say what happens to players over the cap. Then address the cost the victim pays, being hit after reaching cover: state our policy on who is favoured and how we limit it, for example a lower cap or a smaller window for very high ping. Finish with a debug view that draws the server's rewound hitboxes beside the client's, since that is how we will tune it.",
+		why: "Including the interpolation delay in the rewind time is the correctness detail most first versions miss. Making the shooter-versus-victim trade-off an explicit policy with a cap stops it being discovered as a flood of \"died behind the wall\" complaints.",
+		watchOut: "Rewinding trusts a time from the client, so it is an attack surface. Check it against the server's own measurement of that player's latency and clamp it.",
+		related: [
+			"entity-interpolation",
+			"authoritative-server",
+			"cheat-resistance",
+			"tick-rate"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"hit detection",
+			"shooters",
+			"game networking"
+		]
+	},
+	{
+		id: "rollback-netcode",
+		name: "Rollback Netcode",
+		aka: [
+			"GGPO",
+			"rollback networking",
+			"rollback and resimulate",
+			"speculative input prediction"
+		],
+		origin: "GGPO, created by Tony Cannon and open-sourced in 2019; now widely used in online fighting games",
+		domains: ["games", "engineering"],
+		intents: ["plan", "structure"],
+		oneLiner: "Each peer predicts the remote player's input and simulates ahead without waiting; when the real input arrives and differs, it restores a saved state and resimulates the frames since, so local input is never delayed.",
+		useWhen: [
+			"online matches feel sluggish because the game waits for the other player's input",
+			"we add input delay to hide lag and competitive players hate it",
+			"the fighting game plays fine offline and falls apart online",
+			"one player with a bad connection makes the match stutter for both"
+		],
+		prompt: "Plan rollback networking for this game. Start with the prerequisites, which are most of the work: the simulation must be fully deterministic given inputs, separate from rendering and audio, and able to save and load its complete state many times per frame. List what in our code breaks each of those and the cost to fix it. Then the design: input prediction (usually repeat the last input), the maximum frames of rollback, and a small fixed input delay to cut rollbacks, with the trade-off stated in frames. Measure save, load and one simulation step, and show the budget: at maximum rollback we must resimulate that many frames inside one frame. Then presentation: effects and sounds started in predicted frames must be cancelled or kept when a rollback changes the outcome, so say how each is handled. Finish with desync detection: a checksum of game state exchanged periodically, and what we log when they differ.",
+		why: "Leading with the prerequisites and the resimulation budget stops the plan starting with networking when the real cost is making the simulation saveable and deterministic. Handling effects and sounds in rolled-back frames is the polish problem teams meet late.",
+		watchOut: "Rollback suits games with small state and few players. A world with thousands of objects may not save and resimulate fast enough, and long rollbacks still look like teleporting.",
+		related: [
+			"simulation-determinism",
+			"floating-point-determinism",
+			"fixed-timestep",
+			"client-side-prediction"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"fighting games",
+			"peer to peer",
+			"game networking"
+		]
+	},
+	{
+		id: "authoritative-server",
+		name: "Authoritative Server",
+		aka: [
+			"server authority",
+			"never trust the client",
+			"server-authoritative",
+			"dumb client"
+		],
+		origin: "Client-server multiplayer architecture",
+		domains: ["games", "engineering"],
+		intents: ["critique", "decide"],
+		oneLiner: "The server runs the real simulation and owns every outcome; clients send inputs and display results, so no client can decide what happened by saying so.",
+		useWhen: [
+			"a modified client let someone teleport and the server accepted it",
+			"two players saw different winners of the same fight",
+			"the client tells the server how much damage it did",
+			"we are deciding whether to go peer to peer or run servers",
+			"we let clients report their own position because it was simpler"
+		],
+		prompt: "Review the authority model of this multiplayer game. Make a table of every piece of state and every event that affects gameplay: positions, health, damage, inventory, currency, cooldowns, match results, physics objects. For each, say who decides it today, who should, and what the client is allowed to send instead, which should be intents such as inputs or requests, not outcomes. Flag every message where the client sends a result the server then trusts. For state we choose to leave with the client for responsiveness or cost, such as cosmetic physics, write the worst a malicious client could do with it and whether we accept that. Then cover the server side: CPU per match, hosting cost, and what happens when the server is slow, since authority moves the latency problem rather than removing it.",
+		why: "The table with \"what the client sends instead\" turns a principle into a list of concrete message changes. Writing down the worst case for each deliberate exception makes it a decision rather than an accident.",
+		watchOut: "An authoritative server on its own makes the game feel laggy. It needs prediction and interpolation to be playable, and it does nothing against cheats that only read information, such as wallhacks.",
+		related: [
+			"cheat-resistance",
+			"client-side-prediction",
+			"trust-boundary",
+			"input-validation-boundary"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"architecture",
+			"authority",
+			"game networking"
+		]
+	},
+	{
+		id: "tick-rate",
+		name: "Tick Rate",
+		aka: [
+			"server tick rate",
+			"tickrate",
+			"simulation rate",
+			"send rate",
+			"update rate"
+		],
+		origin: "Multiplayer server practice; Source engine servers expose it as a setting",
+		domains: ["games", "engineering"],
+		intents: ["decide", "estimate"],
+		oneLiner: "How many times per second the server simulates the world and, separately, how often it sends updates; both set a floor on responsiveness and a ceiling on cost.",
+		useWhen: [
+			"shots that clearly hit sometimes do not register",
+			"players argue that the servers are too slow",
+			"our server CPU bill grows with every player we add",
+			"fast movement looks steppy and collisions are missed at speed",
+			"should the server run at 20, 30, 60 or 128 updates per second"
+		],
+		prompt: "Choose the server simulation rate and the network send rate for this game, as two separate numbers. For the simulation rate: what it adds to worst-case latency (up to one interval before an input is processed), what it does to fast objects and collision, and CPU per tick per player, measured rather than guessed, with how that scales with player count. For the send rate: bandwidth per client, and how it interacts with the client interpolation delay, which must cover at least two send intervals. Show a small table of candidate pairs with latency added, CPU per match and bandwidth per client. Say which objects need a higher rate than the rest, since sending distant or idle objects less often is usually cheaper than raising the global rate. Finish with what the server does when a tick overruns its budget, because a server that silently drops ticks is worse than one at a lower, steady rate.",
+		why: "Separating the simulation rate from the send rate is the key move, because they cost different things and are often conflated in arguments about servers. Asking for overrun behaviour catches a high nominal rate that is not actually being met.",
+		watchOut: "Tick rate is easy to market and easy to over-weight. Interpolation delay, client frame rate and network latency often contribute more to felt latency than the gap between two server rates.",
+		related: [
+			"fixed-timestep",
+			"entity-interpolation",
+			"network-bandwidth-budget",
+			"input-to-photon-latency"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"servers",
+			"latency",
+			"game networking"
+		]
+	},
+	{
+		id: "snapshot-delta-compression",
+		name: "Snapshot Delta Compression",
+		aka: [
+			"delta encoding",
+			"snapshot compression",
+			"delta snapshots",
+			"quantisation of network state"
+		],
+		origin: "Popularised by the Quake III Arena network model, which delta-compressed each snapshot against the last one the client acknowledged",
+		domains: ["games", "engineering"],
+		intents: ["structure", "estimate"],
+		oneLiner: "Send each client only what changed since a snapshot that client has confirmed receiving, with values quantised to the precision needed, instead of the full world state every update.",
+		useWhen: [
+			"our updates are too big and packets get split over the MTU",
+			"bandwidth per player climbs with every object in the level",
+			"we resend the whole world every tick even when almost nothing moved",
+			"players on cellular connections cannot keep up with updates"
+		],
+		prompt: "Design snapshot compression for this game's network updates. Encode each snapshot as a delta against a baseline the client has acknowledged, not the previous one sent, so packet loss never breaks decoding, and say how acknowledgements flow back and how long the server keeps old snapshots per client. Specify field-level encoding: a changed-field bitmask per entity, positions quantised to the precision the game needs (give the bounds and bits), angles in fewer bits, booleans packed. Say how entities entering and leaving are encoded. Give a worked size calculation in bytes for a typical and a worst-case snapshot against our packet size limit. Cover what happens when a client has acknowledged nothing for a while: fall back to a full snapshot, and how large that is. Finish with a test that encodes and decodes random states and checks the round trip within the quantisation error.",
+		why: "Deltas against the last acknowledged state rather than the last sent state are what make the scheme survive packet loss. The worked byte count and the round-trip test keep the quantisation honest.",
+		watchOut: "Quantisation changes values, so client and server can simulate from slightly different numbers. If the client predicts from received state, the server should simulate from the quantised values too.",
+		related: [
+			"network-bandwidth-budget",
+			"interest-management",
+			"payload-size-reduction",
+			"compression-tradeoffs"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"bandwidth",
+			"compression",
+			"game networking"
+		]
+	},
+	{
+		id: "interest-management",
+		name: "Interest Management",
+		aka: [
+			"relevancy",
+			"network relevancy",
+			"area of interest",
+			"network culling",
+			"replication graph"
+		],
+		origin: "Networked virtual environment and MMO practice; Unreal Engine calls it network relevancy",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Send each client only the entities it could plausibly see or affect, and update distant or unimportant ones less often, so cost grows with what a player can perceive rather than with the size of the world.",
+		useWhen: [
+			"bandwidth goes up with total player count even when they are far apart",
+			"the server spends most of its time deciding what to send",
+			"cheaters can see players on the other side of the map",
+			"big battles in one place bring the whole server down"
+		],
+		prompt: "Design interest management for this game's replication. Define relevance per entity type: distance, line of sight, team, ownership, and game-specific rules such as sound carrying further than sight. Choose a spatial structure for the query (grid, cells, or the engine's own system) and give its cost per client per tick. Separate relevance from priority: relevant entities still compete for the bandwidth budget, so give each a priority that grows while it is not sent. Handle the edges: hysteresis so entities near the boundary do not flicker in and out, what the client does when an entity leaves relevance, and late joiners. Then treat it as a security feature: list information the client must never receive because a wallhack would read it, such as enemies behind walls, and say how far our rules achieve that. Finish with the worst case, everyone in one place.",
+		why: "Splitting relevance from priority and adding hysteresis covers the two mistakes behind flicker and starved updates. Asking what the client must never receive ties bandwidth work to cheat resistance, which is often the bigger win.",
+		watchOut: "Tight visibility culling can make enemies pop in late around corners. Leave a margin for latency and movement speed, and test with players moving fast.",
+		related: [
+			"network-bandwidth-budget",
+			"snapshot-delta-compression",
+			"cheat-resistance",
+			"data-minimization"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"replication",
+			"scalability",
+			"game networking"
+		]
+	},
+	{
+		id: "jitter-buffer",
+		name: "Jitter Buffer",
+		aka: [
+			"de-jitter buffer",
+			"playout buffer",
+			"packet arrival smoothing",
+			"server input buffer"
+		],
+		origin: "Voice over IP, where packets are held briefly so audio plays out at a steady rate; applied to game snapshots and inputs",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Hold incoming packets for a short, adaptive interval so they can be consumed at a steady rate, trading a little fixed delay for smooth playback despite uneven arrival.",
+		useWhen: [
+			"average ping is fine but the game hitches every few seconds",
+			"packets arrive in bursts and movement speeds up and slows down",
+			"it plays smoothly on cable and stutters on wifi with the same latency",
+			"the server sometimes has no input for a player and sometimes has three at once"
+		],
+		prompt: "Add jitter buffering to this game's packet handling. Identify every stream where uneven arrival causes visible problems: snapshots arriving at the client, inputs arriving at the server, and voice. For each, specify the buffer: target depth in milliseconds, how it adapts by measuring recent arrival variation (for example a high percentile of arrival deviation over a sliding window), and how fast it may grow or shrink. Shrinking must be gradual, by consuming slightly faster, never by dropping a chunk. Say what happens on underrun (repeat or extrapolate the last item) and on overrun (drop the oldest), and log both. For server-side input buffers, add a way to tell the client to send slightly earlier or later so the buffer stays near its target. Finish with the latency each buffer adds at typical and bad jitter, since this is delay we choose to add.",
+		why: "Measuring variation with a percentile rather than an average, and adapting slowly, keeps the buffer both smooth and short. Feeding input buffer health back to the client keeps the server from running dry or building a backlog.",
+		watchOut: "Every millisecond of buffer is a millisecond of latency. A buffer sized for the worst connection makes the game worse for everyone else, so size it per client.",
+		related: [
+			"entity-interpolation",
+			"game-clock-synchronization",
+			"percentile-latency",
+			"network-rubber-banding"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"jitter",
+			"buffering",
+			"game networking"
+		]
+	},
+	{
+		id: "game-clock-synchronization",
+		name: "Game Clock Synchronization",
+		aka: [
+			"clock sync",
+			"clock synchronisation",
+			"server time estimation",
+			"time offset estimation",
+			"round-trip time estimation"
+		],
+		origin: "Cristian's algorithm (1989) and NTP-style offset estimation, adapted for real-time games",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Estimate the server's current time and the round-trip time from timestamped pings, filtered over many samples, so the client can schedule inputs, interpolation and prediction against a shared timeline.",
+		useWhen: [
+			"interpolation works for a while and then drifts and gets jumpy",
+			"the client thinks it is on a different tick from the server",
+			"match timers disagree between players by a fraction of a second",
+			"our latency number jumps around and everything tuned from it misbehaves"
+		],
+		prompt: "Design clock synchronisation between this game's client and server. Use timestamped exchanges: the client records send and receive times, the server records its own time, and each sample gives a round trip and an offset estimate. Keep a window of samples and prefer those with the lowest round trip, since they carry the least queueing error, and explain the filter. Never let the corrected clock jump: adjust it by slewing, running slightly fast or slow, unless the error is large. Base it on a monotonic local clock, not wall-clock time, which the system can change. Then state what each consumer needs: input scheduling needs the server tick an input will arrive on, interpolation needs estimated server time minus the delay, and lag compensation needs the server's own view of each client's latency rather than a number the client reports. Finish with how we detect and recover from a badly wrong estimate, for example after a laptop wakes from sleep.",
+		why: "Preferring low round-trip samples and slewing rather than jumping separate a stable game clock from one that makes interpolation stutter. Listing what each consumer needs keeps a client-reported latency out of hit detection.",
+		watchOut: "This is about two machines agreeing on real time. Ordering events across many machines without a shared clock is a different problem, covered by logical clocks.",
+		related: [
+			"logical-clocks",
+			"entity-interpolation",
+			"jitter-buffer",
+			"deterministic-clock",
+			"lag-compensation"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"time",
+			"synchronisation",
+			"game networking"
+		]
+	},
+	{
+		id: "input-to-photon-latency",
+		name: "Input-to-Photon Latency",
+		aka: [
+			"input lag",
+			"motion-to-photon latency",
+			"click-to-photon",
+			"end-to-end input latency",
+			"button-to-pixel latency"
+		],
+		origin: "Display and VR engineering, where motion-to-photon latency is the standard measure; applied to game input generally",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "estimate"],
+		oneLiner: "Measure the full delay from a physical input to the resulting change of light on the screen, across every stage, because that total is what the player feels.",
+		useWhen: [
+			"the game runs at a high frame rate and still feels laggy",
+			"turning on vsync made the controls feel heavy",
+			"players say the controls are mushy and we cannot reproduce it on our machines",
+			"the console version feels slower than the PC version at the same frame rate",
+			"we optimised the frame time and the controls feel the same"
+		],
+		prompt: "Break down the input latency of this game from button press to visible change, stage by stage: controller polling and transport, the OS and input API, when in the frame the game samples input, simulation, render thread, GPU, frames queued in the driver or swap chain, vsync or compositor wait, and display processing and scan-out. Give each stage a typical value for our setup in milliseconds or frames and mark which we control. Then propose a way to measure the total directly, such as a high-speed camera or a photodiode against an input that toggles a large on-screen change, since adding up per-stage figures misses queueing. Prioritise fixes by milliseconds saved: sampling input as late as possible, limiting frames queued ahead, pacing the CPU just ahead of the GPU, and the vsync mode. Finish with what we report to testers: a measured number per platform, not frame rate.",
+		why: "Listing every stage, including frames queued between CPU and GPU, exposes delay that frame-rate numbers hide. Insisting on a direct measurement with a camera or photodiode catches stages no profiler shows.",
+		watchOut: "Removing queued frames can lower throughput and cause stutter on uneven workloads. Watch frame pacing as you cut latency, not just the average.",
+		related: [
+			"perceived-performance",
+			"percentile-latency",
+			"tick-rate",
+			"hot-path-identification",
+			"frame-pacing",
+			"input-buffering"
+		],
+		tags: [
+			"latency",
+			"input",
+			"rendering",
+			"game feel",
+			"measurement"
+		]
+	},
+	{
+		id: "network-bandwidth-budget",
+		name: "Network Bandwidth Budget",
+		aka: [
+			"bandwidth budget",
+			"bytes per player",
+			"per-client send budget",
+			"priority accumulator"
+		],
+		origin: "Multiplayer networking practice; the priority accumulator is described in Glenn Fiedler's networked physics articles",
+		domains: ["games", "engineering"],
+		intents: ["estimate", "prioritize"],
+		oneLiner: "Set a fixed number of bytes per client per second, then fill each packet with the most important updates that fit, so the game degrades gracefully under load instead of flooding the connection.",
+		useWhen: [
+			"everything is fine with eight players and breaks with forty",
+			"packets get fragmented and lost on some routers",
+			"players on mobile data say the game uses too much of it",
+			"a big explosion with lots of debris makes everyone lag"
+		],
+		prompt: "Set a bandwidth budget for this game and design the sender around it. State the target per client in kilobits per second for our worst supported connection, and the maximum packet payload, kept under typical internet MTU to avoid fragmentation. Measure what we send today, broken down by message type and entity type, at typical and peak moments. Then design the sender as a fixed budget filled by priority: each entity accumulates priority every tick it goes unsent, scaled by its importance and relevance to this client; the highest are packed until the packet is full, and those sent reset to zero. Nothing is dropped outright, it is just sent less often. Reliable messages such as chat and game events need a reserved share so state updates cannot starve them. Finish with a debug overlay showing bytes per second per client and which entity types used them, so regressions are visible.",
+		why: "A fixed budget filled by accumulated priority turns overload into slower updates for unimportant objects rather than packet loss for everyone. Reserving a share for reliable messages prevents a quiet starvation bug.",
+		watchOut: "A tight budget spaces out updates for minor objects, which can make them look broken. Check how the least important objects look at peak load.",
+		related: [
+			"snapshot-delta-compression",
+			"interest-management",
+			"performance-budget",
+			"dead-reckoning",
+			"tick-rate"
+		],
+		tags: [
+			"netcode",
+			"multiplayer",
+			"bandwidth",
+			"prioritisation",
+			"game networking"
+		]
+	},
+	{
+		id: "cheat-resistance",
+		name: "Cheat Resistance",
+		aka: [
+			"anti-cheat by design",
+			"server-side validation",
+			"cheat mitigation",
+			"information hiding from clients"
+		],
+		origin: "Online game security practice",
+		domains: ["games", "engineering"],
+		intents: ["critique", "prioritize"],
+		oneLiner: "Design so that a fully compromised client can do as little as possible: the server validates every input, never sends what the player should not know, and detection covers what design cannot prevent.",
+		useWhen: [
+			"people are using aimbots and wallhacks and all we have is a ban list",
+			"a speed hack works because the server trusts movement from the client",
+			"players found they could buy items for free by editing a request",
+			"we are relying on obfuscating the client to stop cheating",
+			"the leaderboards are full of impossible scores"
+		],
+		prompt: "Assess this game's resistance to cheating, assuming the attacker controls the client completely: memory, code and every packet. Sort cheats into three groups and handle each differently. Authority cheats, where the client sends outcomes or impossible inputs: list every message, what the server checks (rate, range, cooldown, physical possibility) and what it does on failure. Information cheats, such as seeing through walls or knowing enemy health: list what the server sends that the player could not legitimately know, and how relevance rules could withhold it. Skill-augmenting cheats such as aimbots, which send valid inputs: validation cannot stop these, so describe server-side statistical detection and replay review. Treat client-side anti-cheat and obfuscation as raising cost, not as protection. Finish with which cheats hurt other players most and where to spend effort first.",
+		why: "Splitting cheats into authority, information and skill-augmenting groups puts each against the right defence, and assuming a fully controlled client stops reliance on obfuscation. Information leaks are the group teams most often forget, because nothing looks wrong on the server.",
+		watchOut: "Over-strict validation punishes players with bad connections, whose legitimate inputs arrive late or bunched. Log and review before you kick or ban.",
+		related: [
+			"authoritative-server",
+			"interest-management",
+			"threat-modeling-stride",
+			"trust-boundary",
+			"input-validation-boundary"
+		],
+		tags: [
+			"security",
+			"multiplayer",
+			"anti-cheat",
+			"validation",
+			"game networking"
+		]
+	},
+	{
+		id: "serializability",
+		name: "Serializability",
+		aka: [
+			"serializable transactions",
+			"strict serializability",
+			"conflict serializability",
+			"item duplication bugs"
+		],
+		origin: "Database concurrency theory; Papadimitriou's 1979 paper on the serializability of concurrent database updates is a standard reference",
+		domains: ["games", "engineering"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Concurrent transactions are correct if the result equals running them one after another in some order; unlike linearizability, it covers multi-object transactions and says nothing about real-time order.",
+		useWhen: [
+			"two players traded the same item at the same moment and both ended up with it",
+			"the auction house sold one item to two buyers",
+			"each check passed on its own and together they broke a rule",
+			"people are duplicating gold by doing two things at once",
+			"can this sequence of operations be explained by some one-at-a-time order"
+		],
+		prompt: "Check whether the concurrent operations in this system are serializable, using the game economy as the test case. Identify every operation that reads and writes more than one piece of state: trades, crafting that consumes and produces items, auctions, mail with attachments, purchases. For each pair that can run concurrently, construct the interleaving that would give a result no one-at-a-time order could produce, such as an item existing twice, and say whether our storage and isolation level actually prevent it, confirming the level rather than assuming the default. Note which operations also need strict serializability, where the order must match what players observed, for example a sale the player was already told had completed. Give remedies per case: a serializable transaction with retry, a conditional write on a version, a single owner process per item or account, or a ledger of moves instead of mutable counts. Finish with an invariant we can check offline, such as items created minus items destroyed equals items held.",
+		why: "Duplication exploits are the game-economy symptom of non-serializable histories, and constructing the interleaving makes the risk concrete. The offline conservation check catches the cases the analysis missed.",
+		watchOut: "Serializability alone lets the chosen order disagree with the order users saw things happen. If that matters, ask for strict serializability, which adds linearizability.",
+		related: [
+			"linearizability",
+			"transaction-isolation-levels",
+			"atomicity",
+			"optimistic-concurrency",
+			"reconciliation-jobs"
+		],
+		tags: [
+			"correctness",
+			"transactions",
+			"concurrency",
+			"game economy",
+			"consistency"
+		]
+	},
+	{
+		id: "atomicity",
+		name: "Atomicity",
+		aka: [
+			"all-or-nothing",
+			"atomic save",
+			"atomic file write",
+			"write then rename",
+			"corrupted save files"
+		],
+		origin: "The A in ACID, named by Haerder and Reuter in 1983; the same idea applies to files and game state",
+		domains: ["games", "engineering"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "A change that touches several things either happens completely or not at all, with no state in between visible to anyone, including after a crash.",
+		useWhen: [
+			"the save file was corrupted when the console lost power",
+			"a crash during a trade left one player with both items",
+			"players lost their purchase when the game closed mid-transaction",
+			"the game crashed while saving and the save slot is now empty",
+			"half of a multi-step update went through and the rest did not"
+		],
+		prompt: "Find the operations in this code that must be all or nothing and check that they are. List every change that touches more than one thing: saves, trades, purchases that take currency and grant an item, reward grants, profile migrations. For each, say what a crash, power loss, disconnect or exception at every step would leave behind. For files: write to a temporary file, flush it to disk, then rename it over the old one, keep the previous save as a backup, and check a checksum on load; say what each platform's file API guarantees, since console save systems often have their own commit step. For server state: one database transaction or a single write of a combined record, and for actions spanning services, an idempotent request plus a recovery step that finishes or undoes half-done work. Finish with a test that kills the process at each step and checks the result is either the old state or the new one, never a mix.",
+		why: "Listing the crash point at every step, and the kill-at-each-step test, catch the half-written save and the half-completed trade. Write, flush, rename with a kept backup is the pattern hand-written save code most often gets wrong, usually by skipping the flush.",
+		watchOut: "Rename is atomic on most local file systems but not on every platform or network store, and flushing has a cost. Check the guarantee on each target.",
+		related: [
+			"serializability",
+			"atomic-operations",
+			"compensating-transactions",
+			"idempotency-keys",
+			"transactional-outbox"
+		],
+		tags: [
+			"correctness",
+			"transactions",
+			"save systems",
+			"crash safety",
+			"reliability"
+		]
+	},
+	{
+		id: "simulation-determinism",
+		name: "Simulation Determinism",
+		aka: [
+			"determinism",
+			"deterministic lockstep",
+			"lockstep",
+			"replay determinism",
+			"desync"
+		],
+		origin: "Lockstep networking in real-time strategy games, described in Bettner and Terrano's 1500 Archers on a 28.8 about Age of Empires; also the basis of replay systems",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Given the same starting state and the same inputs in the same order, the simulation produces bit-identical results on every run and machine, so you can send only inputs and replay anything.",
+		useWhen: [
+			"the two players' games slowly drift apart until units are in different places",
+			"our replays play back differently from the match that was recorded",
+			"the bug happens once in a thousand runs and we cannot reproduce it",
+			"we want to send only inputs because there are too many units to sync",
+			"the match goes out of sync only between a PC and a console player"
+		],
+		prompt: "Make this game simulation deterministic and keep it that way. Draw the boundary first: the simulation takes state and inputs and produces state, and nothing outside it may influence the result. Then audit every source of divergence inside it: a variable frame delta instead of a fixed step, random numbers not from a seeded generator owned by the simulation, iteration over hash maps or sets with unstable order, pointer addresses used as keys or sort tie-breakers, uninitialised memory, multithreaded jobs whose results combine in varying order, floating-point behaviour that differs across compilers or platforms, and reads of rendering, audio or the wall clock. Give the fix for each hit. Then build the safety net: a checksum of simulation state every tick, compared between peers or against a recorded replay, and on mismatch a state dump from both sides at that tick so the first differing field can be found. Run recorded replays in CI and fail the build on any checksum change not marked as intended.",
+		why: "The audit list names the sources that slip past code review, especially hash map iteration order and pointer-based sorting. Per-tick checksums with a state dump turn \"it desynced at some point\" into the exact field and tick where it started.",
+		watchOut: "Determinism is fragile and one innocent change breaks it, so without the replay check in CI it will be lost within weeks. This is lockstep and replay determinism; for testing distributed systems by controlling nondeterminism, see deterministic simulation testing.",
+		related: [
+			"floating-point-determinism",
+			"fixed-timestep",
+			"rollback-netcode",
+			"deterministic-simulation-testing",
+			"reproducible-builds"
+		],
+		tags: [
+			"determinism",
+			"lockstep",
+			"replays",
+			"simulation",
+			"game networking"
+		]
+	},
+	{
+		id: "fixed-timestep",
+		name: "Fixed Timestep",
+		aka: [
+			"fix your timestep",
+			"fixed update",
+			"accumulator loop",
+			"physics timestep",
+			"decoupled simulation rate"
+		],
+		origin: "Glenn Fiedler's article Fix Your Timestep! on Gaffer on Games",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Advance the simulation in constant-size steps, accumulating real elapsed time and running as many steps as it covers, then interpolate the rendered state between steps.",
+		useWhen: [
+			"the physics behaves differently at 30 and 144 frames per second",
+			"jumps go higher on faster machines",
+			"objects pass through walls when the frame rate drops",
+			"the game speeds up or slows down with the frame rate",
+			"movement looks jittery on high refresh rate monitors even though the physics is stable"
+		],
+		prompt: "Convert this game loop to a fixed simulation step. Pick the step size and justify it from the fastest object, the smallest collider and the cost of one step. Use an accumulator: add real elapsed time each frame, run whole steps while it covers one, and carry the remainder. Clamp the elapsed time per frame so a long hitch cannot trigger unbounded catch-up, the spiral where steps take longer to run than the time they simulate, and say what the game does when clamping happens. Render by interpolating between the previous and current simulation states, using the remainder as the blend factor, and list every visual that must be interpolated this way, including the camera, or it will judder. Move input handling and logic that affects the simulation into the fixed step, and keep purely visual effects in the per-frame update. Finish with how this interacts with networking and replays, which need the same step everywhere.",
+		why: "The clamp on accumulated time and the interpolated render are the two parts most often left out. The first prevents the spiral after a hitch; the second removes the judder a fixed step otherwise causes on high refresh displays.",
+		watchOut: "Interpolating the render adds up to one step of visual latency. Extrapolating instead removes it but can show states that never happen, so choose deliberately.",
+		related: [
+			"simulation-determinism",
+			"tick-rate",
+			"client-side-prediction",
+			"input-to-photon-latency",
+			"frame-pacing"
+		],
+		tags: [
+			"game loop",
+			"physics",
+			"simulation",
+			"frame rate",
+			"determinism"
+		]
+	},
+	{
+		id: "floating-point-determinism",
+		name: "Floating-Point Determinism",
+		aka: [
+			"cross-platform float determinism",
+			"bit-exact floating point",
+			"fixed-point simulation",
+			"FMA contraction"
+		],
+		origin: "Lockstep and rollback game practice; IEEE 754 fixes the results of basic operations but not compiler, instruction set or maths library choices",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Bit-identical floating-point results across builds, compilers and CPUs need deliberate control, because the standard leaves room for different but valid results.",
+		useWhen: [
+			"the replay is fine on the machine that recorded it and drifts on another",
+			"the debug and release builds simulate slightly differently",
+			"PC and console players fall out of sync after a few minutes",
+			"the same physics step gives a different result after a compiler update"
+		],
+		prompt: "Audit this simulation code for floating-point results that can differ between builds or machines. Check compiler settings first: fast-math style flags, fused multiply-add contraction, x87 versus SSE on 32-bit x86, and denormal flushing, and state the settings we need on each compiler and platform. Then the code: transcendental functions such as sin, cos and pow from the platform library, which are not required to be bit-identical, so replace them with our own implementations compiled into the simulation; the order of operations in sums, including parallel reductions; SIMD paths that differ from scalar ones; and conversions between float and integer. Give a test that runs the same recorded inputs on every target platform and compiler configuration and compares state checksums every tick. Then weigh the alternative honestly: fixed-point or integer maths for the simulation, with its cost in range, precision and engine compatibility.",
+		why: "Naming the specific mechanisms behind divergence, compiler contraction and platform maths libraries above all, replaces the folk belief that floats are simply random. The cross-platform checksum test is what tells you the fixes worked.",
+		watchOut: "Middleware such as physics engines may not be deterministic across platforms at all. Check before committing to cross-platform lockstep on a third-party engine.",
+		related: [
+			"simulation-determinism",
+			"rollback-netcode",
+			"floating-point-money",
+			"reproducible-builds"
+		],
+		tags: [
+			"determinism",
+			"floating point",
+			"cross-platform",
+			"compilers",
+			"simulation"
+		]
+	},
+	{
+		id: "origin-rebasing",
+		name: "Origin Rebasing",
+		aka: [
+			"floating origin",
+			"large world coordinates",
+			"world origin shifting",
+			"camera-relative rendering",
+			"double-precision world positions"
+		],
+		origin: "Large-world game and simulation practice, also called the floating origin; Unreal Engine 5 added double-precision large world coordinates",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Keep the coordinates the engine works with close to zero, by shifting the world origin to follow the player or storing positions in higher precision, because 32-bit floats lose precision far from the origin.",
+		useWhen: [
+			"far from the start of the map the character jitters and the camera shakes",
+			"physics gets unstable and objects vibrate at the edge of our open world",
+			"vertices wobble and textures swim after you travel a long way",
+			"the space game breaks down once the ship is far from where it started"
+		],
+		prompt: "Assess how this game handles large coordinates and fix the precision problems. First quantify: at our maximum distance from the origin, what is the gap between neighbouring 32-bit float values, compared with the smallest movement, collision tolerance and visual detail we need? Show the arithmetic. Then choose an approach per system. Origin rebasing: when the player passes a threshold, subtract an offset from every position in physics, rendering, audio, particles and AI in one frame, and list every system that stores world positions and must be shifted, including caches and anything networked. Double precision: store world positions as doubles and convert to camera-relative floats for rendering and local floats for physics. For multiplayer, the server cannot follow one player, so say how each client's local origin maps to the shared world frame. Finish with a test that teleports to the far edge and checks jitter and physics stability.",
+		why: "Doing the precision arithmetic first replaces \"it gets weird far away\" with a distance where it breaks. Listing every system that holds world positions prevents the classic bug of particles or sounds left behind after a shift.",
+		watchOut: "Rebasing moves positions under every system at once, which breaks anything that cached a world position. Physics middleware may need to be told explicitly.",
+		related: [
+			"floating-point-determinism",
+			"floating-point-money",
+			"simulation-determinism"
+		],
+		tags: [
+			"open world",
+			"floating point",
+			"precision",
+			"physics",
+			"rendering"
+		]
+	}
+];
+// src/data/concepts/gameperf.ts
+var gamePerf = [
+	{
+		id: "frame-budget",
+		name: "Frame Budget",
+		aka: [
+			"frame time budget",
+			"millisecond budget",
+			"per-system frame allocation"
+		],
+		origin: "Real-time game development practice",
+		domains: ["games", "engineering"],
+		intents: ["plan", "estimate"],
+		oneLiner: "Treat the time available per frame, 16.67 ms at 60 fps, 33.3 ms at 30 and 8.33 ms at 120, as a fixed budget and divide it between systems before anyone writes the code that spends it.",
+		useWhen: [
+			"the game ran at 60 until we added the new feature and nobody knows whose fault it is",
+			"every team thinks their system is cheap and the total is still too slow",
+			"we talk about fps and cannot say how many milliseconds AI is allowed",
+			"performance gets fixed in a panic right before every milestone",
+			"adding one more effect pushed the whole game below target"
+		],
+		prompt: "Build a frame budget for this game. Start from the target frame rate on the weakest platform we ship on and convert it to milliseconds: 16.67 ms at 60 fps, 33.3 ms at 30, 8.33 ms at 120. Hold back headroom for spikes, background OS work and content that has not been built yet, and say how much and why. Split the rest by system, separately for CPU (game logic, physics, animation, AI, rendering submission) and GPU (shadows, opaque, transparents, post-processing, UI), because they run in parallel and the frame costs the slower of the two, not the sum. For each line give an owner, the worst-case scene it must hold in, and how it is measured in a build that is not the editor. Then say what happens when a system goes over: it is flagged in automated captures, and it must pay back from its own line rather than borrowing from someone else's.",
+		why: "Separating CPU and GPU budgets stops the common mistake of adding them together, and naming a worst-case scene per line forces the budget to be tested where it fails rather than in an empty level. The payback rule is what keeps it a budget instead of a wish.",
+		watchOut: "Budgets set before content exists are guesses. Revisit them once real levels land, and expect the split to differ between platforms.",
+		related: [
+			"performance-budget",
+			"frame-pacing",
+			"cpu-vs-gpu-bound",
+			"gpu-profiling"
+		],
+		tags: [
+			"game performance",
+			"frame time",
+			"budgeting",
+			"optimisation"
+		]
+	},
+	{
+		id: "frame-pacing",
+		name: "Frame Pacing",
+		aka: [
+			"frame time consistency",
+			"uneven frame delivery",
+			"microstutter"
+		],
+		origin: "Real-time rendering and display practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Deliver frames at even intervals that line up with the display's refresh, because a steady 30 fps feels smoother than an average of 45 that alternates between fast and slow frames.",
+		useWhen: [
+			"the counter says 30 fps but it feels worse than other 30 fps games",
+			"motion looks juddery even though the average frame rate is fine",
+			"panning the camera shows a subtle shake that does not show up in the numbers",
+			"capping the frame rate made it feel smoother even though it is lower",
+			"it feels fine on a variable refresh monitor and bad on the TV"
+		],
+		prompt: "Diagnose frame pacing in this game. Plot individual frame times over a camera pan, not the average, and look for alternating patterns such as 16.7 and 50 ms where the target is a steady 33.3. Check how frames line up with display refresh: at 60 Hz a 30 fps target means every frame should be shown for exactly two refreshes, and a frame that misses by a fraction of a millisecond is held for a whole extra refresh. Then check the simulation side: is the delta time fed to movement and animation measured at the same point in the loop as presentation, or does it describe a different frame than the one being shown? A game can present evenly and still move objects unevenly. Recommend fixes in order: a frame rate cap that is a whole divisor of the refresh rate, present timing from the platform's pacing API where one exists, and smoothing or fixing the delta time. Say what changes on variable refresh rate displays.",
+		why: "Asking for individual frame times rather than averages exposes the alternating pattern that averages hide, and the check on where delta time is measured catches the case where presentation is even and motion still is not.",
+		watchOut: "Variable refresh rate displays hide many pacing problems, so test on a fixed-refresh screen as well, especially a TV.",
+		related: [
+			"frame-time-percentiles",
+			"hitches-and-stutter",
+			"frame-budget",
+			"percentile-latency"
+		],
+		tags: [
+			"game performance",
+			"frame time",
+			"smoothness",
+			"display"
+		]
+	},
+	{
+		id: "frame-time-percentiles",
+		name: "Frame-Time Percentiles",
+		aka: [
+			"1% lows",
+			"0.1% lows",
+			"p99 frame time",
+			"percentile frame times"
+		],
+		origin: "PC hardware benchmarking practice, adapted from latency percentile measurement",
+		domains: ["games", "data"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Report frame performance as a distribution of frame times with high percentiles, since the average frame rate hides exactly the slow frames players notice.",
+		useWhen: [
+			"the average fps looks great and players still say it feels choppy",
+			"two builds have the same average frame rate and one obviously feels worse",
+			"reviewers quote lows that we do not track at all",
+			"our performance report is a single number per level"
+		],
+		prompt: "Set up frame-time reporting for this game based on percentiles. Record every frame's time in milliseconds from a fixed, repeatable capture path, and report the median, the 99th and 99.9th percentile frame times, and the worst frame. If we also report 1% lows, state which definition we use, because tools differ: some take the 99th percentile frame time converted to fps, others average the slowest 1% of frames, and the two give different numbers. Then add a time-weighted view alongside the per-frame one: a single 200 ms hitch is one frame among thousands but a noticeable fraction of a second, so per-frame percentiles understate it. Finally, never average percentiles across runs or levels; keep the raw frame times and compute percentiles over the combined data.",
+		why: "The definition check and the time-weighted view are the two things people get wrong when they copy \"1% lows\" from benchmarks. Forbidding averaged percentiles prevents a figure that looks rigorous and means nothing.",
+		watchOut: "Percentiles from different capture paths are not comparable. A run through a quiet corridor will always beat a run through a fight, whatever the build.",
+		related: [
+			"percentile-latency",
+			"frame-pacing",
+			"hitches-and-stutter",
+			"benchmark-methodology"
+		],
+		tags: [
+			"game performance",
+			"metrics",
+			"frame time",
+			"statistics"
+		]
+	},
+	{
+		id: "hitches-and-stutter",
+		name: "Hitches and Stutter",
+		aka: [
+			"frame spikes",
+			"hitching",
+			"stutter diagnosis",
+			"long frames"
+		],
+		origin: "Real-time game development practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "Treat isolated long frames as their own class of problem with their own causes, separate from steady-state cost, because they are caused by one-off work and fixed by moving or removing it.",
+		useWhen: [
+			"the game freezes for a split second when a new enemy appears",
+			"it runs smoothly and then hiccups every time we enter a new area",
+			"the first time an effect plays it drops a frame, and never again after",
+			"there is a periodic jolt every few seconds with nothing happening on screen",
+			"the profiler average looks fine and the game still jerks"
+		],
+		prompt: "Diagnose the hitches in this game. Average profiles will not show them, so set up a capture that triggers automatically when a frame exceeds a threshold, such as twice the frame budget, and saves the CPU and GPU timeline for that frame and the few before it. Classify each spike by cause: shader or pipeline compilation on first use, synchronous file I/O or asset loading on the main or render thread, garbage collection or a large allocation, spawning or initialising many objects at once, a physics or navigation rebuild, or work that runs on a timer every N seconds. Note whether it happens only the first time or every time, since first-time spikes point to compilation and loading. For each, recommend whether to precompute it, move it to a worker thread, spread it over frames, or hide it behind a loading moment, and say what to measure to confirm it is gone.",
+		why: "The automatic trigger on long frames is the step that makes hitches capturable at all, and asking whether a spike happens once or every time sorts most of them into the right cause straight away.",
+		watchOut: "Some hitches only appear on a fresh install, a new driver, or slow storage. Test cold, not only on a developer machine with every cache warm.",
+		related: [
+			"shader-precompilation",
+			"asset-streaming",
+			"time-slicing",
+			"garbage-collection-tuning"
+		],
+		tags: [
+			"game performance",
+			"hitches",
+			"frame time",
+			"debugging"
+		]
+	},
+	{
+		id: "cpu-vs-gpu-bound",
+		name: "CPU-Bound versus GPU-Bound",
+		aka: [
+			"GPU bound",
+			"CPU bound",
+			"render thread bound",
+			"finding the bottleneck processor"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "Find out which processor is limiting the frame before optimising anything, because CPU and GPU work in parallel and speeding up the one that is waiting changes nothing.",
+		useWhen: [
+			"we halved the polygon count and the frame rate did not move",
+			"lowering the graphics settings does nothing for performance",
+			"the GPU shows low usage and the game is still slow",
+			"we optimised the shaders for a week and gained nothing",
+			"it runs badly on a fast graphics card with an older processor"
+		],
+		prompt: "Determine whether this game is CPU-bound or GPU-bound, scene by scene. First compare total CPU frame time and GPU frame time from a profiler, and check which side waits on the other: a GPU that sits idle between frames means the CPU is the limit. Then confirm with a cheap experiment: drop the render resolution sharply. If frame time barely changes, pixel work on the GPU is not the limit. On the CPU side, split the work by thread, game thread, render or submission thread, and workers, because the limit is usually one thread rather than the whole processor, and a busy render thread points at draw call and driver cost rather than gameplay code. Report the result per scene, since it often flips between an empty landscape and a crowded fight, and only then recommend which optimisations are worth doing.",
+		why: "The resolution test is a fast, decisive experiment, and splitting CPU time by thread prevents the common misreading where overall CPU usage looks low while one thread is saturated.",
+		watchOut: "Frame rate caps and vsync make everything look bound by the display. Turn them off when measuring.",
+		related: [
+			"cpu-vs-io-bound",
+			"bandwidth-and-fill-rate",
+			"draw-calls-and-state-changes",
+			"gpu-profiling"
+		],
+		tags: [
+			"game performance",
+			"gpu",
+			"cpu",
+			"bottleneck"
+		]
+	},
+	{
+		id: "bandwidth-and-fill-rate",
+		name: "Bandwidth and Fill-Rate Limits",
+		aka: [
+			"bandwidth-bound",
+			"fill-rate-bound",
+			"memory bandwidth limited",
+			"ROP bound"
+		],
+		origin: "GPU architecture and real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "A GPU can be limited by how fast it reads and writes memory, or by how many pixels it can write per second, rather than by shader arithmetic, and the fixes are different.",
+		useWhen: [
+			"simplifying the shader math did not speed anything up",
+			"the game slows down badly at higher resolutions but not with more objects",
+			"full-screen effects cost far more than their shaders suggest",
+			"performance on the phone collapses when we add another render pass",
+			"switching to a smaller render target format made a big difference"
+		],
+		prompt: "Work out whether the expensive passes in this frame are limited by memory bandwidth, by pixel output, or by shader arithmetic. For each pass, list the render targets it reads and writes, their formats and resolutions, and estimate bytes moved per frame. Run experiments that change one thing: halve the render target format size, reduce resolution, or simplify the shader, and note which one moves the time. For bandwidth, look at wide formats used where narrower ones would do, full-screen passes that could be merged, and textures sampled without mipmaps. On tile-based mobile GPUs, check every render pass's load and store actions: loading or storing an attachment that is cleared or discarded anyway costs a full trip to memory, and depth that is not needed after the pass should never be stored. Recommend changes in order of bytes saved.",
+		why: "Estimating bytes moved turns a vague \"it is slow\" into a number, and the load and store check on tile-based GPUs is a common, large saving that people miss because desktop GPUs are forgiving about it.",
+		watchOut: "GPU hardware counters are the only reliable way to confirm the limit. Experiments suggest; counters confirm.",
+		related: [
+			"cpu-vs-gpu-bound",
+			"overdraw",
+			"gpu-asset-compression",
+			"gpu-profiling"
+		],
+		tags: [
+			"game performance",
+			"gpu",
+			"bandwidth",
+			"rendering"
+		]
+	},
+	{
+		id: "draw-calls-and-state-changes",
+		name: "Draw Calls and State Changes",
+		aka: [
+			"draw call count",
+			"state sorting",
+			"render state changes",
+			"submission cost"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Each draw and each change of shader, texture or render state costs CPU time in the engine and driver, so the number and order of draws can limit a frame long before the GPU is busy.",
+		useWhen: [
+			"the render thread is maxed out while the graphics card sits idle",
+			"a scene with thousands of small props runs far worse than one big mesh",
+			"performance drops in the market square with all the clutter",
+			"the console port is fine on GPU and stuck on the CPU submitting work"
+		],
+		prompt: "Analyse draw submission cost for this scene. Count draws per frame by pass, including shadow passes, which often submit more than the main view. Then count state changes between consecutive draws and rank them by cost: pipeline or shader changes are usually the most expensive, then material and texture bindings, then per-object constants. Propose a sort key for each pass that orders draws to minimise the expensive changes, while respecting the order constraints that matter: front to back for opaque geometry, back to front for transparency. Then list the content causes of high counts, such as meshes split into many materials or props that could share one, and say which to fix in art and which in code. State the graphics API in use, since per-draw cost is much lower on modern explicit APIs than on older ones.",
+		why: "Counting shadow passes separately and ranking state changes by cost moves the effort to where it pays. The order constraints keep a state-sorting pass from breaking depth efficiency or transparency.",
+		watchOut: "Draw count alone is a poor metric on modern APIs. Measure the submission thread's time, not just the number.",
+		related: [
+			"instancing-and-batching",
+			"gpu-driven-rendering",
+			"cpu-vs-gpu-bound",
+			"batching-amortization"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"draw calls",
+			"cpu"
+		]
+	},
+	{
+		id: "instancing-and-batching",
+		name: "Instancing and Batching",
+		aka: [
+			"GPU instancing",
+			"static batching",
+			"dynamic batching",
+			"mesh merging"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Reduce draw calls by drawing many copies of a mesh in one call with per-instance data, or by merging different meshes that share a material into one, each with its own costs.",
+		useWhen: [
+			"we have a forest of identical trees and each one is its own draw",
+			"the grass and rocks are killing the CPU side of rendering",
+			"merging the level meshes helped draw calls and broke culling",
+			"crowds of the same character are far slower than they should be"
+		],
+		prompt: "Choose how to cut draw calls in this scene. Group objects by what they share: the same mesh and material, which suits instancing with per-instance transforms and parameters; or different meshes with the same material, which suits merging. For merging, state the trade-offs: a merged static mesh is culled as one unit, so it may draw far more than is visible, and it costs memory for each unique copy. Recommend a merge size that balances draw calls against culling granularity, typically by spatial cell rather than across the whole level. For instancing, say how per-instance data is stored and updated, and whether instances are culled individually before submission. Where materials differ only by texture, propose texture arrays or atlases so they can share one draw. Report the expected draw count before and after, per pass.",
+		why: "The culling trade-off of merged meshes is the step most often missed, and asking for a merge size by spatial cell gives a concrete answer instead of \"merge everything\".",
+		watchOut: "Dynamic batching that rebuilds vertex buffers every frame can cost more CPU than the draws it saves. Measure before relying on it.",
+		related: [
+			"draw-calls-and-state-changes",
+			"gpu-driven-rendering",
+			"visibility-culling",
+			"batching-amortization"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"draw calls",
+			"instancing"
+		]
+	},
+	{
+		id: "gpu-driven-rendering",
+		name: "GPU-Driven Rendering",
+		aka: [
+			"indirect draws",
+			"multi-draw indirect",
+			"ExecuteIndirect",
+			"GPU culling"
+		],
+		origin: "Real-time rendering practice; widely discussed after Ubisoft's SIGGRAPH 2015 talk on GPU-driven rendering pipelines",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Let the GPU decide what to draw by culling objects in compute shaders and writing draw arguments to a buffer that indirect draw commands consume, so the CPU no longer submits each object.",
+		useWhen: [
+			"the CPU cannot submit draws fast enough for scenes this dense",
+			"we cull on the CPU, then the GPU throws half of it away anyway",
+			"we want millions of objects and the per-object CPU cost will not scale",
+			"the render thread is the bottleneck even after batching"
+		],
+		prompt: "Plan a move to GPU-driven rendering for this renderer. Describe the pipeline: scene data uploaded once and updated incrementally in GPU buffers, a compute pass that culls instances or clusters against the frustum and occlusion, and a pass that writes indirect draw arguments and a draw count consumed by indirect draw calls. State the prerequisites: materials must be bindable without per-draw CPU work, usually through bindless resources or a small number of material buckets, and mesh data must live in shared buffers. Then cover what gets harder: debugging, since the CPU no longer knows what was drawn, so plan readback of draw counts and a debug view; shadow and secondary views, which need their own culling; and transparent objects, which still need sorting. Recommend which passes to convert first and how to measure the gain against the current path.",
+		why: "Listing the prerequisites first exposes whether the material system can support it before anyone starts. The debugging plan addresses the main practical cost that tends to surprise teams after the switch.",
+		watchOut: "This is an architectural change, not an optimisation pass. For scenes that are not CPU-bound on submission, the effort may never pay off.",
+		related: [
+			"draw-calls-and-state-changes",
+			"instancing-and-batching",
+			"hierarchical-z-buffer",
+			"visibility-culling"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"gpu",
+			"architecture"
+		]
+	},
+	{
+		id: "level-of-detail",
+		name: "Level of Detail",
+		aka: [
+			"LOD",
+			"LOD chain",
+			"mesh LODs",
+			"LOD popping"
+		],
+		origin: "Computer graphics; proposed in James Clark's 1976 paper on hierarchical geometric models",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Swap in simpler versions of an object as it covers fewer pixels on screen, so cost tracks what the player can actually see rather than what was modelled.",
+		useWhen: [
+			"distant objects cost as much as the ones right in front of the camera",
+			"a far-off building has more triangles than pixels",
+			"objects visibly snap to a different shape as you walk towards them",
+			"the frame rate drops when you look out over a wide view",
+			"tiny triangles in the distance are wrecking GPU efficiency"
+		],
+		prompt: "Design a level-of-detail scheme for these assets. Switch on projected screen size rather than raw distance, so it holds across field of view and resolution changes. For each asset class give the number of levels and the reduction per level; halving triangles per level is a common starting point. Apply detail reduction beyond meshes: cheaper materials, fewer bones and lower animation update rates, dropped shadow casting, and simpler physics at distance. Specify how transitions are hidden: hysteresis so an object near the threshold does not flicker between levels, and a dithered cross-fade or geometric morph where popping is noticeable. Then add a check that catches the opposite failure: levels whose triangles become smaller than a few pixels, which wastes GPU work because pixels are shaded in 2x2 blocks.",
+		why: "Screen-size switching and hysteresis prevent the two most visible faults, and extending reduction to materials, animation and shadows usually saves more than triangle reduction alone.",
+		watchOut: "Automatic mesh simplification breaks silhouettes and UV seams. Check the levels that will be seen most, such as characters at mid distance, by eye.",
+		related: [
+			"hierarchical-lod",
+			"impostors",
+			"visibility-culling",
+			"overdraw",
+			"virtualized-geometry"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"lod",
+			"content"
+		]
+	},
+	{
+		id: "hierarchical-lod",
+		name: "Hierarchical LOD",
+		aka: [
+			"HLOD",
+			"proxy meshes",
+			"cluster LOD",
+			"merged distant geometry"
+		],
+		origin: "Real-time rendering practice for large open worlds",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Replace whole groups of distant objects with a single merged, simplified proxy mesh and texture, so far-away areas cost one draw instead of hundreds.",
+		useWhen: [
+			"the skyline of a distant town costs hundreds of draws",
+			"individual props are already as simple as they can be and distance views are still slow",
+			"the open world view from the hilltop tanks the frame rate",
+			"far-away areas stay loaded just so they can be seen"
+		],
+		prompt: "Design a hierarchical level-of-detail setup for this world. Choose how objects are grouped into clusters, usually by spatial cell, and at what distance each cluster is replaced by its proxy. For each proxy, specify how it is built: merged and simplified geometry, a baked texture atlas for the combined materials, and which object types are excluded because they move, change state or matter for gameplay. Describe the transition, where the individual objects unload or hide as the proxy appears, and how to avoid a visible seam or a frame where both or neither are drawn. Then cover the pipeline cost: build time, disk and memory for proxies, and what happens when a designer edits one object in a cluster, since stale proxies are a common bug. Recommend how proxies are rebuilt and validated in the content pipeline.",
+		why: "Calling out excluded object types and stale proxies after edits targets the failures that appear in production, not in the first demo. The transition question catches the frame where nothing is drawn.",
+		watchOut: "Proxies bake lighting and state. Anything that changes at runtime, like destructible walls or time of day, can make the distant version visibly wrong.",
+		related: [
+			"level-of-detail",
+			"impostors",
+			"asset-streaming",
+			"instancing-and-batching"
+		],
+		tags: [
+			"game performance",
+			"open world",
+			"lod",
+			"rendering"
+		]
+	},
+	{
+		id: "impostors",
+		name: "Impostors",
+		aka: [
+			"billboards",
+			"octahedral impostors",
+			"sprite LOD",
+			"baked view cards"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure"],
+		oneLiner: "Render a distant 3D object as a flat card textured with pre-rendered views of it, chosen or blended by viewing angle, so a complex model costs two triangles.",
+		useWhen: [
+			"we need thousands of trees on the horizon and cannot afford their meshes",
+			"the lowest mesh level is still too expensive for crowds in the distance",
+			"distant flat cards look wrong when the camera moves around them",
+			"far-off vegetation looks lit differently from the near version"
+		],
+		prompt: "Design an image-based stand-in for these distant objects. Specify how the views are captured: how many angles, laid out on a hemisphere or full sphere depending on whether the camera can see the object from below, and the resolution per view. Store more than colour: normals and depth in the atlas allow the card to be relit with the scene's lights and to fake some parallax, which keeps it matching the near version when lighting changes. Describe how the shader selects and blends between neighbouring views as the camera moves, and how the transition from the last mesh level hides the switch. Then state where this fails: objects seen up close or at grazing angles, objects that animate, and silhouettes against the sky where blending artefacts show most. Give a memory estimate for the atlases.",
+		why: "Storing normals and depth is the detail that keeps the stand-in consistent under dynamic lighting, which is the most common reason it looks wrong. Naming the failure cases sets the distance where it must hand over to a mesh.",
+		watchOut: "Atlases for many unique objects add up quickly in memory. This works best for many copies of a few objects, such as tree species.",
+		related: [
+			"level-of-detail",
+			"hierarchical-lod",
+			"gpu-asset-compression"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"lod",
+			"vegetation"
+		]
+	},
+	{
+		id: "visibility-culling",
+		name: "Visibility Culling",
+		aka: [
+			"frustum culling",
+			"occlusion culling",
+			"distance culling",
+			"small-object culling"
+		],
+		origin: "Computer graphics and real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Skip work for objects the player cannot see, because they are off-screen, hidden behind something, too far away, or too small to matter, before they reach the GPU.",
+		useWhen: [
+			"the game renders the whole city even when we are indoors",
+			"turning around to face a wall does not improve performance at all",
+			"objects behind the camera still show up in the draw count",
+			"tiny details far away are drawn even though they are a single pixel",
+			"shadows pop in and out at the edge of the screen"
+		],
+		prompt: "Review visibility culling in this renderer. For each kind, say whether it is in place, what data structure it uses, and what it costs per frame: frustum culling against the camera, occlusion culling against large blockers, distance culling with per-category ranges, and small-object culling by projected screen size. Then check shadow views separately. An object outside the camera frustum can still cast a shadow into view, so shadow casters must be culled against each light's volume extended towards the view, not against the camera; culling them by the camera is a common source of shadows that pop in at screen edges. Check that culling runs on bounding volumes that are correct for skinned and animated meshes. Finally, measure how many objects reach the GPU but produce no visible pixels, and recommend the cheapest culling stage that would remove them.",
+		why: "The shadow caster rule is the instruction most likely to be missing and explains a whole class of popping bugs. Measuring submitted-but-invisible objects puts a number on how much more culling is worth.",
+		watchOut: "Culling has its own cost. Fine-grained occlusion tests on cheap objects can take longer than drawing them.",
+		related: [
+			"hierarchical-z-buffer",
+			"level-of-detail",
+			"gpu-driven-rendering",
+			"instancing-and-batching"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"culling",
+			"visibility"
+		]
+	},
+	{
+		id: "hierarchical-z-buffer",
+		name: "Hierarchical Z-Buffer",
+		aka: [
+			"HZB",
+			"Hi-Z occlusion culling",
+			"depth pyramid",
+			"two-phase occlusion culling"
+		],
+		origin: "Computer graphics; described by Greene, Kass and Miller in 1993, now standard in GPU occlusion culling",
+		domains: ["games", "engineering"],
+		intents: ["structure"],
+		oneLiner: "Build a mip chain of the depth buffer that keeps the most conservative depth at each level, so an object's bounding box can be tested against a few texels to decide whether it is hidden.",
+		useWhen: [
+			"occlusion queries stall the CPU waiting on the GPU",
+			"objects behind big walls are still being drawn",
+			"objects flicker into view a frame late when the camera turns quickly",
+			"we want to cull on the GPU without reading results back"
+		],
+		prompt: "Design occlusion culling based on a depth pyramid for this renderer. Describe building the pyramid from the depth buffer, where each level keeps the farthest depth of the texels below it so tests are conservative; state which reduction that is for our depth convention, since with reversed depth the farthest value is the minimum, not the maximum. Describe the test: project each bounding box to the screen, pick the mip level where it covers a small number of texels, and compare its nearest depth against the stored farthest depth. Then handle the source of depth. Using last frame's depth makes objects appear a frame late when the view changes, so describe a two-phase approach: draw what was visible last frame, build the pyramid from that, test everything else against it, and draw the newly visible objects. Say what happens on camera cuts.",
+		why: "The reversed depth reduction is a correctness detail that silently breaks culling when it is wrong. The two-phase approach fixes the late-appearing objects that single-phase reprojection produces.",
+		watchOut: "Thin occluders and objects with poor bounding boxes cull badly. The method is only as good as the depth that has been drawn when it runs.",
+		related: [
+			"visibility-culling",
+			"gpu-driven-rendering",
+			"overdraw"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"culling",
+			"gpu"
+		]
+	},
+	{
+		id: "asset-streaming",
+		name: "Asset Streaming",
+		aka: [
+			"texture streaming",
+			"level streaming",
+			"world streaming",
+			"mip streaming"
+		],
+		origin: "Game engine practice for large worlds and limited memory",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Load and unload assets continuously by priority while the game runs, within a fixed memory budget, so the world can be larger than memory and nothing waits on the disk.",
+		useWhen: [
+			"textures stay blurry for seconds after we arrive somewhere",
+			"driving fast makes buildings pop in just ahead of the car",
+			"the game runs out of memory in the biggest level",
+			"fast travel hitches the whole game while things load",
+			"everything is loaded at once because we never decided what could be dropped"
+		],
+		prompt: "Design asset streaming for this game. Set a fixed memory budget per asset type, textures, meshes, audio, and keep a minimum always resident, such as the lowest mip of every texture, so nothing is ever missing, only blurry. Define the priority function: projected screen size and distance, with prediction along the camera's direction and speed so requests go out ahead of the player rather than when they arrive. Describe the request queue, how many requests run at once, how they are cancelled when priorities change, and how eviction picks victims when the budget is full. Make all I/O and decompression asynchronous, with nothing on the main or render thread waiting on a load. Then plan for the worst case explicitly: teleporting, fast vehicles and camera cuts, where prediction fails, and say what the game does then, such as a short fade or a hold on a loading moment.",
+		why: "The always-resident fallback and the prediction along velocity are the two decisions that separate blurry-for-a-moment from missing or hitching. Naming teleports and fast travel stops the design from being tuned only for walking speed.",
+		watchOut: "Streaming that keeps up on fast storage can fall behind badly on slower drives. Test on the slowest storage the game supports.",
+		related: [
+			"streaming-vs-buffering",
+			"gpu-asset-compression",
+			"hitches-and-stutter",
+			"lazy-vs-eager-loading",
+			"loading-masking"
+		],
+		tags: [
+			"game performance",
+			"streaming",
+			"memory",
+			"open world"
+		]
+	},
+	{
+		id: "gpu-asset-compression",
+		name: "GPU Asset Compression",
+		aka: [
+			"texture compression",
+			"block compression",
+			"BCn and ASTC",
+			"mesh compression",
+			"vertex quantisation"
+		],
+		origin: "Real-time rendering and game content pipeline practice",
+		domains: ["games", "engineering"],
+		intents: ["decide", "structure"],
+		oneLiner: "Store textures in block-compressed formats the GPU samples directly, and quantise mesh data, so assets stay small in memory and bandwidth, not only on disk.",
+		useWhen: [
+			"video memory is full and most of it is textures",
+			"we ship PNGs and decompress them at load time",
+			"normal maps look blocky and wrong after compression",
+			"the download is huge and the textures are the biggest part",
+			"vertex buffers use full floats for everything"
+		],
+		prompt: "Choose compression for this game's assets. For textures, pick a GPU block-compressed format per texture type and platform, since these stay compressed in video memory and are decoded by the sampler: on desktop and console the BC family, such as BC1 for simple colour, BC5 for two-channel normal maps with Z reconstructed in the shader, and BC7 for high-quality colour; on mobile, ASTC with a block size per texture. Flag every texture stored as PNG or JPEG at runtime, which must be fully decompressed into memory. Check that colour textures are marked as sRGB and data textures are not. Then add a second layer for disk and download size, a general-purpose or supercompression step over the block data. For meshes, quantise positions, normals and UVs to smaller types, and estimate memory saved per asset type in total.",
+		why: "Separating GPU formats from disk compression avoids the common confusion where a file is small on disk and huge in memory. The normal map and sRGB checks catch the visible quality bugs compression introduces.",
+		watchOut: "Block compression is lossy and some content, like UI text and gradients, shows artefacts. Judge quality at the size it is seen, not zoomed in.",
+		related: [
+			"compression-tradeoffs",
+			"asset-streaming",
+			"bandwidth-and-fill-rate"
+		],
+		tags: [
+			"game performance",
+			"textures",
+			"memory",
+			"content pipeline"
+		]
+	},
+	{
+		id: "shader-precompilation",
+		name: "Shader Precompilation",
+		aka: [
+			"pipeline cache",
+			"PSO caching",
+			"shader compilation stutter",
+			"shader warm-up"
+		],
+		origin: "Real-time rendering practice on explicit graphics APIs",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Compile shaders and pipeline state objects before they are first needed, at build time, load time or behind a progress screen, rather than mid-gameplay when the first draw that uses them stalls.",
+		useWhen: [
+			"the first time each effect appears the game freezes, then it is fine",
+			"the game stutters badly on the first play-through and is smooth on the second",
+			"players report stutter after every driver update",
+			"the PC version hitches where the console version never did"
+		],
+		prompt: "Eliminate shader and pipeline compilation hitches in this game. Explain where compilation happens on our graphics API: on explicit APIs, a pipeline combines shaders with render state and is compiled by the driver, so a new combination of the same shaders still costs a compile. List every place pipelines are created at draw time. Then propose a strategy in layers: record the pipelines actually used during automated playthroughs and QA, and ship that list; compile them at startup or during loading, on worker threads, with progress shown; persist the driver's pipeline cache to disk between runs; and handle the cache being invalidated by a driver or game update, which means the first launch after an update needs the same treatment. For anything that still compiles at runtime, say how the game avoids stalling, such as drawing with a simpler fallback until it is ready, and add a telemetry counter for runtime compiles.",
+		why: "The point that a new state combination needs its own compile explains why caching shaders alone does not fix the stutter. Planning for invalidation after driver updates covers the reports that arrive after launch.",
+		watchOut: "Recorded pipeline lists go stale as content changes. Rebuild them as part of the release process, or new content will hitch.",
+		related: [
+			"hitches-and-stutter",
+			"shader-permutations",
+			"jit-warmup"
+		],
+		tags: [
+			"game performance",
+			"shaders",
+			"stutter",
+			"rendering"
+		]
+	},
+	{
+		id: "shader-permutations",
+		name: "Shader Permutations",
+		aka: [
+			"shader variants",
+			"permutation explosion",
+			"shader keywords",
+			"uber shader"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Every compile-time option in a shader doubles or multiplies the number of variants that must be compiled, stored and loaded, so feature flags in shaders need the same scrutiny as features.",
+		useWhen: [
+			"the shader build takes hours",
+			"shader cache files are bigger than some of our levels",
+			"adding one toggle to the material made build times jump",
+			"we cannot precompile everything because there are too many variants",
+			"memory is full of compiled shaders nobody uses"
+		],
+		prompt: "Audit shader variants in this project. List every compile-time keyword or define, how many values each has, and the theoretical number of combinations, which grows multiplicatively: ten independent on-off options already give 1,024 variants. Then compare against the combinations actually used by shipping content, gathered from the materials and scenes. For each keyword, decide whether to keep it as compile-time, strip it because no content uses some values, or turn it into a runtime branch on a uniform, which is cheap on modern GPUs when every thread in a wave takes the same path. Keep compile-time variants for options that change register use or texture count a lot, since an unused branch can still raise register pressure. Report the variant count, build time and memory before and after, and add a build check that fails when the count grows past a set limit.",
+		why: "Comparing theoretical with actually used combinations shows how much can be stripped. The note on uniform branches being cheap when coherent, but still affecting registers, gives a rule for each keyword instead of a blanket policy.",
+		watchOut: "Variants stripped at build time and then requested at runtime cause missing or pink materials. Test every content path after stripping.",
+		related: [
+			"shader-precompilation",
+			"register-pressure-and-occupancy",
+			"hitches-and-stutter"
+		],
+		tags: [
+			"game performance",
+			"shaders",
+			"build times",
+			"memory"
+		]
+	},
+	{
+		id: "register-pressure-and-occupancy",
+		name: "Register Pressure and Occupancy",
+		aka: [
+			"GPU occupancy",
+			"VGPR pressure",
+			"waves in flight",
+			"latency hiding"
+		],
+		origin: "GPU architecture and shader optimisation practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "A shader that uses more registers per thread lets fewer groups of threads run at once, leaving the GPU less work to switch to while it waits on memory.",
+		useWhen: [
+			"adding one more texture sample made the shader much slower than expected",
+			"the shader does little arithmetic and is still slow",
+			"the GPU profiler shows low occupancy and I do not know what that means",
+			"a compute pass got slower after we added a few local arrays"
+		],
+		prompt: "Analyse register use and occupancy for this shader. Report the registers it uses per thread and the resulting number of waves or warps that can be resident per unit, using the target GPU's limits, and say what limits it: registers, shared memory, or thread group size. Before recommending changes, establish whether the shader is actually limited by memory latency, from profiler data on stalls; occupancy only matters when the GPU needs other waves to switch to while it waits, and an arithmetic-bound shader will not speed up from higher occupancy. If it is latency-bound, find what keeps registers live: values computed early and used late, large local arrays, unrolled loops, and branches that keep both sides' values alive. Propose restructuring, such as moving loads closer to use or recomputing cheap values, and estimate the new register count. Note any case where higher occupancy could hurt, such as cache thrashing.",
+		why: "Checking for latency-bound behaviour first prevents the common mistake of chasing occupancy in a shader where it cannot help. Asking what keeps registers live points at specific lines rather than a general instruction to use fewer.",
+		watchOut: "Register counts and limits differ across GPU vendors and generations. A fix measured on one card may do nothing on another.",
+		related: [
+			"shader-permutations",
+			"async-compute",
+			"gpu-profiling",
+			"bandwidth-and-fill-rate"
+		],
+		tags: [
+			"game performance",
+			"shaders",
+			"gpu",
+			"optimisation"
+		]
+	},
+	{
+		id: "async-compute",
+		name: "Async Compute",
+		aka: [
+			"asynchronous compute",
+			"compute queue overlap",
+			"multi-queue rendering"
+		],
+		origin: "Real-time rendering practice on explicit graphics APIs and modern consoles",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Run compute work on a separate GPU queue so it overlaps with graphics passes that leave parts of the GPU idle, filling gaps instead of adding to the frame.",
+		useWhen: [
+			"the GPU is busy for the whole frame but its shader units are often idle",
+			"shadow map rendering leaves most of the GPU doing nothing",
+			"we have compute passes that do not depend on what is being drawn",
+			"we moved work to async and the frame got slower"
+		],
+		prompt: "Plan which work in this frame should move to an asynchronous compute queue. For each candidate compute pass, list its inputs and outputs and the graphics passes it could overlap with, given those dependencies. Pair workloads that use different parts of the GPU: compute-heavy work overlaps well with depth-only or shadow passes, which are limited by geometry and fixed-function hardware, while two bandwidth-heavy passes running together will only slow each other down. Specify the synchronisation points between queues and keep them few, since every wait can erase the gain. Then measure each move separately on every target platform, with and without overlap, because the benefit depends on the hardware and can be negative. Report which passes moved, the time saved, and any passes that got slower in exchange.",
+		why: "Pairing workloads by the hardware they stress is what makes overlap pay, and measuring each move per platform catches the cases where async compute makes things worse, which is common.",
+		watchOut: "Overlapping work makes per-pass timings misleading, since passes share the hardware. Judge by total frame time.",
+		related: [
+			"register-pressure-and-occupancy",
+			"gpu-profiling",
+			"bandwidth-and-fill-rate",
+			"job-system"
+		],
+		tags: [
+			"game performance",
+			"gpu",
+			"compute",
+			"scheduling"
+		]
+	},
+	{
+		id: "time-slicing",
+		name: "Time Slicing",
+		aka: [
+			"amortising work across frames",
+			"staggered updates",
+			"work spreading",
+			"update every N frames"
+		],
+		origin: "Real-time game development practice",
+		domains: ["games", "engineering"],
+		intents: ["structure"],
+		oneLiner: "Spread expensive work across several frames, a slice at a time within a fixed time budget, so it never lands in one frame as a spike.",
+		useWhen: [
+			"pathfinding for every unit at once makes the game hitch",
+			"we update all the AI every frame even the ones miles away",
+			"a big recalculation runs every second and causes a visible jolt",
+			"updating reflection probes in one go drops a frame"
+		],
+		prompt: "Find work in this game that can be spread across frames and design the slicing. For each candidate, such as AI decisions for distant agents, pathfinding requests, probe or cache updates, and spatial structure rebuilds, state how stale its result can safely be, in frames and in milliseconds. Use that to choose the scheme: a fixed time budget per frame drained from a queue, or updating a fraction of items each frame. If items are updated every N frames, stagger them by index so a different subset runs each frame; updating them all on the same frame just moves the spike. Specify how results are consumed when they arrive mid-way, how priorities let urgent items, like an enemy near the player, jump the queue, and what happens when the queue grows faster than it drains. Give the expected per-frame cost before and after.",
+		why: "The staleness bound decides how far work can be spread, and the staggering instruction prevents the mistake of every-N-frames updates that all fire together. Queue growth is the failure that appears under load.",
+		watchOut: "Sliced work produces results that are a few frames old. Anything the player is reacting to directly needs to stay up to date every frame.",
+		related: [
+			"batching-amortization",
+			"hitches-and-stutter",
+			"job-system",
+			"frame-budget"
+		],
+		tags: [
+			"game performance",
+			"scheduling",
+			"frame time",
+			"ai"
+		]
+	},
+	{
+		id: "job-system",
+		name: "Job System",
+		aka: [
+			"task graph",
+			"fiber-based job system",
+			"game multithreading",
+			"parallel frame"
+		],
+		origin: "Game engine architecture; Naughty Dog's 2015 GDC talk on fibers is a well-known example",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Break each frame's work into small jobs with explicit dependencies, run by worker threads across all cores, rather than giving each system its own thread.",
+		useWhen: [
+			"one core is maxed out and the rest sit idle",
+			"we have a physics thread and an audio thread and it still does not scale",
+			"adding more threads made the game slower",
+			"workers spend most of the frame waiting on each other",
+			"the console has eight cores and the game uses two"
+		],
+		prompt: "Design or review the job system for this engine. Map one frame as a dependency graph of jobs and find its critical path, the longest chain of dependent work, since that bounds frame time however many cores we have. Size jobs so each is large enough to dwarf scheduling overhead but small enough to balance across workers, and say what size that means here in microseconds. Specify how jobs wait: a worker that blocks on a dependency wastes a core, so waiting threads should run other jobs instead, or use fibers. List shared data that jobs touch and how it is protected, preferring data that each job owns over locks. Make results deterministic when it matters, such as gameplay and replays, by not depending on job completion order. Then show the timeline from a profiler and point out idle gaps and the jobs that sit on the critical path.",
+		why: "Finding the critical path tells you whether more parallelism can help at all, and the rule about not blocking on dependencies addresses the most common reason a job system fails to scale. The determinism requirement is easy to forget until replays diverge.",
+		watchOut: "Platform threads, OS work and audio need cores too. Using every core for jobs can starve them and cause spikes.",
+		related: [
+			"work-stealing",
+			"amdahls-law",
+			"false-sharing",
+			"thread-pool-sizing"
+		],
+		tags: [
+			"game performance",
+			"multithreading",
+			"engine architecture",
+			"cpu"
+		]
+	},
+	{
+		id: "frame-allocators",
+		name: "Memory Pools and Frame Allocators",
+		aka: [
+			"allocation-free frames",
+			"linear allocator",
+			"arena allocator",
+			"per-frame scratch memory",
+			"memory pools"
+		],
+		origin: "Game engine practice for consoles and fixed-memory platforms",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Avoid general-purpose heap allocation during gameplay by using pools for fixed-size objects and a scratch allocator that is reset every frame, so memory cost is predictable and fragmentation cannot build up.",
+		useWhen: [
+			"the game runs fine for an hour and then runs out of memory with plenty free",
+			"malloc shows up in the profiler during gameplay",
+			"threads are contending on the allocator lock",
+			"temporary buffers are allocated and freed hundreds of times a frame"
+		],
+		prompt: "Make gameplay frames free of general heap allocation. First measure: count allocations per frame in steady gameplay and list the sites. Then assign each a strategy by lifetime. Data that lives for one frame goes into a linear scratch allocator that is reset at frame end, with one per thread to avoid locks; if the GPU reads it, double or triple buffer it so it is not reset while still in use. Fixed-size objects that come and go, such as projectiles and particles, go into pools with a set capacity and a defined behaviour when full. Long-lived data is allocated at level load. Add a debug check that asserts on any general heap allocation during gameplay, and track the high-water mark of each pool and scratch buffer so budgets come from data. Then say how to catch the main bug this creates: a pointer to frame memory kept past the end of the frame.",
+		why: "Assigning allocators by lifetime gives a rule for every site instead of case-by-case pooling. The debug assert keeps frames allocation-free after the cleanup, and naming the dangling scratch pointer gets a guard built in from the start.",
+		watchOut: "Pools sized for the worst case waste memory most of the time, and pools sized for the average fail in the biggest fight. Size from measured high-water marks with margin.",
+		related: [
+			"allocation-reduction",
+			"garbage-collection-tuning",
+			"memory-leak-diagnosis",
+			"hitches-and-stutter"
+		],
+		tags: [
+			"game performance",
+			"memory",
+			"allocation",
+			"engine architecture"
+		]
+	},
+	{
+		id: "dynamic-resolution-upscaling",
+		name: "Dynamic Resolution and Upscaling",
+		aka: [
+			"dynamic resolution scaling",
+			"DRS",
+			"temporal upscaling",
+			"DLSS",
+			"FSR",
+			"XeSS"
+		],
+		origin: "Console and PC rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Adjust the internal render resolution each frame to hold the GPU frame time, and reconstruct a full-resolution image with a temporal upscaler, so frame rate stays steady and quality degrades gracefully.",
+		useWhen: [
+			"the GPU is fine most of the time and drops frames in heavy scenes",
+			"we lower settings for the whole game to survive one demanding area",
+			"textures look blurrier with the upscaler turned on",
+			"particles and transparent effects smear or ghost after upscaling",
+			"the UI looks soft at lower settings"
+		],
+		prompt: "Add dynamic resolution and upscaling to this renderer. Design the controller: it reads GPU frame time from timer queries, compares against the GPU budget, and adjusts render scale between a minimum and maximum, with smoothing and hysteresis so resolution does not oscillate. Render UI and text at output resolution, after upscaling. For the temporal upscaler, list what it needs: per-pixel motion vectors for everything that moves, including animated materials, a sub-pixel camera jitter sequence, and depth. Set a negative texture mip bias based on the ratio of render to output resolution, roughly log2 of render width over output width, or textures will look blurrier than at native resolution. Mark particles, transparencies and other surfaces without reliable motion vectors so the upscaler handles them differently, using the masks it accepts. Say how scene cuts reset history.",
+		why: "The mip bias and the motion vectors for transparencies are the two details that decide whether upscaling looks sharp or smeared, and both are easy to miss. Rendering UI after upscaling keeps text crisp at any internal resolution.",
+		watchOut: "Dynamic resolution only helps when the GPU is the limit and the cost scales with pixels. It does nothing for a CPU-bound frame.",
+		related: [
+			"cpu-vs-gpu-bound",
+			"variable-rate-shading",
+			"frame-budget",
+			"gpu-profiling",
+			"temporal-upscaling"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"resolution",
+			"upscaling"
+		]
+	},
+	{
+		id: "variable-rate-shading",
+		name: "Variable Rate Shading",
+		aka: [
+			"VRS",
+			"coarse pixel shading",
+			"shading rate image",
+			"foveated rendering"
+		],
+		origin: "Graphics API feature introduced in DirectX 12 and Vulkan, and used in foveated VR rendering",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Run the pixel shader once for a block of pixels, such as 2x2, in regions where the loss of detail will not be noticed, while keeping geometry edges at full resolution.",
+		useWhen: [
+			"pixel shading is the bottleneck and lowering resolution looks too soft",
+			"we shade the sky and blurred background at full cost",
+			"motion blur hides detail we are still paying for",
+			"VR rendering spends as much on the edges of the lens as the centre"
+		],
+		prompt: "Plan variable rate shading for this renderer. First confirm that the expensive passes are limited by pixel shading, since VRS saves nothing elsewhere. Then choose where coarse shading applies and how: per draw for whole objects like distant terrain or the sky, or with a screen-space shading rate image built each frame from content. Build the image from signals that predict where detail will not be seen: low local contrast in the previous frame, fast motion or motion blur, depth of field, areas under opaque UI, and the periphery in VR. Keep full rate on text, high-frequency textures, and anything the player is aiming at. Check the hardware tier on each target platform, since per-draw and screen-space modes are not available everywhere. Measure the saving per pass and compare image quality side by side in motion, where shimmering is most visible.",
+		why: "Confirming the pass is pixel-shading bound first stops wasted effort, and building the rate image from contrast and motion puts coarse shading where it will not be noticed rather than in fixed regions.",
+		watchOut: "Coarse shading can shimmer on high-contrast detail and fine lines. Test in motion and at the platform's real output resolution.",
+		related: [
+			"dynamic-resolution-upscaling",
+			"overdraw",
+			"bandwidth-and-fill-rate"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"shading",
+			"gpu"
+		]
+	},
+	{
+		id: "gpu-profiling",
+		name: "GPU Profiling",
+		aka: [
+			"GPU timers",
+			"timestamp queries",
+			"frame capture",
+			"GPU timing"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "Measure GPU work with GPU-side timestamps and capture tools, because CPU timers around draw calls only measure how long it took to queue the work, not how long the GPU took to do it.",
+		useWhen: [
+			"our timers say the shadow pass takes 0.1 ms and the frame is still slow",
+			"adding timing code made the frame rate drop",
+			"profiling numbers jump around between runs on the same scene",
+			"we do not know which render pass is the expensive one"
+		],
+		prompt: "Set up GPU profiling for this renderer. Wrap each render pass in GPU timestamp queries and read the results back a few frames later from a ring of query buffers, never in the same frame, since waiting for them stalls the CPU and changes what you are measuring. Show GPU passes on the same timeline as CPU threads so stalls and bubbles between them are visible. For stable numbers, profile release builds on target hardware, with vsync and frame caps off, and lock GPU clocks where the platform allows it, since clocks that boost and throttle move results more than many optimisations do. Use a vendor or platform profiler for hardware counters when a pass is slow and the reason is unclear, and a frame capture tool to inspect what a pass actually draws. Finish with a per-pass table for a fixed set of scenes that can be compared across builds.",
+		why: "Reading timestamps back with delay avoids the profiler causing the stall it is trying to measure, and locking clocks removes the largest source of noise in GPU timings, which most people never control for.",
+		watchOut: "Overlapping work on the GPU, such as async compute, makes per-pass times add up to more than the frame. Treat them as indicators, not a breakdown.",
+		related: [
+			"profiling-before-optimizing",
+			"flame-graph-reading",
+			"cpu-vs-gpu-bound",
+			"benchmark-methodology"
+		],
+		tags: [
+			"game performance",
+			"profiling",
+			"gpu",
+			"measurement"
+		]
+	},
+	{
+		id: "overdraw",
+		name: "Overdraw",
+		aka: [
+			"pixel overdraw",
+			"quad overdraw",
+			"transparent overdraw",
+			"particle fill cost"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "The number of times each pixel is shaded per frame, which climbs with layered transparency, unsorted opaque geometry and very small triangles, and multiplies pixel cost.",
+		useWhen: [
+			"the frame rate dies when the camera is inside a cloud of smoke",
+			"explosions are far more expensive close up than far away",
+			"dense foliage costs much more than its triangle count suggests",
+			"the game slows down whenever lots of particles overlap"
+		],
+		prompt: "Find and reduce pixel overdraw in this scene. Use an overdraw visualisation to find the worst areas and report how many times the worst pixels are shaded. For opaque geometry, check that it is sorted roughly front to back or uses a depth prepass, so hidden pixels fail the depth test before shading. For transparent effects, which cannot use the depth buffer that way, reduce the area: trim particle quads to a mesh that follows the visible shape of the texture instead of a square with mostly empty corners, cap particle counts and sizes when close to the camera, and render expensive transparencies at reduced resolution. Then check quad overdraw from tiny triangles: GPUs shade pixels in 2x2 blocks, so triangles a few pixels wide waste much of that work, which points to missing level-of-detail. Rank fixes by pixels saved in the worst view.",
+		why: "Trimming particle quads to their visible shape and capping size near the camera target the case where cost explodes. Quad overdraw from tiny triangles is a cause most people do not know to look for.",
+		watchOut: "Depth prepasses cost geometry work twice. They help when pixel shading is expensive and can hurt in geometry-heavy scenes.",
+		related: [
+			"bandwidth-and-fill-rate",
+			"level-of-detail",
+			"variable-rate-shading",
+			"hierarchical-z-buffer"
+		],
+		tags: [
+			"game performance",
+			"rendering",
+			"gpu",
+			"particles"
+		]
+	},
+	{
+		id: "thermal-throttling",
+		name: "Thermal Throttling",
+		aka: [
+			"sustained performance",
+			"thermal headroom",
+			"device heat throttling",
+			"performance after warm-up"
+		],
+		origin: "Mobile and handheld hardware practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Phones, handhelds and thin laptops slow their processors down as they heat up, so the performance a game can sustain over a session is lower than the performance in its first few minutes.",
+		useWhen: [
+			"the game runs at 60 for ten minutes and then drops to 40",
+			"it benchmarks well and players say it gets choppy after a while",
+			"the phone gets hot and the frame rate falls off",
+			"performance is worse when the device is charging or in a case",
+			"our test runs are short and the reviews talk about long sessions"
+		],
+		prompt: "Plan for sustained performance on these devices. Change testing first: measure frame time, clock speeds and device temperature over a long session, at least 30 minutes of real gameplay, and include warm conditions such as charging, a case and a warm room, since short runs on a cool desk show performance the player never gets. Report the steady-state frame rate, not the first-minute one. Then set the target from that: cap the frame rate at a level the device can hold when warm, since a steady lower rate both feels better and generates less heat than an uncapped one that collapses. Use the platform's thermal signals, such as the thermal state or headroom APIs on iOS and Android, to lower resolution or effects before the system throttles hard. Finally, cut work that is invisible but heats the device, such as rendering menus at full frame rate.",
+		why: "The long, warm test is the step that changes the conclusion, because it measures what players actually get. Capping below the peak rate is counter-intuitive and is usually the single most effective fix.",
+		watchOut: "Thermal behaviour varies widely between device models and even units. Test on several popular devices, not one flagship.",
+		related: [
+			"frame-budget",
+			"dynamic-resolution-upscaling",
+			"benchmark-methodology"
+		],
+		tags: [
+			"game performance",
+			"mobile",
+			"thermal",
+			"hardware"
+		]
+	}
+];
+// src/data/concepts/lighting.ts
+var lighting = [
+	{
+		id: "physically-based-rendering",
+		name: "Physically Based Rendering",
+		aka: [
+			"PBR",
+			"physically based shading",
+			"metallic roughness workflow",
+			"energy conservation"
+		],
+		origin: "Offline and film rendering; brought into real-time games around 2012 and 2013 through the SIGGRAPH Physically Based Shading courses, notably Burley's Disney BRDF and Karis's Unreal Engine 4 notes",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Shade surfaces with models that obey energy conservation and use measured-range material values, so assets look right under any lighting instead of only the scene they were tuned in.",
+		useWhen: [
+			"materials look great in one level and plastic or chalky in another",
+			"artists keep retuning textures every time the lighting changes",
+			"some surfaces glow brighter than the light hitting them",
+			"metal looks like grey paint and everything has the same shine",
+			"assets from different artists never sit together in the same scene"
+		],
+		prompt: "Review this material and lighting setup against physically based rendering rules. Check that the shading model conserves energy, so diffuse plus specular never reflects more than arrives, and that specular uses a microfacet model with a Fresnel term. Then check the content, which is where most problems live: albedo in a plausible range, roughly 30 to 240 in sRGB for non-metals with no pure black or pure white; metalness treated as a mask that is 0 or 1 except at transitions; dielectric reflectance at normal incidence near 4 percent rather than painted into the texture; no lighting, shadow or ambient occlusion baked into albedo. Give me a validation pass the engine can run, such as a debug view that flags out-of-range albedo, and test assets under at least three reference lighting setups, not just the scene they were authored in.",
+		variants: [{
+			label: "Migrating an older art pipeline",
+			prompt: "Plan a migration from our hand-tuned specular workflow to metallic-roughness PBR. List which textures convert automatically, which need artist rework, what reference lighting rig artists should check against, and the albedo and metalness validation rules we should enforce at import."
+		}],
+		why: "Most PBR failures are content, not shader code. Asking for albedo ranges, a binary metalness rule and a debug view that flags violations turns \"make it physically based\" into checks that catch the assets that will break under new lighting.",
+		watchOut: "Physically based does not mean photorealistic. Stylised games can use PBR for consistency, but a strict range check can fight a deliberate art direction, so agree the rules with the art lead.",
+		related: [
+			"linear-colour-space",
+			"image-based-lighting",
+			"hdr-rendering",
+			"specular-occlusion"
+		],
+		tags: [
+			"rendering",
+			"materials",
+			"shading",
+			"pbr",
+			"art pipeline"
+		]
+	},
+	{
+		id: "linear-colour-space",
+		name: "Linear Colour Space",
+		aka: [
+			"linear workflow",
+			"gamma correct rendering",
+			"sRGB vs linear",
+			"gamma correction",
+			"linear color space"
+		],
+		origin: "Colour science and the sRGB standard; a long-standing real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Do all lighting maths on linear values and convert to the display's encoding only at the end, so adding light, blending and filtering behave the way physics says they should.",
+		useWhen: [
+			"the edges of soft lights look muddy or have dark fringes",
+			"two lights overlapping do not look twice as bright",
+			"fades and alpha blends look wrong in the middle",
+			"colours look washed out or too contrasty after a texture change",
+			"our mipmaps get darker at a distance"
+		],
+		prompt: "Audit this rendering pipeline for gamma and colour space errors. Trace a colour texture, a non-colour texture such as a normal or roughness map, a vertex colour, a UI colour picked by an artist, and the final framebuffer. For each, say what encoding it is stored in, where it is decoded to linear, and where it is encoded for display. Flag the classic mistakes: colour textures sampled without sRGB decode, data textures wrongly marked sRGB, mipmaps or blur generated on encoded values, alpha blending done in the encoded space, and a conversion applied twice. Say where the hardware sRGB formats can do the conversion for free. Then give a single test scene, such as a 50 percent grey checkerboard against a solid grey, that shows at a glance whether the chain is correct.",
+		why: "Tracing named inputs end to end finds the one texture or blend that was missed, rather than a general reminder to use linear. Calling out data textures marked as colour catches the error that silently breaks normal maps.",
+		watchOut: "UI and 2D art are often authored to look right in encoded space. Converting them to linear can change how blends look, so decide per layer.",
+		related: [
+			"hdr-rendering",
+			"physically-based-rendering",
+			"image-based-lighting"
+		],
+		tags: [
+			"rendering",
+			"colour",
+			"gamma",
+			"srgb",
+			"pipeline"
+		]
+	},
+	{
+		id: "hdr-rendering",
+		name: "HDR Rendering",
+		aka: [
+			"high dynamic range rendering",
+			"exposure and tone mapping",
+			"scene-referred lighting",
+			"physical camera exposure"
+		],
+		origin: "Real-time rendering practice, building on high dynamic range imaging in photography and film",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Light the scene in unbounded floating-point values with real brightness ratios, then apply exposure and a tone mapper to fit it to the display, instead of clamping everything to 0 to 1 as you go.",
+		useWhen: [
+			"bright lights clip to flat white and lose their colour",
+			"walking from a dark interior to sunlight looks wrong",
+			"bloom triggers on every white wall",
+			"every light has to be fudged to look right in one room and wrong in the next",
+			"the image looks flat even with strong lighting"
+		],
+		prompt: "Set up this renderer for high dynamic range lighting. Store lighting in a floating-point format with enough range, say which format and why, such as R11G11B10F against RGBA16F, and what precision it loses. Define lights in consistent physical-ish units so the sun, a lamp and a candle keep their real ratios. Add exposure as an explicit camera parameter, with auto-exposure that meters a histogram, ignores the brightest and darkest few percent, and adapts at different speeds going brighter and darker. Then choose a tone mapper and say what it does to saturated highlights, since some curves shift hue as they compress. Keep bloom, fog and transparency in the HDR space before tone mapping. Finally list how the output changes for an HDR display versus SDR.",
+		why: "Treating exposure as a camera setting with histogram metering is the step most setups skip, and without it physical light units are unusable. The hue-shift question forces a deliberate tone mapper choice instead of a default.",
+		watchOut: "Auto-exposure that adapts too fast makes the image pump when bright objects cross the view. Give designers a way to lock or bias it per area.",
+		related: [
+			"linear-colour-space",
+			"physically-based-sun-and-sky",
+			"physically-based-rendering",
+			"tone-mapping",
+			"eye-adaptation"
+		],
+		tags: [
+			"rendering",
+			"hdr",
+			"exposure",
+			"tone mapping",
+			"post-processing"
+		]
+	},
+	{
+		id: "global-illumination",
+		name: "Global Illumination",
+		aka: [
+			"GI",
+			"multi-bounce GI",
+			"indirect lighting",
+			"bounce light",
+			"indirect diffuse"
+		],
+		origin: "Computer graphics light transport research; the rendering equation (Kajiya, 1986) describes it formally",
+		domains: ["games", "engineering"],
+		intents: ["decide", "structure"],
+		oneLiner: "Account for light that reaches a surface after bouncing off other surfaces, not just light arriving straight from a source, so rooms fill with colour and shadowed areas are not flat.",
+		useWhen: [
+			"everything in shadow is the same flat ambient colour",
+			"a red wall next to a white floor does not tint it at all",
+			"interiors lit only by a window look pitch black away from the sunbeam",
+			"moving a light changes the direct lighting but the room does not react",
+			"we cannot decide between baked lighting and a real-time solution"
+		],
+		prompt: "Help me choose a global illumination approach for this project. First pin down the constraints: target hardware and frame budget in milliseconds, whether lights move, whether geometry moves or is destroyed, time of day, indoor versus outdoor, and how much bake time the team will tolerate. Then compare the realistic options against those constraints: baked lightmaps, baked or dynamic probes, screen-space GI, voxel or surfel methods, and ray-traced GI with a cache. For each, state what it cannot do, such as baked lighting with a door that opens, screen-space methods with off-screen light, or probes with thin walls. Say how many bounces each gives and whether that matters for our scenes. Recommend one primary method and a fallback for low-end hardware, and list the content rules artists must follow for it to work.",
+		variants: [{
+			label: "Debugging indirect lighting that looks wrong",
+			prompt: "Our indirect lighting looks wrong. Give me a set of debug views to isolate the cause: indirect only, direct only, albedo, the cache or probe positions, and a single-bounce versus multi-bounce comparison. Then list the likely culprits for light leaking, missing bounce and over-bright interiors."
+		}],
+		why: "GI choices are dominated by what moves, so asking for constraints first and failure cases per method stops the answer from recommending the most impressive technique. The content rules matter because every GI method has geometry it handles badly.",
+		watchOut: "Multi-bounce GI over-brightens scenes when albedo values are too high. Fix the materials before tuning the GI.",
+		related: [
+			"light-probes",
+			"ddgi",
+			"screen-space-gi",
+			"radiance-cache",
+			"path-tracing",
+			"voxel-gi"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"lighting",
+			"indirect light",
+			"trade-offs"
+		]
+	},
+	{
+		id: "path-tracing",
+		name: "Path Tracing",
+		aka: [
+			"Monte Carlo path tracing",
+			"unbiased rendering",
+			"reference renderer"
+		],
+		origin: "Kajiya's rendering equation paper (1986); later the standard method in offline film rendering",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Render by tracing random light paths from the camera, bouncing them through the scene and averaging many samples, which converges to the physically correct image at the cost of noise.",
+		useWhen: [
+			"we have no ground truth to compare our real-time lighting against",
+			"the image is full of speckled noise that only clears up after many frames",
+			"our real-time lighting looks wrong but nobody can say how",
+			"we want a photo mode that looks offline quality"
+		],
+		prompt: "Help me use path tracing in this project. First decide the role: a reference renderer to judge our real-time techniques against, an offline lightmap baker, or a real-time mode with a few samples per pixel and a denoiser. For a reference, make it simple and slow but correct, render the same camera and lights as the game, and build a side-by-side comparison so artists can see where the real-time result diverges. For real-time, budget samples per pixel and bounces, describe the noise reduction stack, such as next-event estimation, resampling and a temporal denoiser, and list the artefacts each part introduces: smearing under motion, fireflies, lag when lights change. Say how we verify the path tracer itself, such as a white furnace test where a closed white environment must render uniformly.",
+		why: "Separating reference, baker and real-time use stops the answer from mixing goals that need opposite trade-offs. The furnace test is an instruction most people would not think to ask for, and it catches energy bugs before anyone trusts the reference.",
+		watchOut: "A denoised real-time path tracer is not a reference. Compare against a converged, undenoised image.",
+		related: [
+			"importance-sampling",
+			"next-event-estimation",
+			"russian-roulette",
+			"restir",
+			"hardware-ray-tracing"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"monte carlo",
+			"reference",
+			"denoising"
+		]
+	},
+	{
+		id: "hardware-ray-tracing",
+		name: "Hardware Ray Tracing",
+		aka: [
+			"ray queries",
+			"inline ray tracing",
+			"DXR",
+			"RTX",
+			"Vulkan ray tracing",
+			"ray tracing pipeline"
+		],
+		origin: "Ray tracing dates to Whitted (1980); dedicated GPU hardware and the DirectX Raytracing API arrived in 2018",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Use the GPU's ray tracing units to test rays against scene geometry, either through a full ray tracing pipeline with hit shaders or through inline ray queries from ordinary shaders.",
+		useWhen: [
+			"turning on the ray traced option halves the frame rate",
+			"we cannot decide between the full pipeline and calling it from a compute shader",
+			"reflections and shadows miss objects that are on screen",
+			"foliage makes the ray traced effects far slower than the rest of the scene"
+		],
+		prompt: "Plan how this renderer should use hardware ray tracing. For each effect, say whether to use the full pipeline with shader tables or inline ray queries from compute or pixel shaders: queries suit simple visibility like shadows and ambient occlusion, while the pipeline suits many material types at hit points. Budget rays per pixel per effect and the resolution each runs at. Then list the hidden costs: alpha-tested geometry that forces any-hit shaders, which is often the biggest slowdown with foliage; incoherent rays for rough reflections; and acceleration structure builds for skinned and moving meshes. Give rules for what goes into the ray tracing scene, such as simplified proxies or lower LODs, and how to keep it matched to the raster scene so effects do not reference missing objects. Define a profiling view that shows ray cost per pixel.",
+		why: "Asking per effect whether to use queries or the full pipeline gets a reasoned split instead of one approach for everything. Naming alpha-tested foliage as a cost points straight at the usual cause of a sudden slowdown.",
+		watchOut: "A mismatch between the ray traced scene and the rasterised one produces shadows or reflections of things that are not there, or missing ones. Treat the ray tracing scene as its own content to test.",
+		related: [
+			"bvh-acceleration-structure",
+			"ray-traced-shadows",
+			"path-tracing",
+			"profiling-before-optimizing"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"gpu",
+			"performance",
+			"dxr"
+		]
+	},
+	{
+		id: "bvh-acceleration-structure",
+		name: "Bounding Volume Hierarchy",
+		aka: [
+			"BVH",
+			"BLAS",
+			"TLAS",
+			"acceleration structure",
+			"bottom-level and top-level acceleration structures"
+		],
+		origin: "Ray tracing research from the 1980s; the BLAS and TLAS split comes from the modern GPU ray tracing APIs",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Organise geometry into a tree of nested bounding boxes so a ray can skip whole branches, split on GPUs into per-mesh bottom-level structures and a top-level structure of instances.",
+		useWhen: [
+			"rebuilding the ray tracing scene every frame takes several milliseconds",
+			"ray tracing gets slower and slower the longer the level runs",
+			"animated characters are missing from reflections",
+			"a few big meshes make every ray expensive",
+			"memory use jumped when we turned ray tracing on"
+		],
+		prompt: "Review how this engine builds and updates its ray tracing acceleration structures. For each kind of geometry, static, rigid moving, skinned, procedural or destructible, say whether its bottom-level structure is built once, rebuilt, or refitted, and with which build flags, such as prefer fast trace versus fast build and allow update. Explain the refit trap: refitting is cheap but the tree degrades as vertices move far from where it was built, so schedule periodic full rebuilds. For the top level, say how instances are culled and how often it is rebuilt. Check for oversized or badly overlapping instances, like one mesh spanning a whole level, that make many rays test the same boxes. Use compaction for static geometry and report the memory saved. Budget build time per frame and spread rebuilds across frames.",
+		why: "Sorting geometry by how it moves gives each its own update strategy. The refit degradation point explains the slow decline in performance that teams often blame on content.",
+		watchOut: "Build flag defaults differ by API and vendor. Measure trace and build cost on each target rather than trusting one GPU.",
+		related: [
+			"hardware-ray-tracing",
+			"data-structure-selection",
+			"profiling-before-optimizing"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"data structures",
+			"gpu memory",
+			"performance"
+		]
+	},
+	{
+		id: "radiance-cache",
+		name: "Radiance Caching",
+		aka: [
+			"radiance cache",
+			"irradiance cache",
+			"irradiance caching",
+			"world-space lighting cache"
+		],
+		origin: "Irradiance caching from Ward, Rubinstein and Clear (1988); radiance caches are now common in real-time GI",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Store computed indirect lighting at sparse points in the world and reuse it across pixels and frames, so each frame needs far fewer rays than computing it from scratch.",
+		useWhen: [
+			"ray traced indirect lighting is too noisy at one ray per pixel",
+			"the indirect lighting takes seconds to catch up after a light turns on",
+			"GI looks blotchy with visible patches on flat walls",
+			"second and third bounces are far too expensive to trace"
+		],
+		prompt: "Design a lighting cache for this real-time GI system. Say where cache entries live: world-space grid, hash grid, probes or surface points, and how resolution scales with distance from the camera. Define how entries are updated, how many per frame, which first, and how quickly they blend toward new values, and give separate rates for gradual change versus a light switching on, since one blend rate gives either lag or flicker. Say how the cache gives multiple bounces, such as rays from cache entries reading the cache itself. Then list the artefacts and their causes: blotches from too few samples per entry, leaking through thin walls from entries placed inside geometry, and lag when lights change. Add debug views that show cache entries, their ages and their sample counts.",
+		why: "Separating update rates for slow change and sudden change addresses the lag versus flicker trade-off directly. Debug views of entry age and sample counts make the cache inspectable instead of a black box.",
+		watchOut: "Caches trade noise for lag. Fast-moving lights or gameplay that relies on sudden darkness can expose the delay.",
+		related: [
+			"global-illumination",
+			"ddgi",
+			"surfel-gi",
+			"restir",
+			"cache-invalidation-strategy"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"caching",
+			"ray tracing",
+			"temporal"
+		]
+	},
+	{
+		id: "ddgi",
+		name: "Dynamic Diffuse Global Illumination",
+		aka: [
+			"DDGI",
+			"ray traced irradiance probes",
+			"dynamic GI probes",
+			"RTXGI"
+		],
+		origin: "Majercik et al., NVIDIA, 2019",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Update a grid of irradiance probes every frame by tracing rays from each one, and store depth statistics per probe so lighting does not leak through walls.",
+		useWhen: [
+			"we need bounce light that reacts when lights or doors move, without baking",
+			"light bleeds through walls into the next room",
+			"probes stuck inside geometry make dark blotches",
+			"indirect lighting looks too smooth and misses small details"
+		],
+		prompt: "Help me set up and tune a dynamic ray traced probe grid for diffuse GI. Choose probe spacing for our scenes and say what wall thickness that spacing can handle, since walls thinner than a fraction of the spacing will leak. Set rays per probe per frame and the hysteresis, how slowly probes blend toward new results, and say what lag that causes when a light turns off. Use the per-probe depth and squared-depth data to weight probes by visibility, and explain what it fixes. Add probe relocation to move probes out of geometry and probe classification to disable probes that are buried or in empty space. Use cascaded or scrolling grids for large worlds. Say what it does not cover, such as small-scale occlusion and glossy reflections, and what we pair it with.",
+		why: "Tying probe spacing to the thinnest wall it can handle gives artists a concrete rule. Asking for relocation and classification addresses the two things that make probe grids look broken in practice.",
+		watchOut: "Probes are coarse, so contact and crevice darkening still needs ambient occlusion or a finer method on top.",
+		related: [
+			"light-probes",
+			"global-illumination",
+			"radiance-cache",
+			"ambient-occlusion"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"probes",
+			"ray tracing",
+			"light leaking"
+		]
+	},
+	{
+		id: "surfel-gi",
+		name: "Surfel GI",
+		aka: [
+			"surfels",
+			"surface elements",
+			"surfel-based global illumination"
+		],
+		origin: "Surfels as a rendering primitive come from Pfister et al. (2000); later adapted for real-time GI caches",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Scatter small oriented discs over visible surfaces, store and update lighting on them with rays, and gather from nearby discs to light each pixel.",
+		useWhen: [
+			"probe grids leak light and cannot follow detailed geometry",
+			"our GI cache needs to follow surfaces instead of a box grid",
+			"indirect lighting fades in slowly when the camera turns",
+			"the GI gets patchy in areas the camera has just seen"
+		],
+		prompt: "Review this surfel-based GI design. Describe how surfels are spawned from the screen, how coverage is measured so gaps get filled and dense areas are not over-filled, and how surfels are recycled when they leave view or the budget is reached. Say how they attach to moving geometry so lighting follows it. Define the spatial structure used to find surfels near a pixel and its cost. Set rays per surfel and the blending rate, and say how stale surfels are refreshed. List the artefacts: popping when new surfels appear, patchiness in newly revealed areas, and over-dense clusters on detailed meshes. Give a fixed memory budget for surfels and say what happens when it is hit.",
+		why: "Spawning, coverage and recycling are where surfel systems break, so asking for each gets the lifecycle designed rather than just the shading. A hard memory budget with a stated behaviour at the limit stops silent quality loss.",
+		watchOut: "Surfels are spawned from what the camera sees, so lighting in areas just revealed starts empty and needs time to converge.",
+		related: [
+			"radiance-cache",
+			"global-illumination",
+			"ddgi"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"surfels",
+			"ray tracing",
+			"caching"
+		]
+	},
+	{
+		id: "voxel-gi",
+		name: "Voxel GI",
+		aka: [
+			"voxel cone tracing",
+			"VXGI",
+			"voxel global illumination",
+			"SVOGI"
+		],
+		origin: "Voxel cone tracing from Crassin et al. (2011)",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Convert the scene into a coarse 3D grid of voxels holding lighting and occlusion, then trace cones through that grid to gather indirect light without hardware ray tracing.",
+		useWhen: [
+			"we need dynamic bounce light on hardware without ray tracing",
+			"indirect lighting leaks through thin walls and floors",
+			"small objects flicker in and out of the bounce lighting as they move",
+			"GI memory use is too high for large levels"
+		],
+		prompt: "Assess voxel-based GI for this project. Give voxel size per cascade or clipmap level and the memory each costs, and say what that size means for walls and floors thinner than a voxel, which will leak. Describe how geometry is voxelised each frame or incrementally, and how emissive and directly lit surfaces are injected. Say how many cones are traced per pixel and their angles for diffuse and glossy. List artefacts and mitigations: leaking, flicker as objects cross voxel boundaries, and blockiness on glossy reflections. Compare it against probe-based and screen-space options for our target hardware and say plainly when voxels are the wrong choice.",
+		why: "Tying voxel size to the thinnest wall turns resolution into an art rule. Asking when voxels are the wrong choice keeps the answer from defending a technique that ray tracing has displaced on many platforms.",
+		watchOut: "Voxel resolution is a hard memory trade-off, and fine detail always loses. Plan for leaking in interiors.",
+		related: [
+			"global-illumination",
+			"screen-space-gi",
+			"ddgi"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"voxels",
+			"cone tracing",
+			"memory"
+		]
+	},
+	{
+		id: "screen-space-gi",
+		name: "Screen-Space Global Illumination",
+		aka: [
+			"SSGI",
+			"screen space indirect lighting",
+			"screen-space bounce"
+		],
+		origin: "Real-time rendering practice, extending screen-space ambient occlusion and reflections",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Gather bounce light by marching rays through the depth buffer and sampling the lit colour of the current frame, which is cheap but only knows about what is on screen.",
+		useWhen: [
+			"bounce light disappears when the camera turns away from the bright wall",
+			"colour bleeding flickers at the edge of the screen",
+			"the indirect lighting pops as objects come in and out of view",
+			"we want some bounce light without the cost of ray tracing"
+		],
+		prompt: "Review this screen-space GI implementation. List its blind spots up front: surfaces off screen, behind other objects, or facing away from the camera contribute nothing, so bounce changes as the camera moves. For each, give a fallback such as probes or a sky term that it blends into rather than going black. Set ray count, march steps and the thickness assumed for depth buffer surfaces, and explain the artefacts each causes. Describe the denoise and temporal accumulation and how it handles disocclusion. Fade the effect near screen edges. Then give a test camera path that sweeps past a bright coloured wall so we can see the worst case.",
+		why: "Naming the blind spots first and requiring a fallback for each turns a fragile effect into a supplement. The camera sweep test reproduces the failure players see.",
+		watchOut: "It cannot be the only GI source. Without a fallback the lighting visibly changes as the player looks around.",
+		related: [
+			"global-illumination",
+			"ambient-occlusion",
+			"voxel-gi",
+			"screen-space-reflections"
+		],
+		tags: [
+			"rendering",
+			"global illumination",
+			"screen space",
+			"temporal",
+			"artefacts"
+		]
+	},
+	{
+		id: "restir",
+		name: "ReSTIR",
+		aka: [
+			"ReSTIR DI",
+			"ReSTIR GI",
+			"reservoir resampling",
+			"spatiotemporal reservoir resampling",
+			"many-light sampling"
+		],
+		origin: "Bitterli et al., 2020 (direct lighting); extended to indirect lighting in later work",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Pick which light or path sample to shade by resampling candidates and sharing the best ones between neighbouring pixels and across frames, so millions of lights can be sampled with a few rays per pixel.",
+		useWhen: [
+			"thousands of small lights make the image impossibly noisy",
+			"we can afford one shadow ray per pixel but have hundreds of lights",
+			"the lighting has a blotchy, boiling look when the camera moves",
+			"shading looks too dark or too bright near object edges after resampling"
+		],
+		prompt: "Help me implement spatiotemporal reservoir resampling for this renderer. Define the candidate generation per pixel, how many and from what source distribution, and the target function used to weight them. Describe the temporal reuse, including how the previous pixel is found through motion vectors and the cap on history length to limit lag. Describe spatial reuse: how many neighbours, the radius, and the rejection tests on depth and normal so samples are not shared across edges. Explain where bias comes from when neighbours have different visibility, and whether we accept it or pay for unbiased weights. Say where the visibility ray is traced. List the artefacts to look for: correlated blotches, darkening at edges, and smearing on moving lights, and what each tuning parameter does to them.",
+		why: "Asking for the history cap, the neighbour rejection tests and an explicit bias decision covers the three places implementations go wrong. Without them the result looks clean in stills and boils in motion.",
+		watchOut: "Its output is still noisy and correlated, so it needs a denoiser designed for that. Tuning in still frames hides the worst artefacts.",
+		related: [
+			"importance-sampling",
+			"path-tracing",
+			"next-event-estimation",
+			"clustered-lighting"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"sampling",
+			"many lights",
+			"monte carlo"
+		]
+	},
+	{
+		id: "importance-sampling",
+		name: "Importance Sampling",
+		aka: [
+			"multiple importance sampling",
+			"MIS",
+			"BRDF sampling",
+			"light sampling"
+		],
+		origin: "Monte Carlo statistics; multiple importance sampling in graphics from Veach and Guibas (1995)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Send more samples where the result is likely to be large, such as towards bright lights or along the reflection lobe, and weight them to stay correct, so noise drops for the same ray count.",
+		useWhen: [
+			"shiny surfaces are full of fireflies",
+			"small bright lights produce speckled noise no matter how many samples we take",
+			"rough surfaces look fine but mirror-like ones never converge",
+			"the denoiser is doing all the work and smearing detail"
+		],
+		prompt: "Review the sampling strategy in this renderer for wasted samples. For each integral, direct light, glossy reflection, diffuse bounce, environment lighting, say which distribution the samples are drawn from and how closely it matches the true integrand. Use BRDF sampling for glossy lobes, light sampling for small or bright sources, and combine them with multiple importance sampling, giving the weighting heuristic. Check that every sample is divided by the correct probability and that probabilities are never zero where the integrand is not. For environment maps, sample in proportion to brightness. Then verify: render a converged reference, and compare noise at equal sample counts before and after. Flag any case where fireflies come from a probability mismatch rather than true variance.",
+		why: "Asking for the source distribution per integral and a probability check catches both slow convergence and outright bias. The equal-sample comparison against a reference measures the improvement instead of eyeballing it.",
+		watchOut: "A sampling probability that is zero where light exists produces a darker image that no amount of samples will fix. Check correctness before efficiency.",
+		related: [
+			"path-tracing",
+			"next-event-estimation",
+			"restir",
+			"russian-roulette"
+		],
+		tags: [
+			"rendering",
+			"monte carlo",
+			"sampling",
+			"noise",
+			"ray tracing"
+		]
+	},
+	{
+		id: "next-event-estimation",
+		name: "Next-Event Estimation",
+		aka: [
+			"NEE",
+			"explicit light sampling",
+			"direct light sampling",
+			"shadow rays"
+		],
+		origin: "Monte Carlo light transport practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "At each bounce, send a ray straight toward a chosen light to collect its contribution directly, instead of hoping a randomly bounced ray happens to hit it.",
+		useWhen: [
+			"scenes lit by small lamps are almost pure noise",
+			"a light only shows up after thousands of samples",
+			"small lights are counted twice and look too bright",
+			"indoor scenes converge far slower than outdoor ones"
+		],
+		prompt: "Add explicit light sampling to this path tracer. At each surface hit, choose a light, and say how: uniformly, by power, or with a light hierarchy for many lights. Pick a point on it, trace a shadow ray and add its contribution weighted by the light selection and point probabilities. Then handle the double-counting trap: when a random bounce ray also hits a light, its contribution must be dropped or combined with multiple importance sampling, otherwise lights are counted twice. Say how emissive triangles, the sky and delta lights such as point lights are each handled, since a point light can only be reached this way. Verify with a scene lit by one small area light, comparing against a high-sample render without explicit sampling.",
+		why: "The double-counting check is the bug most first implementations ship. Asking for how each light type is handled covers the cases where one strategy cannot reach a light at all.",
+		watchOut: "With many lights, choosing the light well matters as much as the shadow ray. Uniform selection among thousands of lights is still noisy.",
+		related: [
+			"importance-sampling",
+			"path-tracing",
+			"restir",
+			"emissive-surfaces"
+		],
+		tags: [
+			"rendering",
+			"path tracing",
+			"monte carlo",
+			"lights",
+			"sampling"
+		]
+	},
+	{
+		id: "russian-roulette",
+		name: "Russian Roulette",
+		aka: [
+			"path termination",
+			"unbiased path termination",
+			"roulette termination"
+		],
+		origin: "Monte Carlo particle transport methods, later adopted in path tracing",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "End light paths randomly once they carry little energy, and scale up the ones that survive, so the renderer stops wasting rays on deep bounces without biasing the result.",
+		useWhen: [
+			"deep bounces cost a lot and add almost nothing",
+			"capping the bounce count makes interiors darker than they should be",
+			"some paths take far longer than others and stall the GPU",
+			"the image got noisier after we added early path termination"
+		],
+		prompt: "Review how this path tracer terminates paths. If it uses a hard bounce cap, say how much energy is lost in a bright white interior and whether that darkening is acceptable. Add random termination: after a minimum number of bounces, continue with a probability based on the path's throughput, clamped to a sensible range, and divide surviving paths by that probability. Explain why basing it on throughput rather than a fixed value matters for dark and bright materials. Keep a hard cap as a safety limit and say how often it triggers. Note the GPU side effect: random path lengths make threads in a group finish at different times, so measure occupancy and consider regrouping work. Check the result against a reference with no termination at equal render time.",
+		why: "Asking how much energy a hard cap loses makes the bias visible. The GPU divergence note covers the real-time cost that the textbook version ignores.",
+		watchOut: "Terminating too aggressively adds noise, because the surviving paths carry large weights. Compare at equal time, not equal samples.",
+		related: [
+			"path-tracing",
+			"importance-sampling",
+			"next-event-estimation"
+		],
+		tags: [
+			"rendering",
+			"path tracing",
+			"monte carlo",
+			"performance",
+			"sampling"
+		]
+	},
+	{
+		id: "light-probes",
+		name: "Light Probes",
+		aka: [
+			"irradiance probes",
+			"irradiance volumes",
+			"spherical harmonics lighting",
+			"SH probes",
+			"baked probes"
+		],
+		origin: "Real-time rendering practice; spherical harmonic irradiance from Ramamoorthi and Hanrahan (2001)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Sample indirect lighting at chosen points in space, store it compactly, often as spherical harmonics, and interpolate between points to light dynamic objects and areas without lightmaps.",
+		useWhen: [
+			"characters look too bright or too dark compared to the baked scenery",
+			"a character walking past a wall suddenly picks up light from the other side",
+			"moving objects pop in brightness as they cross the room",
+			"we need bounce light on things that cannot have lightmaps"
+		],
+		prompt: "Review the probe placement and sampling in this scene. Say how probes are placed: uniform grid, artist placed, or automatic, and give the density near lighting changes, such as doorways, shadow edges and under overhangs, where interpolation will be wrong if probes are sparse. Check for probes inside geometry and how they are detected and excluded. Explain how a dynamic object chooses and blends probes, and how leaks across walls are prevented, such as visibility or occlusion data per probe or volumes that do not cross walls. State the storage format, for example second-order spherical harmonics with nine coefficients per colour channel, and the ringing it can cause with strong directional light. Add a debug view that draws probes as lit spheres so artists can spot bad ones.",
+		why: "Concentrating probes at lighting transitions, rather than evenly, is the placement rule most people miss. The ringing note explains a dark-side artefact that is otherwise hard to diagnose.",
+		watchOut: "Probes are low frequency. They will not give a dynamic object a sharp shadow edge, so pair them with real shadows and occlusion.",
+		related: [
+			"ddgi",
+			"global-illumination",
+			"image-based-lighting",
+			"capsule-shadows",
+			"reflection-probes"
+		],
+		tags: [
+			"rendering",
+			"probes",
+			"indirect lighting",
+			"spherical harmonics",
+			"baking"
+		]
+	},
+	{
+		id: "image-based-lighting",
+		name: "Image-Based Lighting",
+		aka: [
+			"IBL",
+			"environment lighting",
+			"HDRI lighting",
+			"prefiltered environment map",
+			"split-sum approximation"
+		],
+		origin: "Debevec's work on lighting with captured high dynamic range images (1998); the split-sum real-time form popularised by Karis (2013)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Light objects with a captured or rendered panoramic image of their surroundings, prefiltered for diffuse and each level of roughness, so they pick up believable ambient light and reflections.",
+		useWhen: [
+			"objects look pasted in and do not match the environment they are in",
+			"rough metal looks blurry in the wrong way or too bright at the edges",
+			"the HDRI makes the scene look great but the sun has no shadow",
+			"switching the sky texture changes the whole scene's brightness unpredictably"
+		],
+		prompt: "Review this image-based lighting setup. Check the source image is high dynamic range and in linear space, and say what happens to the sun: if it is baked into the HDRI it gives light with no shadow, so either clamp or remove it and add a matching directional light with shadows. Describe the prefiltering, a diffuse irradiance term and a mip chain where each level corresponds to a roughness value, and say how many samples prefiltering uses and whether bright spots cause fireflies in the mips. Check that the specular uses a BRDF lookup table and that energy at grazing angles is correct. Then check placement: one global environment versus local captures, and how indoor objects avoid picking up bright sky light, which needs specular occlusion or local probes.",
+		why: "The sun-in-the-HDRI point fixes the most common reason IBL scenes look right but have no shadows. Asking about indoor objects catches the glowing interiors that a single global environment causes.",
+		watchOut: "A distant environment image assumes the surroundings are infinitely far away. Reflections of nearby walls will be misplaced without local captures and parallax correction.",
+		related: [
+			"physically-based-rendering",
+			"light-probes",
+			"specular-occlusion",
+			"hdr-rendering"
+		],
+		tags: [
+			"rendering",
+			"environment lighting",
+			"hdri",
+			"reflections",
+			"pbr"
+		]
+	},
+	{
+		id: "area-lights",
+		name: "Area Lights",
+		aka: [
+			"rectangle lights",
+			"sphere lights",
+			"tube lights",
+			"linearly transformed cosines",
+			"LTC"
+		],
+		origin: "Real-time rendering practice; linearly transformed cosines from Heitz et al. (2016)",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Model lights as shapes with real size, such as spheres, tubes and rectangles, rather than infinitely small points, so highlights have shape and shadows soften with distance.",
+		useWhen: [
+			"every highlight is a tiny hard dot",
+			"neon tubes and screens look like a row of point lights",
+			"shiny floors reflect lamps as pinpricks instead of their shape",
+			"lights blow out surfaces that are very close to them"
+		],
+		prompt: "Add lights with physical size to this renderer. For each shape we need, sphere, tube, rectangle and disc, say how diffuse and specular are evaluated: a representative point approximation, linearly transformed cosines, or sampling. State the cost per light and the accuracy loss at grazing angles. Explain how the specular highlight changes with roughness and light size, and how the shape is normalised so making a light bigger does not make it brighter. Say how shadows are produced, since the lighting model and the shadow method must agree on the light's size, otherwise a soft highlight sits next to a hard shadow. Give guidance for artists on minimum sizes and how close a light can be to a surface.",
+		why: "Asking for normalisation keeps light size and brightness independent, which artists expect. The requirement that shadows match the light's size catches a mismatch that looks wrong without anyone knowing why.",
+		watchOut: "Analytic approximations can be off for very large or very close lights. Check against a reference before using them for hero lighting.",
+		related: [
+			"soft-shadows-pcf-pcss",
+			"photometric-light-profiles",
+			"emissive-surfaces",
+			"physically-based-rendering"
+		],
+		tags: [
+			"rendering",
+			"lights",
+			"specular",
+			"shading",
+			"ltc"
+		]
+	},
+	{
+		id: "photometric-light-profiles",
+		name: "IES Light Profiles",
+		aka: [
+			"photometric lights",
+			"IES profiles",
+			"light distribution files",
+			"photometric units",
+			"lumens and candela"
+		],
+		origin: "Lighting engineering; the IES file format is defined by the Illuminating Engineering Society",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Describe a light by its measured output in photometric units and a profile of how intensity varies with direction, so fixtures throw the patterns and brightness real lamps do.",
+		useWhen: [
+			"every lamp in the level throws the same plain cone",
+			"artists set light intensity by guessing and nothing matches between rooms",
+			"architectural visualisation lighting does not look like the real fixtures",
+			"wall washers and downlights look identical"
+		],
+		prompt: "Set up photometric lighting for this project. Define the units: lumens for total output, candela for intensity in a direction, lux for light arriving at a surface, and say which one each light type exposes to artists and how the engine converts it. Explain how an IES profile is loaded, how its peak or total output is scaled to the chosen intensity, and how it combines with the light's shape and cone. Say whether profiles are sampled per pixel from a texture and the cost. Then give a reference sheet of typical values from real fixtures, such as household bulbs and street lights, and require exposure to be set to match, since physical units only work with physical camera exposure. Flag profiles that should not be used with area lights.",
+		why: "Separating lumens, candela and lux and saying which artists set stops the most common unit confusion. Linking units to camera exposure explains why physical values look black or blown out on their own.",
+		watchOut: "IES profiles describe a fixture as if it were a point. Combining them with large area lights is an approximation.",
+		related: [
+			"area-lights",
+			"hdr-rendering",
+			"physically-based-sun-and-sky"
+		],
+		tags: [
+			"rendering",
+			"lights",
+			"photometry",
+			"ies",
+			"units"
+		]
+	},
+	{
+		id: "clustered-lighting",
+		name: "Clustered Lighting",
+		aka: [
+			"tiled lighting",
+			"clustered shading",
+			"Forward+",
+			"tiled deferred",
+			"light culling"
+		],
+		origin: "Real-time rendering practice; clustered shading from Olsson, Billeter and Assarsson (2012)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Divide the view into screen tiles, or 3D clusters that also split by depth, and build a list of lights affecting each one, so every pixel only shades the lights that can reach it.",
+		useWhen: [
+			"the frame rate collapses when we add more than a handful of lights",
+			"one area with many lights is far slower than the rest of the level",
+			"lights far behind an object still cost time on the pixels in front",
+			"the lighting cost changes wildly depending on where the camera looks"
+		],
+		prompt: "Review this renderer's light culling. Say whether it uses 2D tiles or 3D clusters, the tile size and depth slicing, and why depth slicing matters for scenes with lights at very different distances behind each other. Describe how lights are assigned, the bounding shape used for each light type, and the cost of the assignment pass. Set a cap on lights per cluster and say what happens when it is exceeded, since silently dropping lights causes flicker. Add a heat map debug view of lights per cluster and use it to find hot spots. Then give content rules: light radius tight to its visible influence, few overlapping large lights, and shadowed lights budgeted separately because shadows cost more than shading.",
+		why: "The overflow behaviour and the heat map are what turn culling from a black box into something artists can act on. Tight light radii are the content fix that matters most, and they are rarely enforced.",
+		watchOut: "Culling reduces shading cost, not shadow cost. A scene with many shadowed lights stays expensive.",
+		related: [
+			"performance-budget",
+			"area-lights",
+			"restir",
+			"shadow-maps"
+		],
+		tags: [
+			"rendering",
+			"lights",
+			"culling",
+			"performance",
+			"forward plus"
+		]
+	},
+	{
+		id: "emissive-surfaces",
+		name: "Emissive Surfaces",
+		aka: [
+			"emissive materials",
+			"mesh lights",
+			"glowing materials",
+			"self-illumination"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Make materials that give off light, and decide whether they only glow on screen or actually light their surroundings through GI, ray traced sampling or a placed light.",
+		useWhen: [
+			"neon signs glow but light nothing around them",
+			"screens and lava look bright but the walls next to them stay dark",
+			"adding glowing materials made the ray traced image very noisy",
+			"emissive objects bloom too much or not at all depending on exposure"
+		],
+		prompt: "Review how emissive materials work in this renderer. For each emissive asset, say whether it only appears bright, contributes through GI or the radiance cache, is sampled as a light in ray tracing, or is paired with a placed light, and what each costs. Define emissive intensity in the same units as the other lights so it holds up under exposure changes, and give typical values for screens, signs and fire. For ray tracing, say how emissive triangles are chosen for sampling, since small bright triangles chosen uniformly cause heavy noise. For raster GI, say whether emission is injected into probes or voxels, and its latency. Flag cases where both a glowing mesh and a placed light double the brightness.",
+		why: "Forcing a decision per asset on whether it lights the scene prevents the mismatch where things glow but cast no light. Same-unit intensity makes emission behave under exposure.",
+		watchOut: "Small, very bright emissive triangles are the main source of fireflies in ray traced GI. Cap their intensity or sample them explicitly.",
+		related: [
+			"next-event-estimation",
+			"global-illumination",
+			"area-lights",
+			"hdr-rendering"
+		],
+		tags: [
+			"rendering",
+			"materials",
+			"lights",
+			"emission",
+			"global illumination"
+		]
+	},
+	{
+		id: "caustics",
+		name: "Caustics",
+		aka: [
+			"water caustics",
+			"light focusing through glass",
+			"refractive caustics",
+			"photon mapping"
+		],
+		origin: "Optics; a long-standing offline rendering problem, typically solved with photon mapping or light tracing",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "The bright patterns made when light is focused by reflection or refraction, such as rippling light at the bottom of a pool, which ordinary camera-side sampling handles badly.",
+		useWhen: [
+			"the bottom of the pool looks dead with no rippling light",
+			"a glass of water casts a plain dark shadow",
+			"our path tracer shows bright speckles under glass and water",
+			"we want the light patterns under the sea without real-time ray tracing"
+		],
+		prompt: "Recommend how to get focused light patterns, such as underwater ripples or light through glass, in this game. First say how they matter to the art direction and where they will be seen. Then compare the options: a projected animated texture, which is cheap and good for water but does not respond to geometry; a screen-space or shadow-map-based method that refracts light toward receivers; and tracing from the light with photons or light paths, which is accurate but costly and needs its own denoising. Explain why tracing from the camera produces fireflies here. For the chosen approach, give the budget, how it is aligned with the real water or glass surface, and how it fades with depth and distance. Note any gameplay readability concerns, such as patterns that hide hazards.",
+		why: "Asking where they are seen first stops the answer from building an expensive light tracer for something that a projected texture would sell. The explanation of camera-side fireflies helps teams stop trying to brute-force it.",
+		watchOut: "Accurate focused light is expensive and noisy. Most games fake it, and players rarely notice.",
+		related: [
+			"path-tracing",
+			"importance-sampling",
+			"emissive-surfaces"
+		],
+		tags: [
+			"rendering",
+			"water",
+			"refraction",
+			"light transport",
+			"vfx"
+		]
+	},
+	{
+		id: "physically-based-sun-and-sky",
+		name: "Physically Based Sun and Sky",
+		aka: [
+			"physical sky model",
+			"atmospheric scattering",
+			"sun intensity in lux",
+			"time of day lighting",
+			"sky atmosphere"
+		],
+		origin: "Atmospheric scattering research, including the Preetham (1999), Bruneton (2008), Hosek-Wilkie (2012) and Hillaire (2020) sky models",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Derive sun and sky colour and brightness from an atmospheric scattering model with real light levels, so time of day, exposure and every other light stay consistent.",
+		useWhen: [
+			"the sunset is the wrong colour and the sky does not match the sunlight",
+			"the scene is far too bright or dark when the time of day changes",
+			"interior lights vanish in daylight and blind you at night",
+			"the horizon looks like a flat gradient",
+			"aerial distance haze does not match the sky colour"
+		],
+		prompt: "Set up a physically based sun and sky for this game. Choose a sky model and say what it supports: sun near and below the horizon, aerial perspective, multiple scattering, and planet curvature for flight. Use real light levels as the reference, with direct midday sun on the order of 100,000 lux and moonlight a fraction of a lux, and say how sun colour and intensity come from the same scattering as the sky so they stay matched. Explain how the sky feeds the ambient lighting and environment probes and how often they update during a time-of-day cycle. Then handle the range: exposure must cover daylight to night, so define the exposure curve over the day and what artists can bias. List where the physical answer should be overridden for art direction, such as a brighter night.",
+		why: "Anchoring light levels in real lux values and deriving sun colour from the same model as the sky prevents the mismatched sunset. Requiring an exposure curve over the day stops physical units from producing black nights.",
+		watchOut: "Physically correct nights are nearly black. Most games deliberately lift night lighting, so plan that override from the start.",
+		related: [
+			"hdr-rendering",
+			"image-based-lighting",
+			"photometric-light-profiles",
+			"cascaded-shadow-maps"
+		],
+		tags: [
+			"rendering",
+			"sky",
+			"atmosphere",
+			"time of day",
+			"exposure"
+		]
+	},
+	{
+		id: "shadow-maps",
+		name: "Shadow Maps",
+		aka: [
+			"shadow mapping",
+			"depth map shadows",
+			"shadow resolution",
+			"shadow atlas"
+		],
+		origin: "Lance Williams, 1978",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Render the scene's depth from the light's point of view and compare against it when shading, so any point farther than the stored depth is in shadow.",
+		useWhen: [
+			"shadows look jagged and blocky up close",
+			"shadows shimmer and crawl when the camera moves",
+			"adding shadow-casting lights makes the frame rate fall off a cliff",
+			"thin objects lose their shadows entirely"
+		],
+		prompt: "Review the shadow setup in this renderer. For each shadow-casting light, give the resolution, the volume it covers, and the resulting texels per metre at typical viewing distance, since that number explains blockiness better than resolution alone. Say how the shadow maps are packed into an atlas and how resolution is assigned per light by screen size or importance. Count shadow draw calls and triangles per light and identify what can be cached for static geometry. Check for shimmering on camera movement and fix it by snapping the shadow projection to texel increments. Then list the artefacts we should expect and the fix for each: acne, peter-panning, aliasing, and missing thin objects. Set a total shadow budget in milliseconds and say which lights lose shadows first when it is exceeded.",
+		why: "Texels per metre turns a vague \"shadows look blocky\" into a number you can tune against. Texel snapping is the specific fix for shimmering that most people do not know to ask for.",
+		watchOut: "Point lights need six faces or a dual-paraboloid map, so they cost several times what a spot light does. Limit them.",
+		related: [
+			"cascaded-shadow-maps",
+			"shadow-bias",
+			"soft-shadows-pcf-pcss",
+			"virtual-shadow-maps",
+			"clustered-lighting"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"shadow maps",
+			"performance",
+			"artefacts"
+		]
+	},
+	{
+		id: "cascaded-shadow-maps",
+		name: "Cascaded Shadow Maps",
+		aka: [
+			"CSM",
+			"parallel-split shadow maps",
+			"PSSM",
+			"sun shadow cascades"
+		],
+		origin: "Real-time rendering practice for directional lights, including parallel-split shadow maps (Zhang et al., 2006)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Split the view distance into several ranges and give each its own shadow map for the sun, so nearby shadows get high resolution and far shadows still exist.",
+		useWhen: [
+			"sun shadows are sharp at my feet and a blurry mess ten metres away",
+			"there is a visible line on the ground where shadow quality changes",
+			"distant mountains and buildings have no shadows at all",
+			"sun shadows shimmer as the camera turns",
+			"shadow rendering is the most expensive part of the frame outdoors"
+		],
+		prompt: "Tune the sun shadow cascades in this game. Give the number of cascades, the split distances and the split scheme, such as a blend between logarithmic and linear, and the texels per metre in each cascade. Fit each cascade tightly to the visible range and stabilise it: use a bounding sphere so size does not change with rotation, and snap to texel increments so shadows do not shimmer. Blend between cascades over a short band to hide the seam. Say which cascades update every frame and which can update less often, and what is cached. Cull casters per cascade, including casters outside the view that throw shadows into it. Beyond the last cascade, say what takes over, such as a distance shadow or baked shadows, so far objects are not unshadowed.",
+		why: "Stabilisation and the blend band address the shimmer and the visible seam, which are the complaints players actually notice. Asking what happens beyond the last cascade avoids unshadowed landscapes.",
+		watchOut: "More cascades means more draw calls. Updating far cascades on alternate frames saves time but can lag behind fast camera movement.",
+		related: [
+			"shadow-maps",
+			"virtual-shadow-maps",
+			"shadow-bias",
+			"physically-based-sun-and-sky"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"directional light",
+			"open world",
+			"performance"
+		]
+	},
+	{
+		id: "virtual-shadow-maps",
+		name: "Virtual Shadow Maps",
+		aka: [
+			"VSM",
+			"sparse shadow maps",
+			"virtual texturing for shadows",
+			"adaptive shadow maps"
+		],
+		origin: "Real-time rendering practice building on adaptive shadow maps; popularised by Unreal Engine 5",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Treat the shadow map as a huge virtual texture split into pages, and render and cache only the pages that visible pixels need, at the resolution they need.",
+		useWhen: [
+			"we need sharp shadows on small details all the way into the distance",
+			"shadow cost spikes whenever something moves",
+			"shadows on foliage are slow and look noisy",
+			"the shadow page pool keeps running out"
+		],
+		prompt: "Review this virtual shadow map setup. Explain how pages are marked as needed from the depth buffer, how resolution per page is chosen from screen-space size, and how pages are cached between frames. Then focus on cache invalidation, since that drives cost: list what invalidates pages, such as moving objects, animated foliage, world position offset in materials, and the light itself moving, and give a strategy to keep moving things from invalidating static pages, such as separating static and dynamic layers. Set the physical page pool size and say what happens when it overflows. Add debug views for cached versus rendered pages and invalidation per object. Compare against cascades for our hardware and content.",
+		why: "Cost in these systems is mostly about what invalidates the cache, so putting invalidation at the centre finds the asset that is redrawing half the map each frame. The overflow question covers the failure that shows up as missing shadows.",
+		watchOut: "Animated vertex offsets on foliage invalidate pages every frame. One badly set up material can erase the caching benefit.",
+		related: [
+			"cascaded-shadow-maps",
+			"shadow-maps",
+			"cache-invalidation-strategy"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"virtual texturing",
+			"caching",
+			"performance"
+		]
+	},
+	{
+		id: "ray-traced-shadows",
+		name: "Ray-Traced Shadows",
+		aka: [
+			"RT shadows",
+			"raytraced shadows",
+			"shadow rays",
+			"stochastic soft shadows"
+		],
+		origin: "Ray tracing practice; made practical in real time by GPU ray tracing hardware",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Determine shadowing by tracing a ray from the shaded point toward the light, giving exact contact and physically correct softening with distance, at the cost of rays and denoising.",
+		useWhen: [
+			"shadow maps never look sharp enough where objects touch",
+			"soft shadows from big lights look uniformly blurry instead of sharpening near contact",
+			"ray traced shadows look noisy or smear when things move",
+			"foliage shadows are much more expensive with ray tracing on"
+		],
+		prompt: "Plan ray traced shadows for this renderer. Say which lights get them, how many rays per pixel, and at what resolution. For soft shadows, sample points over the light's area and say how the penumbra is denoised, ideally with a filter that knows the expected penumbra size so contact stays sharp. List the costs: alpha-tested foliage needing any-hit shaders, many lights, and acceleration structure mismatches with the raster scene. Give the bias and offset needed to avoid self-shadowing from triangle precision. Say how it falls back to shadow maps for low-end hardware or distant geometry, and how the two are blended without a visible change. Test with a thin pole on the ground under a large light.",
+		why: "A denoiser that knows the penumbra size keeps contact sharp, which is the reason to use ray tracing at all. The fallback blend is where hybrid setups often show a visible seam.",
+		watchOut: "Denoising soft shadows from many lights at once is hard. Ray tracing only the main lights is usually the better budget.",
+		related: [
+			"hardware-ray-tracing",
+			"shadow-maps",
+			"soft-shadows-pcf-pcss",
+			"area-lights"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"ray tracing",
+			"denoising",
+			"soft shadows"
+		]
+	},
+	{
+		id: "soft-shadows-pcf-pcss",
+		name: "Soft Shadow Filtering",
+		aka: [
+			"PCF",
+			"PCSS",
+			"percentage-closer filtering",
+			"percentage-closer soft shadows",
+			"contact-hardening shadows"
+		],
+		origin: "Percentage-closer filtering from Reeves, Salesin and Cook (1987); percentage-closer soft shadows from Randima Fernando, NVIDIA, 2005",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Average several shadow-map comparisons around each pixel to soften edges, and with PCSS estimate the blocker distance first so shadows are sharp at contact and softer farther away.",
+		useWhen: [
+			"shadow edges have stair steps",
+			"every shadow has the same blur whether the object touches the ground or not",
+			"soft shadows have banding or visible noise patterns",
+			"the soft shadow option costs far more than expected"
+		],
+		prompt: "Improve the shadow filtering in this renderer. For basic filtering, say the kernel size and sample pattern, whether hardware comparison filtering is used, and whether a rotated or interleaved pattern plus temporal accumulation replaces a larger kernel. For variable softness, describe the blocker search: the search region, how many samples, and how average blocker depth gives penumbra size from light size. List the artefacts: banding from too few samples, light bleeding through overlapping blockers, and overlapping penumbras that look wrong because only one blocker depth is used. Give the cost per pixel and say where the search can be skipped, such as fully lit or fully shadowed areas. Tie the light size used for softening to the actual light so highlights and shadows agree.",
+		why: "Calling out the blocker search region and its sample count addresses where the cost and the visible artefacts come from. Matching softening to the real light size keeps shadows consistent with highlights.",
+		watchOut: "Contact hardening needs enough shadow-map resolution near contact. On low-resolution cascades it just becomes blur.",
+		related: [
+			"shadow-maps",
+			"ray-traced-shadows",
+			"area-lights",
+			"contact-shadows"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"filtering",
+			"soft shadows",
+			"pcss"
+		]
+	},
+	{
+		id: "contact-shadows",
+		name: "Contact Shadows",
+		aka: [
+			"screen-space shadows",
+			"micro shadows",
+			"screen space contact shadows"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "March a short ray through the depth buffer toward the light to catch small shadows that the shadow map is too coarse to resolve, such as where feet meet the floor.",
+		useWhen: [
+			"characters look like they are floating above the ground",
+			"small objects on tables cast no visible shadow",
+			"wrinkles and facial details have no self-shadowing from the main light",
+			"shadows have a gap right where the object touches the surface"
+		],
+		prompt: "Add short-range screen-space shadows to fill in what our shadow maps miss. Set the ray length in world units, number of steps, and the thickness assumed for depth buffer surfaces, and explain how each affects artefacts: too long and shadows appear from things off screen or behind, too thin and objects fail to occlude. Say which lights use it, usually the main directional light and key character lights. Fade it with distance and near screen edges. List failure cases: anything off screen or hidden casts nothing, and thin geometry seen edge-on. Show how it combines with the main shadow so it does not double darken. Test on a character standing on flat ground and a cup on a table.",
+		why: "Ray length and thickness are the two parameters behind nearly every artefact in this effect, so asking for both with world units gives settings that transfer between scenes. The test cases target the floating look it exists to fix.",
+		watchOut: "It only knows about what is on screen, so shadows can appear and disappear as the camera moves. Keep it short range.",
+		related: [
+			"shadow-maps",
+			"shadow-bias",
+			"ambient-occlusion",
+			"capsule-shadows"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"screen space",
+			"grounding",
+			"detail"
+		]
+	},
+	{
+		id: "shadow-bias",
+		name: "Shadow Bias",
+		aka: [
+			"shadow acne",
+			"peter-panning",
+			"normal offset",
+			"slope-scaled depth bias",
+			"self-shadowing artefacts"
+		],
+		origin: "Real-time rendering practice; peter-panning is named after the character whose shadow came loose",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "Offset the depth comparison so surfaces do not shadow themselves, while keeping the offset small enough that shadows do not detach from the objects casting them.",
+		useWhen: [
+			"surfaces are covered in stripy or moire shadow patterns",
+			"shadows start a little distance away from the base of objects",
+			"objects look like they are floating because their shadow is detached",
+			"fixing one shadow artefact causes the opposite one",
+			"shadows on slopes and curved surfaces look dirty"
+		],
+		prompt: "Fix the shadow self-shadowing and detachment in this renderer. Explain the cause: a shadow map texel covers an area of the surface, so parts of it test as behind themselves, especially at grazing angles to the light. Replace a single constant bias with a combination scaled to the shadow texel size in world units: slope-scaled depth bias when rendering the shadow, and a normal offset that moves the lookup position along the surface normal. Give starting values relative to texel size so they work across cascades and resolutions. Then check the opposite failure, detached shadows, especially on thin objects and at contact points, and say whether contact shadows should cover the remaining gap. Give a test scene with a sphere, a thin wall and a slope at grazing light angles.",
+		why: "Expressing bias relative to texel size is the instruction that makes one setting work across all cascades instead of retuning each. The test scene covers both failures at once so a fix for one does not hide the other.",
+		watchOut: "Normal offset can move the lookup through thin geometry. Two-sided or very thin casters may need their own handling.",
+		related: [
+			"shadow-maps",
+			"cascaded-shadow-maps",
+			"contact-shadows"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"artefacts",
+			"precision",
+			"debugging"
+		]
+	},
+	{
+		id: "ambient-occlusion",
+		name: "Ambient Occlusion",
+		aka: [
+			"SSAO",
+			"GTAO",
+			"RTAO",
+			"HBAO",
+			"screen-space ambient occlusion",
+			"ground truth ambient occlusion"
+		],
+		origin: "Offline rendering practice; screen-space AO introduced in games by Crytek (2007), ground truth AO from Jimenez et al. (2016)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Darken ambient and indirect light in creases, corners and contact areas according to how much of the surrounding hemisphere is blocked by nearby geometry.",
+		useWhen: [
+			"objects look pasted on with no darkening where they meet the floor",
+			"there are dark halos around characters against the background",
+			"corners and crevices look flat and evenly lit",
+			"the darkening effect looks dirty or applies to direct sunlight too",
+			"the dark shading flickers or crawls on foliage"
+		],
+		prompt: "Review the ambient occlusion in this renderer and choose the right method. Compare screen-space methods such as horizon-based or ground truth AO against ray traced AO for our hardware: radius in world units, rays or slices per pixel, resolution, and the denoise and temporal pass. Then check how it is applied, which is where most AO looks wrong: it should reduce only ambient and indirect lighting, not direct light from the sun or lamps, and it should not double up with occlusion already in the GI, the probes or baked textures. List artefacts and causes: halos at depth discontinuities, over-darkening from a radius too large, noise on foliage, and occlusion vanishing at screen edges. Give one debug view of AO alone and one of the final lighting with and without it.",
+		why: "Asking where it is applied catches the common mistake of darkening direct light and stacking occlusion from several sources. A world-space radius makes settings hold across scenes.",
+		watchOut: "Strong AO makes everything look dirty. It is a correction for missing occlusion in the ambient term, not a style filter.",
+		related: [
+			"specular-occlusion",
+			"bent-normals",
+			"contact-shadows",
+			"screen-space-gi",
+			"ddgi"
+		],
+		tags: [
+			"rendering",
+			"ambient occlusion",
+			"screen space",
+			"ray tracing",
+			"lighting"
+		]
+	},
+	{
+		id: "specular-occlusion",
+		name: "Specular Occlusion",
+		aka: [
+			"reflection occlusion",
+			"occluding reflections",
+			"glossy occlusion"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose"],
+		oneLiner: "Reduce reflected environment light in places where nearby geometry would block the reflection, so crevices and interiors do not shine with sky reflections they could not see.",
+		useWhen: [
+			"objects inside a building have bright sky reflections",
+			"the inside of a mouth or a crevice glows at grazing angles",
+			"shiny objects in dark corners look lit from nowhere",
+			"ambient occlusion fixed the diffuse but reflections still look wrong"
+		],
+		prompt: "Add occlusion for reflections in this renderer. Explain why diffuse AO is not enough: reflections come from a narrow cone along the reflection direction, so occlusion depends on view angle and roughness. Choose an approach and state its inputs: an approximation from AO and roughness, a cone-cone intersection using bent normals, horizon information baked into normal maps, or ray traced or screen-space reflections where available. Say how it combines with reflection probes and environment lighting so reflections fade to something plausible rather than black. Test on a polished object inside a room and on the inside of a character's mouth, where the problem is most visible at grazing angles.",
+		why: "Separating reflection occlusion from diffuse AO and making it depend on roughness and view angle addresses glowing crevices directly. The test cases point at where players notice the error.",
+		watchOut: "Over-occluding reflections makes metals look dull and dark. Check against a reference before cranking it up.",
+		related: [
+			"ambient-occlusion",
+			"bent-normals",
+			"image-based-lighting",
+			"physically-based-rendering"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"occlusion",
+			"specular",
+			"artefacts"
+		]
+	},
+	{
+		id: "bent-normals",
+		name: "Bent Normals",
+		aka: [
+			"bent normal maps",
+			"average unoccluded direction",
+			"directional occlusion"
+		],
+		origin: "Offline and real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Store, per pixel, the average direction in which the surface can see out, and use it instead of the normal for ambient and indirect lookups so light comes from where it can actually arrive.",
+		useWhen: [
+			"crevices pick up light from directions that are blocked",
+			"baked occlusion darkens the surface but the light direction still looks wrong",
+			"folds in cloth and rock get sky light from inside the fold",
+			"we want better reflection occlusion without ray tracing"
+		],
+		prompt: "Add bent normals to this material and lighting pipeline. Say how they are produced: baked into a texture alongside AO, or computed at runtime by screen-space or ray traced occlusion, and how the baker's ray count and distance should match the AO bake. Say which lookups use them: diffuse irradiance from probes or spherical harmonics, and as input to reflection occlusion as a visibility cone. Keep the regular normal for direct lighting. Check the texture format and compression, since bent normals are often stored like normal maps and suffer the same artefacts. Show a before and after on a detailed rock or cloth asset under a single coloured sky so the difference in light direction is visible.",
+		why: "Saying which lookups use bent normals and which keep the regular normal avoids applying them to direct light, which looks wrong. Linking them to reflection occlusion gets two uses from one bake.",
+		watchOut: "The gain is subtle under flat ambient light. It is most worth it on detailed assets lit by strongly directional ambient, like a bright sky.",
+		related: [
+			"ambient-occlusion",
+			"specular-occlusion",
+			"light-probes"
+		],
+		tags: [
+			"rendering",
+			"occlusion",
+			"normals",
+			"baking",
+			"materials"
+		]
+	},
+	{
+		id: "capsule-shadows",
+		name: "Capsule Shadows",
+		aka: [
+			"character capsule occlusion",
+			"indirect character shadows",
+			"capsule ambient occlusion",
+			"blob shadows"
+		],
+		origin: "Real-time character lighting practice; available in engines such as Unreal Engine",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Approximate a character with a few capsules attached to its skeleton and use them to cast cheap soft shadows and occlusion, especially from indirect light where real shadows do not exist.",
+		useWhen: [
+			"characters look like they are floating in baked or shaded areas",
+			"there is no darkening under a character standing in an overcast scene",
+			"our characters have no shadow from bounce or sky light",
+			"real-time shadows for every crowd character are too expensive"
+		],
+		prompt: "Add skeleton-driven capsule shadows to the characters in this game. Define the capsule set per character type, usually one per major bone segment, and say how artists fit them. Say which light they occlude: indirect and sky light, where they ground characters in shaded areas, and optionally the main light as a cheap soft shadow for distant or crowd characters. Explain how softness comes from the indirect light direction and spread, for example from probe data. Give the cost per capsule per pixel and a cap on capsules affecting each pixel. Check failure cases: hands and props outside the capsule set, prone or unusual poses, and double darkening with ambient occlusion or contact shadows. Test on a character standing in full shade.",
+		why: "Targeting indirect light is the point, because that is where characters lose grounding and no other shadow exists. Asking about props and unusual poses catches what a capsule approximation misses.",
+		watchOut: "Capsules are rough shapes, so the shadow will not match a cape or a large weapon. Keep it soft and subtle.",
+		related: [
+			"contact-shadows",
+			"ambient-occlusion",
+			"light-probes"
+		],
+		tags: [
+			"rendering",
+			"shadows",
+			"characters",
+			"indirect lighting",
+			"performance"
+		]
+	}
+];
+// src/data/concepts/materials.ts
+var materials = [
+	{
+		id: "brdf",
+		name: "BRDF",
+		aka: [
+			"bidirectional reflectance distribution function",
+			"shading model",
+			"reflectance model",
+			"physically based shading"
+		],
+		origin: "Radiometry; defined by Fred Nicodemus in 1965 and adopted by computer graphics as the basis of physically based shading",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "A function that says how much light arriving from one direction leaves a surface towards another, which is what a shading model is really computing for every pixel.",
+		useWhen: [
+			"our materials look right under one light and wrong under every other",
+			"surfaces glow brighter than the light hitting them",
+			"the shader is a pile of tweaks nobody can explain any more",
+			"artists keep asking which shading model the engine actually uses",
+			"two engines render the same textures completely differently"
+		],
+		prompt: "Explain and audit the reflectance model in this shader. Split it into its parts: the diffuse term, the specular term with its normal distribution, geometry or shadowing term and Fresnel term, and how they are combined. For each part, name the model it uses and what physical behaviour it stands for. Then check the three properties a physically based model should keep: energy conservation, so a surface never reflects more light than it receives at any roughness; reciprocity, so swapping light and view directions gives the same answer; and positivity. Point out any term that breaks them, such as diffuse and specular added at full strength with no trade-off, or a hand-tuned multiplier. Finally test it with a white furnace test: a uniformly lit, fully white environment, where a correct material should not become brighter than the environment, and say what the result tells us.",
+		why: "Breaking the model into named terms turns \"the shader looks off\" into a question about one term. The white furnace test is a cheap check most people have not heard of, and it catches energy gain and loss that eyeballing under a single light hides.",
+		watchOut: "Physically plausible is not the same as correct for the art style. Stylised games can break energy conservation on purpose; the point is to break it knowingly.",
+		related: [
+			"ggx-microfacet-model",
+			"fresnel-effect",
+			"metalness-workflow",
+			"first-principles"
+		],
+		tags: [
+			"rendering",
+			"shading",
+			"pbr",
+			"materials",
+			"graphics"
+		]
+	},
+	{
+		id: "ggx-microfacet-model",
+		name: "GGX Microfacet Model",
+		aka: [
+			"GGX",
+			"Trowbridge-Reitz distribution",
+			"microfacet model",
+			"Cook-Torrance specular",
+			"specular highlight model"
+		],
+		origin: "Walter, Marschner, Li and Torrance, \"Microfacet Models for Refraction through Rough Surfaces\" (2007); the same distribution was described by Trowbridge and Reitz in 1975",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Treat a surface as many tiny mirrors whose orientations follow a long-tailed distribution, giving specular highlights a bright core with a soft glow around them, as real materials have.",
+		useWhen: [
+			"highlights look like a hard plastic dot with no falloff",
+			"rough metal looks like matte paint instead of metal",
+			"the specular falloff looks wrong compared to photo reference",
+			"changing roughness makes the highlight jump rather than spread smoothly",
+			"our old Blinn-Phong highlights look dated next to other games"
+		],
+		prompt: "Review the specular term in this shader against the microfacet model with a GGX normal distribution. Check each piece: the distribution term, a height-correlated Smith visibility term that matches it, the Fresnel term, and the normalisation that keeps the highlight's energy constant as it spreads. Check how artist roughness is mapped to the distribution's alpha: the common convention squares perceptual roughness, and mixing conventions between the shader and the texture tool is a frequent cause of materials looking glossier or rougher than authored. Flag numerical problems near roughness zero, where the highlight becomes a tiny, very bright spike that aliases and flickers, and suggest a minimum roughness clamp or specular anti-aliasing that widens roughness based on how fast the normal changes across a pixel. Finish with what the model does not cover: energy lost at high roughness, layered materials and cloth.",
+		why: "The roughness remapping and the visibility term that has to match the distribution are the details that usually differ between an engine and a texturing tool. Asking about specular aliasing at low roughness catches the flicker that shows up in motion, not in screenshots.",
+		watchOut: "GGX is a good default, not the only right answer. Cloth, hair and some stylised looks need other lobes.",
+		related: [
+			"brdf",
+			"multi-scatter-energy-compensation",
+			"fresnel-effect",
+			"anisotropy"
+		],
+		tags: [
+			"rendering",
+			"shading",
+			"pbr",
+			"specular",
+			"graphics"
+		]
+	},
+	{
+		id: "multi-scatter-energy-compensation",
+		name: "Multi-Scatter Energy Compensation",
+		aka: [
+			"multiple scattering",
+			"energy compensation",
+			"energy conservation at high roughness",
+			"Kulla-Conty"
+		],
+		origin: "Physically based rendering research; widely cited from Kulla and Conty's 2017 Sony Pictures Imageworks course notes",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Add back the light a single-bounce microfacet model loses at high roughness, where light bounces between microfacets before escaping, so rough materials stop looking darker than they should.",
+		useWhen: [
+			"rough gold and copper look dull and darker than the reference",
+			"materials lose brightness as roughness goes up",
+			"the white furnace test shows rough surfaces going grey",
+			"rough metals look desaturated compared to the texturing tool"
+		],
+		prompt: "Check whether this specular model loses energy at high roughness and fix it with multi-scatter compensation. First demonstrate the loss: render a sphere row from smooth to fully rough in a uniform white environment and report how much darker the roughest one is. Then add a compensation term using a precomputed directional albedo lookup, ideally the same lookup table already used for split-sum environment lighting, so the cost is close to free. Scale the added energy by the specular colour so metals regain saturation, since in real metals the extra bounces make colour stronger, not just brighter. Apply it to both direct lights and environment lighting so they stay consistent. Show the before and after on rough gold and rough white plastic, and confirm the smoothest materials are unchanged.",
+		why: "Reusing the existing lookup table makes the fix cheap enough to ship, and the colour-scaled term is what most quick fixes miss. Asking that smooth materials stay unchanged keeps the fix from becoming a general brightness boost.",
+		watchOut: "If artists have already compensated by painting brighter albedo, turning this on will make their materials too bright. Retune content at the same time.",
+		related: [
+			"ggx-microfacet-model",
+			"brdf",
+			"metalness-workflow"
+		],
+		tags: [
+			"rendering",
+			"pbr",
+			"specular",
+			"energy conservation",
+			"graphics"
+		]
+	},
+	{
+		id: "clear-coat",
+		name: "Clear Coat",
+		aka: [
+			"clearcoat layer",
+			"car paint shader",
+			"lacquer layer",
+			"varnish layer"
+		],
+		origin: "Physically based shading; a separate clearcoat lobe appears in Burley's Disney principled BRDF (2012)",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Model a thin transparent layer on top of a base material, such as lacquer on car paint, with its own sharp specular highlight over the base's rougher one.",
+		useWhen: [
+			"the car paint looks like plastic instead of a polished finish",
+			"varnished wood has only one highlight when the reference shows two",
+			"we need a glossy shell over a rough or metallic base",
+			"carbon fibre does not look like it is under resin"
+		],
+		prompt: "Add a coating layer to this material model for surfaces like car paint, varnished wood and carbon fibre. Give the coat its own parameters: strength, its own roughness, and optionally its own normal so the coat can be smooth over a bumpy base or rippled over a smooth one. Evaluate a second specular lobe for the coat with a fixed index of refraction around 1.5. Then reduce the light reaching the base by what the coat reflected, using the coat's Fresnel, so the material does not gain energy where both layers are bright at grazing angles. Decide whether the coat should tint or darken the base. Finally state the cost: a second specular evaluation for every light and for environment lighting, so suggest a material flag that only pays for it where it is used.",
+		why: "The separate coat normal is the parameter people forget, and it is what sells orange-peel paint or resin over weave. Darkening the base by the coat's Fresnel is the step that keeps a layered material physically plausible.",
+		watchOut: "A coat on everything makes a scene look wet and plastic. Keep it for materials that actually have a finish.",
+		related: [
+			"material-layering",
+			"fresnel-effect",
+			"ggx-microfacet-model"
+		],
+		tags: [
+			"rendering",
+			"pbr",
+			"materials",
+			"layered materials",
+			"shading"
+		]
+	},
+	{
+		id: "sheen",
+		name: "Sheen",
+		aka: [
+			"cloth shading",
+			"fabric shader",
+			"velvet shading",
+			"fuzz lobe",
+			"Charlie sheen"
+		],
+		origin: "Physically based shading; a sheen lobe for cloth appears in Burley's Disney principled BRDF (2012)",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Add a soft rim of reflection at grazing angles to model the tiny fibres on cloth, which scatter light at the edges of a surface instead of forming a highlight in the middle.",
+		useWhen: [
+			"fabric looks like painted plastic or rubber",
+			"velvet does not get that soft bright edge it has in real life",
+			"clothing reads as the same material as the skin next to it",
+			"the costume looks flat even with a detailed normal map"
+		],
+		prompt: "Improve how this shader renders cloth. Add a separate fibre lobe that brightens surfaces at grazing angles, with its own colour and roughness, rather than reusing the standard specular lobe, which models a smooth surface and gives cloth a plastic highlight. Recommend a specific cloth distribution and visibility term and say what each controls. Explain how to keep energy plausible when this lobe sits on top of the base, and whether the base specular should be reduced for fabrics. Then cover the content side: which fabrics need it, such as velvet, felt and wool, and which do not, such as tight synthetic weaves, and the reference photos to compare against, which should include a backlit or rim-lit shot because that is where the effect shows. Note the cost and suggest a cloth material variant rather than a branch in the general shader.",
+		why: "Saying that cloth needs its own lobe, not a retuned specular, avoids the most common mistake. Asking for rim-lit reference points the comparison at the angle where the difference is visible.",
+		watchOut: "Sheen alone does not make cloth read. Weave detail, fuzz on silhouettes and how the fabric moves matter as much.",
+		related: [
+			"brdf",
+			"material-layering",
+			"detail-maps"
+		],
+		tags: [
+			"rendering",
+			"cloth",
+			"materials",
+			"shading",
+			"pbr"
+		]
+	},
+	{
+		id: "anisotropy",
+		name: "Anisotropy",
+		aka: [
+			"anisotropic specular",
+			"anisotropic reflection",
+			"brushed metal shader",
+			"hair highlight",
+			"flow map specular"
+		],
+		origin: "Physically based shading; anisotropic microfacet distributions stretch the highlight along a tangent direction",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Let roughness differ along two directions on a surface, so highlights stretch into streaks the way they do on brushed metal, hair and some fabrics.",
+		useWhen: [
+			"brushed steel looks like plain rough steel",
+			"the highlight on the pan should streak in circles and it is just a blob",
+			"hair highlights look round instead of running across the strands",
+			"the stretched highlight swims or breaks at UV seams"
+		],
+		prompt: "Add direction-dependent roughness to this material model for brushed metal, hair and similar surfaces. Use a strength parameter that splits roughness into two values along the tangent and bitangent, and say how strength maps to those two values. Decide where the direction comes from: the mesh tangent, or a direction map so circular brushing on a pan can be authored. For direction maps, require that they be filtered and stored so that mip-mapping does not average opposite directions into nothing, and flag that tangent frames must match the baking tool or the streaks will rotate at UV seams. Handle environment lighting as well as direct lights, for example by bending the reflection vector, since a direct-light-only version looks wrong as soon as the light moves away. Give a cheaper fallback for low-end hardware.",
+		why: "The mip-mapping warning on direction maps and the tangent frame mismatch at seams are the two practical failures that show up after the shader math works. Asking for environment lighting too avoids a version that only looks right under a single point light.",
+		watchOut: "Hair usually needs a dedicated hair model with shifted highlights; generic anisotropic GGX gets you partway.",
+		related: [
+			"ggx-microfacet-model",
+			"normal-mapping",
+			"reflection-probes"
+		],
+		tags: [
+			"rendering",
+			"specular",
+			"materials",
+			"shading",
+			"pbr"
+		]
+	},
+	{
+		id: "subsurface-scattering",
+		name: "Subsurface Scattering",
+		aka: [
+			"SSS",
+			"skin shading",
+			"translucent skin",
+			"wax shading",
+			"diffusion profile"
+		],
+		origin: "Rendering research on light transport inside translucent materials; real-time versions became common in games in the 2010s",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Simulate light entering a surface, scattering inside it and leaving somewhere else, which gives skin, wax, marble and leaves their soft, warm look.",
+		useWhen: [
+			"the characters' skin looks like plastic or rubber",
+			"faces look harsh and dead under direct light",
+			"ears and fingers do not glow red when backlit",
+			"candles and marble look like painted stone",
+			"the shadow edge on the face is too sharp and grey"
+		],
+		prompt: "Design how this renderer handles light that scatters beneath a surface, for skin first and then wax, marble, jade and foliage. Compare the options for our platform and budget: screen-space diffusion blur, pre-integrated lookup tables, and texture-space diffusion, with the cost and failure modes of each. Specify a per-material scatter colour and scatter distance in real-world units, so the effect looks the same regardless of model scale, and note that red light should travel further than blue in skin, which is what makes shadow edges warm. Separately handle light passing through thin parts, such as ears, nostrils and leaves, with a thickness map. List the artefacts to test for: blur bleeding across depth edges onto the background, the effect changing with screen resolution or distance, and loss of fine pore detail if the specular is blurred along with the diffuse.",
+		why: "Scatter distance in world units and the warning not to blur specular are the details that separate convincing skin from waxy skin. Splitting through-transmission on thin parts from surface diffusion matches how most real-time implementations need to treat them.",
+		watchOut: "Too much scattering makes characters look like wax figures. Calibrate against reference photos under the same lighting.",
+		related: [
+			"translucency-and-transmission",
+			"brdf",
+			"photogrammetry-materials"
+		],
+		tags: [
+			"rendering",
+			"skin",
+			"characters",
+			"materials",
+			"shading"
+		]
+	},
+	{
+		id: "translucency-and-transmission",
+		name: "Translucency and Transmission",
+		aka: [
+			"transmission",
+			"refraction shader",
+			"glass shading",
+			"thin translucency",
+			"foliage translucency"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Let light pass through a surface, either bending through a solid like glass or water or diffusing through a thin sheet like a leaf, paper or curtain.",
+		useWhen: [
+			"glass looks like a grey transparent sheet with no refraction",
+			"leaves do not light up when the sun is behind them",
+			"the curtain looks solid even with the window light behind it",
+			"transparent objects sort wrongly and pop in front of each other",
+			"the water surface looks like tinted plastic"
+		],
+		prompt: "Decide how each transparent or translucent material in this game should transmit light, then specify the shading. Sort materials into three groups: thick refractive solids like glass, water and gems; thin translucent sheets like leaves, paper and cloth; and plain alpha-blended effects. For refractive materials, cover index of refraction, absorption by distance through the medium so thick glass tints more than thin glass, rough refraction, and Fresnel so edges reflect more and transmit less. For thin sheets, use a cheap back-lighting term with a thickness map instead of real refraction. Then deal with the rendering pipeline: transparency sorting, whether refraction samples a copy of the scene colour, what happens to objects behind the glass that are not in that copy, and how transparent surfaces interact with depth of field, fog and screen-space effects.",
+		why: "Sorting materials into three groups first stops everything from being solved with one expensive refraction path. The pipeline questions at the end are where transparency usually breaks in production, not in the shading math.",
+		watchOut: "Transparency is a common source of overdraw and sorting bugs. Keep it to the surfaces that need it.",
+		related: [
+			"subsurface-scattering",
+			"fresnel-effect",
+			"screen-space-reflections"
+		],
+		tags: [
+			"rendering",
+			"transparency",
+			"glass",
+			"materials",
+			"shading"
+		]
+	},
+	{
+		id: "thin-film-interference",
+		name: "Thin-Film Interference",
+		aka: [
+			"iridescence",
+			"soap bubble shader",
+			"oil slick shader",
+			"heat tint",
+			"rainbow sheen"
+		],
+		origin: "Wave optics; adapted to real-time microfacet shading in graphics research during the 2010s",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Model the colour shifts produced when light reflects off both sides of a very thin layer, as on soap bubbles, oil on water, beetle shells and heat-tinted metal.",
+		useWhen: [
+			"the oil puddle needs that rainbow swirl and a hue-shift texture looks fake",
+			"bubbles look like clear spheres with no colour",
+			"heat-tinted exhaust pipes need blue and gold bands",
+			"the beetle shell colour should change as you rotate it"
+		],
+		prompt: "Add a thin layer interference effect to this shader for soap bubbles, oil slicks, beetle shells and heat-tinted metal. Drive it with physical parameters, film thickness in nanometres and the film's index of refraction, instead of a hue ramp by viewing angle, because the physical version shifts colour correctly with both angle and thickness. Allow thickness to come from a texture or noise so bubbles and oil swirl. Explain how the result replaces or modulates the Fresnel term of the base specular, and how to do it affordably, for example with a precomputed lookup indexed by thickness and angle. Say which thickness range produces visible colours and what happens outside it. Show how artists control it without needing optics knowledge, such as a thickness range and a mask.",
+		why: "Steering towards thickness and index of refraction rather than a view-angle hue ramp is what makes the colour move believably. Tying it to the Fresnel term keeps it inside the existing material model instead of becoming a bolted-on overlay.",
+		watchOut: "It is a niche effect. A cheap hue ramp can be good enough for a background prop.",
+		related: [
+			"fresnel-effect",
+			"clear-coat",
+			"wetness-and-puddles"
+		],
+		tags: [
+			"rendering",
+			"iridescence",
+			"materials",
+			"shading",
+			"optics"
+		]
+	},
+	{
+		id: "fresnel-effect",
+		name: "Fresnel Effect",
+		aka: [
+			"Fresnel",
+			"Schlick approximation",
+			"F0",
+			"grazing angle reflection",
+			"rim reflection"
+		],
+		origin: "Augustin-Jean Fresnel's optics equations; Christophe Schlick's approximation (1994) is the version most real-time shaders use",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Surfaces reflect more light the more steeply you look across them, so every material becomes close to a mirror at grazing angles.",
+		useWhen: [
+			"the floor does not get more reflective towards the horizon",
+			"objects have glowing outlines that look like a bad rim light",
+			"water looks equally reflective straight down and far away",
+			"non-metals look too shiny face-on",
+			"artists set reflectivity by eye per material and nothing matches"
+		],
+		prompt: "Audit how this renderer handles the increase in reflection at grazing angles. Check that the specular reflectance at normal incidence, F0, comes from physical values: around 4 percent for most non-metals and taken from the base colour for metals, and that artists are not hand-painting it per material. Check the approximation used and that it is evaluated with the angle between the view and the half vector for direct lights, and the view and normal for environment lighting. Then look for the two classic failures. Bright halos on object edges, which usually mean grazing reflection is not being reduced by roughness or occlusion, so rough or occluded surfaces glow at their silhouettes. And grazing reflection that shows the wrong thing because the reflection source, such as a probe or screen-space trace, has no data there. Give specific fixes for each.",
+		why: "Most people know surfaces get shinier at edges; fewer know that halos come from failing to dampen it with roughness and occlusion. Pinning F0 to physical values removes a parameter artists should not have to tune.",
+		watchOut: "Some stylised art directions want a strong rim. That is a rim light, not Fresnel, and is better authored as its own term.",
+		related: [
+			"brdf",
+			"metalness-workflow",
+			"reflection-probes",
+			"clear-coat"
+		],
+		tags: [
+			"rendering",
+			"pbr",
+			"reflections",
+			"specular",
+			"optics"
+		]
+	},
+	{
+		id: "metalness-workflow",
+		name: "Metalness Workflow",
+		aka: [
+			"roughness/metalness workflow",
+			"metal/rough",
+			"PBR texturing workflow",
+			"specular/gloss workflow",
+			"principled BRDF"
+		],
+		origin: "Brent Burley's Disney principled BRDF (2012), adopted widely by game engines from 2013 onwards",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Describe each surface with base colour, roughness and a metal mask instead of independent diffuse and specular colours, so materials stay physically plausible and look consistent across lighting.",
+		useWhen: [
+			"textures from the asset store look wrong in our engine",
+			"materials look great in the texturing tool and washed out in game",
+			"some props have shadows and highlights painted into the colour map",
+			"metal looks like grey plastic",
+			"artists cannot agree on what values to paint for rust or chrome"
+		],
+		prompt: "Audit our materials and texture pipeline for the base colour, roughness and metal mask workflow. Check the content rules: metal mask values should be close to 0 or 1, with in-between values only for transitions such as rust or dirt edges; base colour must contain no baked lighting, shadow or highlight; non-metal base colours should avoid pure black and pure white; and metal base colours should come from measured reflectance values. Then check the import side, which is where most mismatches come from: base colour stored as sRGB, but roughness, metal, occlusion and normal maps imported as linear data, and channel packing matching what the shader reads. Check that the engine and the texturing tool agree on roughness remapping and normal map convention. Give a validation step that flags textures breaking these rules before they reach the build.",
+		why: "The colour space rule for data textures is the one people miss: roughness imported as sRGB quietly shifts every material. An automated validation step turns the content rules into something enforced rather than a wiki page.",
+		watchOut: "The metal mask cannot represent everything, such as layered or coated materials. Pair it with layering or extra lobes rather than abusing in-between metal values.",
+		related: [
+			"brdf",
+			"fresnel-effect",
+			"photogrammetry-materials",
+			"style-sheet"
+		],
+		tags: [
+			"pbr",
+			"texturing",
+			"materials",
+			"pipeline",
+			"art direction"
+		]
+	},
+	{
+		id: "normal-mapping",
+		name: "Normal Mapping",
+		aka: [
+			"normal maps",
+			"bump mapping",
+			"tangent-space normals",
+			"baked normals"
+		],
+		origin: "Real-time rendering; grew out of James Blinn's bump mapping (1978)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Store surface direction per texel in a texture so a low-polygon mesh shades as if it had the detail of a high-polygon one.",
+		useWhen: [
+			"the baked detail looks inverted, like dents instead of bumps",
+			"there are visible seams in the lighting along UV edges",
+			"the model looks fine in the baking tool and faceted in the engine",
+			"shading has strange smudges on smooth curved areas",
+			"detail lighting gets weaker in the distance and surfaces look too shiny far away"
+		],
+		prompt: "Debug and harden our normal map pipeline. Check the conventions first: green channel direction, since engines and tools differ and a flip makes bumps read as dents; the tangent basis, which must be the same in the baker and the engine, ideally a shared standard, or seams and smudges appear; and that normal maps are imported as linear data with a normal map compression format and their Z reconstructed correctly. Check smoothing groups and UV splits on the low-poly mesh, since hard edges need UV splits to bake cleanly. Then look at distance: mip-mapping averages normals, which shortens them and should make a surface rougher, so suggest folding that lost variance into roughness, for example with a roughness adjustment based on normal length or a precomputed variance map, so bumpy surfaces do not turn glossy and sparkly far away.",
+		why: "The tangent basis mismatch and green channel flip explain most normal map bugs on their own. The distance fix, turning lost normal detail into roughness, is a step many pipelines skip, and it is the cause of shimmering, overly shiny distant surfaces.",
+		watchOut: "Normal maps do not change silhouettes or self-occlusion. Large detail still needs geometry or parallax.",
+		related: [
+			"parallax-occlusion-mapping",
+			"detail-maps",
+			"displacement-mapping",
+			"metalness-workflow"
+		],
+		tags: [
+			"texturing",
+			"normal maps",
+			"baking",
+			"rendering",
+			"pipeline"
+		]
+	},
+	{
+		id: "parallax-occlusion-mapping",
+		name: "Parallax Occlusion Mapping",
+		aka: [
+			"POM",
+			"parallax mapping",
+			"relief mapping",
+			"steep parallax mapping",
+			"height map parallax"
+		],
+		origin: "Real-time rendering, mid-2000s; a ray march through a height map in the pixel shader",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "March a ray through a height map in the pixel shader so flat surfaces appear to have depth that shifts and hides itself as the camera moves.",
+		useWhen: [
+			"the cobblestones look painted on when you walk past them",
+			"bricks need depth but we cannot afford the geometry",
+			"the depth effect on the wall breaks into stair-step layers at grazing angles",
+			"the fake depth looks fine face-on but swims at the edges of the mesh"
+		],
+		prompt: "Decide where height-map ray marching is worth it in this game and specify the implementation. Pick candidate surfaces where depth cues matter and silhouettes do not, such as floors, walls and paths seen from walking height. For the shader, specify step count that adapts to viewing angle, more steps at grazing angles and fewer face-on, a refinement step between the last two samples to remove stair-stepping, and fading the effect out with distance and at mip levels where it cannot be seen. Address the known limits: silhouettes stay flat, the effect stops at mesh edges and UV seams, and it fights with decals and other projected detail. Offer self-shadowing from the height map as an option and give its cost. Say how depth from this effect should feed into depth-based effects, or that it will not, and what that will look like.",
+		why: "Adaptive step count and the refinement step are what make it usable at grazing angles. Listing where it should not be used, such as on surfaces with visible silhouettes, keeps it from being applied everywhere and blowing the pixel budget.",
+		watchOut: "It is per-pixel cost on every covered pixel. Measure it on target hardware at full-screen coverage before approving it widely.",
+		related: [
+			"normal-mapping",
+			"displacement-mapping",
+			"decals",
+			"profiling-before-optimizing"
+		],
+		tags: [
+			"rendering",
+			"height maps",
+			"texturing",
+			"shaders",
+			"performance"
+		]
+	},
+	{
+		id: "displacement-mapping",
+		name: "Displacement Mapping",
+		aka: [
+			"displacement / tessellation",
+			"tessellation",
+			"hardware tessellation",
+			"vector displacement",
+			"height displacement"
+		],
+		origin: "Offline rendering, brought to real time with GPU tessellation hardware in the Direct3D 11 generation",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Move actual vertices using a height or vector texture, usually after subdividing the mesh, so the surface detail changes the silhouette and the depth buffer, not just the shading.",
+		useWhen: [
+			"the rocks look flat at the silhouette even with good normal maps",
+			"the ground needs real bumps that characters' feet can sit in",
+			"cracks open up between mesh pieces after displacing",
+			"the subdivided terrain is killing performance at a distance"
+		],
+		prompt: "Decide whether this content should use real displacement, and specify how. Compare the options for our engine and platform: hardware tessellation with displacement, pre-displaced dense meshes with level of detail, and parallax or normal-only approaches, with cost and quality for each. If we use runtime displacement, specify a tessellation factor based on screen-space edge length, not distance alone, so detail is spent where it is visible. Deal with cracks: shared edges must get the same tessellation factor and the same displacement on both sides, which means watching UV seams, hard edges and mesh boundaries. Say how collision, shadows and occlusion will relate to the displaced surface, since a character standing on undisplaced collision will float or sink. Give the budget in triangles and milliseconds.",
+		why: "Screen-space edge length as the subdivision measure, and the crack rule at shared edges, are the two practical details. Asking about collision catches the gameplay consequence that a rendering-only view misses.",
+		watchOut: "Hardware tessellation performance varies a lot across GPUs and is poor on some. Measure on every target before relying on it.",
+		related: [
+			"parallax-occlusion-mapping",
+			"normal-mapping",
+			"snow-and-dust-accumulation",
+			"performance-budget"
+		],
+		tags: [
+			"rendering",
+			"geometry",
+			"tessellation",
+			"terrain",
+			"performance"
+		]
+	},
+	{
+		id: "detail-maps",
+		name: "Detail Maps",
+		aka: [
+			"detail textures",
+			"detail normals",
+			"micro detail",
+			"secondary tiling textures"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Blend a small, tightly tiled texture over a material's main textures so surfaces keep fine detail up close without needing a huge unique texture.",
+		useWhen: [
+			"the wall looks blurry when the camera gets close",
+			"surfaces fall apart into mush in close-up shots",
+			"the hero texture would need to be enormous to look sharp up close",
+			"combining two normal maps flattens the detail"
+		],
+		prompt: "Add a second, tightly tiling layer of detail to these materials for close-up sharpness. Specify what the detail layer contains, usually a normal map and sometimes roughness or albedo variation, and how it is blended. For normals, use a blend designed for combining normal maps, such as reoriented normal mapping, rather than adding or averaging, which flattens both. For albedo, use an overlay-style blend centred on mid-grey so the detail varies colour without shifting the average. Fade the detail out with distance before it turns into noise and shimmer. Let artists mask where detail applies and pick from a small shared library, so dozens of materials reuse a handful of detail textures. Check the scale relationship between the detail and the base so the detail does not look like a different material laid on top.",
+		why: "Naming a proper normal blend instead of averaging is the instruction that matters most; averaging is the default and visibly flattens the result. A shared detail library keeps memory and art consistency under control.",
+		watchOut: "Detail at the wrong scale looks like a pattern printed on top. Match its scale to the real material.",
+		related: [
+			"normal-mapping",
+			"texel-density",
+			"texture-bombing",
+			"material-layering"
+		],
+		tags: [
+			"texturing",
+			"materials",
+			"detail",
+			"normal maps",
+			"memory"
+		]
+	},
+	{
+		id: "triplanar-mapping",
+		name: "Triplanar Mapping",
+		aka: [
+			"triplanar projection",
+			"world-space projection",
+			"box mapping",
+			"UV-free texturing"
+		],
+		origin: "Real-time rendering practice, common for terrain and procedural geometry",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Project a texture from three axes in world or object space and blend by surface direction, so geometry without good UVs, such as cliffs and procedural meshes, can be textured without stretching.",
+		useWhen: [
+			"the terrain texture stretches into streaks on steep cliffs",
+			"our procedural meshes have no usable UVs",
+			"the rock texture smears where the mesh is vertical",
+			"normals look wrong after projecting textures from the sides"
+		],
+		prompt: "Implement three-axis projection texturing for these surfaces. Specify the blend weights from the surface normal, with a sharpness exponent so transitions stay narrow, and per-axis offsets so the same texture is not visibly mirrored across faces. For normal maps, explain that tangent-space normals sampled this way must be reoriented per projection axis, not used as if the mesh had UVs, and give a correct method. Decide between world space, which keeps detail fixed as objects move, and object space, which lets props move without the texture sliding. Reduce cost: three samples per texture per layer adds up, so suggest skipping projections whose weight is near zero, or a cheaper biplanar variant. Check mip selection at blend seams and how it interacts with terrain layer blending.",
+		why: "The normal reorientation step is where most implementations go wrong, giving lighting that comes from the wrong side on two of the three faces. Calling out the sample cost and the world versus object space choice prevents two common late surprises.",
+		watchOut: "Triplanar texturing on moving objects in world space makes the texture slide. Use object space for anything that moves.",
+		related: [
+			"texture-bombing",
+			"snow-and-dust-accumulation",
+			"material-layering",
+			"normal-mapping"
+		],
+		tags: [
+			"texturing",
+			"terrain",
+			"procedural",
+			"shaders",
+			"materials"
+		]
+	},
+	{
+		id: "texture-bombing",
+		name: "Texture Bombing",
+		aka: [
+			"anti-tiling",
+			"tiling repetition",
+			"stochastic texturing",
+			"hex tiling",
+			"texture variation"
+		],
+		origin: "Real-time shading practice; the name comes from a chapter in GPU Gems (2004)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Break up visible repetition in tiling textures by randomising placement, rotation or blending between tiles, so large surfaces stop showing a grid.",
+		useWhen: [
+			"you can see the grass texture repeat in a grid from a distance",
+			"the same distinctive rock in the ground texture appears every few metres",
+			"large floors show an obvious checkerboard of repeats",
+			"the terrain looks like wallpaper from the air"
+		],
+		prompt: "Reduce visible repetition on these tiling surfaces. First identify why the repetition is visible: a distinctive feature in the texture, a large-scale brightness gradient, or the tile size relative to the camera distance. Fix content first, since flattening low-frequency variation in the source often removes most of it. Then choose a runtime technique and give its cost: randomly offset and rotated tiles, hexagonal or stochastic tiling that blends several samples per pixel, or a large-scale variation mask. For techniques that blend samples, preserve contrast, because a naive blend of two or three samples washes the texture out. Watch normal maps, which must be rotated along with any rotated sample, and mip selection at tile boundaries. Note that rotation is wrong for textures with a direction, such as wood grain or stripes.",
+		why: "Fixing low-frequency variation in the source first is often cheaper than any shader. The contrast warning on blended techniques catches the washed-out look that otherwise makes people give up on the technique.",
+		watchOut: "Every extra sample costs. On wide surfaces like terrain, measure before applying to all layers.",
+		related: [
+			"triplanar-mapping",
+			"detail-maps",
+			"material-layering",
+			"texel-density"
+		],
+		tags: [
+			"texturing",
+			"terrain",
+			"tiling",
+			"shaders",
+			"environment art"
+		]
+	},
+	{
+		id: "decals",
+		name: "Decals",
+		aka: [
+			"deferred decals",
+			"projected decals",
+			"mesh decals",
+			"decal projection",
+			"bullet holes"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Project or place small textured patches onto existing surfaces to add unique detail such as stains, cracks, signs and bullet holes without changing the underlying material.",
+		useWhen: [
+			"every wall looks clean and identical",
+			"bullet holes stretch into long streaks on angled surfaces",
+			"the projected stain flickers or z-fights with the floor",
+			"stickers and blood splats look flat because they ignore the surface lighting",
+			"thousands of projected details are tanking performance"
+		],
+		prompt: "Design how this game adds projected surface detail. Choose between projected volume decals, mesh decals that follow the surface, and baked-in variations, and say which content uses which. Specify which material channels a decal may write, such as colour, normal, roughness and metal mask, and how it blends with the surface underneath, since a decal that replaces the normal instead of blending loses the surface detail below it. Fix the common artefacts: stretching on surfaces at a steep angle to the projection, which needs an angle fade; bleeding onto objects that pass through the volume, which needs channel or layer masking; and sorting between overlapping decals. Set rules for runtime decals from gameplay: a cap on count, fading and recycling, and what happens on moving objects. Give a cost per decal and a screen-coverage budget.",
+		why: "Blending rather than replacing normals, and angle fading, prevent the two most visible artefacts. The runtime cap and recycling rules keep gameplay decals from growing unbounded in a long fight.",
+		watchOut: "Overlapping large decals are paid per pixel for every layer. A wall covered in stacked decals can cost more than the wall.",
+		related: [
+			"weathering-masks",
+			"material-layering",
+			"parallax-occlusion-mapping",
+			"performance-budget"
+		],
+		tags: [
+			"rendering",
+			"environment art",
+			"texturing",
+			"materials",
+			"performance"
+		]
+	},
+	{
+		id: "weathering-masks",
+		name: "Weathering Masks",
+		aka: [
+			"weathering / wear masks",
+			"edge wear",
+			"curvature mask",
+			"grime masks",
+			"procedural wear"
+		],
+		origin: "Texturing and environment art practice; generator-based wear from baked curvature and occlusion maps",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Drive wear, dirt and rust from masks derived from the shape of the object, such as curvature, occlusion and height, so damage appears where it would happen in the real world.",
+		useWhen: [
+			"everything looks brand new and computer generated",
+			"the rust is a texture slapped evenly over the whole object",
+			"all our props have the exact same worn edges",
+			"the scratches are in places nothing would ever touch",
+			"the grime looks like noise rather than history"
+		],
+		prompt: "Plan the wear and ageing on these assets so it tells a believable story. For each asset, write a sentence on its history: what it is made of, where it has been, what touches it and how often. Then derive wear from that and from the object's shape: edge wear on convex edges that get knocked, from curvature; dirt and grime in crevices, from ambient occlusion; drips and streaks running downwards from openings and joins, in world space; sun fading on upward faces; and contact wear where hands or feet go. Specify the masks, which are baked and which are procedural, and how they drive changes in colour, roughness, metal mask and normal, for example worn paint revealing bare metal beneath. Add variation so identical props do not wear identically. Then review the result for over-weathering, which is as unconvincing as none.",
+		why: "Writing the object's history first anchors every mark to a cause, which is the difference between storytelling wear and generic grunge. Asking for gravity and contact wear, not just curvature, gets marks that procedural generators alone miss.",
+		watchOut: "Curvature-only edge wear on every prop is a recognisable look. Use it as a base and art-direct on top.",
+		related: [
+			"material-layering",
+			"decals",
+			"wetness-and-puddles",
+			"style-sheet"
+		],
+		tags: [
+			"environment art",
+			"texturing",
+			"materials",
+			"art direction",
+			"storytelling"
+		]
+	},
+	{
+		id: "wetness-and-puddles",
+		name: "Wetness and Puddles",
+		aka: [
+			"wet surfaces",
+			"rain shader",
+			"puddle shader",
+			"wet roads",
+			"dynamic weather surfaces"
+		],
+		origin: "Real-time rendering practice for dynamic weather",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Change material properties when surfaces get wet, darkening porous materials, smoothing roughness and pooling water in low spots, so rain changes how the world looks, not just what falls from the sky.",
+		useWhen: [
+			"it is raining but the streets look bone dry",
+			"wet surfaces look like someone sprayed varnish everywhere",
+			"every material gets equally shiny in the rain",
+			"water pools on walls and slopes where it could never collect",
+			"the road does not reflect the lights after a storm"
+		],
+		prompt: "Design how surfaces respond to rain in this game. Treat wetness as stages: damp, where porous materials like soil, brick and fabric darken as they absorb water while staying fairly rough; wet, where a water film makes the surface smooth; and standing water, which pools in low areas and behaves like a flat mirror with ripples. Give each material a porosity value so non-porous materials such as metal and glass get a film without darkening. Drive puddle placement from a height map or a painted mask so water only collects in hollows, never on walls or slopes, and fade surfaces under cover using an occlusion or sky-visibility term. Add ripples from rain on puddles and drips or streaks on vertical surfaces. Specify how wetness rises during rain and dries afterwards, with porous surfaces drying slowest, and how puddles get their reflections.",
+		why: "Porosity is the parameter most quick implementations lack, which is why everything looks varnished. Covered areas, drying over time and height-based pooling are what make it read as weather rather than a global shininess slider.",
+		watchOut: "Puddles that reflect nothing look worse than no puddles. Plan the reflection source at the same time.",
+		related: [
+			"weathering-masks",
+			"snow-and-dust-accumulation",
+			"screen-space-reflections",
+			"material-layering"
+		],
+		tags: [
+			"weather",
+			"materials",
+			"rendering",
+			"environment art",
+			"shaders"
+		]
+	},
+	{
+		id: "snow-and-dust-accumulation",
+		name: "Snow and Dust Accumulation",
+		aka: [
+			"snow shader",
+			"dust layer",
+			"top-down coverage",
+			"world-up mask",
+			"dynamic snow"
+		],
+		origin: "Real-time rendering practice for weather and environment variation",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Layer snow, dust, sand or ash onto upward-facing surfaces using a mask built from the surface direction and exposure, so coverage settles the way it would in the world.",
+		useWhen: [
+			"snow appears on the underside of ledges and inside caves",
+			"the snow layer looks like a white paint overlay",
+			"the dust ignores the shape of the rock it sits on",
+			"every object in the scene gets the same coverage regardless of shelter",
+			"the snow cuts off in a hard line where two meshes meet"
+		],
+		prompt: "Design a coverage layer for snow, dust, sand or ash on this game's environment. Build the mask from several inputs: how much the surface faces up, using the detail normal map rather than only the mesh normal so coverage settles into the texture's crevices; whether the area is sheltered from the sky, from an overhead depth map or baked sky visibility; and an artist-painted mask for overrides. Use height-based blending against the base material's height map so coverage fills low spots first and rocks poke through rather than fading in uniformly. Specify the coverage material's own properties, and for deep snow say whether geometry is displaced and how footprints or tracks work. Make sure objects that touch, such as a rock sitting in terrain, get matching coverage at the seam. Say whether coverage animates with weather and how.",
+		why: "Using the detail normal and height map makes coverage sit into the surface instead of looking painted on. The sky occlusion input stops snow appearing under bridges and in caves, the most noticeable failure.",
+		watchOut: "World-up masks on rotated props can drift if they use object space by mistake. Test on rotated and scaled instances.",
+		related: [
+			"wetness-and-puddles",
+			"triplanar-mapping",
+			"material-layering",
+			"displacement-mapping"
+		],
+		tags: [
+			"weather",
+			"materials",
+			"environment art",
+			"shaders",
+			"terrain"
+		]
+	},
+	{
+		id: "texel-density",
+		name: "Texel Density",
+		aka: [
+			"pixels per metre",
+			"texture resolution consistency",
+			"UV scale consistency",
+			"texel ratio"
+		],
+		origin: "Game art production practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Keep the number of texture pixels per unit of world space consistent across assets, so nothing looks blurry or overly crisp next to its neighbours.",
+		useWhen: [
+			"one prop is razor sharp and the crate next to it is blurry",
+			"some assets look low resolution even with big textures",
+			"texture memory is blown and we do not know which assets are wasteful",
+			"outsourced assets never match the sharpness of in-house ones",
+			"the character's face looks blurrier than their boots"
+		],
+		prompt: "Set up and enforce a consistent texture resolution per world unit for this project. Propose target values in pixels per metre for each asset tier, such as hero props, characters, environment pieces and distant background, based on how close the camera gets to each in actual gameplay, not on how important the asset feels. Explain how artists check the value when unwrapping and which tools show it. Define the allowed deviations, such as more resolution on faces and hands and less on undersides nobody sees. Then design an audit: a debug view in the engine that colours surfaces by density relative to the target, and a report listing assets far above target, which are wasting memory, and far below, which will look blurry. Explain how this relates to the memory budget and streaming.",
+		why: "Tying the target to camera distance in gameplay, rather than perceived importance, is the rule that keeps budgets honest. The in-engine debug view turns a texturing guideline into something visible and checkable during review.",
+		watchOut: "Hitting the number exactly is not the goal. Spend extra density where the eye goes and save it where it does not.",
+		related: [
+			"detail-maps",
+			"virtual-texturing",
+			"style-sheet",
+			"performance-budget"
+		],
+		tags: [
+			"texturing",
+			"art production",
+			"memory",
+			"uv mapping",
+			"art direction"
+		]
+	},
+	{
+		id: "virtual-texturing",
+		name: "Virtual Texturing",
+		aka: [
+			"sparse virtual textures",
+			"MegaTexture",
+			"streaming virtual texturing",
+			"runtime virtual texturing",
+			"texture streaming"
+		],
+		origin: "Popularised in games by id Software's MegaTexture technology in id Tech 5",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Split huge textures into tiles and stream in only the tiles currently needed at the resolution needed, using a page table, so the game can use far more texture data than fits in memory.",
+		useWhen: [
+			"textures look blurry for a second and then pop in sharp",
+			"we want unique detail across the whole terrain without running out of memory",
+			"texture memory is the limit and we cannot shrink any further",
+			"terrain layers are too expensive to blend every frame"
+		],
+		prompt: "Evaluate whether virtual texturing fits this project and specify how. Separate the two uses: streaming large authored textures from disk, and caching the result of expensive runtime material blending, such as terrain layers, into a virtual texture so it is not recomputed every frame. Describe the parts: the feedback pass that records which tiles are needed, the page table that maps virtual to physical tiles, the physical tile cache and its size, and tile borders for correct filtering. Name the failure modes and how to soften them: blurry tiles popping in when the camera turns or cuts, which needs prefetching around cuts and a low resolution fallback that is always resident; disk throughput and latency on each platform; and the extra indirection lookup cost in every shader that samples it. Say which content should stay as ordinary textures.",
+		why: "Splitting streaming from runtime caching clarifies two different reasons to adopt it, with different costs. Asking about camera cuts and always-resident fallbacks targets the pop-in that players actually notice.",
+		watchOut: "It adds complexity across tools, streaming and shaders. A modest texture budget problem is usually cheaper to solve with ordinary streaming and texel density discipline.",
+		related: [
+			"texel-density",
+			"material-layering",
+			"cache-hierarchy-locality",
+			"precomputation-materialization"
+		],
+		tags: [
+			"texturing",
+			"streaming",
+			"memory",
+			"rendering",
+			"terrain"
+		]
+	},
+	{
+		id: "photogrammetry-materials",
+		name: "Photogrammetry Materials",
+		aka: [
+			"scanned materials",
+			"material scanning",
+			"photoscanned textures",
+			"delighting",
+			"scanned assets"
+		],
+		origin: "Photogrammetry and material capture, adopted widely in game art production",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Build materials from photographs or scans of real surfaces, removing the lighting captured in them so they behave correctly under the game's own lighting.",
+		useWhen: [
+			"the scanned rocks have shadows baked into them that do not match the scene",
+			"our scanned textures look amazing alone and wrong in the level",
+			"scanned assets look photoreal next to hand-made ones that now look fake",
+			"the scan library looks like it came from five different places"
+		],
+		prompt: "Set up a pipeline for materials captured from real surfaces. Cover the capture rules: overcast or controlled light, a colour chart in frame for calibration, and cross-polarised capture where possible so specular reflections are separated from colour. Then the processing: removing remaining lighting and ambient occlusion from the colour map, deriving roughness rather than guessing it, making the texture tile without obvious seams, and calibrating values against the project's material guidelines so a scanned brick and a hand-made brick land in the same range. Plan how scanned and hand-made assets will sit together in one scene, since a strong mismatch makes the hand-made assets look worse. Note what scanning does not give you, such as accurate roughness from photos alone, and which content suits scanning and which does not.",
+		why: "Calibrating scanned values into the same range as hand-made content is the step that stops the mismatch problem. Asking about the colour chart and polarised capture moves the fix upstream, where it is cheapest.",
+		watchOut: "Scans carry the style of the real world. A stylised game may need them heavily reworked or not at all.",
+		related: [
+			"metalness-workflow",
+			"texture-bombing",
+			"material-layering",
+			"style-sheet"
+		],
+		tags: [
+			"photogrammetry",
+			"texturing",
+			"art production",
+			"materials",
+			"pipeline"
+		]
+	},
+	{
+		id: "material-layering",
+		name: "Material Layering",
+		aka: [
+			"material blending",
+			"layered materials",
+			"height blending",
+			"vertex paint blending",
+			"material layers"
+		],
+		origin: "Real-time rendering and environment art practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Combine several base materials on one surface, such as moss over stone or paint over metal, using masks and height-aware blending, instead of authoring a unique texture for every combination.",
+		useWhen: [
+			"the blend between grass and rock is a soft blurry smear",
+			"artists make a new unique texture for every variation of the same wall",
+			"the shader with all the blend layers is far too slow",
+			"we need moss, dirt and paint variations without blowing memory",
+			"vertex painted blends look smooth when they should look broken up"
+		],
+		prompt: "Design how materials are layered in this project. Define the shared library of base materials and the masks that combine them: vertex colour, painted masks, world-space procedural masks and baked masks such as curvature. Use height-based blending, where each layer's height map decides which one shows through at the transition, so moss fills crevices and paint chips at edges instead of fading like a crossfade. Decide which material channels each layer blends and with which operation, since normals and roughness should not blend the same way as colour. Then manage cost: set a maximum number of layers per pixel, consider resolving layers once into a cached texture for static surfaces, and avoid sampling layers whose weight is zero. Specify how artists preview and author this and what they cannot do.",
+		why: "Height-based blending is the instruction that changes the look most; without it transitions look like a crossfade. The per-pixel layer cap and caching keep a flexible system from turning into the most expensive shader in the game.",
+		watchOut: "Unlimited layers give artists rope to hang the frame rate. Make the cap a tool rule, not a guideline.",
+		related: [
+			"weathering-masks",
+			"texture-bombing",
+			"virtual-texturing",
+			"clear-coat"
+		],
+		tags: [
+			"materials",
+			"shaders",
+			"environment art",
+			"texturing",
+			"performance"
+		]
+	},
+	{
+		id: "screen-space-reflections",
+		name: "Screen-Space Reflections",
+		aka: [
+			"SSR",
+			"screen space reflections",
+			"local reflections",
+			"depth buffer ray marching"
+		],
+		origin: "Real-time rendering practice, common in games from the early 2010s",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Find reflections by marching rays through the depth buffer of the current frame, which is cheap and accurate for what is on screen but cannot reflect anything the camera does not see.",
+		useWhen: [
+			"reflections in the water disappear when the object goes off the edge of the screen",
+			"the floor reflections cut off abruptly near the bottom of the screen",
+			"when the character stands in front of a puddle their reflection has a hole in it",
+			"the reflections shimmer and smear when the camera moves"
+		],
+		prompt: "Review and tune the screen-based reflection pass in this renderer. Specify the ray march: hierarchical tracing through a depth pyramid, step limits, thickness assumptions for geometry behind the depth buffer, and jitter with temporal accumulation for rough surfaces. Then handle the inherent gaps, which tuning will not remove: rays leaving the screen, rays pointing back towards the camera, and surfaces hidden behind foreground objects. For each case, fade smoothly to a fallback such as reflection probes rather than cutting to black, with fades at screen edges and by ray direction. Check the temporal side for ghosting and smearing when the camera or objects move. Finally, set roughness limits for where this pass is used at all, and give its cost at our target resolution.",
+		why: "Stating up front that the gaps are inherent stops time being spent on tuning that cannot fix them, and points the effort at fades and fallbacks. The temporal check catches the smearing that only shows in motion.",
+		watchOut: "It is most noticeable exactly where it fails: on large flat floors and water seen at a low angle. Plan a fallback before relying on it.",
+		related: [
+			"hybrid-reflections",
+			"reflection-probes",
+			"planar-reflections",
+			"glossy-reflections",
+			"screen-space-gi"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"screen space",
+			"post-processing",
+			"graphics"
+		]
+	},
+	{
+		id: "ray-traced-reflections",
+		name: "Ray-Traced Reflections",
+		aka: [
+			"RT reflections",
+			"hardware ray tracing reflections",
+			"DXR reflections",
+			"raytraced reflections"
+		],
+		origin: "Real-time rendering with hardware ray tracing, available in games from 2018 with DirectX Raytracing",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Trace actual rays against the scene's geometry to find what a surface reflects, including things off screen, at a cost that has to be managed with scaled-down detail and denoising.",
+		useWhen: [
+			"we have ray tracing hardware and the reflections still look like screen-space ones",
+			"reflections are correct but grainy and noisy",
+			"the reflection pass costs far more than budgeted",
+			"objects in reflections look different from the real ones or are missing",
+			"the mirror reflections show low-detail meshes"
+		],
+		prompt: "Plan ray traced reflections for this renderer within a fixed millisecond budget. Specify what goes into the ray tracing scene: which objects, at what level of detail, and with simplified materials for hit shading, since full material evaluation at every hit is usually too costly. Decide the ray budget: rays per pixel, tracing at reduced resolution, and a roughness cutoff above which rays are not traced and probes are used instead. Specify the denoiser and what it needs, such as hit distance, and the artefacts to watch for: blurred detail on smooth surfaces, ghosting in motion and noise in dark areas. List the mismatches between the main view and the reflected scene, such as culled objects, missing particles, animated vegetation and level of detail differences, and what to do about each. Give a scaled fallback for hardware without ray tracing.",
+		why: "Simplified hit shading and a roughness cutoff are where most of the performance comes from. The mismatch list catches the subtle wrongness of reflections that show different things from the scene.",
+		watchOut: "Ray tracing does not fix bad materials or a missing fallback. Most players may still run the non-ray-traced path, so it needs to look good too.",
+		related: [
+			"hybrid-reflections",
+			"glossy-reflections",
+			"screen-space-reflections",
+			"performance-budget"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"reflections",
+			"denoising",
+			"graphics"
+		]
+	},
+	{
+		id: "planar-reflections",
+		name: "Planar Reflections",
+		aka: [
+			"mirror reflections",
+			"reflection camera",
+			"water reflections",
+			"oblique clip plane"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["decide", "structure"],
+		oneLiner: "Render the scene again from a camera mirrored across a flat surface, giving exact reflections for mirrors and still water at the cost of drawing the scene a second time.",
+		useWhen: [
+			"the bathroom mirror needs to show the player character",
+			"the lake reflection is missing things that are off screen",
+			"objects below the water poke through into the reflection",
+			"the mirror reflection doubles our draw calls"
+		],
+		prompt: "Specify mirrored-camera reflections for the flat reflective surfaces in this game, such as mirrors and calm water. Set up the mirrored view and use an oblique near clip plane aligned with the reflecting surface, so geometry below or behind it does not leak into the reflection. Reduce cost: render the reflection at lower resolution, with a simplified scene and cheaper lighting, skip expensive post-processing, and only render when the surface is visible and large on screen. Decide how many reflective planes can be active at once, since each one is another scene render. Handle distortion such as ripples by offsetting the lookup with a normal map, accepting small mismatches. Say how the player character appears, since first-person bodies are often missing or incomplete. Give the cost and when to fall back to screen-space reflections or probes.",
+		why: "The oblique clip plane is the standard fix for objects poking through, and many people do not know it. Capping simultaneous planes and the first-person body question prevent a frame rate cliff and an embarrassing missing reflection.",
+		watchOut: "It only works for flat surfaces. Curved or bumpy surfaces need another method.",
+		related: [
+			"screen-space-reflections",
+			"reflection-probes",
+			"hybrid-reflections"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"water",
+			"mirrors",
+			"performance"
+		]
+	},
+	{
+		id: "reflection-probes",
+		name: "Reflection Probes",
+		aka: [
+			"reflection probes / box projection",
+			"cubemaps",
+			"environment maps",
+			"box projection",
+			"parallax-corrected cubemaps"
+		],
+		origin: "Real-time image-based lighting; parallax-corrected cubemaps became common in games in the early 2010s",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Capture the surroundings into cube maps at chosen points and use them for reflections, correcting the lookup with a box or sphere shape so reflections line up with the room.",
+		useWhen: [
+			"indoor reflections show the sky",
+			"reflections in the room float and slide as the camera moves",
+			"shiny objects look wrong when moved into a different room",
+			"there are visible seams where two reflection zones meet",
+			"dark interiors have bright glowing reflections"
+		],
+		prompt: "Plan reflection probe placement and setup for this level. Place probes where reflected surroundings change, such as each room, corridor and large outdoor area, rather than on a grid, and give each a box or sphere projection volume matched to the room's walls, so reflections line up instead of appearing infinitely far away. Define blend regions between overlapping probes, priority rules, and what happens at doorways. Prefilter each probe by roughness into its mip chain. Then fix the classic problem of probes captured in one place being used where lighting differs: normalise probe brightness by the local diffuse lighting or apply specular occlusion, so reflections in dark corners do not glow. Say which probes are baked and which update at runtime, and the cost and memory of each.",
+		why: "Matching projection volumes to walls is the step that stops reflections sliding. The brightness normalisation and specular occlusion fix is what stops dark areas glowing, which is the most common complaint with probes.",
+		watchOut: "Probes cannot reflect moving objects or local detail. They are a fallback and a base layer, not a full reflection solution.",
+		related: [
+			"hybrid-reflections",
+			"screen-space-reflections",
+			"glossy-reflections",
+			"fresnel-effect",
+			"light-probes",
+			"image-based-lighting"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"image-based lighting",
+			"level design",
+			"graphics"
+		]
+	},
+	{
+		id: "glossy-reflections",
+		name: "Glossy Reflections",
+		aka: [
+			"rough reflections",
+			"blurry reflections",
+			"prefiltered environment maps",
+			"split-sum approximation"
+		],
+		origin: "Real-time image-based lighting; the split-sum approximation was popularised by Brian Karis at Epic Games in 2013",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Reflections on rough surfaces must be blurred in a way that matches the material's highlight, stretching along the surface and getting blurrier with distance from the reflected object.",
+		useWhen: [
+			"reflections on rough floors look like a mirror image with a blur filter on top",
+			"the reflection blur does not match the highlight on the same surface",
+			"reflections are equally blurry right next to an object and far from it",
+			"reflections on wet asphalt do not stretch vertically like in photos"
+		],
+		prompt: "Make reflections on rough surfaces in this renderer consistent with the material model. Check that every reflection source, probes, screen-space and ray traced, uses the same roughness-to-blur mapping as the direct light specular, so a surface's reflections and highlights agree. For probes, use prefiltered mips with the split-sum approximation and say what it gets wrong, notably the lack of stretching at grazing angles. For traced reflections, sample rays from the material's distribution and denoise, preserving the effect that reflections are sharp where the reflected object touches the surface and blur with distance. Check that stretching along the view direction on rough surfaces, which makes reflections of lights streak on wet roads, survives the denoiser. Describe how to compare against a ground truth render.",
+		why: "Matching blur to the specular lobe across every reflection source is what makes a material read as one surface. Contact sharpening and stretching are the two cues people notice in photos and most quick blurs remove.",
+		watchOut: "Noise and blur trade against each other. Aggressive denoising often erases the very stretching and contact sharpening you wanted.",
+		related: [
+			"reflection-probes",
+			"ray-traced-reflections",
+			"ggx-microfacet-model",
+			"hybrid-reflections"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"roughness",
+			"denoising",
+			"graphics"
+		]
+	},
+	{
+		id: "hybrid-reflections",
+		name: "Hybrid Reflections",
+		aka: [
+			"reflection fallback chain",
+			"screen-space plus ray traced reflections",
+			"probe fallback",
+			"layered reflections"
+		],
+		origin: "Real-time rendering practice; combining screen-space, ray traced and probe reflections became common with hardware ray tracing",
+		domains: ["games", "engineering"],
+		intents: ["structure", "decide"],
+		oneLiner: "Combine several reflection methods in a chain, using the cheapest one that can answer for each pixel and falling back to the next where it fails, so reflections are complete without paying full price everywhere.",
+		useWhen: [
+			"every reflection technique we try fails somewhere different",
+			"we can see the switch between reflection methods as a pop or seam",
+			"ray traced reflections are too expensive to use on every surface",
+			"reflections look different on high and low graphics settings in confusing ways"
+		],
+		prompt: "Design a reflection system for this renderer that combines methods into a fallback chain. Order the methods, for example screen-space first, then ray traced for rays that leave the screen or hit hidden geometry, then reflection probes for rough surfaces and anything still unresolved. Give the rule that decides per pixel or per ray which method answers, based on roughness, whether the screen trace succeeded and the ray budget. Specify how transitions between methods are blended so the switch is not visible, and how all methods are kept consistent in brightness, blur and specular occlusion, since a mismatch reads as a seam. Define what each quality setting turns off and make sure the lowest setting still looks finished. Include a debug view that colours pixels by which method produced them, and give the budget per stage.",
+		why: "Defining the hand-off rule and requiring consistency in brightness and blur across methods is what stops a hybrid system from showing its seams. The debug view makes it possible to reason about which stage caused an artefact.",
+		watchOut: "More stages means more ways to disagree. Fix consistency between stages before adding another one.",
+		related: [
+			"screen-space-reflections",
+			"ray-traced-reflections",
+			"reflection-probes",
+			"graceful-degradation"
+		],
+		tags: [
+			"rendering",
+			"reflections",
+			"ray tracing",
+			"architecture",
+			"graphics"
+		]
+	}
+];
+// src/data/concepts/camera.ts
+var camera = [
+	{
+		id: "physically-based-sky",
+		name: "Physically Based Sky",
+		aka: [
+			"atmospheric scattering",
+			"Rayleigh and Mie scattering",
+			"sky atmosphere",
+			"precomputed atmospheric scattering"
+		],
+		origin: "Atmospheric physics (Rayleigh and Mie scattering), brought to real time by precomputed approaches such as Bruneton and Neyret's 2008 paper and later Hillaire's 2020 sky and atmosphere technique",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Render the sky by simulating how sunlight scatters through air molecules and aerosols in a spherical atmosphere, so colour, sunsets and haze come out of the physics instead of a painted gradient.",
+		useWhen: [
+			"the sky gradient looks fine at noon and wrong at sunset",
+			"the sky and the lighting on the ground disagree about what colour the sun is",
+			"our time of day cycle needs a hand-painted skybox for every hour",
+			"the horizon looks like a flat band of colour instead of depth",
+			"flying high above the clouds the sky looks exactly the same as on the ground"
+		],
+		prompt: "Design a physically based sky for this game. Model a spherical planet with an atmosphere of a given height, and list the three ingredients separately: Rayleigh scattering from air molecules, which is strongly wavelength dependent and makes the sky blue and sunsets red; Mie scattering from aerosols, which is mostly forward and makes the bright halo around the sun; and ozone absorption, which keeps the twilight sky blue rather than grey. Say which parts are precomputed into lookup tables (transmittance, multiple scattering, sky view) and what each table costs to rebuild when the sun moves or the weather changes. Use the same transmittance to colour the sun's light on the ground, so the sky and the scene can never disagree. Then expose a small set of artist parameters in physical terms, such as aerosol density and planet radius, rather than colour pickers, and describe what happens to the image at night, in heavy haze and when the camera rises above the atmosphere.",
+		why: "Separating Rayleigh, Mie and ozone gets three tunable causes instead of one gradient. Feeding the same transmittance to the sun light is the instruction most often missed, and it is what makes the ground and sky agree at every hour.",
+		watchOut: "Physical parameters are not the same as art direction. Keep an override layer for stylised looks, and test the darkest hours, where small errors in the multiple scattering term show up as a muddy sky.",
+		related: [
+			"aerial-perspective",
+			"participating-media",
+			"height-fog",
+			"tone-mapping"
+		],
+		tags: [
+			"rendering",
+			"sky",
+			"atmosphere",
+			"lighting",
+			"time of day"
+		]
+	},
+	{
+		id: "aerial-perspective",
+		name: "Aerial Perspective",
+		aka: [
+			"atmospheric perspective",
+			"distance haze",
+			"atmospheric depth cue"
+		],
+		origin: "Landscape painting term for the way distance lowers contrast and shifts colour towards the sky; reproduced in rendering by applying atmospheric scattering to scene geometry",
+		domains: ["games", "design"],
+		intents: ["explain", "critique"],
+		oneLiner: "Fade distant objects towards the colour of the sky and lower their contrast, using the same atmosphere that lights the sky, so the eye reads distance and scale.",
+		useWhen: [
+			"distant mountains look like they are pasted on just behind the player",
+			"the world feels small even though the map is huge",
+			"far away objects are as crisp and saturated as the ones next to me",
+			"the horizon and the terrain meet in a hard visible line"
+		],
+		prompt: "Add distance haze to this scene that is driven by the sky model rather than a separate fog colour. For each pixel, compute the light scattered into the view ray and the transmittance along it between the camera and the surface, and apply both: dim the surface by the transmittance and add the in-scattered light. Precompute this into a low-resolution volume aligned to the camera view so the cost is a lookup per pixel. Check that a distant mountain fades towards exactly the sky colour behind it, so the horizon line disappears. Then describe the art controls: a multiplier on distance to exaggerate scale for gameplay readability, and a way to keep important landmarks or enemies legible through the haze, since depth cues must not hide things the player needs to see.",
+		why: "Driving haze from the sky model, rather than a fog colour, is what removes the visible seam at the horizon. The readability control stops a physically correct effect from hiding gameplay targets.",
+		watchOut: "Exaggerated distance makes worlds feel bigger but can make long-range combat unfair. Check visibility at the ranges your weapons and objectives use.",
+		related: [
+			"physically-based-sky",
+			"height-fog",
+			"visual-hierarchy"
+		],
+		tags: [
+			"rendering",
+			"atmosphere",
+			"depth cues",
+			"art direction",
+			"fog"
+		]
+	},
+	{
+		id: "volumetric-fog",
+		name: "Volumetric Fog",
+		aka: [
+			"froxels",
+			"frustum-aligned voxel fog",
+			"volumetric lighting",
+			"clustered volumetric fog"
+		],
+		origin: "Real-time rendering practice; popularised in games by Bart Wronski's 2014 talk on the compute shader fog in Assassin's Creed IV",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Store fog density and lighting in a low-resolution 3D grid aligned with the camera frustum, light every cell, and integrate along each view ray so lights and shadows show up in the air itself.",
+		useWhen: [
+			"torches and spotlights light the walls but not the dusty air around them",
+			"our fog is a flat colour that ignores every light in the scene",
+			"the fog flickers and swims when the camera moves",
+			"small lights inside the fog leave blocky stair-step artefacts",
+			"adding more lights to the hazy room tanks the frame rate"
+		],
+		prompt: "Design a volumetric fog system using a camera-aligned grid of cells, often called froxels. State the grid resolution, for example 160 by 90 by 64, and the depth distribution, which should be exponential so near cells are thin and far cells are long. Describe the passes: write density and albedo from fog volumes into the grid, light each cell from the sun with shadows, local lights and ambient, then integrate front to back into accumulated scattering and transmittance that any shader can sample with one lookup. Jitter the sample position inside each cell every frame with a blue noise sequence and reproject the previous frame's result, otherwise the coarse grid shows as banding and stepping. Explain how transparent surfaces and particles sample the same volume so they sit inside the fog. Then list the failure cases: thin bright lights smaller than a cell, light leaking through walls thinner than a cell, and ghosting when the temporal filter keeps history after a fast move.",
+		why: "Giving a grid size and an exponential depth split turns an effect into a budget. The jitter plus reprojection instruction is what makes a coarse grid look smooth, and it is the step people skip and then blame the grid for.",
+		watchOut: "The grid is coarse by design, so it cannot carry sharp detail. Use it for broad atmosphere and pair it with screen-space or analytic effects for crisp shafts close to the camera.",
+		related: [
+			"participating-media",
+			"god-rays",
+			"height-fog",
+			"blue-noise-dithering",
+			"taa"
+		],
+		tags: [
+			"rendering",
+			"fog",
+			"volumetrics",
+			"lighting",
+			"compute"
+		]
+	},
+	{
+		id: "god-rays",
+		name: "God Rays",
+		aka: [
+			"light shafts",
+			"crepuscular rays",
+			"volumetric light scattering",
+			"sun shafts"
+		],
+		origin: "Named after the crepuscular rays seen when sunlight breaks through clouds; real-time versions range from screen-space radial blur to ray-marched shadowed volumes",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "Show beams of light through haze where shadowing objects break up the light, either faked as a radial blur from the light's screen position or computed by marching through shadowed fog.",
+		useWhen: [
+			"the forest canopy should have beams of sunlight and it just looks flat",
+			"light through a window does not show up in the dusty air",
+			"our light beams vanish the moment the sun goes off screen",
+			"the beams streak across the whole screen and look like a filter"
+		],
+		prompt: "Choose and design a light shaft technique for this scene. Compare two approaches and pick one with reasons: a screen-space radial blur of an occlusion mask from the light's projected position, which is cheap but fails when the light leaves the screen or is behind the camera, and ray marching through the shadow map in a fog volume, which works from any angle but costs more. For the chosen approach, give the sample count, the step jitter used to hide banding, and how the result is filtered over time. Fade the effect by the angle between the view and the light so it does not appear when it should not, and tie its intensity to the actual fog density so beams only appear where there is something in the air to scatter light. Then say how it behaves on HDR displays and when the sun is near the horizon.",
+		why: "Forcing the choice between screen-space and ray-marched shafts surfaces the off-screen failure before it ships. Tying intensity to fog density keeps the shafts consistent with the rest of the atmosphere rather than reading as a filter.",
+		watchOut: "Shafts are easy to overdo. Strong beams wash out contrast and can hide enemies; keep them a supporting effect and check readability with them on.",
+		related: [
+			"volumetric-fog",
+			"participating-media",
+			"bloom"
+		],
+		tags: [
+			"rendering",
+			"lighting",
+			"volumetrics",
+			"atmosphere",
+			"vfx"
+		]
+	},
+	{
+		id: "volumetric-clouds",
+		name: "Volumetric Clouds",
+		aka: [
+			"ray-marched clouds",
+			"cloudscapes",
+			"real-time clouds"
+		],
+		origin: "Real-time rendering practice; Andrew Schneider's 2015 SIGGRAPH talk on the cloudscapes of Horizon Zero Dawn is a widely cited reference",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Render clouds as a density field shaped by noise and weather maps, ray marched with light marching towards the sun, so they have real volume, self-shadowing and correct parallax as the camera moves.",
+		useWhen: [
+			"the skybox clouds look painted and never change as I fly through them",
+			"our clouds are bright on the sunny side and the dark side looks flat",
+			"the clouds cost more than the rest of the frame put together",
+			"there are visible layers or rings in the clouds when I look up",
+			"weather changes need a whole new sky texture"
+		],
+		prompt: "Design a real-time volumetric cloud renderer. Define the density field: a weather map giving coverage and type across the sky, a height gradient per cloud type, and layered 3D noise for shape and erosion detail. Describe the lighting: Beer-Lambert transmittance from a short march towards the sun, a two-lobe phase function so clouds glow when you look towards the sun, and an approximation for multiple scattering so thick clouds are not too dark. State the performance plan in numbers: render at a fraction of resolution, march only every few pixels per frame and reconstruct with temporal reprojection, skip empty space using the weather map, and stop early once transmittance is near zero. Jitter the ray start with blue noise to hide banding. Then explain how the clouds feed the rest of the frame: shadows on the ground, contribution to sky lighting and occlusion of the sun for lens effects.",
+		why: "Splitting density, lighting and performance into separate lists stops the model from producing a shader that looks right and runs at a few frames per second. The feeding-back step keeps the ground lighting consistent with the sky.",
+		watchOut: "Temporal reconstruction smears fast-moving clouds and flying cameras. Test with rapid camera turns and time-lapse weather, not only a slowly drifting sky.",
+		related: [
+			"participating-media",
+			"physically-based-sky",
+			"blue-noise-dithering",
+			"taa"
+		],
+		tags: [
+			"rendering",
+			"clouds",
+			"volumetrics",
+			"sky",
+			"ray marching"
+		]
+	},
+	{
+		id: "participating-media",
+		name: "Participating Media",
+		aka: [
+			"volume rendering",
+			"absorption and scattering",
+			"extinction coefficient",
+			"phase function",
+			"Beer-Lambert law"
+		],
+		origin: "Radiative transfer theory, used throughout physically based rendering for smoke, fog, water, skin and clouds",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Treat fog, smoke, water and clouds as a medium that absorbs, scatters and sometimes emits light along every ray, described by a few coefficients and a phase function, so every volumetric effect shares one model.",
+		useWhen: [
+			"our fog, smoke and underwater effects all use different hacks and never match",
+			"smoke looks like a flat card no matter how we light it",
+			"I do not understand why the thick clouds come out pitch black",
+			"artists keep asking what the density slider actually means"
+		],
+		prompt: "Explain and apply the participating media model to this engine's volumetric effects. Define the terms with units: absorption and scattering coefficients per metre, extinction as their sum, single scattering albedo as scattering over extinction, and the phase function that says which direction scattered light goes. Show how transmittance follows the Beer-Lambert law and how in-scattered light accumulates along a ray. Then audit our existing effects, such as fog, smoke particles, clouds and water, and express each one in these terms, noting where a hack breaks energy conservation, such as fog that adds light without dimming the background. Propose one shared set of material parameters that artists can use across all of them, with an albedo and a density in metres rather than an unnamed slider, and say what multiple scattering approximation you would use where single scattering looks too dark.",
+		why: "Asking for units and for each existing effect to be restated in the shared terms turns a theory lecture into an audit. The energy conservation check catches the most common visual bug in hand-made fog.",
+		watchOut: "The full model is expensive. Its value is a shared vocabulary and correct limits; most real-time effects still approximate it heavily.",
+		related: [
+			"volumetric-fog",
+			"volumetric-clouds",
+			"underwater-scattering",
+			"physically-based-sky"
+		],
+		tags: [
+			"rendering",
+			"volumetrics",
+			"physics",
+			"fog",
+			"theory"
+		]
+	},
+	{
+		id: "height-fog",
+		name: "Height Fog",
+		aka: [
+			"exponential height fog",
+			"ground fog",
+			"altitude fog",
+			"valley mist"
+		],
+		origin: "Real-time rendering practice; game engines ship analytic exponential height fog as a standard component",
+		domains: ["games", "engineering"],
+		intents: ["structure", "explain"],
+		oneLiner: "Make fog density fall off exponentially with altitude and integrate it analytically along each view ray, so valleys fill with mist and mountaintops stay clear for almost no cost.",
+		useWhen: [
+			"the fog is equally thick on the mountain top and in the valley",
+			"I want mist sitting in the low ground without paying for full volumetrics",
+			"looking down from a cliff the fog looks the same as looking across",
+			"our distance fog makes the sky disappear"
+		],
+		prompt: "Implement fog whose density decreases exponentially with height. Give the density formula with a base density, a reference height and a falloff rate, and derive the closed-form integral of density along a view ray between two heights, including the special case of a nearly horizontal ray where the formula divides by a value close to zero. Say how to handle a camera that is inside the fog and one that is above it. Add a directional inscattering lobe so the fog brightens towards the sun, and take the fog colour from the sky model rather than a fixed constant. Then list where to stop using it: local fog banks, fog that should react to lights and shadows, and places where volumetric fog takes over, with a plan to blend the two so there is no visible seam.",
+		why: "Asking for the near-horizontal special case prevents the classic division by zero that shows as a bright line at eye level. Linking the colour to the sky stops the fog from washing the sky into a flat band.",
+		watchOut: "Analytic height fog cannot be shadowed or lit by local lights. It is a cheap base layer, not a replacement for volumetrics where light shafts matter.",
+		related: [
+			"volumetric-fog",
+			"aerial-perspective",
+			"physically-based-sky"
+		],
+		tags: [
+			"rendering",
+			"fog",
+			"atmosphere",
+			"performance",
+			"analytic"
+		]
+	},
+	{
+		id: "rain-rendering",
+		name: "Rain Rendering",
+		aka: [
+			"rain streaks",
+			"rain splashes",
+			"rain particles",
+			"wet weather effects"
+		],
+		origin: "Real-time rendering and visual effects practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Sell rain with several layers working together: motion-stretched streaks near the camera, a distant rain haze, splashes and ripples where drops land, and wet surfaces, all occluded so it does not fall indoors.",
+		useWhen: [
+			"our rain looks like a curtain of white lines hanging in front of the camera",
+			"it is raining inside the building and under the bridge",
+			"the storm has drops falling but the ground still looks bone dry",
+			"the downpour costs a huge number of particles and still looks thin",
+			"raindrops look frozen in the air when the game runs at high frame rate"
+		],
+		prompt: "Design a rain system as a set of layers and say what each one costs. Near the camera, particles drawn as streaks stretched along their velocity relative to the camera, with length tied to exposure time so they look right at any frame rate. In the middle distance, a cylinder or volume of scrolling rain texture around the camera instead of individual particles. Far away, rain as an increase in fog density and a darkening of the sky. On surfaces, splash particles and ripple normals where drops land, and a wetness value that darkens and smooths materials. Make every layer respect an occlusion map rendered from above, so no rain falls under roofs, trees or vehicles. Light the streaks from local light sources so they glint near street lamps. Then give a quality scale for lower platforms and say which layers to drop first.",
+		why: "Breaking rain into near, mid and far layers gets density without millions of particles, and the top-down occlusion map is the instruction that stops rain falling indoors. Tying streak length to exposure keeps the look stable across frame rates.",
+		watchOut: "Heavy near-camera streaks reduce visibility and can be tiring to look at. Keep the densest layer thin and offer a reduced weather effects option.",
+		related: [
+			"shoreline-wetness",
+			"motion-blur",
+			"volumetric-fog"
+		],
+		tags: [
+			"vfx",
+			"weather",
+			"rain",
+			"particles",
+			"rendering"
+		]
+	},
+	{
+		id: "fft-ocean",
+		name: "FFT Ocean",
+		aka: [
+			"Tessendorf waves",
+			"spectral ocean",
+			"Phillips spectrum",
+			"ocean wave simulation"
+		],
+		origin: "Jerry Tessendorf's SIGGRAPH course notes \"Simulating Ocean Water\", which brought the statistical, FFT-based ocean from offline film work to real time",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Generate an ocean surface by filling a frequency grid from a statistical wave spectrum, advancing each wave in time and running an inverse FFT, so thousands of waves combine into a tileable, animated heightfield.",
+		useWhen: [
+			"our ocean is a few sine waves and the repetition is obvious",
+			"the sea looks like a rubbery sheet with no sharp wave crests",
+			"the water does not react to wind speed or direction",
+			"from a plane you can see the same wave patch repeated to the horizon",
+			"boats bob in a way that does not match the waves under them"
+		],
+		prompt: "Design an FFT ocean following Tessendorf's approach. Fill a grid of wave vectors with random amplitudes shaped by a wind-driven spectrum, naming which spectrum you use, such as Phillips or JONSWAP, and how wind speed, direction and fetch change it. Advance each wave with the deep water dispersion relation and run inverse FFTs for height, horizontal displacement and slope. Use the horizontal displacement, scaled by a choppiness factor, to sharpen crests, and explain why the displacement can fold the surface over itself. Hide tiling by layering several cascades with different patch sizes and keep each cascade's wave range from overlapping. Then explain how gameplay reads the surface: buoyancy and boats need the height at a world position, which means either a CPU copy of the displacement or an iterative lookup, because the displaced surface no longer sits above its original grid point.",
+		why: "Naming the spectrum and the cascades turns \"make a nice ocean\" into specific parameters. The buoyancy instruction catches a bug almost every first implementation has: sampling height at the undisplaced position so boats float off the waves.",
+		watchOut: "A single spectrum gives open-sea waves only. Shorelines, wakes and breaking waves need other techniques layered on top, and very high choppiness creates visible self-intersections.",
+		related: [
+			"foam-whitecaps",
+			"refraction",
+			"underwater-scattering"
+		],
+		tags: [
+			"rendering",
+			"water",
+			"ocean",
+			"simulation",
+			"fft"
+		]
+	},
+	{
+		id: "foam-whitecaps",
+		name: "Foam and Whitecaps",
+		aka: [
+			"ocean foam",
+			"wave foam",
+			"whitewater",
+			"Jacobian foam"
+		],
+		origin: "Real-time water rendering practice built on spectral ocean simulation",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Place foam where waves crest and fold, detected from the compression of the displaced surface, and let it accumulate and fade over time so it trails behind the waves instead of flickering on and off.",
+		useWhen: [
+			"the ocean looks clean and glassy even in a storm",
+			"white patches pop on and off the wave tops every frame",
+			"foam is painted in a fixed texture that ignores the waves",
+			"the sea looks the same in light wind and gale force"
+		],
+		prompt: "Add foam to this ocean that follows the simulation. Compute the Jacobian determinant of the horizontal displacement for each cascade, and treat values below a threshold as compressed or folding water where foam forms. Write this into a foam texture that persists between frames: add foam where the surface folds, and let existing foam decay over a few seconds so it leaves streaks behind crests. Scale the threshold and amount with wind speed so calm water has almost none. Shade foam as a rough, bright, diffuse layer that blends with the water by coverage, and break it up with a detail texture so the edges are not soft blobs. Then cover the other sources of foam that the spectrum cannot produce, such as shorelines, boat wakes and objects in the water, and say how they write into the same texture.",
+		why: "Using the Jacobian ties foam to actual wave behaviour, and the persistent texture with decay is what turns flicker into trailing streaks. Linking to wind gives weather changes a visible result.",
+		watchOut: "Foam that follows the simulation can still look uniform. Art-directed masks for gameplay areas and distance are usually needed on top.",
+		related: ["fft-ocean", "shoreline-wetness"],
+		tags: [
+			"rendering",
+			"water",
+			"ocean",
+			"foam",
+			"vfx"
+		]
+	},
+	{
+		id: "shoreline-wetness",
+		name: "Shoreline Wetness",
+		aka: [
+			"wet surfaces",
+			"wetness shading",
+			"puddles",
+			"wet sand",
+			"surface wetness"
+		],
+		origin: "Physically based rendering practice for wet materials: water filling pores darkens a surface and a water film makes it glossier",
+		domains: ["games", "design"],
+		intents: ["structure", "explain"],
+		oneLiner: "Make surfaces near water, or after rain, darker and glossier in a physically plausible way, with porous materials darkening more and standing water forming smooth puddles, so the world looks wet rather than oiled.",
+		useWhen: [
+			"the beach sand looks equally dry right up to the waterline",
+			"after rain everything looks shiny like it was coated in plastic",
+			"our wet rocks are just the dry rocks with the gloss turned up",
+			"puddles look like mirrors pasted onto the road",
+			"the tide comes in but the sand never changes colour"
+		],
+		prompt: "Design a wetness system for this game's materials. Model two stages: damp, where water fills the pores, which darkens the albedo and slightly lowers roughness, with the darkening scaled by a porosity value per material so sand and soil darken a lot while metal and glazed tile barely change; and soaked or flooded, where a water film sits on top, giving low roughness, a flatter normal and finally a puddle with its own reflections and ripples. Drive wetness from sources: distance above the waterline with a band that moves with the tide and waves, rain accumulation over time, and drying back once the source stops. Store it so it can vary across a surface, for example in vertex colours or a world-space mask, and let height maps fill low points first so puddles form in cracks. Then list the materials that should not darken, and how to keep wet surfaces readable in dim light.",
+		why: "Separating damp from flooded and scaling by porosity is what avoids the plastic look. Driving the effect from tide and rain sources, with drying, makes it respond to the world instead of being painted on.",
+		watchOut: "Very glossy wet surfaces reflect bright lights strongly and can alias or flicker. Check specular stability in motion once wetness is on.",
+		related: [
+			"rain-rendering",
+			"foam-whitecaps",
+			"specular-aliasing"
+		],
+		tags: [
+			"rendering",
+			"materials",
+			"water",
+			"weather",
+			"pbr"
+		]
+	},
+	{
+		id: "underwater-scattering",
+		name: "Underwater Scattering and Absorption",
+		aka: [
+			"underwater rendering",
+			"water colour absorption",
+			"underwater fog",
+			"Snell's window"
+		],
+		origin: "Optics of water: light is absorbed per wavelength, with red lost first, and scattered by particles; rendered with the participating media model",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Render underwater views by absorbing light per colour channel with distance, so reds vanish first, and adding scattered light from the water itself, instead of a single blue fog tint.",
+		useWhen: [
+			"going underwater just tints the screen blue",
+			"red objects look just as red at the bottom of the sea as at the surface",
+			"clear tropical water and a murky lake look the same in our game",
+			"the water surface seen from below looks like the one from above"
+		],
+		prompt: "Design the underwater look as a participating medium. Give separate absorption coefficients for red, green and blue so red disappears within a few metres and blue travels furthest, and a scattering coefficient that controls murkiness. Apply absorption twice: along the path from the surface down to the object, which sets how much light reaches it, and from the object to the camera. Add in-scattered light from the water so distant objects fade to the water colour, not to black. Provide presets for clear ocean, coastal green water and a muddy river in terms of these coefficients. Then handle the surface seen from below: total internal reflection beyond the critical angle of roughly 49 degrees for water, so the sky is only visible through a circular window overhead, and caustics on the sea floor. Say how the transition works when the camera crosses the waterline.",
+		why: "Per-channel absorption applied on both legs of the light path is what gives the real colour shift. Mentioning Snell's window and the waterline crossing catches two details that make underwater scenes look fake when skipped.",
+		watchOut: "Physically correct murk can make navigation hard. Keep visibility tuned for gameplay and make important objects stay readable at the distances players need.",
+		related: [
+			"participating-media",
+			"refraction",
+			"fft-ocean"
+		],
+		tags: [
+			"rendering",
+			"water",
+			"volumetrics",
+			"optics",
+			"underwater"
+		]
+	},
+	{
+		id: "refraction",
+		name: "Refraction",
+		aka: [
+			"Snell's law",
+			"screen-space refraction",
+			"index of refraction",
+			"IOR"
+		],
+		origin: "Optics; Snell's law describes how light bends at the boundary between two media",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Bend the view through glass and water according to the index of refraction, and balance it against reflection with the Fresnel term, so transparent surfaces distort what is behind them believably.",
+		useWhen: [
+			"the glass and water look like transparent plastic sheets",
+			"objects in front of the water show up distorted inside it",
+			"the distortion through the window stops at the edge of the screen",
+			"looking across the lake at a low angle it should be all reflection and it is see-through"
+		],
+		prompt: "Implement and audit refraction for this game's transparent surfaces. Use real indices of refraction, about 1.33 for water and about 1.5 for glass, and combine refraction with reflection using the Fresnel term so grazing angles become mostly reflective. For screen-space refraction, sample the scene behind the surface with an offset from the surface normal and thickness, and handle the two artefacts it always has: objects in front of the surface leaking into the refracted image, fixed by rejecting samples whose depth is closer than the surface, and the missing data at screen edges, fixed by fading or clamping. Tint and darken the refracted image by absorption along the path through the medium, using depth difference as thickness. Then say where screen space is not enough, such as thick lenses or looking through several layers of glass, and what fallback, such as a reflection probe or ray tracing, you would use.",
+		why: "Naming the foreground leak and the screen edge problem forces fixes for the two artefacts that give screen-space refraction away. Pairing it with Fresnel and absorption makes the surface read as a material rather than a distortion filter.",
+		watchOut: "Screen-space refraction is a convincing cheat, not optics. Strong distortion near the camera will expose its limits, so keep offsets modest.",
+		related: [
+			"underwater-scattering",
+			"fft-ocean",
+			"participating-media"
+		],
+		tags: [
+			"rendering",
+			"optics",
+			"water",
+			"glass",
+			"transparency"
+		]
+	},
+	{
+		id: "tone-mapping",
+		name: "Tone Mapping",
+		aka: [
+			"ACES",
+			"AgX",
+			"filmic tone mapping",
+			"display transform",
+			"HDR to SDR"
+		],
+		origin: "Image reproduction and film practice; ACES is the Academy of Motion Picture Arts and Sciences colour system, and AgX is the view transform Blender adopted as its default in version 4.0",
+		domains: ["games", "design"],
+		intents: ["explain", "decide"],
+		oneLiner: "Compress the scene's high dynamic range into what a display can show with a smooth curve, deciding how highlights roll off and how bright colours desaturate, so bright light looks bright instead of clipped.",
+		useWhen: [
+			"bright lights clip into flat white blobs",
+			"the sunset turns into neon yellow and cyan when it gets bright",
+			"the image looks washed out and grey when I reduce exposure",
+			"our blue fire turns purple when it gets intense",
+			"the game looks different on an HDR television"
+		],
+		prompt: "Choose and configure a tone mapping operator for this game. Compare at least a simple per-channel curve, an ACES-style filmic curve and AgX on three test images: a saturated light source pushed several stops over, a skin tone in shade, and a neutral grey ramp. For each, describe what happens to highlights, how saturated colours shift in hue as they brighten, and how much contrast is added in the mid-tones. Pick one with reasons, and state where it sits in the pipeline: after exposure and bloom, before colour grading or with grading baked into it, and before UI, which is composited in display space. Then design the HDR display path separately, since an HDR output needs a different curve with the display's peak brightness as a parameter, and say how artists check that SDR and HDR versions match in intent.",
+		why: "Testing on a saturated over-exposed light is the step that exposes hue shifts, which is the main practical difference between operators. Separating the HDR output path stops a single curve from being stretched to a job it cannot do.",
+		watchOut: "Changing the tone mapper late changes every asset's look. Choose early and lock it, or plan time for a lighting and material pass afterwards.",
+		related: [
+			"eye-adaptation",
+			"colour-grading-lut",
+			"bloom",
+			"physical-camera",
+			"hdr-rendering"
+		],
+		tags: [
+			"rendering",
+			"colour",
+			"hdr",
+			"post processing",
+			"look development"
+		]
+	},
+	{
+		id: "eye-adaptation",
+		name: "Eye Adaptation",
+		aka: [
+			"auto exposure",
+			"automatic exposure",
+			"exposure adaptation",
+			"histogram metering"
+		],
+		origin: "Real-time rendering practice modelled on the human visual system and camera auto exposure",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Meter the brightness of the rendered image and adjust exposure gradually over time, as eyes and cameras do, so walking from a dark cave into sunlight briefly dazzles and then settles.",
+		useWhen: [
+			"walking from indoors to outdoors is either blinding or pitch black",
+			"the brightness pumps up and down when a bright light crosses the screen",
+			"a muzzle flash makes the whole scene go dark for a moment",
+			"the cave is so bright with auto exposure that it no longer feels dark",
+			"the same room looks different depending on where I point the camera"
+		],
+		prompt: "Design the automatic exposure for this game. Build a luminance histogram of the frame in log space and meter from a percentile range, for example ignoring the darkest and brightest few percent, so a small bright light or a black UI region does not swing the result. Weight the centre of the screen more than the edges. Adapt over time with different speeds for getting brighter and darker, and say why they differ. Clamp exposure between a minimum and maximum so dark places stay dark and bright places do not get artificially dimmed, and let designers override these limits per area. Add an exposure compensation value for art direction. Then list events that should not trigger adaptation, such as muzzle flashes, explosions and UI overlays, and how to exclude them, and describe a debug view showing the histogram and current exposure.",
+		why: "Percentile metering and clamped limits are the two instructions that stop pumping and keep darkness dark. Listing events to exclude prevents the familiar flash-then-dark artefact in combat.",
+		watchOut: "Auto exposure fights deliberate lighting. Cinematics and horror spaces often need fixed exposure, so make the system easy to lock.",
+		related: [
+			"physical-camera",
+			"tone-mapping",
+			"temporal-stability"
+		],
+		tags: [
+			"rendering",
+			"exposure",
+			"hdr",
+			"post processing",
+			"camera"
+		]
+	},
+	{
+		id: "colour-grading-lut",
+		name: "Colour Grading LUT",
+		aka: [
+			"color grading",
+			"colour grading",
+			"lookup table",
+			"3D LUT",
+			"colour correction"
+		],
+		origin: "Film and video post-production practice, adopted by games as a 3D lookup texture applied in a single pass",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "Bake all colour adjustments into a small 3D lookup table that maps every input colour to an output colour, so artists can grade the game in familiar tools and the GPU applies it in one texture fetch.",
+		useWhen: [
+			"artists want the game to look like their reference grade from the photo editor",
+			"every area needs its own mood and we keep adding shader parameters",
+			"the colour adjustments cost several passes per frame",
+			"the grade looks right in screenshots and banded in the game",
+			"night and day need different colour treatments that blend smoothly"
+		],
+		prompt: "Set up a colour grading pipeline using a 3D lookup table. Say what size you use, such as 32 cubed, and which colour space the table is indexed in, preferring a log or tone-mapped space so the whole range is covered with even precision. Give the artist workflow: render a screenshot with a neutral identity table embedded in it, grade the screenshot in an external tool, then extract the table from the graded image so whatever the tool did is captured exactly. Say how tables blend between areas, times of day and gameplay states, and how to avoid banding with too small a table or with 8-bit storage. Then state the order relative to exposure, tone mapping and UI, and what must not be graded, such as UI colours that carry meaning and colour-blind palettes, which a strong grade can break.",
+		why: "The embedded identity table trick lets artists use any grading tool without anyone reimplementing its maths. Calling out UI and colour-blind palettes stops a mood grade from breaking information that relies on colour.",
+		watchOut: "A table cannot react to local context; it applies the same mapping everywhere. Strong grades can crush shadows or push skin tones, so review on calibrated and uncalibrated screens.",
+		related: [
+			"tone-mapping",
+			"white-balance",
+			"blue-noise-dithering",
+			"accessibility-audit"
+		],
+		tags: [
+			"colour",
+			"post processing",
+			"look development",
+			"art pipeline",
+			"lut"
+		]
+	},
+	{
+		id: "white-balance",
+		name: "White Balance",
+		aka: [
+			"colour temperature",
+			"chromatic adaptation",
+			"colour balance",
+			"temperature and tint"
+		],
+		origin: "Photography and colour science; the eye adapts to the colour of the light source, and cameras imitate this with white balance",
+		domains: ["games", "design"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Shift the image so that the dominant light reads as neutral, set as a colour temperature and tint and applied as a chromatic adaptation, so warm interiors and blue shade look natural instead of strongly tinted.",
+		useWhen: [
+			"indoor scenes under lamps look orange like an old photo",
+			"everything in the shade looks strongly blue",
+			"artists keep tinting textures to compensate for the lighting colour",
+			"whites never look white in our scenes"
+		],
+		prompt: "Add white balance to this game's camera. Express it as a colour temperature in Kelvin plus a green to magenta tint, and apply it as a chromatic adaptation in a cone response space such as with the Bradford or von Kries method, in linear light before tone mapping, rather than as an RGB multiply after it. Decide whether the balance is fixed per scene by artists, driven automatically from the dominant light, or a mix with limits. Explain why full automatic correction is usually wrong for games: a candlelit room should still feel warm and a moonlit night should still feel cool, so correct only part of the way. Then check that materials are authored under neutral light so artists stop baking compensation into textures, and describe a test with a grey card under each light type.",
+		why: "Specifying chromatic adaptation in linear light, rather than an RGB tint, gives correct results across the range. The partial correction instruction keeps the mood of warm and cool lighting instead of flattening it.",
+		watchOut: "White balance and colour grading overlap. Decide which one owns the overall tint, or artists will fight each other's changes.",
+		related: [
+			"colour-grading-lut",
+			"tone-mapping",
+			"physical-camera"
+		],
+		tags: [
+			"colour",
+			"camera",
+			"post processing",
+			"lighting",
+			"colour science"
+		]
+	},
+	{
+		id: "physical-camera",
+		name: "Physical Camera",
+		aka: [
+			"aperture shutter ISO",
+			"exposure triangle",
+			"EV100",
+			"physically based camera",
+			"exposure value"
+		],
+		origin: "Photography's exposure triangle, adopted by physically based renderers such as the camera model in Frostbite's 2014 \"Moving Frostbite to PBR\" course notes",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Drive exposure, depth of field, motion blur and noise from real camera settings of aperture, shutter speed and sensitivity, so lights can use physical units and the camera effects stay consistent with each other.",
+		useWhen: [
+			"our light intensities are arbitrary numbers that only work in one level",
+			"the sun has to be set to 3 to look right and the lamps to 0.2",
+			"depth of field and exposure are tuned separately and contradict each other",
+			"cinematics look nothing like the photographic references we gave the artists"
+		],
+		prompt: "Introduce a physical camera model into this renderer. Define exposure from aperture as an f-number, shutter time in seconds and ISO, using the exposure value at ISO 100, EV100 equals log2 of N squared over t minus log2 of ISO over 100, and show how that converts to the multiplier applied to scene luminance. Switch lights to physical units, such as lux for the sun and lumens or candela for lamps, and give a table of typical real-world values for sunlight, overcast sky, an office and a candle, so artists start from reality. Link the other effects to the same settings: aperture sets depth of field, shutter time sets motion blur length, and ISO can set sensor noise. Then say where to break physics for gameplay, such as never letting a wide aperture blur the aiming target, and how auto exposure works in EV100 terms.",
+		why: "Giving the EV100 formula and a real light table anchors the system in numbers artists can look up. Linking all effects to one set of settings removes the contradictions between separately tuned effects.",
+		watchOut: "Real-world light ranges are enormous, which strains precision and makes emissive materials hard to author. Use physical values as a starting point and allow artistic multipliers.",
+		related: [
+			"eye-adaptation",
+			"depth-of-field",
+			"motion-blur",
+			"film-grain",
+			"tone-mapping"
+		],
+		tags: [
+			"rendering",
+			"camera",
+			"exposure",
+			"pbr",
+			"lighting units"
+		]
+	},
+	{
+		id: "depth-of-field",
+		name: "Depth of Field",
+		aka: [
+			"bokeh",
+			"DoF",
+			"focus blur",
+			"circle of confusion"
+		],
+		origin: "Photographic optics; the circle of confusion describes how a point out of focus spreads into a disc",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Blur what is in front of and behind the focus distance by the size of each point's circle of confusion, with out-of-focus highlights spreading into shaped bokeh, to direct the eye and suggest scale.",
+		useWhen: [
+			"everything in the cinematic is equally sharp and nothing draws the eye",
+			"the blurred foreground has a hard sharp outline around it",
+			"out of focus lights are soft smudges instead of nice round discs",
+			"focus shifts feel jarring in cutscenes",
+			"players complain the background is blurry during gameplay"
+		],
+		prompt: "Design depth of field for this game. Compute a circle of confusion per pixel from focal length, aperture and focus distance, and split the image into near and far fields so out-of-focus foreground blurs over sharp background instead of being cut off at its silhouette. Choose a gather or scatter approach, say how bright highlights become shaped bokeh with the aperture blade count, and how you avoid sharp objects bleeding into blurred ones. Give focus behaviour separately for gameplay and cinematics: how focus is chosen, how fast it pulls, and that the aiming target and UI must never blur. Add a settings option to turn gameplay depth of field off, and state the cost at each quality level.",
+		why: "Splitting near and far fields is the instruction that fixes the hard foreground outline, the most visible artefact. Separating gameplay from cinematics, with an off option, stops a cinematic effect from making play harder.",
+		watchOut: "Gameplay blur hides information and some players find constant refocusing tiring. Keep it subtle during play and always offer an off setting.",
+		related: [
+			"physical-camera",
+			"bloom",
+			"motion-blur",
+			"accessibility-audit"
+		],
+		tags: [
+			"camera",
+			"post processing",
+			"bokeh",
+			"cinematics",
+			"focus"
+		]
+	},
+	{
+		id: "motion-blur",
+		name: "Motion Blur",
+		aka: [
+			"per-object motion blur",
+			"camera motion blur",
+			"shutter angle",
+			"velocity blur"
+		],
+		origin: "Film and photography, where the shutter stays open for part of each frame; reproduced in games from per-pixel motion vectors",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Smear moving objects and camera motion along their screen-space velocity over a simulated shutter time, so fast motion reads as smooth movement instead of a series of sharp stills.",
+		useWhen: [
+			"fast spinning wheels and swords look choppy",
+			"turning the camera quickly makes the whole screen smear",
+			"players say the game makes them feel sick when they look around",
+			"moving characters have a sharp halo where the background should be blurred",
+			"the blur looks fine at 30 frames per second and wrong at 120"
+		],
+		prompt: "Design motion blur for this game. Use per-pixel motion vectors and blur along them with a length set by shutter time as a fraction of the frame, such as a 180 degree shutter, and say how that length is defined when frame rate changes. Separate per-object blur from camera rotation blur and give each its own strength, because camera blur is the main cause of discomfort. Use a reconstruction approach that handles edges, so a moving object blurs over the background and the background does not blur over a still object, and clamp the maximum length. Exclude the UI, the crosshair and the player's weapon if it fights aiming. Then add separate settings to turn camera blur and object blur off, and default camera blur to low or off.",
+		why: "Splitting camera and object blur, with separate toggles, keeps the effect that sells speed while letting players remove the part that causes nausea. The frame rate instruction stops the blur from being wrong on high refresh displays.",
+		watchOut: "Camera motion blur is a common cause of motion sickness and eye strain. Use sparingly, never force it on, and include it in any comfort or accessibility settings menu.",
+		related: [
+			"motion-vectors",
+			"physical-camera",
+			"accessibility-audit",
+			"rain-rendering"
+		],
+		tags: [
+			"camera",
+			"post processing",
+			"motion",
+			"accessibility",
+			"comfort"
+		]
+	},
+	{
+		id: "bloom",
+		name: "Bloom",
+		aka: [
+			"glare",
+			"glow",
+			"light bleed",
+			"highlight bloom"
+		],
+		origin: "Optics of lenses and the eye, where scattering spreads bright light into its surroundings; standard real-time post-processing effect",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Spread a small fraction of very bright light into its surroundings with a wide, multi-scale blur, as lenses and eyes do, so the brightest parts of the image read as brighter than the display can show.",
+		useWhen: [
+			"the whole screen glows and looks foggy",
+			"bright lights do not feel bright because the display is already at white",
+			"the glow pops in and out as things cross a brightness threshold",
+			"small sparkles flicker with a big glow around them",
+			"the glow has a blocky or boxy shape"
+		],
+		prompt: "Design the bloom for this game. Run it on HDR scene colour before tone mapping, using a chain of downsampled and upsampled images with a wide, smooth filter so the result looks like real scattering rather than a box blur. Avoid a hard brightness threshold, which makes glow pop as things cross it; instead blend in a small fixed percentage of all light, so only very bright pixels produce visible glow. Stabilise small bright pixels in the first downsample, for example by weighting by inverse luminance, so single sparkling pixels do not flicker into large flashing halos. Give a dirt mask or lens texture as optional. Then set intensity so a typical scene does not visibly glow, and explain how bloom interacts with eye adaptation and with emissive materials authored in physical units.",
+		why: "Dropping the threshold for a fixed blend and stabilising the first downsample are the two instructions that stop popping and flickering. Asking that a typical scene not visibly glow pushes against the common overdone look.",
+		watchOut: "Bloom is the easiest effect to overdo and lowers contrast everywhere. Strong glow can reduce readability for players with low vision, so keep it modest and let players reduce it.",
+		related: [
+			"tone-mapping",
+			"lens-flare",
+			"halation",
+			"temporal-stability"
+		],
+		tags: [
+			"post processing",
+			"hdr",
+			"glow",
+			"camera",
+			"look development"
+		]
+	},
+	{
+		id: "lens-flare",
+		name: "Lens Flare",
+		aka: [
+			"flare ghosts",
+			"starburst",
+			"anamorphic streaks",
+			"sun flare"
+		],
+		origin: "Camera optics, where bright light reflects between lens elements to form ghosts and diffracts around aperture blades to form starbursts",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Add the ghosts, starbursts and streaks that real lenses produce around very bright lights, gated by whether the light is actually visible, to suggest a camera and the intensity of a light source.",
+		useWhen: [
+			"the sun shines through walls with a flare in front of everything",
+			"the flare stays at full strength when the sun goes behind a tree",
+			"every small light in the level has a big flare and it looks cheap",
+			"players complain they cannot see enemies when looking towards the sun"
+		],
+		prompt: "Design lens flares for this game and use them sparingly. Choose between sprite flares placed along the line from the light through the screen centre, which are cheap and art-directable, and a screen-space approach that generates ghosts from bright pixels, which handles every light automatically but is harder to control. Gate visibility by the fraction of the light that is not occluded, measured over a small area, and fade it smoothly over a few frames so it does not pop. Shape starbursts by the same aperture blade count used for bokeh. Restrict flares to a short list of very bright sources, such as the sun and a few hero lights. Then cap brightness so the flare never covers gameplay-critical information, and add a setting to turn flares off.",
+		why: "Occlusion-gated visibility with a fade is the instruction that stops flares showing through walls, the most common bug. Limiting it to a few sources keeps it from cheapening the image.",
+		watchOut: "Flares imply a camera, which does not suit every first-person game, and they can block vision when looking towards the light. Use sparingly and include an off toggle.",
+		related: [
+			"bloom",
+			"depth-of-field",
+			"accessibility-audit"
+		],
+		tags: [
+			"post processing",
+			"camera",
+			"lens effects",
+			"vfx",
+			"art direction"
+		]
+	},
+	{
+		id: "chromatic-aberration",
+		name: "Chromatic Aberration",
+		aka: [
+			"colour fringing",
+			"RGB split",
+			"lateral chromatic aberration",
+			"colour fringes"
+		],
+		origin: "Lens optics: glass bends different wavelengths by different amounts, so colours do not focus to the same point",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Offset the colour channels slightly towards the edges of the frame, as imperfect lenses do, to suggest a real camera or to mark a state such as damage, at the cost of image clarity.",
+		useWhen: [
+			"the edges of the screen have red and blue fringes and players hate it",
+			"the art director wants a cinematic camera look",
+			"text near the screen edge looks blurry and doubled",
+			"we want a hit or poisoned state to feel disorienting"
+		],
+		prompt: "Add colour fringing to this game as a controlled, optional effect. Scale the channel offset by distance from the screen centre so the middle stays sharp, keep the maximum to a pixel or two at the edges at 1080p and scale it with resolution, and use several samples along the offset rather than a hard RGB split, so it reads as a lens rather than a broken display. Apply it after the main image and before UI, so text and icons are never fringed. Decide whether it is constant or only used for brief states such as taking damage, and if so how it fades. Then add an off setting, default it to off or very low, and check its interaction with upscaling and sharpening, which can exaggerate fringes.",
+		why: "Keeping the centre sharp, capping the offset in pixels and excluding UI are the instructions that stop the effect from blurring what players need to read. The off default reflects how many players dislike it.",
+		watchOut: "Fringing reduces clarity and can cause eye strain or discomfort for some players. Use sparingly, never on UI, and always provide an off toggle.",
+		related: [
+			"lens-distortion",
+			"vignetting",
+			"film-grain",
+			"accessibility-audit"
+		],
+		tags: [
+			"post processing",
+			"lens effects",
+			"camera",
+			"accessibility",
+			"comfort"
+		]
+	},
+	{
+		id: "vignetting",
+		name: "Vignetting",
+		aka: [
+			"vignette",
+			"edge darkening",
+			"lens falloff",
+			"corner shading"
+		],
+		origin: "Camera optics, where less light reaches the edges of the frame; long used by photographers and painters to focus attention",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Darken the corners of the frame gently, as lenses do, to pull the eye towards the centre, or use a stronger pulse to communicate a state such as low health.",
+		useWhen: [
+			"the image feels flat and the eye wanders to the corners",
+			"the edges of the screen are so dark I cannot see enemies there",
+			"the low health red border makes it hard to see anything",
+			"the corners look grey and muddy in dark scenes"
+		],
+		prompt: "Design the edge darkening in this game. Use a smooth falloff based on distance from centre, corrected for aspect ratio so it does not stretch on ultrawide screens, and apply it in linear light before tone mapping so it darkens like a lens instead of laying a grey film over dark scenes. Keep the base strength subtle, only noticeable when toggled off. Separately design any gameplay vignette, such as for damage or stealth: what it means, how it animates and its maximum strength, and check it does not hide threats at the screen edge or rely only on red to communicate. Then add a setting to turn off both the camera and gameplay versions, or replace the gameplay version with another cue.",
+		why: "Aspect correction and applying it before tone mapping are the details that keep it subtle on every screen. Separating the camera look from gameplay signals, and checking red-only signals, stops it from becoming an accessibility problem.",
+		watchOut: "Strong vignettes hide information at the screen edges and red damage borders fail for colour-blind players. Use sparingly and provide an off toggle.",
+		related: [
+			"chromatic-aberration",
+			"visual-hierarchy",
+			"accessibility-audit",
+			"tone-mapping"
+		],
+		tags: [
+			"post processing",
+			"lens effects",
+			"camera",
+			"accessibility",
+			"composition"
+		]
+	},
+	{
+		id: "film-grain",
+		name: "Film Grain",
+		aka: [
+			"sensor noise",
+			"grain",
+			"noise overlay",
+			"photographic grain"
+		],
+		origin: "Photographic film and digital sensors, whose grain and noise are part of how filmed images look",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Overlay fine, moving noise that varies with brightness, as film and camera sensors produce, to add texture, hide banding and make a clean render feel photographed.",
+		useWhen: [
+			"the image looks too clean and computer generated",
+			"smooth gradients in the sky show bands",
+			"the grain looks like dirt stuck on the screen",
+			"the stream video turns into a blocky mess when the grain is on",
+			"players ask how to turn off the noise filter"
+		],
+		prompt: "Design film grain for this game. Generate it fresh every frame, never as a static texture, and keep it fine, about one pixel at output resolution, applied after tone mapping and upscaling so it is not blurred or magnified. Vary its strength with brightness, stronger in mid-tones and weaker in deep shadow and bright highlight, and decide whether it is in luminance only or has colour. Explain that a small amount doubles as dithering to hide banding. Warn about video compression: grain is costly to encode, so streams and recordings can turn blocky, and players who stream need a way to turn it off. Then add a strength slider that goes to zero, and keep it off UI.",
+		why: "Regenerating per frame and applying after upscaling avoid the dirty-screen and blurred-noise looks. Raising the streaming cost surfaces a practical reason players turn grain off.",
+		watchOut: "Many players dislike grain and it can reduce clarity, especially for low vision. Use sparingly and always provide a slider to zero or an off toggle.",
+		related: [
+			"blue-noise-dithering",
+			"physical-camera",
+			"chromatic-aberration",
+			"accessibility-audit"
+		],
+		tags: [
+			"post processing",
+			"lens effects",
+			"noise",
+			"camera",
+			"accessibility"
+		]
+	},
+	{
+		id: "lens-distortion",
+		name: "Lens Distortion",
+		aka: [
+			"barrel distortion",
+			"pincushion distortion",
+			"fisheye",
+			"panini projection"
+		],
+		origin: "Camera optics, where real lenses bend straight lines; the Brown-Conrady model is a standard way to describe it",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Warp the rendered image radially to imitate a real lens, or to reduce the stretching of a wide field of view, while keeping aiming, UI and picking consistent with what the player sees.",
+		useWhen: [
+			"with a wide field of view the edges of the screen are stretched",
+			"we want the camera to feel like a bodycam or a fisheye lens",
+			"the bullets do not go where the crosshair appears to point after warping",
+			"black corners appear when the image is warped",
+			"clicking on an object near the edge selects the wrong thing"
+		],
+		prompt: "Add lens distortion to this game's camera. Choose the model, such as a radial polynomial for barrel or pincushion, or a Panini-style projection for reducing stretching at wide fields of view, and give the parameters. Render with enough overscan that warping never pulls in black corners, and say how much extra resolution that costs. Then keep gameplay consistent: anything that maps between screen and world, such as aim rays, mouse picking, world-space UI markers and screen-space effects, must use the same distortion, or the crosshair will lie. Keep the HUD undistorted. Finally, include a setting to reduce or disable it, since strong distortion during camera motion can cause discomfort.",
+		why: "The instruction to route aim rays and picking through the same mapping catches the bug where the warped image and the game disagree. Overscan stops the black corners that show up on the first test.",
+		watchOut: "Strong distortion during camera movement is a known motion sickness trigger. Use sparingly, keep the centre nearly rectilinear and provide an off toggle.",
+		related: [
+			"chromatic-aberration",
+			"vignetting",
+			"accessibility-audit"
+		],
+		tags: [
+			"camera",
+			"post processing",
+			"lens effects",
+			"projection",
+			"comfort"
+		]
+	},
+	{
+		id: "halation",
+		name: "Halation",
+		aka: [
+			"film halation",
+			"red halo",
+			"highlight halo",
+			"film glow"
+		],
+		origin: "Photographic film, where bright light passes through the emulsion, reflects off the film base and exposes the red-sensitive layer again, leaving a reddish glow around highlights",
+		domains: ["games", "design"],
+		intents: ["explain", "critique"],
+		oneLiner: "Add the warm reddish glow that forms around bright highlights on film, as distinct from neutral bloom, to give a render a filmic quality.",
+		useWhen: [
+			"the art director wants it to look shot on film and the grain alone is not enough",
+			"our glow looks digital and neutral compared to the film references",
+			"bright edges against dark backgrounds feel too clinical",
+			"everything has a red outline after we tried a film look"
+		],
+		prompt: "Add film halation to this game's post-processing as a separate effect from bloom. Isolate only very bright highlights, blur them by a small radius, and add the result back tinted towards red and orange, because on film the reflected light mostly re-exposes the red-sensitive layer. Keep it tight around high-contrast edges such as lights against a night sky, not spread over the whole image like bloom. Run it in HDR before tone mapping and give the tint, radius and threshold as parameters. Compare the result side by side with bloom so the two read as different, and decide whether both are needed. Then set a strength that is only visible in the brightest edges and make it part of an optional film look preset that can be turned off.",
+		why: "Explaining the physical cause leads to the right tint and the right radius, which is what separates it from bloom. The side-by-side check stops two glows from stacking into mush.",
+		watchOut: "Halation is a stylistic choice that suits a filmic look and clashes with clean or stylised art. Overdone, it reads as red outlines rather than film.",
+		related: [
+			"bloom",
+			"film-grain",
+			"tone-mapping"
+		],
+		tags: [
+			"post processing",
+			"film look",
+			"look development",
+			"glow",
+			"camera"
+		]
+	},
+	{
+		id: "taa",
+		name: "Temporal Anti-Aliasing",
+		aka: [
+			"TAA",
+			"temporal supersampling",
+			"ghosting",
+			"TAA ghosting",
+			"history clamping"
+		],
+		origin: "Real-time rendering practice; Brian Karis's 2014 SIGGRAPH talk on high quality temporal supersampling in Unreal Engine 4 is a standard reference",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Jitter the camera by a sub-pixel amount every frame and blend each frame with reprojected history, so detail accumulates over time into a smooth image, while rejecting history that no longer matches.",
+		useWhen: [
+			"the image looks blurry and soft since we turned on anti-aliasing",
+			"moving characters leave trails or smears behind them",
+			"thin wires and fences still shimmer in motion",
+			"particles and animated textures smear into a mess",
+			"textures look blurrier than they do in the editor"
+		],
+		prompt: "Implement or audit temporal anti-aliasing for this renderer. Jitter the projection each frame with a low discrepancy sequence such as Halton 2,3 over 8 or 16 frames, and remove the jitter from motion vectors. Reproject history using motion vectors from every moving thing, including skinned meshes and particles. Reject or clamp stale history by constraining it to the range of colours in the current pixel's neighbourhood, ideally in YCoCg space, which is what removes trails. Filter history with a sharp kernel such as Catmull-Rom so it does not blur over time, and set a negative texture mip bias to recover texture sharpness lost to accumulation. Handle what has no correct motion, such as transparent effects and scrolling textures, with a mask that reduces history weight there. Then list the expected artefacts, which are ghosting, blur, disocclusion noise and shimmer on thin geometry, and give a debug view for each.",
+		why: "Neighbourhood clamping and the negative mip bias are the two details most first implementations miss, and they account for most ghosting and blur complaints. Listing artefacts with debug views makes problems diagnosable instead of anecdotal.",
+		watchOut: "Temporal techniques trade aliasing for softness and motion artefacts. Some players find the softness worse than the aliasing, so offer a sharpening control and, where feasible, another anti-aliasing option.",
+		related: [
+			"motion-vectors",
+			"disocclusion",
+			"temporal-upscaling",
+			"spatial-anti-aliasing",
+			"temporal-stability"
+		],
+		tags: [
+			"rendering",
+			"anti-aliasing",
+			"temporal",
+			"post processing",
+			"image quality"
+		]
+	},
+	{
+		id: "temporal-upscaling",
+		name: "Temporal Upscaling",
+		aka: [
+			"TAAU",
+			"DLSS",
+			"FSR",
+			"XeSS",
+			"super resolution",
+			"temporal super resolution"
+		],
+		origin: "Real-time rendering practice; vendor implementations include NVIDIA DLSS, AMD FSR and Intel XeSS",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Render at a lower resolution with jittered sampling and accumulate samples over time into a higher output resolution, trading some motion artefacts for a large performance gain.",
+		useWhen: [
+			"we cannot hit frame rate at 4K and native resolution is too expensive",
+			"the upscaled image looks fine still and falls apart in motion",
+			"particles and transparent effects shimmer after we enabled the upscaler",
+			"UI text is blurry since we added an upscaler",
+			"textures look blurry at the performance preset"
+		],
+		prompt: "Integrate temporal upscaling into this renderer, whether a vendor library or our own. List the inputs the upscaler needs and confirm each is correct: jittered colour at render resolution, depth, motion vectors for every moving object, the jitter offset, exposure, and a reactive or transparency mask for effects that have no reliable motion. Set the texture mip bias to the log2 of render resolution over output resolution, slightly more negative if needed, so textures are sampled at output detail. Run post effects that need full resolution, such as film grain and UI, after upscaling, and say which effects run before it. Reset history on camera cuts. Then define the quality presets with their render scale and frame cost, and describe how you will test in motion, with fast camera turns, particles and thin geometry, rather than with still screenshots.",
+		why: "Listing the inputs to verify catches the most common cause of upscaler artefacts, which is bad or missing motion vectors and masks. The mip bias formula and the post-upscale ordering fix blurry textures and UI.",
+		watchOut: "Upscalers hide low render resolution in still images and reveal it in motion. Judge quality from captured video of gameplay, not from screenshots.",
+		related: [
+			"taa",
+			"motion-vectors",
+			"mip-mapping",
+			"disocclusion",
+			"performance-budget",
+			"dynamic-resolution-upscaling"
+		],
+		tags: [
+			"rendering",
+			"upscaling",
+			"performance",
+			"temporal",
+			"image quality"
+		]
+	},
+	{
+		id: "spatial-anti-aliasing",
+		name: "Spatial Anti-Aliasing",
+		aka: [
+			"MSAA",
+			"FXAA",
+			"SMAA",
+			"multisample anti-aliasing",
+			"morphological anti-aliasing"
+		],
+		origin: "Real-time rendering practice; FXAA was developed by Timothy Lottes at NVIDIA and SMAA by Jorge Jimenez and colleagues",
+		domains: ["games", "engineering"],
+		intents: ["decide", "explain"],
+		oneLiner: "Smooth jagged edges within a single frame, either by taking extra coverage samples per pixel in hardware or by detecting edges in the finished image and blending across them, without relying on history.",
+		useWhen: [
+			"edges have jaggies and we cannot use temporal methods because of the blur",
+			"our VR or fast competitive game needs crisp edges with no smearing",
+			"the cheap anti-aliasing blurs the text and textures",
+			"turning on multisampling did nothing for the shimmering highlights",
+			"deferred rendering makes multisampling very expensive"
+		],
+		prompt: "Choose a non-temporal anti-aliasing method for this game. Compare MSAA, FXAA and SMAA on the same scene: what kind of aliasing each fixes, its cost at our resolution, and its compatibility with our renderer. Be explicit that MSAA only smooths geometry edges, not aliasing inside shaders such as specular sparkle or alpha-tested foliage unless alpha to coverage is used, and that it is expensive with deferred shading. Note that post-process methods work on the final image and can blur text and fine textures, so they must run before UI. Then recommend one, or a combination with a temporal method, and list the cases it still will not handle, along with what fixes those at the source, such as specular anti-aliasing and mip mapping.",
+		why: "Forcing a statement of what each method cannot fix stops teams expecting edge anti-aliasing to cure shader aliasing. Pointing to source fixes moves the effort to where it pays off.",
+		watchOut: "No single method fixes all aliasing. Many visible problems come from content, so fix them in shaders and assets rather than piling on more filtering.",
+		related: [
+			"taa",
+			"specular-aliasing",
+			"mip-mapping"
+		],
+		tags: [
+			"rendering",
+			"anti-aliasing",
+			"image quality",
+			"post processing",
+			"vr"
+		]
+	},
+	{
+		id: "disocclusion",
+		name: "Disocclusion",
+		aka: [
+			"history rejection",
+			"newly revealed pixels",
+			"reprojection failure",
+			"history invalidation"
+		],
+		origin: "Real-time rendering practice for any technique that reuses previous frames, such as temporal anti-aliasing, upscaling, denoising and frame generation",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Detect pixels that were hidden in the previous frame and have just come into view, which have no valid history, and treat them differently so temporal techniques do not smear stale data into them.",
+		useWhen: [
+			"there is a noisy or blurry outline behind characters when they move",
+			"when an object moves away the area it uncovers looks wrong for a few frames",
+			"after a camera cut the image is a mess for half a second",
+			"ray traced reflections fizz around the edges of moving things",
+			"opening a door shows a smear of the door in the room behind it"
+		],
+		prompt: "Audit how this renderer handles newly revealed pixels in every temporal pass, such as anti-aliasing, upscaling, denoising and reprojected effects. For each pass, say how it detects that history is invalid: comparing reprojected depth against current depth with a tolerance that scales with distance, comparing normals, checking object or material IDs, and noting when the reprojected position falls off screen. Say what it does on detection: reset the accumulation weight, increase spatial filtering to hide the low sample count, and for denoisers widen the filter radius until history builds up again. Reset all histories on camera cuts and teleports. Then add a debug view that colours pixels by history length, and test with fast lateral motion past a thin object, where disocclusion is worst.",
+		why: "Treating detection and response as separate steps, per pass, makes it clear where each artefact comes from. The history length debug view turns a vague smear into something measurable.",
+		watchOut: "Over-eager rejection throws away good history and makes the image noisy or aliased. Tune tolerances in motion and on slopes, where depth changes legitimately.",
+		related: [
+			"taa",
+			"motion-vectors",
+			"denoising-svgf",
+			"temporal-upscaling"
+		],
+		tags: [
+			"rendering",
+			"temporal",
+			"reprojection",
+			"artefacts",
+			"image quality"
+		]
+	},
+	{
+		id: "motion-vectors",
+		name: "Motion Vectors",
+		aka: [
+			"velocity buffer",
+			"screen-space velocity",
+			"per-pixel motion"
+		],
+		origin: "Real-time rendering practice; the shared input for temporal anti-aliasing, upscaling, motion blur and denoising",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Write, for every pixel, where that surface was on screen in the previous frame, so temporal effects can find its history and motion blur knows which way to smear.",
+		useWhen: [
+			"animated characters smear but static walls look fine",
+			"particles and foliage leave trails since we enabled the upscaler",
+			"the edges of moving objects have halos or flicker",
+			"motion blur goes the wrong way on spinning objects",
+			"the vehicle wheels ghost badly"
+		],
+		prompt: "Audit the motion vectors in this renderer. List every type of moving content and confirm each writes correct vectors: camera motion for static geometry, object transforms using last frame's matrix, skinned meshes using last frame's bone matrices, vertex animation such as wind on foliage using last frame's time, particles, and anything moved by the CPU after the previous frame was rendered. Make sure jitter is removed and the convention, units and direction are documented, since a sign or scale error is a common bug. Say how translucent and UV-scrolling surfaces are handled, usually with a mask instead of vectors. When sampling, dilate to the vector of the nearest depth in a 3 by 3 neighbourhood so edges use the foreground object's motion. Then add a debug view that visualises vectors and a test scene with every content type moving.",
+		why: "The content type checklist catches the usual culprits, such as foliage wind and skinned meshes with missing previous transforms. Nearest-depth dilation is a specific fix for halos that people rarely think to ask for.",
+		watchOut: "Some motion cannot be expressed as a single vector per pixel, such as transparency, reflections and refraction. Those need masks or separate handling, not better vectors.",
+		related: [
+			"taa",
+			"temporal-upscaling",
+			"motion-blur",
+			"disocclusion"
+		],
+		tags: [
+			"rendering",
+			"temporal",
+			"motion",
+			"velocity",
+			"debugging"
+		]
+	},
+	{
+		id: "denoising-svgf",
+		name: "Denoising",
+		aka: [
+			"SVGF",
+			"spatiotemporal variance-guided filtering",
+			"a-trous filter",
+			"à-trous wavelet",
+			"ray tracing denoiser"
+		],
+		origin: "Real-time ray tracing practice; spatiotemporal variance-guided filtering (Schied and colleagues, 2017) builds on the edge-avoiding à-trous wavelet filter (Dammertz and colleagues, 2010)",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Turn a noisy image from a few rays per pixel into a clean one by accumulating samples over time and filtering across space with edge-stopping weights guided by depth, normals and estimated variance.",
+		useWhen: [
+			"our ray traced shadows and reflections look grainy and fizzy",
+			"the lighting looks clean when still and boils when the camera moves",
+			"the textures get blurred along with the lighting noise",
+			"fine shadow detail vanishes and contact shadows look smudged",
+			"the noise filter smears lighting across object edges"
+		],
+		prompt: "Design the denoiser for this renderer's ray traced signals. Denoise each signal separately, such as shadows, reflections and diffuse indirect light, because each has different noise and blur needs. Before filtering, divide out the surface albedo so the denoiser works on lighting only, then multiply it back afterwards, which keeps texture detail sharp. Accumulate over time with motion vector reprojection and disocclusion checks, and track per-pixel variance and history length. Filter spatially with an à-trous filter using a few passes of increasing step size, with edge-stopping weights from depth, normals and luminance relative to the estimated variance, so the filter strength adapts to how noisy each pixel actually is. Then describe what happens after disocclusion, how the denoiser behaves with very low ray counts, and what fine detail you expect to lose.",
+		why: "Demodulating albedo is the single most valuable instruction: without it, texture detail gets blurred with the noise. Denoising signals separately avoids one filter compromising them all.",
+		watchOut: "Denoisers trade noise for lag and blur, and lighting changes can trail behind. Check rapidly moving lights and fast camera motion, not just still scenes.",
+		related: [
+			"disocclusion",
+			"motion-vectors",
+			"blue-noise-dithering",
+			"taa"
+		],
+		tags: [
+			"rendering",
+			"ray tracing",
+			"denoising",
+			"temporal",
+			"filtering"
+		]
+	},
+	{
+		id: "specular-aliasing",
+		name: "Specular Aliasing",
+		aka: [
+			"specular sparkle",
+			"specular shimmer",
+			"geometric specular anti-aliasing",
+			"Toksvig"
+		],
+		origin: "Real-time rendering practice; techniques include Toksvig's normal map filtering and roughness adjustment from screen-space normal variation",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Stop shiny surfaces from sparkling and crawling when small bumps or curvature fall below a pixel, by widening the highlight, raising roughness, to account for the normal variation each pixel covers.",
+		useWhen: [
+			"shiny floors and car paint sparkle and crawl when the camera moves",
+			"bumpy metal surfaces flicker with white pixels in the distance",
+			"wet surfaces fizz with tiny bright dots",
+			"anti-aliasing does not fix the shimmering highlights",
+			"the detailed normal maps look noisy far away"
+		],
+		prompt: "Fix sparkle in highlights on this game's shiny materials at the source rather than with more anti-aliasing. Address two causes separately. Normal map detail: when generating mips, measure how much the normals vary within each texel, and fold that variance into the roughness of the same mip, using a Toksvig-style method or a precomputed roughness map, so distant bumpy surfaces get a broader, stable highlight. Geometric curvature: in the shader, use screen-space derivatives of the normal to estimate variance across the pixel and raise roughness accordingly, with a clamp. Show where in the material code each change goes and how artists can tune its strength. Then build a test scene of glossy curved and bumpy surfaces at several distances, and compare it in motion before and after.",
+		why: "Separating normal-map variance from geometric curvature gives two targeted fixes rather than a general blur. Folding variance into roughness, instead of filtering the result, removes the sparkle without softening the whole image.",
+		watchOut: "Raising roughness changes the material's look, making distant surfaces less glossy. Tune with artists, and keep hero close-ups unaffected.",
+		related: [
+			"mip-mapping",
+			"temporal-stability",
+			"taa",
+			"shoreline-wetness"
+		],
+		tags: [
+			"rendering",
+			"anti-aliasing",
+			"materials",
+			"specular",
+			"image quality"
+		]
+	},
+	{
+		id: "mip-mapping",
+		name: "Mip Mapping",
+		aka: [
+			"mipmaps",
+			"mip levels",
+			"texture LOD",
+			"mip bias",
+			"pyramidal textures"
+		],
+		origin: "Lance Williams, \"Pyramidal Parametrics\" (1983); mip stands for the Latin multum in parvo, \"much in little\"",
+		domains: ["games", "engineering"],
+		intents: ["explain", "diagnose"],
+		oneLiner: "Store each texture as a chain of prefiltered half-size copies and sample the level that matches the on-screen size, so distant textures look smooth instead of noisy and use less bandwidth.",
+		useWhen: [
+			"distant textures shimmer and look like noise when moving",
+			"trees and fences thin out and disappear in the distance",
+			"normal mapped surfaces look too shiny far away",
+			"textures look darker in the distance than up close",
+			"the ground is blurry just a few metres in front of the camera"
+		],
+		prompt: "Audit how this game generates and samples texture mips. For generation, check that colour textures are filtered in linear space rather than sRGB, which otherwise darkens distant textures; that normal maps are renormalised and their lost variance moved into roughness; and that alpha-tested textures such as foliage preserve alpha coverage per mip, by rescaling alpha so the fraction above the cutoff stays constant, otherwise leaves thin out and vanish in the distance. For sampling, check the texture LOD bias, which should be negative when using temporal anti-aliasing or upscaling, and that custom sampling code computes derivatives correctly, including at the edges of quads. Use a coloured debug mip texture to show which level is sampled where, and report what you find for each texture type.",
+		why: "The alpha coverage, linear filtering and normal map points are the three generation mistakes that cause the most visible problems, and few people think to check them. The debug texture makes sampling errors visible at a glance.",
+		watchOut: "Mips trade sharpness for stability at oblique angles, and the blur on floors is fixed by anisotropic filtering, not by forcing sharper mips, which brings back shimmer.",
+		related: [
+			"anisotropic-filtering",
+			"specular-aliasing",
+			"temporal-upscaling"
+		],
+		tags: [
+			"rendering",
+			"textures",
+			"filtering",
+			"image quality",
+			"assets"
+		]
+	},
+	{
+		id: "anisotropic-filtering",
+		name: "Anisotropic Filtering",
+		aka: [
+			"AF",
+			"16x AF",
+			"texture filtering",
+			"oblique texture filtering"
+		],
+		origin: "Real-time rendering practice; a standard GPU sampler feature",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Take several texture samples along the direction a texture is stretched on screen, so surfaces seen at a grazing angle, such as floors and roads, stay sharp into the distance instead of blurring.",
+		useWhen: [
+			"the road turns into a blur a short distance ahead",
+			"floor textures look sharp from above and smudged when looking along them",
+			"the ground looks fine in screenshots from above and bad from the player's view",
+			"some materials stay blurry even with texture quality on maximum"
+		],
+		prompt: "Check and configure anisotropic filtering in this game. Explain why mip mapping alone blurs surfaces at grazing angles: the texture is compressed much more in one direction than the other, and an ordinary mip choice uses the larger one. Set anisotropic filtering, such as 8x or 16x, on the samplers for world textures, and list any that should not use it, such as UI and lookup textures. Find code paths that bypass it, such as custom samplers, virtual texturing, manual mip selection, and shaders sampling with explicit levels, and say how each gets correct filtering. Note its cost on our target hardware and with which texture formats. Then compare screenshots along a long road or floor at each setting.",
+		why: "Asking for code paths that bypass the sampler catches the usual reason \"it is on but still blurry\". Excluding UI and lookup textures prevents wasted cost and subtle artefacts.",
+		watchOut: "It sharpens what mips blurred, so it can also reveal shimmer on detailed textures. Pair it with sensible mip generation and specular anti-aliasing.",
+		related: ["mip-mapping", "specular-aliasing"],
+		tags: [
+			"rendering",
+			"textures",
+			"filtering",
+			"image quality",
+			"gpu"
+		]
+	},
+	{
+		id: "temporal-stability",
+		name: "Temporal Stability",
+		aka: [
+			"image stability",
+			"flicker",
+			"shimmering",
+			"crawling edges",
+			"temporal aliasing"
+		],
+		origin: "Real-time rendering practice; image quality judged in motion, not from still frames",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Judge and fix image quality in motion, hunting down anything that flickers, crawls, pops or boils from frame to frame, because a stable slightly softer image looks better than a sharp one that shimmers.",
+		useWhen: [
+			"the screenshots look great and the game looks noisy when you actually play",
+			"shadows crawl and swim along the edges when the camera moves",
+			"distant buildings and power lines flicker",
+			"the brightness of the scene pulses slightly",
+			"objects pop as they change detail level"
+		],
+		prompt: "Audit this game's image for problems that only show in motion. Capture video of a slow camera pan, a fast turn and a still camera with moving objects, and compare consecutive frames rather than judging stills. List every source of instability you find and its cause, checking at least these: specular sparkle, thin geometry smaller than a pixel, alpha-tested foliage, shadow map edges that swim because cascades are not snapped to their texel grid, level of detail and streaming pops, auto exposure pumping, effects seeded with random numbers per frame without a temporal filter, and temporal anti-aliasing failing on particles. For each, propose a fix at the source, rank by how noticeable it is in normal play, and give a reproducible camera path so the fix can be checked again later.",
+		why: "Requiring video and frame comparison moves the review away from screenshots, where these problems hide. Snapping shadow cascades to texels is a specific, effective fix that rarely gets asked for.",
+		watchOut: "Stability fixes often cost sharpness or detail. Decide the trade per platform and per scene type, and check with players, since sensitivity to flicker varies.",
+		related: [
+			"specular-aliasing",
+			"taa",
+			"eye-adaptation",
+			"mip-mapping",
+			"visual-regression-testing"
+		],
+		tags: [
+			"rendering",
+			"image quality",
+			"temporal",
+			"flicker",
+			"debugging"
+		]
+	},
+	{
+		id: "blue-noise-dithering",
+		name: "Blue Noise Dithering",
+		aka: [
+			"blue noise",
+			"dithering",
+			"banding removal",
+			"noise-based sampling"
+		],
+		origin: "Signal processing and printing; blue noise has energy concentrated in high frequencies, which the eye notices less and filters remove easily",
+		domains: ["games", "engineering"],
+		intents: ["explain", "structure"],
+		oneLiner: "Add a tiny amount of high-frequency noise before quantising or when choosing sample positions, so banding and structured artefacts turn into fine grain that the eye and temporal filters hide.",
+		useWhen: [
+			"the sky and dark gradients show clear bands of colour",
+			"our ray marched fog has visible slices",
+			"the low sample effect shows ugly repeating patterns",
+			"random noise in the shadows looks blotchy and clumpy",
+			"fades to black look stepped on some displays"
+		],
+		prompt: "Apply dithering and blue noise in this renderer. First, find every place where a smooth signal is quantised, such as writing to 8-bit or 10-bit render targets, the final output and lookup tables, and add a dither of about one quantisation step before rounding, with a triangular distribution so the noise does not vary with brightness. Second, find every place that takes a few samples per pixel, such as ray marched fog, clouds, ambient occlusion, shadows and ray tracing, and replace white noise or fixed patterns with a tiled blue noise texture, offset per frame, for example by the golden ratio, so a temporal filter can integrate it. Explain why blue noise needs fewer samples for a smooth result after filtering. Then show before and after on a dark gradient and on a low sample effect, and check that the dither survives tone mapping and is not removed by later precision loss.",
+		why: "Splitting the job into quantisation points and sampling points covers both uses that people usually treat separately. The per-frame offset instruction is what lets temporal filters remove the noise rather than freezing it in place.",
+		watchOut: "Dither is noise, and too much reads as grain. Keep it at about one quantisation step, and make sure static blue noise patterns are not visible on a still camera.",
+		related: [
+			"film-grain",
+			"volumetric-fog",
+			"denoising-svgf",
+			"colour-grading-lut"
+		],
+		tags: [
+			"rendering",
+			"noise",
+			"sampling",
+			"banding",
+			"image quality"
+		]
+	}
+];
+// src/data/concepts/gameworld.ts
+var gameWorld = [
+	{
+		id: "virtualized-geometry",
+		name: "Virtualized Geometry",
+		aka: [
+			"meshlets",
+			"Nanite",
+			"cluster LOD",
+			"cluster culling",
+			"virtual geometry"
+		],
+		origin: "Real-time rendering; popularised by Nanite, Epic Games' virtualized geometry system in Unreal Engine 5",
+		domains: ["games", "engineering"],
+		intents: ["decide", "plan"],
+		oneLiner: "Split meshes into small clusters of triangles, build a hierarchy of simplified clusters, and let the GPU cull and choose detail per cluster each frame, so triangle cost follows the pixels on screen rather than the polygons in the scene.",
+		useWhen: [
+			"we spend weeks making LODs by hand and you can still see them pop",
+			"the scene has millions of triangles and the GPU chokes on tiny ones",
+			"artists want to drop film-quality scans straight into the game",
+			"distant rocks still render every polygon even when they cover a few pixels",
+			"vertex cost and draw calls blow up in dense environments"
+		],
+		prompt: "Assess whether clustered, virtualized geometry fits this project and how to adopt it. Explain the pipeline in our terms: meshes split into clusters of roughly 64 to 128 triangles, a hierarchy of simplified cluster groups built offline, and per-frame selection on the GPU that culls clusters against the frustum and occlusion and picks the coarsest level whose error stays under about a pixel. Then list what it handles badly or not at all in our engine version, and check each against our real content: skinned and deforming meshes, alpha-tested foliage, translucent materials, vertex animation, and thin or aggregate geometry such as grass and hair, where simplification breaks down. Estimate the disk and streaming cost, since high-poly source data is large. Finish with what stays on traditional LODs and why, and how we will profile it: the cull and rasterisation passes, overdraw from overlapping clusters, and the streaming pool under fast camera movement.",
+		why: "Asking for the list of what it does not handle, checked against real content, is the step that saves a failed migration: foliage, deforming meshes and aggregate geometry are where it breaks. The pixel-error target makes the selection criterion concrete rather than \"automatic LOD\".",
+		watchOut: "It moves cost rather than removing it. Small scenes or stylised low-poly art may gain nothing and still pay the overhead, and source assets get much larger.",
+		related: [
+			"mesh-shaders",
+			"silhouette-detail",
+			"performance-budget",
+			"profiling-before-optimizing",
+			"level-of-detail"
+		],
+		tags: [
+			"rendering",
+			"geometry",
+			"lod",
+			"gpu",
+			"performance"
+		]
+	},
+	{
+		id: "mesh-shaders",
+		name: "Mesh Shaders",
+		aka: [
+			"task shaders",
+			"amplification shaders",
+			"meshlet rendering",
+			"GPU-driven geometry"
+		],
+		origin: "GPU pipeline stage introduced with NVIDIA's Turing GPUs in 2018 and later exposed in DirectX 12 Ultimate and Vulkan",
+		domains: ["games", "engineering"],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Replace the fixed vertex and input-assembly stages with programmable, compute-like stages that emit small batches of vertices and triangles, so culling and detail decisions happen on the GPU per meshlet before anything is rasterised.",
+		useWhen: [
+			"the vertex stage is the bottleneck even though most triangles end up off screen",
+			"we cull per object on the CPU and still send loads of hidden triangles",
+			"the GPU sits idle waiting for the CPU to issue draw calls",
+			"we want to generate grass or fur on the fly without a geometry shader",
+			"backfacing and tiny triangles are eating raster time"
+		],
+		prompt: "Plan a move from the traditional vertex pipeline to mesh shading for this renderer. Start with the data: how we build meshlets offline, the vertex and triangle limits per meshlet we target on our hardware, and the bounds stored with each one, a sphere and a normal cone for backface culling. Describe the task or amplification stage that culls meshlets against the frustum, the normal cone and the previous frame's depth, and the mesh stage that outputs what survives. Then be honest about the fallback: which of our target platforms lack support, and whether we keep the old path or emulate with compute. Give a measurement plan that compares against the current pipeline on our real scenes, since mesh shaders are not automatically faster for simple geometry, and name the numbers to watch: meshlets culled, triangles rasterised, and time in each stage.",
+		why: "The per-meshlet bounds and normal cone are why the technique pays off, and people skip them and then see no gain. Requiring a fallback and a like-for-like measurement guards against adopting it because it is new.",
+		watchOut: "Support is uneven across consoles, PCs and mobile, and meshlet sizes that are fast on one vendor can be slow on another.",
+		related: [
+			"virtualized-geometry",
+			"grass-blade-rendering",
+			"benchmark-methodology",
+			"hot-path-identification"
+		],
+		tags: [
+			"rendering",
+			"gpu",
+			"geometry",
+			"culling",
+			"performance"
+		]
+	},
+	{
+		id: "alpha-test-vs-blend",
+		name: "Alpha Testing versus Alpha Blending",
+		aka: [
+			"alpha to coverage",
+			"alpha clip",
+			"cutout versus transparent",
+			"masked materials",
+			"A2C"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Choose per material between discarding pixels below an alpha threshold, blending them over what is behind, or turning alpha into multisample coverage, because each fails differently: hard aliased edges, sorting errors, or a dependence on MSAA.",
+		useWhen: [
+			"leaves and fences shimmer and crawl when the camera moves",
+			"foliage edges look jagged and lose their soft fringe",
+			"see-through objects draw in the wrong order and pop through each other",
+			"plants get thinner and go bald as they move away from the camera",
+			"the chain-link fence vanishes into nothing at a distance"
+		],
+		prompt: "Go through the materials in this scene that use alpha and choose a mode for each: alpha test (discard below a threshold), alpha blend (composite over the background, sorted back to front), or alpha to coverage (turn alpha into multisample coverage so edges are smoothed without sorting). For each choice, state the failure it accepts. Alpha test gives hard, aliased edges that shimmer in motion. Blending needs sorting, breaks inside a single mesh that overlaps itself, and usually skips the depth write, so depth-based effects miss it. Alpha to coverage needs MSAA, which a deferred or TAA-based renderer may not have. Fix the mipmap problem on every tested texture: averaged alpha falls under the threshold at distance and the object thins out, so rescale alpha per mip to preserve coverage. Where we rely on temporal anti-aliasing, consider dithered or hashed alpha instead. Note the cost: discarding pixels can disable early depth rejection, so dense foliage may need a depth prepass, and blended layers add overdraw.",
+		why: "Naming the failure each mode accepts turns a default into a decision. The per-mip coverage fix is the one people do not know about, and it is the usual reason trees go bald at distance.",
+		watchOut: "There is no free option. A material that mixes a cutout core with soft edges may need two passes, and every pass costs overdraw.",
+		related: [
+			"order-independent-transparency",
+			"foliage-translucency",
+			"hair-and-fur-strands",
+			"grass-blade-rendering"
+		],
+		tags: [
+			"rendering",
+			"transparency",
+			"anti-aliasing",
+			"foliage",
+			"materials"
+		]
+	},
+	{
+		id: "order-independent-transparency",
+		name: "Order-Independent Transparency",
+		aka: [
+			"OIT",
+			"weighted blended OIT",
+			"depth peeling",
+			"per-pixel linked lists",
+			"transparency sorting"
+		],
+		origin: "Real-time rendering research; well-known approaches include depth peeling and weighted blended OIT (McGuire and Bavoil, 2013)",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Composite overlapping transparent surfaces correctly without sorting them by depth first, by storing or approximating every layer per pixel instead of relying on draw order.",
+		useWhen: [
+			"glass and smoke flicker in and out of each other as the camera turns",
+			"particles pop in front of each other in a way that looks wrong",
+			"sorting by object centre fails when see-through meshes intersect",
+			"a single glass mesh looks broken where it folds over itself",
+			"the CPU spends ages sorting see-through objects every frame"
+		],
+		prompt: "Diagnose the transparency artefacts in this scene and choose a fix. First confirm the cause: per-object sorting by centre fails for intersecting or large objects and for meshes that overlap themselves, and better sorting will not fix any of those. Then compare options against our renderer and budget. Exact methods: depth peeling, which costs a pass per layer, and per-pixel lists, which need memory that grows with depth complexity and a hard cap. Approximate methods: weighted blended transparency, cheap and single-pass, but ordering is only approximate and errors show most with high-opacity layers of contrasting colour, and moment-based or k-buffer methods in between. For the chosen method, state how many layers it resolves correctly, what happens past that, and how it interacts with fog, refraction and post-processing. Keep cases that already look right, such as a single water surface, on the ordinary sorted path.",
+		why: "Confirming the cause first stops teams tuning a sort that cannot work. Asking how many layers resolve correctly, and what happens past that, exposes the limit every method has.",
+		watchOut: "Exact methods can blow the memory or frame budget in a dense particle effect. Many games mix one approximate method for effects with sorting for everything else.",
+		related: [
+			"alpha-test-vs-blend",
+			"hair-and-fur-strands",
+			"performance-budget"
+		],
+		tags: [
+			"rendering",
+			"transparency",
+			"sorting",
+			"particles",
+			"gpu"
+		]
+	},
+	{
+		id: "hair-and-fur-strands",
+		name: "Hair and Fur Strands",
+		aka: [
+			"hair cards",
+			"shell fur",
+			"strand-based hair",
+			"groom",
+			"hair rendering"
+		],
+		origin: "Real-time character rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["plan", "decide"],
+		oneLiner: "Represent hair and fur with the primitive the budget allows, from textured cards to stacked shells to individual strands, and shade it with a model built for thin fibres rather than surfaces.",
+		useWhen: [
+			"the character's hair looks like a plastic helmet",
+			"the hair shimmers and aliases badly when the head turns",
+			"the fur on our animal looks like a fuzzy texture painted on",
+			"hair clips through the collar and shoulders",
+			"hair is the most expensive thing on screen and still looks fake"
+		],
+		prompt: "Plan the hair and fur for these characters at our target hardware and camera distance. Choose a representation per asset and per LOD: cards (textured strips, cheap, need careful alpha and sorting), shells (stacked offset layers, good for short fur, weak at silhouettes and grazing angles), or strands (lines or thin geometry, best quality, heaviest cost). Use a fibre shading model with two specular highlights, a sharp primary and a shifted, tinted secondary, rather than reusing the skin or cloth shader, and add self-shadowing so the volume reads. Cover anti-aliasing, since sub-pixel strands shimmer under temporal methods, and transparency at the fringe. For motion, say what is simulated and what is skinned, how collision with head and shoulders works, and the fallback at distance. Give a cost per character in milliseconds and the LOD switch distances.",
+		why: "Naming the two highlights and self-shadowing is what fixes the helmet look, and people rarely ask for either. Choosing a representation per LOD stops strands being paid for at distances where cards look the same.",
+		watchOut: "Strand systems are often tied to one engine's tools. Check the authoring and simulation pipeline before choosing, not after the groom is built.",
+		related: [
+			"alpha-test-vs-blend",
+			"order-independent-transparency",
+			"cloth-simulation",
+			"skinning-and-blend-shapes"
+		],
+		tags: [
+			"rendering",
+			"characters",
+			"hair",
+			"shading",
+			"simulation"
+		]
+	},
+	{
+		id: "cloth-simulation",
+		name: "Cloth Simulation",
+		aka: [
+			"cloth physics",
+			"position-based dynamics",
+			"verlet cloth",
+			"cape physics"
+		],
+		origin: "Physics simulation for film and games; position-based dynamics is the common real-time method",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Simulate fabric as particles joined by stretch and bend constraints, colliding with simple shapes on the body, so capes, skirts and flags move with gravity and motion instead of being keyframed.",
+		useWhen: [
+			"the cape goes straight through the character's legs when running",
+			"the skirt jitters and vibrates even when the character stands still",
+			"flags look stiff and fake in the wind",
+			"the coat stretches like rubber during fast moves",
+			"fabric explodes after a teleport or a cut to a new camera"
+		],
+		prompt: "Set up or fix the cloth on this asset. Describe the model: particles at the vertices of a low-resolution simulation mesh that drives the render mesh, stretch, shear and bend constraints with separate stiffness, solver iterations and substeps per frame, and damping. For collision, use capsules and spheres on the skeleton rather than the full body mesh, and add self-collision only where folds visibly pass through. Paint a per-vertex weight that blends from fully skinned at attachment points to fully simulated at free edges, and set a maximum distance from the skinned pose so the cloth cannot fly off. Handle the cases that break it: teleports and cutscene cuts, which need a reset to the animated pose; frame-rate dependence, which needs a fixed timestep; and extreme root motion, which may need inertia scaling. Give a cost per character and a plan for distant characters, usually skinned only.",
+		why: "Teleport resets, a fixed timestep and a maximum distance from the skinned pose are the details that stop cloth exploding in shipped builds, and they are rarely in a first implementation. A separate simulation mesh keeps the cost bounded.",
+		watchOut: "Stiff fabric like leather needs many iterations to avoid stretching, which gets expensive. Sometimes a few extra bones with spring dynamics look better for less.",
+		related: [
+			"skinning-and-blend-shapes",
+			"hair-and-fur-strands",
+			"wind-animation",
+			"performance-budget"
+		],
+		tags: [
+			"physics",
+			"simulation",
+			"characters",
+			"animation",
+			"cloth"
+		]
+	},
+	{
+		id: "skinning-and-blend-shapes",
+		name: "Skinning and Blend Shapes",
+		aka: [
+			"linear blend skinning",
+			"morph targets",
+			"shape keys",
+			"dual quaternion skinning",
+			"corrective shapes"
+		],
+		origin: "Character animation practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Deform a character mesh by weighting each vertex to nearby bones, and add sculpted target shapes, blended in by weight, for what bones cannot do, such as faces and corrections at joints.",
+		useWhen: [
+			"the elbow collapses like a bent drinking straw when the arm bends",
+			"the wrist twists into a thin ribbon when the forearm rotates",
+			"facial expressions look stiff and rubbery",
+			"the shoulder deforms horribly when the arm is raised",
+			"animating lots of characters crushes the frame rate"
+		],
+		prompt: "Review the deformation on this character. For bone skinning, check weights at every major joint: count influences per vertex against our engine limit, make sure they are normalised, and look for the known failures of linear blend skinning, volume loss at bends and the twisted-ribbon collapse under axial rotation. Fix them with twist and helper bones, or with dual quaternion skinning where the engine supports it, noting that it can bulge at bends instead. For blend shapes, list the facial and corrective targets, drive correctives from joint angles so they fire automatically at the poses that need them, and store only the vertices that move. State the runtime cost: where skinning runs, whether shapes are compressed, how many characters get full deformation, and which LODs drop shapes or bones. Then test with an extreme range-of-motion animation, not only the shipping animations.",
+		why: "Naming the specific failures of linear blending, collapse at bends and candy-wrapper twisting, points at helper bones and correctives instead of endless weight painting. The range-of-motion test finds problems the shipping animations hide until someone adds a new move.",
+		watchOut: "Correctives multiply quickly on a full body. Prioritise the joints the camera sees most.",
+		related: [
+			"cloth-simulation",
+			"hair-and-fur-strands",
+			"silhouette-detail",
+			"performance-budget"
+		],
+		tags: [
+			"animation",
+			"characters",
+			"rigging",
+			"deformation",
+			"faces"
+		]
+	},
+	{
+		id: "silhouette-detail",
+		name: "Silhouette Detail",
+		aka: [
+			"silhouette-first modelling",
+			"faceted silhouettes",
+			"outline readability",
+			"shape readability"
+		],
+		origin: "Game art practice",
+		domains: ["games", "design"],
+		intents: ["critique", "prioritize"],
+		oneLiner: "Spend real geometry where the outline of an object is, because normal maps and textures change shading inside the shape but never its edge, so a low-poly outline gives the model away.",
+		useWhen: [
+			"the round pillar looks octagonal at the edges even though the shading is smooth",
+			"the model looks great face-on and cheap from the side",
+			"characters are hard to tell apart at a distance",
+			"the normal map looks detailed but the outline is a blocky polygon",
+			"we cut polygons evenly and the wrong parts now look low-res"
+		],
+		prompt: "Review this model's triangle budget with the outline in mind. Look at it from the angles and distances the game actually uses, and as a solid black shape against white, and list where the outline shows straight facets on curves, missing protrusions, or detail that only exists in the normal map. Move triangles from flat interior areas, where a normal map can do the work, to curved edges and profiles that form the outline from common views. For characters and key props, check that the shape is recognisable from its outline alone at gameplay distance, and suggest exaggerations of proportion or protrusion where two shapes are easily confused. Give the triangle count before and after for each LOD and say which outline features each LOD must keep.",
+		why: "The black-on-white view and \"from the angles the game uses\" make the reviewer look at the edge rather than the shading. Moving triangles rather than adding them keeps the budget honest.",
+		watchOut: "Some art styles want hard, angular outlines on purpose. Check the art direction before rounding everything off.",
+		related: [
+			"bevelled-edges-and-edge-wear",
+			"virtualized-geometry",
+			"visual-hierarchy",
+			"skinning-and-blend-shapes"
+		],
+		tags: [
+			"game art",
+			"modelling",
+			"geometry",
+			"readability",
+			"lod"
+		]
+	},
+	{
+		id: "bevelled-edges-and-edge-wear",
+		name: "Bevelled Edges and Edge Wear",
+		aka: [
+			"chamfered edges",
+			"weighted normals",
+			"edge highlights",
+			"curvature mask",
+			"edge damage"
+		],
+		origin: "Game art practice",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Give hard edges a small bevel so they catch the light, and drive wear and grime from curvature and occlusion so damage appears where real objects get damaged.",
+		useWhen: [
+			"everything looks like it is made of perfect CG cubes",
+			"corners disappear and objects look flat under the lighting",
+			"the weathering looks like it was sprayed on evenly",
+			"scratches show up in the middle of panels instead of on the corners",
+			"props look brand new in a world that is supposed to be old"
+		],
+		prompt: "Review this asset's edges and wear. Real objects have no perfectly sharp corners, so add bevels on hard edges sized to the object's scale and viewing distance, either as geometry with weighted or custom normals so flat faces stay flat, or baked into the normal map where triangles are tight. Check that bevels survive at each LOD or are carried by the normal map once the geometry is gone. For wear, build masks from baked curvature, ambient occlusion and the world up direction, and use each for the right effect: chipped paint and polish on convex edges and places people touch, dirt in cavities and crevices, dust and moss on upward faces. Break the masks up with noise so wear is not a uniform line. Then say where the asset should stay clean, because wear everywhere reads as a filter, not a history.",
+		why: "Weighted normals are the detail that makes a low-poly bevel shade correctly. Asking where the asset should stay clean stops procedural wear from becoming uniform.",
+		watchOut: "Generated masks are a starting point. Hand-painted touches on the hero areas are usually what sells it.",
+		related: [
+			"silhouette-detail",
+			"terrain-blending",
+			"visual-hierarchy"
+		],
+		tags: [
+			"game art",
+			"materials",
+			"texturing",
+			"weathering",
+			"modelling"
+		]
+	},
+	{
+		id: "foliage-translucency",
+		name: "Foliage Translucency",
+		aka: [
+			"two-sided foliage",
+			"leaf subsurface",
+			"backlit leaves",
+			"light transmission"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Let light pass through thin leaves and grass so they glow when lit from behind, using a cheap transmission term and a thickness mask instead of full subsurface scattering.",
+		useWhen: [
+			"trees look like dark cardboard cut-outs against the sun",
+			"the forest looks dead and grey when you face the light",
+			"leaves have no glow at sunset like they do in real life",
+			"the backs of leaves render black",
+			"vegetation looks like plastic in every lighting condition"
+		],
+		prompt: "Add or fix light transmission on this foliage. Use a two-sided shading model, with normals flipped on back faces so their shading is not inverted. Add a transmission term that brightens the leaf when the light is behind it relative to the viewer, tinted by a transmission colour that is usually more yellow and saturated than the surface colour, and scaled by a thickness mask so veins and stems block more light than the thin blade. Make sure shadows attenuate it, or leaves deep inside a canopy will glow as if each one were lit from behind. Check the result in three setups: sun directly behind the tree, overcast, and at night under artificial light, since a term that is too strong makes foliage look emissive. Keep the cost to a few instructions in the main pass rather than a separate scattering pass.",
+		why: "Shadowing the transmission and testing under sun, overcast and night keep it from looking like glowing paper. The flipped back-face normal fixes the common black-leaf bug.",
+		watchOut: "Tuned under one time of day, it will be wrong under another. Lock the test setups before tuning.",
+		related: [
+			"alpha-test-vs-blend",
+			"wind-animation",
+			"grass-blade-rendering",
+			"procedural-scattering"
+		],
+		tags: [
+			"rendering",
+			"foliage",
+			"shading",
+			"lighting",
+			"nature"
+		]
+	},
+	{
+		id: "wind-animation",
+		name: "Hierarchical Wind Animation",
+		aka: [
+			"trunk branch leaf wind",
+			"vertex wind",
+			"foliage sway",
+			"pivot painting",
+			"wind animation"
+		],
+		origin: "Real-time vegetation rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Animate vegetation in the vertex shader as a hierarchy, with the trunk swaying slowly, branches bending about their own pivots at their own frequency, and leaves fluttering fastest, all driven by one shared wind field.",
+		useWhen: [
+			"every tree in the forest sways in perfect sync",
+			"the whole tree bends like a single rubber stick",
+			"leaves stretch and warp instead of rotating",
+			"the vegetation looks frozen even during a storm",
+			"grass and trees react to the breeze in different directions"
+		],
+		prompt: "Design wind animation for this vegetation as three layers. Trunk: a slow, low-amplitude bend that increases with height so the base stays planted. Branch: each branch rotates about its own attachment point with its own phase and a higher frequency, which needs per-vertex data such as pivot position, hierarchy level and a random phase baked into vertex colours or extra UV channels when the asset is authored. Leaf: a fast, small flutter with a per-leaf phase. Rotate vertices around pivots rather than translating them, or branches will stretch. Drive all layers from one world-space wind field, a direction and strength plus scrolling gust noise, so a gust visibly travels across the scene and grass and trees agree. Say how it scales: amplitude by wind strength and object size, fading to trunk-only at distance, and how it interacts with shadows, motion vectors for temporal anti-aliasing, and player or explosion interaction.",
+		why: "Per-vertex pivot data and rotation instead of translation stop the stretching, and the shared wind field breaks the synchronised sway. Motion vectors are the item most people discover late, as smearing under temporal anti-aliasing.",
+		watchOut: "Vertex animation can defeat caching of static shadows and some geometry systems. Check what it disables before applying it to every plant.",
+		related: [
+			"foliage-translucency",
+			"grass-blade-rendering",
+			"cloth-simulation",
+			"tree-growth-models"
+		],
+		tags: [
+			"animation",
+			"foliage",
+			"shaders",
+			"nature",
+			"wind"
+		]
+	},
+	{
+		id: "grass-blade-rendering",
+		name: "Grass Blade Rendering",
+		aka: [
+			"GPU grass",
+			"procedural grass",
+			"grass interaction",
+			"instanced grass blades"
+		],
+		origin: "Real-time rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Draw fields of grass as many small instanced or GPU-generated blades, with density that falls off with distance, rather than as flat cards, so the field has volume, parallax and per-blade motion.",
+		useWhen: [
+			"the grass looks like flat cards stuck in the ground",
+			"the field looks dense up close but bald further away",
+			"there is a visible ring where the grass stops drawing",
+			"walking through the meadow does not disturb it at all",
+			"the meadow tanks the frame rate"
+		],
+		prompt: "Design the grass rendering for this terrain. Generate blades on the GPU from a density map, in tiles around the camera, with several vertices per blade near the camera and fewer at distance. Fade density with distance by removing blades in a stable random order and widening the survivors so coverage stays constant, and blend the far field into a terrain texture tinted to match, so there is no visible edge where grass ends. Shade blades with a colour gradient from root to tip, darkening at the root as cheap occlusion, and normals bent toward the terrain normal so the field lights evenly instead of as noise. Add interaction with a small buffer around the player that pushes blades down and lets them recover over time. Give a budget in blades per square metre and in milliseconds, and say how wind and shadows are handled in each distance band.",
+		why: "Widening the surviving blades as density drops, and blending into a tinted ground texture, are what remove the bald ring. The root-to-tip gradient and adjusted normals fix the noisy look most first attempts have.",
+		watchOut: "Grass hides things. Check that pickups, hazards and enemies stay readable, or give the player a way to see through it.",
+		related: [
+			"wind-animation",
+			"procedural-scattering",
+			"mesh-shaders",
+			"foliage-translucency"
+		],
+		tags: [
+			"rendering",
+			"foliage",
+			"gpu",
+			"nature",
+			"instancing"
+		]
+	},
+	{
+		id: "procedural-scattering",
+		name: "Procedural Scattering",
+		aka: [
+			"procedural placement",
+			"foliage scattering",
+			"Poisson disc sampling",
+			"density masks",
+			"instance scattering"
+		],
+		origin: "Procedural content generation practice",
+		domains: ["games", "engineering"],
+		intents: ["structure", "plan"],
+		oneLiner: "Place rocks, plants and props by rules over masks and noise, with spacing that avoids both clumps and grids, so large areas are populated consistently and can be regenerated when the terrain changes.",
+		useWhen: [
+			"placing thousands of trees by hand is taking forever",
+			"random placement leaves weird clumps and empty patches",
+			"you can see a grid pattern in how the plants are spaced",
+			"every time the terrain changes we have to redo all the props",
+			"rocks float above slopes or sink into the ground"
+		],
+		prompt: "Design a scattering system for this environment. Use spacing that looks natural: Poisson disc or blue-noise distributions with a minimum distance per asset type, not uniform random, which clumps, or jittered grids, which show their rows. Drive density and choice from layered masks (slope, height, curvature, distance to water or paths) plus painted overrides, so artists steer the rules rather than replace them. Place large objects first and let smaller ones respect their exclusion radii, and cluster species with ragged edges. Align to the surface with a tilt limit, sink objects slightly to hide their base, and randomise scale and rotation within ranges that suit each asset. Make it deterministic from a seed and region, so regenerating one area does not reshuffle the rest, and store hand-placed overrides separately so they survive a regenerate. Say whether results are baked or computed at runtime, and give the instance budget per tile.",
+		why: "Determinism by region and protected overrides are what let artists trust the tool after the first regenerate. Naming the spacing distribution fixes the clumps and grids that pure random or jitter produce.",
+		watchOut: "Rules produce plausible, not interesting. Landmarks, paths and sight lines still need a designer's hand.",
+		related: [
+			"biome-and-ecotope-rules",
+			"terrain-blending",
+			"grass-blade-rendering",
+			"leaf-litter"
+		],
+		tags: [
+			"procedural generation",
+			"environment art",
+			"tools",
+			"nature",
+			"placement"
+		]
+	},
+	{
+		id: "biome-and-ecotope-rules",
+		name: "Biome and Ecotope Rules",
+		aka: [
+			"ecotopes",
+			"biome rules",
+			"ecosystem placement",
+			"vegetation rules",
+			"biome blending"
+		],
+		origin: "Ecology terms borrowed by procedural world building; an ecotope is the smallest ecologically distinct unit in a landscape",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "Describe what grows where with ecological rules, such as altitude, moisture, slope, sun exposure and neighbours, grouped into biomes and smaller ecotopes, so vegetation and ground cover change believably across a landscape.",
+		useWhen: [
+			"the same trees grow everywhere from the beach to the mountain top",
+			"the forest edge is a hard line across the hillside",
+			"the world looks varied on the map but samey on the ground",
+			"plants appear in places that make no sense, like cacti next to a lake",
+			"level artists keep painting the same vegetation mix by hand"
+		],
+		prompt: "Define biome and ecotope rules for this world. Start from the inputs that drive real vegetation: altitude, moisture or distance to water, slope, aspect relative to the sun, soil or rock type, and wind exposure. For each biome, list its ecotopes, smaller units such as riverbank, scree slope, forest edge and clearing, each with dominant species, understorey, ground cover and props in rough proportions. Specify transitions: blend zones with a width and noise, not hard lines, and edge ecotopes that only exist where two biomes meet. Add the effects of neighbours: shade-tolerant plants under canopy, nothing tall on exposed ridges, debris below cliffs. Keep it readable for players by giving each biome a few signature shapes and colours visible at distance. Output the rules as a table an artist could edit and a scattering tool could read.",
+		why: "Ecotopes and edge zones are the level of detail that makes a landscape feel observed rather than painted. Asking for a table keeps the rules editable and testable instead of buried in a node graph.",
+		watchOut: "Realism is not the goal in every game. Keep the rules that help navigation and mood, and break the ones that fight the design.",
+		related: [
+			"procedural-scattering",
+			"erosion-and-hydrology",
+			"leaf-litter",
+			"visual-hierarchy"
+		],
+		tags: [
+			"procedural generation",
+			"world building",
+			"environment art",
+			"nature",
+			"ecology"
+		]
+	},
+	{
+		id: "tree-growth-models",
+		name: "Tree Growth Models",
+		aka: [
+			"L-systems",
+			"Lindenmayer systems",
+			"space colonization",
+			"procedural trees",
+			"branching models"
+		],
+		origin: "L-systems were introduced by Aristid Lindenmayer in 1968; the space colonization algorithm for trees by Runions et al. in 2007",
+		domains: ["games", "engineering"],
+		intents: ["decide", "explain"],
+		oneLiner: "Generate branching plants from rules instead of modelling them by hand: rewriting grammars such as L-systems for structured growth, or space colonization, where branches grow toward attraction points that fill a crown shape.",
+		useWhen: [
+			"every generated tree looks like the same fractal",
+			"hand-modelling each tree variant takes too long",
+			"our generated trees look like neat diagrams, not real trees",
+			"branches cross through each other and leave gaps in the canopy",
+			"we need trees that grow over time or bend around obstacles"
+		],
+		prompt: "Choose and design a procedural branching method for these trees. Compare two families. Rewriting grammars (L-systems), where symbols are replaced each step and then read as drawing commands, are compact and good for regular, species-like structure, but look symmetrical unless the rules are stochastic and respond to the environment. Space colonization scatters attraction points inside a crown volume, grows branches toward the nearest points and removes points once reached, which fills the crown naturally and keeps branches from crossing, but gives less control over species-specific branching. For the chosen method, list the parameters artists will tune and what each changes visually, how branch thickness is computed (for example a pipe model, where a parent's cross-section follows from its children's), how leaves are placed, and how growth responds to light, gravity and obstacles. Then cover the output: LODs, pivot data for wind animation, and collision.",
+		why: "Stating what each method is bad at stops teams picking L-systems for natural crowns or space colonization for precise species. Asking for thickness rules and wind pivots ties the generator to the rest of the pipeline.",
+		watchOut: "A generator nobody can art-direct gets abandoned. Expose a few meaningful controls rather than every rule.",
+		related: [
+			"wind-animation",
+			"procedural-scattering",
+			"biome-and-ecotope-rules",
+			"silhouette-detail"
+		],
+		tags: [
+			"procedural generation",
+			"trees",
+			"nature",
+			"algorithms",
+			"modelling"
+		]
+	},
+	{
+		id: "leaf-litter",
+		name: "Leaf Litter and Ground Clutter",
+		aka: [
+			"ground clutter",
+			"forest floor detail",
+			"ground debris",
+			"detail decals"
+		],
+		origin: "Environment art practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Cover the ground with a layer of small detail, such as fallen leaves, twigs, pebbles and needles, placed where it would collect, so the space between large objects stops looking like bare texture.",
+		useWhen: [
+			"the forest floor looks like a flat painted texture",
+			"trees look pasted onto the ground with nothing around their base",
+			"the space between props feels empty and fake",
+			"the ground looks fine from far away and terrible up close",
+			"paths and clearings look identical to the rest of the woods"
+		],
+		prompt: "Design the ground detail layer for this area. List the types: fallen leaves and needles that match the trees above, twigs, small stones, and decay around roots. Place them where they would collect rather than evenly: under the canopy of the species that drop them, in hollows, against the uphill side of rocks and logs, along walls, and thinned out on paths where people walk. Choose a representation by distance: small meshes or decals close up and a terrain material layer further out, with matching colours so the switch is not visible. Keep it flat and low so it does not affect movement or collision, or hide pickups and hazards. Give a density and draw budget, and say whether it reacts to the player, wind or seasons.",
+		why: "Placing debris where it would collect, and thinning it on paths, is what makes it read as history rather than noise. Checking gameplay readability keeps clutter from hiding what the player needs to see.",
+		watchOut: "Thousands of tiny meshes are expensive to draw and to shadow. Lean on decals and material layers past the first few metres.",
+		related: [
+			"procedural-scattering",
+			"biome-and-ecotope-rules",
+			"terrain-blending",
+			"visual-hierarchy"
+		],
+		tags: [
+			"environment art",
+			"nature",
+			"detail",
+			"decals",
+			"set dressing"
+		]
+	},
+	{
+		id: "terrain-blending",
+		name: "Terrain Blending",
+		aka: [
+			"object-terrain blending",
+			"mesh to landscape blending",
+			"ground contact blending",
+			"virtual texture blending"
+		],
+		origin: "Real-time environment rendering practice",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Hide the hard seam where rocks, walls and other meshes meet the ground by blending the terrain's material and normals onto the base of the object, or the object into the terrain.",
+		useWhen: [
+			"rocks look like they were dropped onto the ground from above",
+			"there is a sharp line where the cliff mesh meets the landscape",
+			"buildings look like they float above the dirt",
+			"nothing creeps up the base of objects, no dirt, no moss, no grass",
+			"the ground texture and the rock texture do not match at all"
+		],
+		prompt: "Fix the contact between meshes and terrain in this scene, choosing a method per asset type. Material blending on the object: sample the terrain's colour and normal at the object's position, from a runtime virtual texture or a baked capture of the terrain, and blend it in near the base by height above the terrain, with noise so the edge is irregular. Depth-based blending: fade the object into the terrain using the difference between its depth and the scene depth, which needs care with sorting and temporal anti-aliasing. Geometric fixes: sink the base, add skirt geometry, or scatter debris and grass across the seam. Blend normals as well as colour, or lighting will still give the seam away. Make sure the blend updates when the terrain is edited and works at every LOD of both object and terrain. Give the per-pixel cost and which assets get the expensive method.",
+		why: "Blending normals as well as colour is the step usually missed, and it is why many blends still show a line in raking light. Asking which assets get the expensive method keeps it inside the budget.",
+		watchOut: "Blends that sample the terrain break when an object moves or the terrain is edited at runtime. Decide which objects are static before relying on it.",
+		related: [
+			"procedural-scattering",
+			"leaf-litter",
+			"bevelled-edges-and-edge-wear",
+			"erosion-and-hydrology"
+		],
+		tags: [
+			"rendering",
+			"terrain",
+			"environment art",
+			"materials",
+			"nature"
+		]
+	},
+	{
+		id: "erosion-and-hydrology",
+		name: "Erosion and Hydrology Simulation",
+		aka: [
+			"hydraulic erosion",
+			"thermal erosion",
+			"river networks",
+			"flow accumulation",
+			"terrain erosion"
+		],
+		origin: "Geomorphology, adapted for procedural terrain generation",
+		domains: ["games", "engineering"],
+		intents: ["plan", "structure"],
+		oneLiner: "Run simplified water and sediment simulation over a generated heightmap, so it gains valleys, ridges, river channels and deposits that look carved over time rather than shaped by noise.",
+		useWhen: [
+			"our noise terrain looks like blobby lumps with no valleys",
+			"mountains look fake and lack the gullies of real ones",
+			"rivers run uphill or stop in the middle of nowhere",
+			"there is nowhere sensible for lakes to form",
+			"the landscape has no sense of age or weathering"
+		],
+		prompt: "Add erosion and drainage to this terrain generator. Run hydraulic erosion, either particle-based droplets that pick up sediment where they speed up and drop it where they slow down, or a grid-based water and sediment model, then thermal erosion that slumps slopes steeper than a talus angle. Tune it in world units so results do not change with heightmap resolution. Compute drainage: fill or breach depressions so water has a path, accumulate flow downhill, and place rivers where flow passes a threshold, with width and depth taken from the flow, so rivers always run downhill and end in a lake or the sea. Export the by-products as masks, such as flow, sediment deposition, wetness and erosion depth, for materials and vegetation. Keep it deterministic from a seed, give the run time at our map size, and say what runs offline and what at load.",
+		why: "Exporting flow and deposition masks turns erosion from a one-off look into data that drives materials and plant placement. Breaching depressions and accumulating flow are what stop rivers running uphill.",
+		watchOut: "Erosion over large maps is slow and hard to art-direct. Keep painted masks that can protect or boost areas.",
+		related: [
+			"biome-and-ecotope-rules",
+			"procedural-scattering",
+			"terrain-blending"
+		],
+		tags: [
+			"procedural generation",
+			"terrain",
+			"simulation",
+			"nature",
+			"world building"
+		]
+	}
+];
+// src/data/concepts/gameaudio.ts
+var gameAudio = [
+	{
+		id: "spatial-audio",
+		name: "Spatial Audio",
+		aka: [
+			"HRTF",
+			"head-related transfer function",
+			"binaural audio",
+			"3D audio",
+			"positional audio"
+		],
+		origin: "Psychoacoustics research on how the head and outer ear filter sound; applied in game audio engines as binaural rendering",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Render each sound so its direction and distance can be heard, using panning and attenuation on speakers and a head-related transfer function on headphones to add front, back and height cues.",
+		useWhen: [
+			"I cannot tell whether the footsteps are in front of me or behind me",
+			"everything sounds like it is coming from inside my head",
+			"players get shot from somewhere and have no idea which way to turn",
+			"sounds stay the same loudness no matter how far away they are",
+			"the enemy sounds wrong as the camera swings around the character"
+		],
+		prompt: "Review how this game positions sound. First sort every sound into world sounds that should be placed in space and sounds that should not, such as music, UI and usually the player character's own voice. For placed sounds, give each category an attenuation curve with a minimum and maximum distance, and check the source assets are mono, since a stereo file cannot be placed at a point. Say where the listener sits: in a third-person game the camera gives correct panning but wrong distances, so state whether to attenuate from the character and pan from the camera, or place the listener between them. Use HRTF rendering only on headphones and fall back to panning on speakers. Then name the known weak spots: front-back confusion and height are the least reliable cues, so list which gameplay-critical sounds need a visual or haptic backup. Finish with accessibility: a mono output option for players who hear in one ear, and on-screen sound indicators.",
+		why: "Separating the listener position for panning from the one for attenuation fixes the most common third-person complaint, and admitting that front-back and height cues are unreliable gets backup cues designed instead of assuming HRTF solves direction.",
+		watchOut: "Generic HRTFs fit some heads better than others, so a direction that is obvious to one tester can be ambiguous to the next. Test with several people on several pairs of headphones.",
+		related: [
+			"occlusion-and-obstruction",
+			"reverb-zones",
+			"doppler-effect",
+			"accessibility-audit"
+		],
+		tags: [
+			"game audio",
+			"spatial audio",
+			"hrtf",
+			"positional sound",
+			"mixing"
+		]
+	},
+	{
+		id: "occlusion-and-obstruction",
+		name: "Occlusion and Obstruction",
+		aka: [
+			"sound occlusion",
+			"sound obstruction",
+			"audio occlusion",
+			"muffling through walls"
+		],
+		origin: "Game audio engine practice for approximating sound propagation through geometry",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Muffle a sound according to what stands between it and the listener: occlusion when the source is fully blocked, so both the direct sound and its reflections are filtered, and obstruction when only the direct path is blocked and the reflections still arrive.",
+		useWhen: [
+			"I can hear the enemy perfectly clearly through a concrete wall",
+			"a character behind a pillar sounds exactly the same as one in the open",
+			"sounds in the next room are as loud as sounds in this room",
+			"the muffling flickers on and off when someone walks past a doorway",
+			"gunfire from another floor sounds like it is right next to me"
+		],
+		prompt: "Design how sound reacts to geometry in this game, and keep the two cases separate. Occlusion: the source is fully blocked, as in another room with the door shut, so apply a low-pass filter and volume drop to both the direct sound and its reverb send. Obstruction: something sits in the direct path, such as a pillar or a crate, but the space is shared, so filter only the direct sound and leave the reverb untouched. Say how blocking is detected, for example a few rays per source rather than one so partial cover gives a partial value, and how often each source is tested, scaled by distance and priority. Smooth every change over roughly 100 to 300 ms so a ray grazing a doorframe does not make the sound flicker. Where sound should travel around a wall through an open door rather than through it, say whether rooms and portals are needed. Then list the gameplay-critical sounds, such as enemy footsteps, and decide whether occlusion is allowed to hide them.",
+		why: "Most implementations treat the two as one effect and filter everything, which makes an obstructed sound in the same room feel as if it moved next door. Keeping the reverb unfiltered for obstruction and smoothing the transitions are the details that make it read as physical.",
+		watchOut: "Raycasts cost CPU per source per test. Budget them with the voice count and drop the test for distant or quiet sounds.",
+		related: [
+			"spatial-audio",
+			"reverb-zones",
+			"audio-lod",
+			"voice-limiting"
+		],
+		tags: [
+			"game audio",
+			"occlusion",
+			"obstruction",
+			"propagation",
+			"filtering"
+		]
+	},
+	{
+		id: "reverb-zones",
+		name: "Reverb Zones",
+		aka: [
+			"convolution reverb",
+			"impulse response reverb",
+			"environmental reverb",
+			"acoustic zones"
+		],
+		origin: "Game audio practice; convolution reverb comes from studio and film post-production, using impulse responses recorded in real spaces",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Give each space its own reverb so a cave, a corridor and an open field sound different, blending between them as the listener moves, using either algorithmic presets or convolution with recorded impulse responses.",
+		useWhen: [
+			"the cathedral sounds exactly like the cupboard",
+			"walking from outside into a tunnel changes nothing about the sound",
+			"the echo snaps on suddenly when I cross a doorway",
+			"dialogue gets washed out and hard to understand in big rooms",
+			"gunshots feel dry and fake no matter where you are"
+		],
+		prompt: "Plan the reverb for this game's spaces. Map the level into zones and give each a setting: decay time, pre-delay, early reflection level, high-frequency damping and wet level. Blend between zones over a transition region rather than switching at a line. Set send levels per sound category, since footsteps and weapons want plenty of reverb while UI, music and most dialogue want little or none, and cap the wet level on dialogue so it stays intelligible. Then handle the case most setups miss: a sound made inside a space should carry that space's reverb even when the listener is outside it, so say whether reverb follows the emitter, the listener or both. Choose algorithmic or convolution reverb per zone: convolution with impulse responses sounds more like a real room but costs more and is harder to tweak, so use it where the space matters most. Finish with a budget of shared reverb buses rather than one reverb per sound.",
+		why: "Asking whether reverb follows the emitter or the listener catches the shot fired inside a tunnel that sounds dry to someone standing at its mouth. Per-category send levels and a dialogue cap stop reverb from becoming mud.",
+		watchOut: "Long reverbs on many overlapping sounds build up quickly. Check the mix in the busiest moment of play, not in an empty test level.",
+		related: [
+			"occlusion-and-obstruction",
+			"spatial-audio",
+			"ambience-beds"
+		],
+		tags: [
+			"game audio",
+			"reverb",
+			"acoustics",
+			"convolution",
+			"mixing"
+		]
+	},
+	{
+		id: "doppler-effect",
+		name: "Doppler Effect",
+		aka: [
+			"doppler shift",
+			"pitch shift with speed",
+			"fly-by pitch"
+		],
+		origin: "Physics, described by Christian Doppler in 1842; applied in game audio engines",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Raise the pitch of a sound as its source approaches the listener and lower it as it moves away, based on their relative speed, so fast objects sound like they are passing by.",
+		useWhen: [
+			"the race cars sound static as they scream past the camera",
+			"the whole soundscape warps in pitch when I spin the camera quickly",
+			"a sound shrieks up in pitch for a moment after the player respawns",
+			"jets flying overhead have no sense of speed"
+		],
+		prompt: "Set up pitch shift with relative speed for this game. Compute it from the velocity of source and listener along the line between them, then apply a scale factor rather than full physical strength, and clamp the pitch range so extreme speeds do not go cartoonish. Say which sounds use it: vehicles, projectiles and fly-bys yes, while music, UI and dialogue almost never. Then guard against the bugs it causes. Teleports, respawns, camera cuts and snapping objects create huge momentary velocities, so reset or ignore velocity on those frames and smooth it over a few frames otherwise. Decide where listener velocity comes from: taking it from a camera that whips around makes every sound in the world bend at once, so use the character's movement or turn listener velocity off. Finally, for signature moments such as a jet passing low, say whether an authored pass-by recording would sound better than the computed shift.",
+		why: "The effect itself is one formula. The instructions that matter are the reset on teleports and the choice of listener velocity, because those are what produce the pitch spikes and warping players report as bugs.",
+		watchOut: "Full-strength physical values often sound exaggerated and tiring in a game. Tune by ear in play, and give players a way to reduce it if motion-driven pitch bothers them.",
+		related: [
+			"spatial-audio",
+			"randomised-sound-variation",
+			"principle-of-least-astonishment"
+		],
+		tags: [
+			"game audio",
+			"doppler",
+			"pitch",
+			"vehicles",
+			"physics"
+		]
+	},
+	{
+		id: "ambience-beds",
+		name: "Ambience Beds",
+		aka: [
+			"ambient bed",
+			"background ambience",
+			"room tone",
+			"ambient layers",
+			"spot emitters"
+		],
+		origin: "Film sound editing and game audio practice",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Build the background sound of a place from a continuous non-directional loop plus positioned spot sounds and scattered random one-shots, so it feels alive without obviously repeating.",
+		useWhen: [
+			"the forest sounds like the same thirty second loop over and over",
+			"I can hear the exact same bird call every half minute",
+			"the level feels dead and empty when nothing is happening",
+			"it goes completely silent between fights",
+			"the background noise drowns out the dialogue"
+		],
+		prompt: "Design the background sound for this location in three layers. A bed: a long, seamless, non-directional loop that sets the overall character, such as wind, distant traffic or room tone. Spot emitters: positioned loops tied to things in the world, such as a fountain, a generator or a stream. One-shots: short sounds like birds, creaks or distant dogs, triggered at random intervals and positions around the listener. Move anything recognisable out of the bed and into the one-shots, because a distinctive event baked into a loop is what makes the repetition audible. Give the one-shots interval ranges and a rule against the same sample playing twice in a row. Say how the layers change with zone, time of day and weather, and how they crossfade. Leave room in the mix: keep the bed out of the frequency range dialogue and gameplay cues need, and duck it during dialogue. Never let a space fall to digital silence unless the silence is the point.",
+		why: "The instruction to pull recognisable events out of the loop and into randomised one-shots is the fix for the repeating bird. Reserving space for dialogue stops the bed from being turned down until it is useless.",
+		watchOut: "More layers is not more atmosphere. A dense ambience fights with gameplay sounds, so check it under combat as well as in quiet exploration.",
+		related: [
+			"randomised-sound-variation",
+			"reverb-zones",
+			"adaptive-music"
+		],
+		tags: [
+			"game audio",
+			"ambience",
+			"sound design",
+			"atmosphere",
+			"loops"
+		]
+	},
+	{
+		id: "randomised-sound-variation",
+		name: "Randomised Sound Variation",
+		aka: [
+			"pitch randomisation",
+			"volume randomisation",
+			"random containers",
+			"round robin samples",
+			"machine-gun effect"
+		],
+		origin: "Game audio and sampler practice",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Play frequent sounds from a pool of variations with small random changes to pitch and volume, so repeated events such as footsteps and gunshots never sound like the same recording on a loop.",
+		useWhen: [
+			"the footsteps sound like a typewriter",
+			"automatic gunfire sounds robotic and repetitive",
+			"every coin pickup is the identical sound and it gets grating",
+			"players notice the same clip playing twice in a row",
+			"the hit sounds get annoying after ten minutes"
+		],
+		prompt: "Add variation to the sounds in this game that repeat often. List the high-frequency sounds first: footsteps per surface, weapon fire, impacts, pickups, UI clicks. For each, give the number of variations, a pitch range in semitones or cents and a volume range in decibels, starting small, around one or two semitones and a couple of decibels, and tuning by ear. Use a no-repeat rule such as shuffle or avoiding the last few picks, because pure random selection regularly plays the same sample twice in a row. Where a sound can be split into layers, such as the transient, body and tail of a gunshot, randomise each layer separately so a few files combine into many results. Then list what must not be randomised in pitch: musical stingers and UI tones that need to stay in key, voice lines, and any sound players use to judge something precisely, such as a reload timing cue.",
+		why: "The no-repeat rule is the instruction most people skip, and it is what removes the double-play players notice. Splitting into layers gets more variety per megabyte than recording more files, and the do-not-randomise list protects sounds where pitch carries meaning.",
+		watchOut: "Too much pitch range makes a weapon sound like several different weapons. Variation should be heard as liveliness, not as inconsistency.",
+		related: [
+			"ambience-beds",
+			"voice-limiting",
+			"hitstop"
+		],
+		tags: [
+			"game audio",
+			"sound design",
+			"variation",
+			"repetition",
+			"randomisation"
+		]
+	},
+	{
+		id: "audio-lod",
+		name: "Audio LOD",
+		aka: [
+			"audio level of detail",
+			"sound LOD",
+			"distance-based audio simplification",
+			"sound aggregation"
+		],
+		origin: "Game audio optimisation practice, borrowing the level-of-detail idea from rendering",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Spend less processing on sounds the player can barely hear by simplifying them with distance, and replace crowds of distant sources with a single aggregate sound.",
+		useWhen: [
+			"the audio thread spikes in big battles",
+			"a hundred distant soldiers each play their own footsteps and nobody can hear them",
+			"the sound budget is blown by things far off screen",
+			"performance drops in crowded scenes and the profiler points at audio"
+		],
+		prompt: "Design distance-based simplification for this game's audio. For each sound category, define tiers by distance or audibility and say what changes at each: the number of layers played, whether occlusion rays and HRTF processing still run, how often position and parameters update, and whether a cheaper or shorter asset is swapped in. Then handle crowds: when many similar sources are far away, such as an army, rain on many surfaces or a distant firefight, replace them with one aggregate sound driven by how many there are and where their centre is, and fade individual sources back in as they come close. Add hysteresis between tiers so a sound hovering at a boundary does not pop back and forth. State the measurable target, for example audio CPU time per frame in the worst scene on the weakest platform, and how you will check that the change is inaudible, by comparing captures of the same scene with and without it.",
+		why: "The aggregate-sound instruction is what solves large scenes, since simplifying a hundred voices one by one still costs a hundred voices. Hysteresis and an inaudibility check stop the optimisation from creating a new artefact.",
+		watchOut: "Distance is not the same as importance. A distant sniper shot may matter more than a nearby bird, so tie the tiers to priority as well as range.",
+		related: [
+			"voice-limiting",
+			"occlusion-and-obstruction",
+			"performance-budget",
+			"graceful-degradation"
+		],
+		tags: [
+			"game audio",
+			"optimisation",
+			"lod",
+			"performance",
+			"cpu budget"
+		]
+	},
+	{
+		id: "adaptive-music",
+		name: "Adaptive Music",
+		aka: [
+			"dynamic music",
+			"interactive music",
+			"vertical layering",
+			"horizontal resequencing",
+			"music stems"
+		],
+		origin: "Game music practice; LucasArts' iMUSE system in the early 1990s is an early example",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "Make the score respond to what is happening in play, by fading layers of one piece in and out or by moving between sections at musical boundaries, instead of playing a fixed track.",
+		useWhen: [
+			"the battle music keeps starting and stopping as enemies wander in and out of view",
+			"the soundtrack cuts off mid-phrase when the fight ends",
+			"the music has nothing to do with what is happening on screen",
+			"the calm track is still playing while the boss is attacking",
+			"switching tracks sounds like someone changed the radio station"
+		],
+		prompt: "Design the music system for this game. List the game states and any continuous intensity value the music should follow. Choose a technique for each situation: vertical layering, where stems of one piece share a timeline and fade in or out with intensity, suits gradual change; horizontal resequencing, where the music moves between sections, suits clear changes of state. For every transition, say when it may happen, such as on the next beat, bar or phrase, and whether it uses a transition segment or a stinger. Add hysteresis: a minimum time in a state and a delay before leaving it, so combat music does not flap when an enemy steps behind cover. Give the end of combat as much care as the start, since a wind-down that resolves musically reads better than a cut. Then cover the edge cases: pausing, dying, loading screens, cutscenes and two states requested at once. Finish with what the composer must deliver: stems, loop points, tempo and key constraints.",
+		why: "Hysteresis and the end-of-combat transition are the two things players notice when they are missing, and naming the composer's deliverables surfaces the constraints that have to be agreed before the music is written, not after.",
+		watchOut: "Music that tracks every event too closely becomes a sound effect and tells players things the design wanted hidden, such as an enemy being nearby. Decide what the music is allowed to reveal.",
+		related: [
+			"ambience-beds",
+			"state-pattern",
+			"voice-limiting"
+		],
+		tags: [
+			"game audio",
+			"music",
+			"adaptive",
+			"composition",
+			"transitions"
+		]
+	},
+	{
+		id: "voice-limiting",
+		name: "Voice Limiting",
+		aka: [
+			"sound priority",
+			"voice stealing",
+			"virtual voices",
+			"instance limits",
+			"polyphony limits"
+		],
+		origin: "Sampler and synthesiser polyphony management; standard in game audio middleware",
+		domains: ["games", "engineering"],
+		intents: ["prioritize", "structure"],
+		oneLiner: "Cap how many sounds play at once and decide by priority which ones play, which get cut and which keep running silently, so the important sounds survive when too much happens at once.",
+		useWhen: [
+			"in a big explosion the important dialogue line just disappears",
+			"twenty identical impact sounds stack into a horrible loud mess",
+			"random sounds cut out when the screen gets busy",
+			"a looping sound comes back from the start after it was dropped",
+			"there is a click every time a sound gets cut off"
+		],
+		prompt: "Set up voice management for this game. Give a total voice budget per platform. For each sound, set an instance limit, such as at most three of the same impact at once, and the behaviour when it is reached: refuse the new sound, stop the oldest or stop the quietest. Define a priority scheme by category, with dialogue and gameplay-critical cues at the top and marked as never stolen, then combine base priority with current audibility so a loud nearby sound can beat an inaudible one of higher category. Use virtual voices for sounds that are dropped but still logically playing: track their position and time so loops resume at the right point when they become audible again. Fade any stolen voice out over a few milliseconds rather than cutting it, to avoid clicks. Then test the worst case: the busiest moment in the game, with a list of which sounds must still be heard there.",
+		why: "Combining priority with audibility, and marking a few sounds as never stolen, is what keeps the critical line alive in the busiest moment. Virtual voices fix the loop that restarts from the beginning, a bug people rarely trace back to voice stealing.",
+		watchOut: "If too many sounds are marked never-steal, the system has nothing to cut and the budget breaks. Keep that tier small.",
+		related: [
+			"audio-lod",
+			"load-shedding",
+			"performance-budget",
+			"randomised-sound-variation"
+		],
+		tags: [
+			"game audio",
+			"mixing",
+			"voices",
+			"priority",
+			"performance"
+		]
+	}
+];
+// src/data/concepts/gameproduction.ts
+var gameProduction = [
+	{
+		id: "ab-captures",
+		name: "A/B Captures",
+		aka: [
+			"before and after captures",
+			"flip comparison",
+			"image flipping",
+			"locked camera comparison",
+			"side-by-side captures"
+		],
+		origin: "Real-time rendering and art review practice",
+		domains: ["games", "engineering"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Judge a visual change by capturing the same frame from two builds or settings under identical conditions and flipping between them, instead of comparing from memory.",
+		useWhen: [
+			"I think the new lighting looks better but I cannot tell what changed",
+			"the art lead says it looks worse and nobody can point to where",
+			"we argue about a shader change by looking at two different screenshots",
+			"the optimisation might have changed how things look and we are not sure",
+			"side-by-side screenshots never seem to match up"
+		],
+		prompt: "Set up a controlled before-and-after comparison for this visual change. Make the two captures identical except for the change: same camera position and angle, time of day, weather, random seed, resolution and quality settings, with animation paused or captured on the same frame. Turn off or settle auto-exposure first, because exposure drifting between captures will look like the change. Save stills losslessly, not as compressed screenshots or streamed video. Present them as a flip, toggling between A and B in the same place, rather than side by side, since the eye spots a change far more easily when the image switches in place. Add a difference image to show where pixels changed. Choose several views, including the worst case for the change, not just the hero shot. For anything that moves, such as temporal anti-aliasing, shimmer or ghosting, capture short lossless clips at the same frame rate, because stills hide temporal artefacts.",
+		why: "Locking exposure and the random seed removes the differences that are not the change, and asking for a flip rather than side by side makes small changes visible. The temporal-clip instruction catches artefacts that a pair of stills will always miss.",
+		watchOut: "Whoever made the change knows which capture is which and tends to see an improvement. When the decision is a matter of taste, hide the labels.",
+		related: [
+			"blind-review",
+			"reference-matching",
+			"visual-regression-testing",
+			"regression-benchmarking"
+		],
+		tags: [
+			"game development",
+			"rendering",
+			"art review",
+			"comparison",
+			"captures"
+		]
+	},
+	{
+		id: "blind-review",
+		name: "Blind Review",
+		aka: [
+			"blind comparison",
+			"blind A/B test",
+			"ABX test",
+			"double-blind listening test",
+			"unlabelled review"
+		],
+		origin: "Controlled experiment practice; used widely in audio as ABX listening tests",
+		domains: ["games", "research"],
+		intents: ["critique", "decide"],
+		oneLiner: "Have reviewers judge versions of an asset or build without knowing which is which, so the choice reflects what they see or hear rather than who made it or which one is new.",
+		useWhen: [
+			"everyone prefers the new version as soon as they know it is the new one",
+			"the review always goes the way the senior artist wants",
+			"we spent a month on the new compression and I am not sure anyone can hear the difference",
+			"two mixes sound different to me but I suspect it is just volume",
+			"feedback on the build is coloured by who worked on it"
+		],
+		prompt: "Run a blind comparison for this decision. First write down the question, because it changes the test: which one do people prefer, or can anyone tell them apart at all, which needs a discrimination test such as ABX. Remove every label, file name and tell, and randomise which version appears first or on which side for each reviewer. Have someone who does not know the answer run the session, or follow a script, so their reactions do not give it away. Match the things that bias judgement but are not the change: loudness for audio, since the louder version is reliably preferred, and resolution, crop and exposure for images. Include at least one pair where both sides are identical as a control, so you can see which reviewers report differences that are not there. Collect every judgement in writing before revealing anything. Then say how many reviewers and trials are needed before the result means more than chance.",
+		why: "Loudness matching and the identical-pair control are the instructions people leave out, and they are what separate a real preference from a volume difference or a reviewer who always hears a change.",
+		watchOut: "Blind preference tests measure first impressions. Something that wins in a ten-second comparison can tire people over a long session, so match the test to how the asset is actually experienced.",
+		related: [
+			"ab-captures",
+			"design-critique",
+			"confounders-check",
+			"pre-registration"
+		],
+		tags: [
+			"game development",
+			"review",
+			"bias",
+			"evaluation",
+			"audio"
+		]
+	},
+	{
+		id: "reference-matching",
+		name: "Reference Matching",
+		aka: [
+			"photo reference matching",
+			"photo targets",
+			"match to reference",
+			"photographic ground truth"
+		],
+		origin: "Film visual effects and real-time rendering practice",
+		domains: ["games", "design"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Recreate a real photograph in the engine under matching camera and lighting conditions and compare the two directly, so rendering and materials are tuned against evidence instead of memory.",
+		useWhen: [
+			"the scene looks like a game but I cannot say why",
+			"the grass looks fake and nobody agrees what is wrong with it",
+			"we keep tweaking the sky and it never looks like a real sky",
+			"the materials look plastic next to the concept photo",
+			"every artist has a different idea of what realistic means"
+		],
+		prompt: "Set up a reference match for this scene or material. Choose photographs whose conditions are known: time of day, weather, camera, lens and ideally exposure settings, and preferably with a grey ball, chrome ball or colour chart in frame to calibrate against. Recreate the camera in engine, including focal length and exposure, and match the lighting as closely as the engine allows. Compare with grading and stylised post-processing turned off, then add them back. Match in order of scale: first overall exposure and the brightness ratios between sky, sunlit and shadowed surfaces, then colour and saturation, then material response, and only then texture detail, because detail work is wasted while the values are wrong. Measure with a pixel or luminance picker on matching regions, not by eye alone, and compare by flipping at the same framing. Finally, list where the art direction deliberately departs from the photo, so those differences are not corrected away.",
+		why: "Matching big brightness ratios before texture detail is the instruction that saves the most time, since most fake-looking scenes are wrong in their values, not their textures. Recording deliberate departures keeps realism from overriding the art direction.",
+		watchOut: "A camera has its own response and white balance. Treat the photo as evidence about relationships between values, not as a target to copy pixel for pixel.",
+		related: [
+			"look-development",
+			"ab-captures",
+			"visual-hierarchy"
+		],
+		tags: [
+			"game development",
+			"rendering",
+			"art direction",
+			"lighting",
+			"materials"
+		]
+	},
+	{
+		id: "look-development",
+		name: "Look Development",
+		aka: [
+			"lookdev",
+			"look dev",
+			"lookdev scene",
+			"asset look validation"
+		],
+		origin: "Animation and visual effects studio practice, adopted by game art teams",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "Define and validate how assets should look in a controlled scene, under several known lighting conditions and the game's own post-processing, before they are placed into levels.",
+		useWhen: [
+			"the character looked great in the modelling tool and terrible in the level",
+			"assets look fine in one level and wrong in the next",
+			"every artist lights their test scene differently",
+			"props from different artists do not look like they belong in the same game",
+			"we keep fixing materials after they are already in the world"
+		],
+		prompt: "Set up a look development process for this project. Build a standard review scene with fixed lighting setups: a neutral grey environment, a few environment maps covering bright daylight, overcast and a dark interior, and the harshest lighting the game actually contains. Include reference objects such as a grey ball, a chrome ball and a colour chart, and a turntable so assets are seen from every side. Use the same tonemapper, exposure and post-processing as the shipping game, since an asset approved under different settings has not been approved. Write checks every asset must pass: albedo values within a physically plausible range, avoiding pure black and pure white, roughness that reads correctly in every lighting setup, and scale against a standard reference figure. Define the visual target with paintovers or reference images, and the sign-off: who approves, in which lighting setups, and what screenshots go with the approval.",
+		why: "Requiring the shipping post-processing and the harshest in-game lighting is what stops assets from passing review and then breaking in the level. Fixed lighting setups make assets from different artists comparable.",
+		watchOut: "A review scene is not the game. Spot-check approved assets in real levels, especially ones whose lighting differs most from the review setups.",
+		related: [
+			"reference-matching",
+			"ab-captures",
+			"design-critique",
+			"design-system-governance"
+		],
+		tags: [
+			"game development",
+			"art pipeline",
+			"materials",
+			"lighting",
+			"art direction"
+		]
+	},
+	{
+		id: "gameplay-telemetry",
+		name: "Gameplay Telemetry",
+		aka: [
+			"heatmaps",
+			"death heatmaps",
+			"player telemetry",
+			"game analytics",
+			"telemetry heatmaps"
+		],
+		origin: "Game analytics and level design practice",
+		domains: ["games", "product"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Record what players do in the game, such as where they die, quit, get stuck or travel, and plot it over the level, so design decisions rest on the behaviour of many players rather than a few anecdotes.",
+		useWhen: [
+			"we do not know where players are giving up",
+			"reviews say the third level is too hard but we cannot see where",
+			"we want to know which routes players actually take through the map",
+			"nobody uses the side area we spent a month building",
+			"we cannot tell whether the balance patch helped"
+		],
+		prompt: "Plan gameplay data collection for this game. Start from the design questions, such as where players quit, which encounters kill most often and which routes they take, and derive the events from them rather than logging everything. For each event, record position, level, build version, session, time played and some measure of progress or skill. When plotting heatmaps, normalise by traffic: show deaths per player who reached an area, not raw deaths, because busy areas collect more of everything. Segment by build and by player group, since merging data from different builds or from new and veteran players smears real problems away. Pair death and quit maps with path and time-spent maps, so you can see where people went as well as where they failed. Say how data is sampled and sent so it does not affect performance, and the consent and privacy rules for collecting it. Finish with what the data cannot tell you, which is why players did something, and how a playtest will answer that.",
+		why: "Normalising by traffic is what keeps a heatmap from simply showing where most players go. Separating builds and player groups stops the data from averaging out the very problem you are looking for.",
+		watchOut: "Players who quit early leave less data than those who finish. Look at who is missing from the data before trusting what it shows.",
+		related: [
+			"playtesting",
+			"cohort-analysis",
+			"survivorship-bias",
+			"user-journey-mapping",
+			"observability-instrumentation"
+		],
+		tags: [
+			"game development",
+			"analytics",
+			"telemetry",
+			"heatmaps",
+			"level design"
+		]
+	},
+	{
+		id: "playtesting",
+		name: "Playtesting",
+		aka: [
+			"playtest",
+			"Kleenex testing",
+			"fresh-eyes playtest",
+			"silent observation playtest"
+		],
+		origin: "Game development practice; \"Kleenex tester\" is industry slang for a player used once so they stay new to the game",
+		domains: ["games", "research"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Watch people who have never seen the game play it without help, then compare what they experienced with what the design intended, focusing on difficulty, understanding and engagement rather than task completion.",
+		useWhen: [
+			"the team thinks the game is easy and new players keep dying",
+			"we have played it so much we cannot tell whether it is fun",
+			"players miss the mechanic the whole level is built around",
+			"the tutorial made sense to us but nobody outside the team gets it",
+			"testers say they liked it and then stop playing after ten minutes"
+		],
+		prompt: "Write a plan for observing new players with this build. Recruit people who match the target audience and have not played it, and use each one only once for a given section, since a returning player has already learned it. Before the session, write down what you intend players to feel, understand and do at each point, so observations can be compared against intent. Give minimal instructions and stay silent while they play: no explaining, no hints, no reacting, because the moment you help you lose what you came to see. Do not ask them to narrate, as talking aloud changes how people play fast or demanding games. Record screen, face and controller if possible, and note where they hesitate, die, get lost, misread something or put the controller down. Afterwards, ask what they remember and what they think the goal was in their own words, before any question about whether they enjoyed it. Finish with how findings are compared across players and turned into changes for the next build.",
+		why: "Writing the intended experience down first turns watching into measurement, and banning help and narration keeps the session from teaching the game it is supposed to test. That is the main difference from a task-based usability test.",
+		watchOut: "Players are good at showing where something is wrong and poor at prescribing the fix. Treat suggested solutions as signs of a problem, not as design.",
+		related: [
+			"think-aloud-usability-test",
+			"gameplay-telemetry",
+			"blind-review",
+			"exploratory-testing-charter",
+			"flow-state"
+		],
+		tags: [
+			"game development",
+			"playtesting",
+			"user research",
+			"game design",
+			"observation"
+		]
+	}
+];
 // src/data/concepts/index.ts
 var CONCEPTS = [
 	...framing,
@@ -23671,7 +33888,18 @@ var CONCEPTS = [
 	...frontend,
 	...practice,
 	...platform,
-	...mlSystems
+	...mlSystems,
+	...gameFeel,
+	...gameDesign,
+	...gameUx,
+	...netcode,
+	...gamePerf,
+	...lighting,
+	...materials,
+	...camera,
+	...gameWorld,
+	...gameAudio,
+	...gameProduction
 ];
 var CONCEPTS_BY_ID = new Map(CONCEPTS.map((c) => [c.id, c]));
 function getConcept(id) {
@@ -23683,6 +33911,7 @@ var DOMAIN_LABELS = {
 	engineering: "Engineering",
 	security: "Security & privacy",
 	design: "Design & UX",
+	games: "Game development",
 	writing: "Writing",
 	research: "Research",
 	strategy: "Strategy",

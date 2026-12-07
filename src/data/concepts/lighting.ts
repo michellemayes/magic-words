@@ -83,7 +83,7 @@ export const lighting: Concept[] = [
       'Treating exposure as a camera setting with histogram metering is the step most setups skip, and without it physical light units are unusable. The hue-shift question forces a deliberate tone mapper choice instead of a default.',
     watchOut:
       'Auto-exposure that adapts too fast makes the image pump when bright objects cross the view. Give designers a way to lock or bias it per area.',
-    related: ['linear-colour-space', 'physically-based-sun-and-sky', 'physically-based-rendering'],
+    related: ['linear-colour-space', 'physically-based-sun-and-sky', 'physically-based-rendering', 'tone-mapping', 'eye-adaptation'],
     tags: ['rendering', 'hdr', 'exposure', 'tone mapping', 'post-processing'],
   },
 
@@ -317,7 +317,7 @@ export const lighting: Concept[] = [
       'Naming the blind spots first and requiring a fallback for each turns a fragile effect into a supplement. The camera sweep test reproduces the failure players see.',
     watchOut:
       'It cannot be the only GI source. Without a fallback the lighting visibly changes as the player looks around.',
-    related: ['global-illumination', 'ambient-occlusion', 'voxel-gi'],
+    related: ['global-illumination', 'ambient-occlusion', 'voxel-gi', 'screen-space-reflections'],
     tags: ['rendering', 'global illumination', 'screen space', 'temporal', 'artefacts'],
   },
 
@@ -443,7 +443,7 @@ export const lighting: Concept[] = [
       'Concentrating probes at lighting transitions, rather than evenly, is the placement rule most people miss. The ringing note explains a dark-side artefact that is otherwise hard to diagnose.',
     watchOut:
       'Probes are low frequency. They will not give a dynamic object a sharp shadow edge, so pair them with real shadows and occlusion.',
-    related: ['ddgi', 'global-illumination', 'image-based-lighting', 'capsule-shadows'],
+    related: ['ddgi', 'global-illumination', 'image-based-lighting', 'capsule-shadows', 'reflection-probes'],
     tags: ['rendering', 'probes', 'indirect lighting', 'spherical harmonics', 'baking'],
   },
 

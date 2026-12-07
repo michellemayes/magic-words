@@ -23,7 +23,7 @@ export const gameWorld: Concept[] = [
       'Asking for the list of what it does not handle, checked against real content, is the step that saves a failed migration: foliage, deforming meshes and aggregate geometry are where it breaks. The pixel-error target makes the selection criterion concrete rather than "automatic LOD".',
     watchOut:
       'It moves cost rather than removing it. Small scenes or stylised low-poly art may gain nothing and still pay the overhead, and source assets get much larger.',
-    related: ['mesh-shaders', 'silhouette-detail', 'performance-budget', 'profiling-before-optimizing'],
+    related: ['mesh-shaders', 'silhouette-detail', 'performance-budget', 'profiling-before-optimizing', 'level-of-detail'],
     tags: ['rendering', 'geometry', 'lod', 'gpu', 'performance'],
   },
 

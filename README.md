@@ -91,7 +91,7 @@ happens.
 
 ## The index
 
-693 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
+958 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
 research, strategy, data, learning, people & career, and working with AI.
 
 Engineering is the deepest at roughly 500 entries, organised into sixteen families: architecture,

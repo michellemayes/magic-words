@@ -48,13 +48,13 @@ export const netcode: Concept[] = [
       'Comparing against the stored prediction for the same input, rather than the current state, is the detail that makes it correct. Separating the simulation correction from the visual blend, and counting corrections, turns snapping from a feeling into a number you can chase.',
     watchOut:
       'Replay costs a full simulation step per buffered input on every update, which adds up at high ping and high tick rates. Keep the player step cheap and isolated from the rest of the world.',
-    related: ['client-side-prediction', 'rubber-banding', 'simulation-determinism', 'authoritative-server'],
+    related: ['client-side-prediction', 'network-rubber-banding', 'simulation-determinism', 'authoritative-server'],
     tags: ['netcode', 'multiplayer', 'prediction', 'correction', 'game networking'],
   },
 
   {
-    id: 'rubber-banding',
-    name: 'Rubber-Banding',
+    id: 'network-rubber-banding',
+    name: 'Rubber-Banding (Network)',
     aka: ['rubberbanding', 'warping', 'snapping back', 'network snap-back'],
     origin: 'Player term for the symptom in online games; also used, separately, for catch-up AI in racing games',
     domains: ['games', 'engineering'],
@@ -124,7 +124,7 @@ export const netcode: Concept[] = [
       'The sender-side threshold is the half people forget, and it turns the motion model into a bandwidth saving as well as a smoothing method. Capping extrapolation time and naming entities that turn instantly prevents the overshoot the technique is known for.',
     watchOut:
       'People change direction faster than any physics model predicts, so extrapolated characters look wrong more often than extrapolated vehicles. Most shooters interpolate players and extrapolate only briefly as a fallback.',
-    related: ['entity-interpolation', 'network-bandwidth-budget', 'rubber-banding', 'client-side-prediction'],
+    related: ['entity-interpolation', 'network-bandwidth-budget', 'network-rubber-banding', 'client-side-prediction'],
     tags: ['netcode', 'multiplayer', 'extrapolation', 'vehicles', 'game networking'],
   },
 
@@ -301,7 +301,7 @@ export const netcode: Concept[] = [
       'Measuring variation with a percentile rather than an average, and adapting slowly, keeps the buffer both smooth and short. Feeding input buffer health back to the client keeps the server from running dry or building a backlog.',
     watchOut:
       'Every millisecond of buffer is a millisecond of latency. A buffer sized for the worst connection makes the game worse for everyone else, so size it per client.',
-    related: ['entity-interpolation', 'game-clock-synchronization', 'percentile-latency', 'rubber-banding'],
+    related: ['entity-interpolation', 'game-clock-synchronization', 'percentile-latency', 'network-rubber-banding'],
     tags: ['netcode', 'multiplayer', 'jitter', 'buffering', 'game networking'],
   },
 
@@ -352,7 +352,7 @@ export const netcode: Concept[] = [
       'Listing every stage, including frames queued between CPU and GPU, exposes delay that frame-rate numbers hide. Insisting on a direct measurement with a camera or photodiode catches stages no profiler shows.',
     watchOut:
       'Removing queued frames can lower throughput and cause stutter on uneven workloads. Watch frame pacing as you cut latency, not just the average.',
-    related: ['perceived-performance', 'percentile-latency', 'tick-rate', 'hot-path-identification'],
+    related: ['perceived-performance', 'percentile-latency', 'tick-rate', 'hot-path-identification', 'frame-pacing', 'input-buffering'],
     tags: ['latency', 'input', 'rendering', 'game feel', 'measurement'],
   },
 
@@ -507,7 +507,7 @@ export const netcode: Concept[] = [
       'The clamp on accumulated time and the interpolated render are the two parts most often left out. The first prevents the spiral after a hitch; the second removes the judder a fixed step otherwise causes on high refresh displays.',
     watchOut:
       'Interpolating the render adds up to one step of visual latency. Extrapolating instead removes it but can show states that never happen, so choose deliberately.',
-    related: ['simulation-determinism', 'tick-rate', 'client-side-prediction', 'input-to-photon-latency'],
+    related: ['simulation-determinism', 'tick-rate', 'client-side-prediction', 'input-to-photon-latency', 'frame-pacing'],
     tags: ['game loop', 'physics', 'simulation', 'frame rate', 'determinism'],
   },
 

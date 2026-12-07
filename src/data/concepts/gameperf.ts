@@ -253,7 +253,7 @@ export const gamePerf: Concept[] = [
       'Screen-size switching and hysteresis prevent the two most visible faults, and extending reduction to materials, animation and shadows usually saves more than triangle reduction alone.',
     watchOut:
       'Automatic mesh simplification breaks silhouettes and UV seams. Check the levels that will be seen most, such as characters at mid distance, by eye.',
-    related: ['hierarchical-lod', 'impostors', 'visibility-culling', 'overdraw'],
+    related: ['hierarchical-lod', 'impostors', 'visibility-culling', 'overdraw', 'virtualized-geometry'],
     tags: ['game performance', 'rendering', 'lod', 'content'],
   },
 
@@ -380,7 +380,7 @@ export const gamePerf: Concept[] = [
       'The always-resident fallback and the prediction along velocity are the two decisions that separate blurry-for-a-moment from missing or hitching. Naming teleports and fast travel stops the design from being tuned only for walking speed.',
     watchOut:
       'Streaming that keeps up on fast storage can fall behind badly on slower drives. Test on the slowest storage the game supports.',
-    related: ['streaming-vs-buffering', 'gpu-asset-compression', 'hitches-and-stutter', 'lazy-vs-eager-loading'],
+    related: ['streaming-vs-buffering', 'gpu-asset-compression', 'hitches-and-stutter', 'lazy-vs-eager-loading', 'loading-masking'],
     tags: ['game performance', 'streaming', 'memory', 'open world'],
   },
 
@@ -609,7 +609,7 @@ export const gamePerf: Concept[] = [
       'The mip bias and the motion vectors for transparencies are the two details that decide whether upscaling looks sharp or smeared, and both are easy to miss. Rendering UI after upscaling keeps text crisp at any internal resolution.',
     watchOut:
       'Dynamic resolution only helps when the GPU is the limit and the cost scales with pixels. It does nothing for a CPU-bound frame.',
-    related: ['cpu-vs-gpu-bound', 'variable-rate-shading', 'frame-budget', 'gpu-profiling'],
+    related: ['cpu-vs-gpu-bound', 'variable-rate-shading', 'frame-budget', 'gpu-profiling', 'temporal-upscaling'],
     tags: ['game performance', 'rendering', 'resolution', 'upscaling'],
   },
 

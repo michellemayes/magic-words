@@ -354,7 +354,7 @@ export const camera: Concept[] = [
       'Testing on a saturated over-exposed light is the step that exposes hue shifts, which is the main practical difference between operators. Separating the HDR output path stops a single curve from being stretched to a job it cannot do.',
     watchOut:
       'Changing the tone mapper late changes every asset\'s look. Choose early and lock it, or plan time for a lighting and material pass afterwards.',
-    related: ['eye-adaptation', 'colour-grading-lut', 'bloom', 'physical-camera'],
+    related: ['eye-adaptation', 'colour-grading-lut', 'bloom', 'physical-camera', 'hdr-rendering'],
     tags: ['rendering', 'colour', 'hdr', 'post processing', 'look development'],
   },
 
@@ -738,7 +738,7 @@ export const camera: Concept[] = [
       'Listing the inputs to verify catches the most common cause of upscaler artefacts, which is bad or missing motion vectors and masks. The mip bias formula and the post-upscale ordering fix blurry textures and UI.',
     watchOut:
       'Upscalers hide low render resolution in still images and reveal it in motion. Judge quality from captured video of gameplay, not from screenshots.',
-    related: ['taa', 'motion-vectors', 'mip-mapping', 'disocclusion', 'performance-budget'],
+    related: ['taa', 'motion-vectors', 'mip-mapping', 'disocclusion', 'performance-budget', 'dynamic-resolution-upscaling'],
     tags: ['rendering', 'upscaling', 'performance', 'temporal', 'image quality'],
   },
 

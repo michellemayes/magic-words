@@ -153,7 +153,7 @@ export const gameProduction: Concept[] = [
       'Writing the intended experience down first turns watching into measurement, and banning help and narration keeps the session from teaching the game it is supposed to test. That is the main difference from a task-based usability test.',
     watchOut:
       'Players are good at showing where something is wrong and poor at prescribing the fix. Treat suggested solutions as signs of a problem, not as design.',
-    related: ['think-aloud-usability-test', 'gameplay-telemetry', 'blind-review', 'exploratory-testing-charter'],
+    related: ['think-aloud-usability-test', 'gameplay-telemetry', 'blind-review', 'exploratory-testing-charter', 'flow-state'],
     tags: ['game development', 'playtesting', 'user research', 'game design', 'observation'],
   },
 ]

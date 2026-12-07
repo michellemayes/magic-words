@@ -4,7 +4,7 @@ export const gameFeel: Concept[] = [
   {
     id: 'coyote-time',
     name: 'Coyote Time',
-    aka: ['input forgiveness', 'ledge grace period', 'grace window'],
+    aka: ['input forgiveness', 'ledge grace period', 'grace window', 'ledge forgiveness'],
     origin: 'Platformer game design; named for the cartoon coyote who runs off a cliff and only falls once he notices',
     domains: ['games', 'design'],
     intents: ['diagnose', 'structure'],
@@ -30,7 +30,7 @@ export const gameFeel: Concept[] = [
       'Naming both the late window and the input buffer, with a number in frames, gets a concrete mechanic instead of "make the controls more responsive". Asking what the window must not allow keeps the forgiveness from becoming an exploit.',
     watchOut:
       'Too much grace reads as floaty, and players notice when they can jump from thin air. Windows also interact with each other, so tune them together.',
-    related: ['hitstop', 'perceived-performance', 'fitts-law', 'principle-of-least-astonishment'],
+    related: ['hitstop', 'perceived-performance', 'fitts-law', 'principle-of-least-astonishment', 'input-buffering'],
     tags: ['game design', 'game feel', 'input', 'controls', 'forgiveness'],
   },
 
@@ -55,7 +55,7 @@ export const gameFeel: Concept[] = [
       'Scaling the pause by strength and keeping effects running through it are the two details that make it read as weight. Input buffering during the freeze stops it from making controls feel laggy.',
     watchOut:
       'Pauses add up. A long combo with a freeze on every hit can slow the game more than anyone intended, so cap the total.',
-    related: ['impact-frame', 'coyote-time', 'perceived-performance'],
+    related: ['impact-frame', 'coyote-time', 'perceived-performance', 'screen-shake', 'juice'],
     tags: ['game design', 'game feel', 'combat', 'juice', 'feedback'],
   },
 
@@ -640,7 +640,7 @@ export const gameFeel: Concept[] = [
       'Scaling effects to the importance of the event and the disabled-versus-enabled comparison keep the pass from becoming uniform noise. Starting with the most frequent actions points the work where it matters.',
     watchOut:
       'Juice cannot fix a dull core mechanic, and too much of it hides information and tires players. Treat it as amplification, not a substitute.',
-    related: ['feedback-layering', 'screen-shake', 'hitstop', 'squash-and-stretch', 'visual-hierarchy'],
+    related: ['feedback-layering', 'screen-shake', 'hitstop', 'squash-and-stretch', 'visual-hierarchy', 'impact-frame'],
     tags: ['game design', 'game feel', 'feedback', 'polish', 'juice'],
   },
 

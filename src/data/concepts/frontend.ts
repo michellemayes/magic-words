@@ -79,7 +79,7 @@ export const frontend: Concept[] = [
   {
     id: 'skeleton-vs-spinner',
     name: 'Loading State Design',
-    aka: ['skeleton screens', 'spinners', 'progress indication'],
+    aka: ['skeleton screens', 'spinners', 'progress indication', 'placeholders'],
     origin: 'Interface design practice; skeleton screens popularised by Luke Wroblewski',
     domains: ['design', 'engineering'],
     intents: ['decide', 'structure'],
@@ -404,7 +404,7 @@ export const frontend: Concept[] = [
   {
     id: 'client-error-monitoring',
     name: 'Client Error Monitoring',
-    aka: ['browser error reporting', 'crash reporting', 'source maps in production'],
+    aka: ['browser error reporting', 'crash reporting', 'source maps in production', 'crash dumps', 'minidumps'],
     origin: 'Frontend operations practice',
     domains: ['engineering'],
     intents: ['diagnose', 'structure'],
