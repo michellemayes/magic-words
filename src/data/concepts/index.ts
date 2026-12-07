@@ -27,6 +27,17 @@ import { frontend } from './frontend'
 import { practice } from './practice'
 import { platform } from './platform'
 import { mlSystems } from './mlsystems'
+import { gameFeel } from './gamefeel'
+import { gameDesign } from './gamedesign'
+import { gameUx } from './gameux'
+import { netcode } from './netcode'
+import { gamePerf } from './gameperf'
+import { lighting } from './lighting'
+import { materials } from './materials'
+import { camera } from './camera'
+import { gameWorld } from './gameworld'
+import { gameAudio } from './gameaudio'
+import { gameProduction } from './gameproduction'
 
 export const CONCEPTS: Concept[] = [
   ...framing,
@@ -57,6 +68,17 @@ export const CONCEPTS: Concept[] = [
   ...practice,
   ...platform,
   ...mlSystems,
+  ...gameFeel,
+  ...gameDesign,
+  ...gameUx,
+  ...netcode,
+  ...gamePerf,
+  ...lighting,
+  ...materials,
+  ...camera,
+  ...gameWorld,
+  ...gameAudio,
+  ...gameProduction,
 ]
 
 export const CONCEPTS_BY_ID: ReadonlyMap<string, Concept> = new Map(

@@ -1126,4 +1126,30 @@ export const testing: Concept[] = [
     related: ['canary-release', 'feature-flag-hygiene', 'synthetic-monitoring', 'smoke-test-suite'],
     tags: ['testing', 'production', 'observability', 'release'],
   },
+
+  {
+    id: 'vacuous-truth',
+    name: 'Vacuously True',
+    aka: ['vacuous truth', 'vacuous pass', 'empty domain', 'test that cannot fail'],
+    origin: 'Logic: a claim about every member of an empty set, or an implication whose condition never holds, is true by default',
+    domains: ['engineering', 'research'],
+    intents: ['critique', 'diagnose'],
+    oneLiner:
+      'A check that passes because there was nothing to check, such as a loop over an empty list or a rule whose condition never holds, is true and tells you nothing.',
+    useWhen: [
+      'the tests are green and the feature is plainly broken',
+      'the assertion is inside a loop and I am not sure the loop ever runs',
+      'the alert has never fired, which is either great or suspicious',
+      'every row passed validation and I do not know how many rows there were',
+      'the spec holds but I suspect it is trivially satisfied',
+    ],
+    prompt:
+      'Find the checks here that pass because there was nothing to check. Look for assertions inside loops or filters that may receive an empty collection; tests that never reach an assertion because of an early return, a swallowed exception, or an async call nobody awaited; mocks that replace the code under test; conditions of the form "if X then Y" where X is never true in the test data; alerts on metrics that are missing rather than zero; and formal properties whose precondition is unreachable. For each check, show that it can fail: break the code or data on purpose and confirm it goes red. Where a check ranges over a collection, also assert that the collection is not empty and report how many items were checked.',
+    why:
+      'Asking for proof that each check can fail is the direct test for vacuity, and asserting a non-zero count turns a silent empty pass into a visible failure.',
+    watchOut:
+      'Sometimes an empty set is the correct answer, such as no errors in the log. In that case, assert separately that the source was read at all.',
+    related: ['mutation-testing', 'test-oracle-problem', 'falsification-test', 'tla-spec-review', 'assertion-roulette'],
+    tags: ['testing', 'logic', 'false confidence', 'assertions', 'verification'],
+  },
 ]

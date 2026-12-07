@@ -54,7 +54,7 @@ export const frontend: Concept[] = [
   {
     id: 'perceived-performance',
     name: 'Perceived Performance',
-    aka: ['felt speed', 'response time psychology', 'progressive display'],
+    aka: ['perceived latency', 'felt speed', 'response time psychology', 'progressive display'],
     origin: 'Human-computer interaction research; Nielsen\'s response time limits',
     domains: ['design', 'engineering'],
     intents: ['reframe', 'structure'],

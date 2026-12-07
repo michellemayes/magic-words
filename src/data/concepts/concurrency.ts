@@ -247,7 +247,7 @@ export const concurrency: Concept[] = [
       'Aggregate throughput hides starvation completely, and distinguishing the three states from thread state plus completion counts is what selects the right fix.',
     watchOut:
       'Fairness costs throughput. A strictly fair queue is slower than an unfair one, and sometimes the unfairness is acceptable if bounded.',
-    related: ['lock-contention', 'read-write-locks', 'retry-with-backoff', 'priority-inversion'],
+    related: ['lock-contention', 'read-write-locks', 'retry-with-backoff', 'priority-inversion', 'liveness', 'deadlock-freedom'],
     tags: ['concurrency', 'fairness', 'diagnosis', 'liveness'],
   },
 
@@ -770,5 +770,57 @@ export const concurrency: Concept[] = [
       'The model is a second program and can be wrong in its own ways. Keep state spaces small with bounded constants and symmetry, and read "TLC found nothing" as true only for the bounds checked. A Lean proof covers the code only as far as the formalised function matches the implementation.',
     related: ['tla-spec-review', 'deterministic-simulation-testing', 'concurrency-testing', 'property-based-testing', 'minimal-reproducible-example'],
     tags: ['formal methods', 'tla+', 'lean', 'model checking', 'verification', 'concurrency', 'testing'],
+  },
+
+  {
+    id: 'liveness',
+    name: 'Liveness',
+    aka: ['liveness properties', 'safety versus liveness', 'progress guarantees', 'something good eventually happens'],
+    origin: 'Leslie Lamport\'s split of program properties into safety and liveness; formalised by Alpern and Schneider',
+    domains: ['engineering'],
+    intents: ['structure', 'critique'],
+    oneLiner:
+      'Safety says nothing bad ever happens and liveness says something good eventually does, and a system that does nothing at all satisfies every safety property.',
+    useWhen: [
+      'every check passes and the system still sometimes just hangs',
+      'our spec says what must never happen and nothing about what must happen',
+      'a request can wait forever and no test would ever notice',
+      'the protocol is correct but I cannot say it ever finishes',
+      'we proved it never corrupts data but not that it makes progress',
+    ],
+    prompt:
+      'State the correctness properties of this system as two separate lists. Safety properties: things that must never happen, each one violated by a finite sequence of steps you could show me. Liveness properties: things that must eventually happen, such as every request gets a response, every lock is eventually released, every enqueued job eventually runs. For each liveness property, say what fairness it relies on, for example that a ready worker eventually gets scheduled or a message is eventually delivered if resent, and whether we actually have that guarantee. Then convert each one into a bounded version we can monitor, with a deadline, because an unbounded eventually cannot be observed in production. Finish with the path where the system is safe because it stopped doing anything.',
+    why:
+      'Separating the lists exposes the common gap: specs and tests that only say what must not happen. Asking for the fairness assumption behind each liveness property is where the real bugs hide.',
+    watchOut:
+      'No finite test can prove a liveness property, only fail to find a violation. Bounded deadlines are a practical stand-in, not the same claim.',
+    related: ['deadlock-freedom', 'livelock-and-starvation', 'tla-spec-review', 'formal-model-checking', 'assertions-and-invariants'],
+    tags: ['concurrency', 'formal methods', 'correctness', 'progress', 'specification'],
+  },
+
+  {
+    id: 'deadlock-freedom',
+    name: 'Deadlock Freedom',
+    aka: ['lock ordering', 'coffman conditions', 'circular wait', 'deadlock avoidance'],
+    origin: 'Coffman, Elphick and Shoshani\'s four necessary conditions for deadlock, 1971',
+    domains: ['engineering'],
+    intents: ['structure', 'critique'],
+    oneLiner:
+      'Prove that no reachable state has a cycle of participants each waiting on another, usually by breaking one of the four conditions every deadlock needs.',
+    useWhen: [
+      'we fixed one hang by reordering locks and I do not trust that it is the last',
+      'two services occasionally wait on each other forever',
+      'adding a new lock somewhere made the system freeze under load',
+      'the goroutines all block and nothing panics',
+      'I want to know this cannot hang, not just that it has not yet',
+    ],
+    prompt:
+      'Show that this code cannot deadlock, or find where it can. List every resource a participant can wait on: locks, semaphores, channel sends and receives, connection pool slots, database row locks, and calls to other services that block. Draw the wait-for relationships as a graph. A deadlock needs all four Coffman conditions: mutual exclusion, hold and wait, no preemption, and circular wait. For each place we hold one resource while waiting on another, say which condition we break. The usual choice is a single global order for acquiring resources, enforced in code rather than by convention, or timeouts that release everything and retry. Flag lock acquisitions inside callbacks or across await points, where the order is hard to see. Finish with how we check it continuously, such as a lock-order checker in tests.',
+    why:
+      'Listing every kind of wait, not only mutexes, catches deadlocks through pools, channels and remote calls. Naming the condition each design breaks turns "be careful with locks" into an argument you can check.',
+    watchOut:
+      'Freedom from deadlock does not mean progress. Timeouts and retries can turn a deadlock into a livelock, so check liveness separately.',
+    related: ['liveness', 'livelock-and-starvation', 'database-deadlocks', 'lock-contention', 'formal-model-checking'],
+    tags: ['concurrency', 'locks', 'deadlock', 'correctness', 'design'],
   },
 ]

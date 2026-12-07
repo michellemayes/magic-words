@@ -8,6 +8,7 @@ export type Domain =
   | 'engineering'
   | 'security'
   | 'design'
+  | 'games'
   | 'writing'
   | 'research'
   | 'strategy'
@@ -72,6 +73,7 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   engineering: 'Engineering',
   security: 'Security & privacy',
   design: 'Design & UX',
+  games: 'Game development',
   writing: 'Writing',
   research: 'Research',
   strategy: 'Strategy',

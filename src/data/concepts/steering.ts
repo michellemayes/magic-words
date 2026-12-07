@@ -307,7 +307,7 @@ export const steering: Concept[] = [
       'Do not write the full thing yet. First give me an outline: sections, one line each on what goes in them, and the approximate length of each. Wait for my approval, and flag any section where you think my structure is wrong before we start. Then write one section at a time, stopping after each so I can redirect. Carry forward what I correct in earlier sections without me repeating it.',
     why:
       'A wrong outline costs one exchange to fix; a wrong 3000-word draft costs a regeneration and usually anchors the second attempt on the first one\'s mistakes.',
-    related: ['output-contract', 'interview-me-first', 'negative-space-prompting', 'work-breakdown-structure'],
+    related: ['output-contract', 'interview-me-first', 'negative-space-prompting', 'work-breakdown-structure', 'progressive-disclosure-ui'],
     tags: ['prompting', 'long form', 'writing', 'iteration', 'control'],
   },
 
