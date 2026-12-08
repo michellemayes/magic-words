@@ -7,7 +7,9 @@
  * self-contained directory with no install step. Edit the corpus or the
  * ranking there and rebuild; edits made here are lost on the next build.
  */
-import process from "node:process";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import process$1 from "node:process";
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -6285,6 +6287,7 @@ var InitializeRequestSchema = RequestSchema.extend({
 	method: literal("initialize"),
 	params: InitializeRequestParamsSchema
 });
+var isInitializeRequest = (value) => InitializeRequestSchema.safeParse(value).success;
 /**
 * Capabilities that a server may support. Known capabilities are defined here, in this schema, but this is not a closed set: any server can define its own, additional capabilities.
 */
@@ -7821,7 +7824,7 @@ function serializeMessage(message) {
 * This transport is only available in Node.js environments.
 */
 var StdioServerTransport = class {
-	constructor(_stdin = process.stdin, _stdout = process.stdout, options) {
+	constructor(_stdin = process$1.stdin, _stdout = process$1.stdout, options) {
 		this._stdin = _stdin;
 		this._stdout = _stdout;
 		this._started = false;
@@ -58412,7 +58415,921 @@ function createServer() {
 	});
 	return server;
 }
+/*!
+* content-type
+* Copyright(c) 2015 Douglas Christopher Wilson
+* MIT Licensed
+*/
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/mediaType.js
+var import_content_type = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports) => {
+	/**
+	* RegExp to match *( ";" parameter ) in RFC 7231 sec 3.1.1.1
+	*
+	* parameter     = token "=" ( token / quoted-string )
+	* token         = 1*tchar
+	* tchar         = "!" / "#" / "$" / "%" / "&" / "'" / "*"
+	*               / "+" / "-" / "." / "^" / "_" / "`" / "|" / "~"
+	*               / DIGIT / ALPHA
+	*               ; any VCHAR, except delimiters
+	* quoted-string = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+	* qdtext        = HTAB / SP / %x21 / %x23-5B / %x5D-7E / obs-text
+	* obs-text      = %x80-FF
+	* quoted-pair   = "\" ( HTAB / SP / VCHAR / obs-text )
+	*/
+	var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
+	/**
+	* RegExp to match quoted-pair in RFC 7230 sec 3.2.6
+	*
+	* quoted-pair = "\" ( HTAB / SP / VCHAR / obs-text )
+	* obs-text    = %x80-FF
+	*/
+	var QESC_REGEXP = /\\([\u000b\u0020-\u00ff])/g;
+	/**
+	* RegExp to match type in RFC 7231 sec 3.1.1.1
+	*
+	* media-type = type "/" subtype
+	* type       = token
+	* subtype    = token
+	*/
+	var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+	exports.parse = parse;
+	/**
+	* Parse media type to object.
+	*
+	* @param {string|object} string
+	* @return {Object}
+	* @public
+	*/
+	function parse(string) {
+		if (!string) throw new TypeError("argument string is required");
+		var header = typeof string === "object" ? getcontenttype(string) : string;
+		if (typeof header !== "string") throw new TypeError("argument string is required to be a string");
+		var index = header.indexOf(";");
+		var type = index !== -1 ? header.slice(0, index).trim() : header.trim();
+		if (!TYPE_REGEXP.test(type)) throw new TypeError("invalid media type");
+		var obj = new ContentType(type.toLowerCase());
+		if (index !== -1) {
+			var key;
+			var match;
+			var value;
+			PARAM_REGEXP.lastIndex = index;
+			while (match = PARAM_REGEXP.exec(header)) {
+				if (match.index !== index) throw new TypeError("invalid parameter format");
+				index += match[0].length;
+				key = match[1].toLowerCase();
+				value = match[2];
+				if (value.charCodeAt(0) === 34) {
+					value = value.slice(1, -1);
+					if (value.indexOf("\\") !== -1) value = value.replace(QESC_REGEXP, "$1");
+				}
+				obj.parameters[key] = value;
+			}
+			if (index !== header.length) throw new TypeError("invalid parameter format");
+		}
+		return obj;
+	}
+	/**
+	* Get content-type from req/res objects.
+	*
+	* @param {object}
+	* @return {Object}
+	* @private
+	*/
+	function getcontenttype(obj) {
+		var header;
+		if (typeof obj.getHeader === "function") header = obj.getHeader("content-type");
+		else if (typeof obj.headers === "object") header = obj.headers && obj.headers["content-type"];
+		if (typeof header !== "string") throw new TypeError("content-type header is missing from object");
+		return header;
+	}
+	/**
+	* Class to represent a content type.
+	* @private
+	*/
+	function ContentType(type) {
+		this.parameters = Object.create(null);
+		this.type = type;
+	}
+})))(), 1);
+/**
+* Extracts the media type (the lowercased `type/subtype` pair, without
+* parameters) from a raw `Content-Type` header value, or `undefined` when the
+* header is missing or empty.
+*
+* Content-Type comparisons must use the parsed media type, never a substring
+* search of the raw header: a value like `text/plain; a=application/json`
+* contains the substring `application/json` but its media type is
+* `text/plain`, and case variants or parameters make naive string comparison
+* wrong in both directions.
+*
+* "Essence" is the WHATWG MIME Sniffing standard's term for the bare
+* `type/subtype` pair (https://mimesniff.spec.whatwg.org/#mime-type-essence);
+* the Fetch standard's request classification is defined against it
+* (https://fetch.spec.whatwg.org/#cors-safelisted-request-header).
+*
+* Parsing is RFC 9110 (`content-type` package) first. When the parameter
+* section is malformed (`application/json;`, `application/json; charset=`),
+* browsers and most HTTP stacks still derive the media type from the segment
+* before the first `;` — the fallback matches that widely-implemented
+* behavior, so a header whose media type is unambiguous is not rejected for
+* a sloppy parameter section.
+*/
+function mediaTypeEssence(header) {
+	if (!header) return;
+	try {
+		return import_content_type.parse(header).type;
+	} catch {
+		const essence = (header.split(";", 1)[0] ?? "").trim().toLowerCase();
+		if (essence === "" || header.slice(essence.length).includes(",")) return;
+		return essence;
+	}
+}
+/**
+* Whether a raw `Content-Type` header value denotes `application/json`.
+* Parameters (for example `charset=utf-8`) are allowed and ignored; malformed
+* parameter sections do not reject a header whose media type is unambiguously
+* `application/json` (see `mediaTypeEssence` for the exact grammar).
+*/
+function isJsonContentType(header) {
+	if (header === "application/json") return true;
+	return mediaTypeEssence(header) === "application/json";
+}
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/requestBody.js
+/** Default upper bound, in bytes, on a request body read by the HTTP entry points (4 MiB). */
+var DEFAULT_MAX_REQUEST_BODY_SIZE = 4194304;
+/** The message answered with 413 for a request body over `maxBytes`. */
+function requestBodyTooLargeMessage(maxBytes) {
+	return `Payload Too Large: Request body must not exceed ${maxBytes} bytes`;
+}
+/**
+* Resolves a `maxRequestBodySize` option to the bound to apply: the default when
+* omitted, otherwise the value itself, which must be a positive finite number of
+* bytes (a `RangeError` is thrown at configuration time for anything else).
+*/
+function resolveMaxRequestBodySize(value) {
+	if (value === void 0) return DEFAULT_MAX_REQUEST_BODY_SIZE;
+	if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) throw new RangeError(`maxRequestBodySize must be a positive number of bytes, got ${String(value)}`);
+	return value;
+}
+/**
+* Reads a request body as text, up to `maxBytes` (default
+* {@linkcode DEFAULT_MAX_REQUEST_BODY_SIZE}). A declared `Content-Length` over the
+* limit is refused without reading anything; otherwise the read stops as soon as
+* more than the limit has arrived. Stream failures propagate.
+*/
+async function readRequestBody(request, maxBytes = DEFAULT_MAX_REQUEST_BODY_SIZE) {
+	if (Number(request.headers.get("content-length")) > maxBytes) return { tooLarge: true };
+	if (request.body === null) return {
+		tooLarge: false,
+		text: ""
+	};
+	const reader = request.body.getReader();
+	const decoder = new TextDecoder();
+	let received = 0;
+	let text = "";
+	try {
+		for (;;) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			received += value.byteLength;
+			if (received > maxBytes) return { tooLarge: true };
+			text += decoder.decode(value, { stream: true });
+		}
+	} finally {
+		reader.releaseLock();
+	}
+	return {
+		tooLarge: false,
+		text: text + decoder.decode()
+	};
+}
+var MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
+/** Arms an unref'd timer, or disables keep-alive for invalid delays. */
+function armSseKeepAlive(intervalMs, onTick) {
+	if (!Number.isFinite(intervalMs) || intervalMs < 1) return;
+	const timer = setInterval(onTick, Math.min(intervalMs, MAX_TIMER_DELAY_MS));
+	timer.unref?.();
+	return timer;
+}
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/webStandardStreamableHttp.js
+/**
+* Web Standards Streamable HTTP Server Transport
+*
+* This is the core transport implementation using Web Standard APIs (Request, Response, ReadableStream).
+* It can run on any runtime that supports Web Standards: Node.js 18+, Cloudflare Workers, Deno, Bun, etc.
+*
+* For Node.js Express/HTTP compatibility, use `StreamableHTTPServerTransport` which wraps this transport.
+*/
+/**
+* Server transport for Web Standards Streamable HTTP: this implements the MCP Streamable HTTP transport specification
+* using Web Standard APIs (Request, Response, ReadableStream).
+*
+* This transport works on any runtime that supports Web Standards: Node.js 18+, Cloudflare Workers, Deno, Bun, etc.
+*
+* Usage example:
+*
+* ```typescript
+* // Stateful mode - server sets the session ID
+* const statefulTransport = new WebStandardStreamableHTTPServerTransport({
+*   sessionIdGenerator: () => crypto.randomUUID(),
+* });
+*
+* // Stateless mode - explicitly set session ID to undefined
+* const statelessTransport = new WebStandardStreamableHTTPServerTransport({
+*   sessionIdGenerator: undefined,
+* });
+*
+* // Hono.js usage
+* app.all('/mcp', async (c) => {
+*   return transport.handleRequest(c.req.raw);
+* });
+*
+* // Cloudflare Workers usage
+* export default {
+*   async fetch(request: Request): Promise<Response> {
+*     return transport.handleRequest(request);
+*   }
+* };
+* ```
+*
+* In stateful mode:
+* - Session ID is generated and included in response headers
+* - Session ID is always included in initialization responses
+* - Requests with invalid session IDs are rejected with 404 Not Found
+* - Non-initialization requests without a session ID are rejected with 400 Bad Request
+* - State is maintained in-memory (connections, message history)
+*
+* In stateless mode:
+* - No Session ID is included in any responses
+* - No session validation is performed
+*/
+var WebStandardStreamableHTTPServerTransport = class {
+	constructor(options = {}) {
+		this._started = false;
+		this._hasHandledRequest = false;
+		this._streamMapping = /* @__PURE__ */ new Map();
+		this._requestToStreamMapping = /* @__PURE__ */ new Map();
+		/**
+		* Request streams whose client holds a Last-Event-ID cursor (at least one
+		* id-bearing event was delivered on them), so a stored response can be
+		* replayed on resume.
+		*/
+		this._resumableStreams = /* @__PURE__ */ new Set();
+		this._requestResponseMap = /* @__PURE__ */ new Map();
+		this._initialized = false;
+		this._enableJsonResponse = false;
+		this._standaloneSseStreamId = "_GET_stream";
+		this._closed = false;
+		this.sessionIdGenerator = options.sessionIdGenerator;
+		this._enableJsonResponse = options.enableJsonResponse ?? false;
+		this._eventStore = options.eventStore;
+		this._onsessioninitialized = options.onsessioninitialized;
+		this._onsessionclosed = options.onsessionclosed;
+		this._allowedHosts = options.allowedHosts;
+		this._allowedOrigins = options.allowedOrigins;
+		this._enableDnsRebindingProtection = options.enableDnsRebindingProtection ?? false;
+		this._retryInterval = options.retryInterval;
+		this._keepAliveMs = options.keepAliveMs ?? 15e3;
+		this._maxRequestBodySize = resolveMaxRequestBodySize(options.maxRequestBodySize);
+	}
+	/**
+	* Arms a keep-alive interval for an SSE stream that periodically writes an SSE
+	* comment frame so intermediaries and idle timeouts don't kill the connection.
+	* The returned timer is owned by the stream it was armed for: the stream's
+	* cancel/cleanup callbacks must clear it. The interval clears itself if a
+	* write fails (stream already closed/cancelled).
+	*/
+	startKeepAlive(controller, encoder) {
+		if (this._closed) return void 0;
+		const timer = armSseKeepAlive(this._keepAliveMs, () => {
+			try {
+				controller.enqueue(encoder.encode(": keepalive\n\n"));
+			} catch {
+				if (timer !== void 0) clearInterval(timer);
+			}
+		});
+		return timer;
+	}
+	/**
+	* Starts the transport. This is required by the Transport interface but is a no-op
+	* for the Streamable HTTP transport as connections are managed per-request.
+	*/
+	async start() {
+		if (this._started) throw new Error("Transport already started");
+		this._started = true;
+	}
+	/**
+	* Helper to create a JSON error response
+	*/
+	createJsonErrorResponse(status, code, message, options) {
+		const error = {
+			code,
+			message
+		};
+		if (options?.data !== void 0) error.data = options.data;
+		return new Response(JSON.stringify({
+			jsonrpc: "2.0",
+			error,
+			id: null
+		}), {
+			status,
+			headers: {
+				"Content-Type": "application/json",
+				...options?.headers
+			}
+		});
+	}
+	/**
+	* Validates request headers for DNS rebinding protection.
+	* @returns Error response if validation fails, undefined if validation passes.
+	*/
+	validateRequestHeaders(req) {
+		if (!this._enableDnsRebindingProtection) return;
+		if (this._allowedHosts && this._allowedHosts.length > 0) {
+			const hostHeader = req.headers.get("host");
+			if (!hostHeader || !this._allowedHosts.includes(hostHeader)) {
+				const error = `Invalid Host header: ${hostHeader}`;
+				this.onerror?.(new Error(error));
+				return this.createJsonErrorResponse(403, -32e3, error);
+			}
+		}
+		if (this._allowedOrigins && this._allowedOrigins.length > 0) {
+			const originHeader = req.headers.get("origin");
+			if (originHeader && !this._allowedOrigins.includes(originHeader)) {
+				const error = `Invalid Origin header: ${originHeader}`;
+				this.onerror?.(new Error(error));
+				return this.createJsonErrorResponse(403, -32e3, error);
+			}
+		}
+	}
+	/**
+	* Handles an incoming HTTP request, whether GET, POST, or DELETE
+	* Returns a Response object (Web Standard)
+	*/
+	async handleRequest(req, options) {
+		if (this._closed) return this.createJsonErrorResponse(404, -32001, "Session not found");
+		if (!this.sessionIdGenerator && this._hasHandledRequest) throw new Error("Stateless transport cannot be reused across requests. Create a new transport per request.");
+		this._hasHandledRequest = true;
+		const validationError = this.validateRequestHeaders(req);
+		if (validationError) return validationError;
+		switch (req.method) {
+			case "POST": return this.handlePostRequest(req, options);
+			case "GET": return this.handleGetRequest(req);
+			case "DELETE": return this.handleDeleteRequest(req);
+			default: return this.handleUnsupportedRequest();
+		}
+	}
+	/**
+	* Writes a priming event to establish resumption capability.
+	* Only sends if eventStore is configured (opt-in for resumability) and
+	* the client's protocol version supports empty SSE data (>= 2025-11-25).
+	*/
+	async writePrimingEvent(controller, encoder, streamId, protocolVersion) {
+		if (!this._eventStore) return;
+		if (protocolVersion < "2025-11-25") return;
+		const primingEventId = await this._eventStore.storeEvent(streamId, {});
+		let primingEvent = `id: ${primingEventId}\ndata: \n\n`;
+		if (this._retryInterval !== void 0) primingEvent = `id: ${primingEventId}\nretry: ${this._retryInterval}\ndata: \n\n`;
+		controller.enqueue(encoder.encode(primingEvent));
+		this._resumableStreams.add(streamId);
+	}
+	/**
+	* Handles GET requests for SSE stream
+	*/
+	async handleGetRequest(req) {
+		if (!req.headers.get("accept")?.includes("text/event-stream")) {
+			this.onerror?.(/* @__PURE__ */ new Error("Not Acceptable: Client must accept text/event-stream"));
+			return this.createJsonErrorResponse(406, -32e3, "Not Acceptable: Client must accept text/event-stream");
+		}
+		const sessionError = this.validateSession(req);
+		if (sessionError) return sessionError;
+		const protocolError = this.validateProtocolVersion(req);
+		if (protocolError) return protocolError;
+		if (this._eventStore) {
+			const lastEventId = req.headers.get("last-event-id");
+			if (lastEventId) return this.replayEvents(lastEventId);
+		}
+		if (this._streamMapping.get(this._standaloneSseStreamId) !== void 0) {
+			this.onerror?.(/* @__PURE__ */ new Error("Conflict: Only one SSE stream is allowed per session"));
+			return this.createJsonErrorResponse(409, -32e3, "Conflict: Only one SSE stream is allowed per session");
+		}
+		const encoder = new TextEncoder();
+		let streamController;
+		let keepAliveTimer = void 0;
+		const readable = new ReadableStream({
+			start: (controller) => {
+				streamController = controller;
+			},
+			cancel: () => {
+				if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+				if (this._streamMapping.get(this._standaloneSseStreamId)?.controller === streamController) this._streamMapping.delete(this._standaloneSseStreamId);
+			}
+		});
+		const headers = {
+			"Content-Type": "text/event-stream",
+			"Cache-Control": "no-cache, no-transform",
+			Connection: "keep-alive",
+			"X-Accel-Buffering": "no"
+		};
+		if (this.sessionId !== void 0) headers["mcp-session-id"] = this.sessionId;
+		this._streamMapping.set(this._standaloneSseStreamId, {
+			controller: streamController,
+			encoder,
+			cleanup: () => {
+				if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+				this._streamMapping.delete(this._standaloneSseStreamId);
+				try {
+					streamController.close();
+				} catch {}
+			}
+		});
+		keepAliveTimer = this.startKeepAlive(streamController, encoder);
+		return new Response(readable, { headers });
+	}
+	/**
+	* Replays events that would have been sent after the specified event ID
+	* Only used when resumability is enabled
+	*/
+	async replayEvents(lastEventId) {
+		if (!this._eventStore) {
+			this.onerror?.(/* @__PURE__ */ new Error("Event store not configured"));
+			return this.createJsonErrorResponse(400, -32e3, "Event store not configured");
+		}
+		try {
+			let streamId;
+			if (this._eventStore.getStreamIdForEventId) {
+				streamId = await this._eventStore.getStreamIdForEventId(lastEventId);
+				if (!streamId) {
+					this.onerror?.(/* @__PURE__ */ new Error("Invalid event ID format"));
+					return this.createJsonErrorResponse(400, -32e3, "Invalid event ID format");
+				}
+				if (this._streamMapping.get(streamId) !== void 0) {
+					this.onerror?.(/* @__PURE__ */ new Error("Conflict: Stream already has an active connection"));
+					return this.createJsonErrorResponse(409, -32e3, "Conflict: Stream already has an active connection");
+				}
+			}
+			const headers = {
+				"Content-Type": "text/event-stream",
+				"Cache-Control": "no-cache, no-transform",
+				Connection: "keep-alive",
+				"X-Accel-Buffering": "no"
+			};
+			if (this.sessionId !== void 0) headers["mcp-session-id"] = this.sessionId;
+			const encoder = new TextEncoder();
+			let streamController;
+			let keepAliveTimer = void 0;
+			let replayedStreamId = void 0;
+			let cancelled = false;
+			const readable = new ReadableStream({
+				start: (controller) => {
+					streamController = controller;
+				},
+				cancel: () => {
+					cancelled = true;
+					if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+					if (replayedStreamId !== void 0 && this._streamMapping.get(replayedStreamId)?.controller === streamController) this._streamMapping.delete(replayedStreamId);
+				}
+			});
+			const replayedEventIds = /* @__PURE__ */ new Set();
+			replayedStreamId = await this._eventStore.replayEventsAfter(lastEventId, { send: async (eventId, message) => {
+				if (!this.writeSSEEvent(streamController, encoder, message, eventId)) {
+					this.onerror?.(/* @__PURE__ */ new Error("Failed replay events"));
+					try {
+						streamController.close();
+					} catch {}
+				} else replayedEventIds.add(eventId);
+			} });
+			if (this._closed || cancelled) {
+				try {
+					streamController.close();
+				} catch {}
+				return this.createJsonErrorResponse(404, -32001, "Session not found");
+			}
+			this._streamMapping.get(replayedStreamId)?.cleanup();
+			this._streamMapping.set(replayedStreamId, {
+				controller: streamController,
+				encoder,
+				replayedEventIds,
+				cleanup: () => {
+					if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+					this._streamMapping.delete(replayedStreamId);
+					try {
+						streamController.close();
+					} catch {}
+				}
+			});
+			this._resumableStreams.add(replayedStreamId);
+			keepAliveTimer = this.startKeepAlive(streamController, encoder);
+			return new Response(readable, { headers });
+		} catch (error) {
+			this.onerror?.(error);
+			return this.createJsonErrorResponse(500, -32e3, "Error replaying events");
+		}
+	}
+	/**
+	* Writes an event to an SSE stream via controller with proper formatting
+	*/
+	writeSSEEvent(controller, encoder, message, eventId) {
+		try {
+			let eventData = `event: message\n`;
+			if (eventId) eventData += `id: ${eventId}\n`;
+			eventData += `data: ${JSON.stringify(message)}\n\n`;
+			controller.enqueue(encoder.encode(eventData));
+			return true;
+		} catch (error) {
+			this.onerror?.(error);
+			return false;
+		}
+	}
+	/**
+	* Handles unsupported requests (PUT, PATCH, etc.)
+	*/
+	handleUnsupportedRequest() {
+		this.onerror?.(/* @__PURE__ */ new Error("Method not allowed."));
+		return new Response(JSON.stringify({
+			jsonrpc: "2.0",
+			error: {
+				code: -32e3,
+				message: "Method not allowed."
+			},
+			id: null
+		}), {
+			status: 405,
+			headers: {
+				Allow: "GET, POST, DELETE",
+				"Content-Type": "application/json"
+			}
+		});
+	}
+	/**
+	* Handles POST requests containing JSON-RPC messages
+	*/
+	async handlePostRequest(req, options) {
+		try {
+			const acceptHeader = req.headers.get("accept");
+			if (!acceptHeader?.includes("application/json") || !acceptHeader.includes("text/event-stream")) {
+				this.onerror?.(/* @__PURE__ */ new Error("Not Acceptable: Client must accept both application/json and text/event-stream"));
+				return this.createJsonErrorResponse(406, -32e3, "Not Acceptable: Client must accept both application/json and text/event-stream");
+			}
+			if (!isJsonContentType(req.headers.get("content-type"))) {
+				this.onerror?.(/* @__PURE__ */ new Error("Unsupported Media Type: Content-Type must be application/json"));
+				return this.createJsonErrorResponse(415, -32e3, "Unsupported Media Type: Content-Type must be application/json");
+			}
+			const requestInfo = {
+				headers: Object.fromEntries(req.headers.entries()),
+				url: new URL(req.url)
+			};
+			let rawMessage;
+			if (options?.parsedBody !== void 0) rawMessage = options.parsedBody;
+			else try {
+				const body = await readRequestBody(req, this._maxRequestBodySize);
+				if (body.tooLarge) {
+					const message = requestBodyTooLargeMessage(this._maxRequestBodySize);
+					this.onerror?.(new Error(message));
+					return this.createJsonErrorResponse(413, -32e3, message);
+				}
+				rawMessage = JSON.parse(body.text);
+			} catch {
+				this.onerror?.(/* @__PURE__ */ new Error("Parse error: Invalid JSON"));
+				return this.createJsonErrorResponse(400, -32700, "Parse error: Invalid JSON");
+			}
+			if (Array.isArray(rawMessage) && rawMessage.length > 100) {
+				this.onerror?.(/* @__PURE__ */ new Error(`Invalid Request: Batch must not exceed 100 messages`));
+				return this.createJsonErrorResponse(400, -32600, `Invalid Request: Batch must not exceed 100 messages`);
+			}
+			let messages;
+			try {
+				if (Array.isArray(rawMessage)) messages = rawMessage.map((msg) => JSONRPCMessageSchema.parse(msg));
+				else messages = [JSONRPCMessageSchema.parse(rawMessage)];
+			} catch {
+				this.onerror?.(/* @__PURE__ */ new Error("Parse error: Invalid JSON-RPC message"));
+				return this.createJsonErrorResponse(400, -32700, "Parse error: Invalid JSON-RPC message");
+			}
+			if (this._closed) return this.createJsonErrorResponse(404, -32001, "Session not found");
+			const isInitializationRequest = messages.some(isInitializeRequest);
+			if (isInitializationRequest) {
+				if (this._initialized && this.sessionId !== void 0) {
+					this.onerror?.(/* @__PURE__ */ new Error("Invalid Request: Server already initialized"));
+					return this.createJsonErrorResponse(400, -32600, "Invalid Request: Server already initialized");
+				}
+				if (messages.length > 1) {
+					this.onerror?.(/* @__PURE__ */ new Error("Invalid Request: Only one initialization request is allowed"));
+					return this.createJsonErrorResponse(400, -32600, "Invalid Request: Only one initialization request is allowed");
+				}
+				this.sessionId = this.sessionIdGenerator?.();
+				this._initialized = true;
+				if (this.sessionId && this._onsessioninitialized) await Promise.resolve(this._onsessioninitialized(this.sessionId));
+			}
+			if (!isInitializationRequest) {
+				const sessionError = this.validateSession(req);
+				if (sessionError) return sessionError;
+				const protocolError = this.validateProtocolVersion(req);
+				if (protocolError) return protocolError;
+			}
+			if (this._closed) return this.createJsonErrorResponse(404, -32001, "Session not found");
+			if (!messages.some(isJSONRPCRequest)) {
+				for (const message of messages) this.onmessage?.(message, {
+					authInfo: options?.authInfo,
+					requestInfo
+				});
+				return new Response(null, { status: 202 });
+			}
+			const streamId = crypto.randomUUID();
+			const initRequest = messages.find((m) => isInitializeRequest(m));
+			const clientProtocolVersion = initRequest ? initRequest.params.protocolVersion : req.headers.get("mcp-protocol-version") ?? "2025-03-26";
+			if (this._enableJsonResponse) return new Promise((resolve) => {
+				this._streamMapping.set(streamId, {
+					resolveJson: resolve,
+					cleanup: () => {
+						this._streamMapping.delete(streamId);
+					}
+				});
+				for (const message of messages) if (isJSONRPCRequest(message)) this._requestToStreamMapping.set(message.id, streamId);
+				for (const message of messages) this.onmessage?.(message, {
+					authInfo: options?.authInfo,
+					requestInfo
+				});
+			});
+			const encoder = new TextEncoder();
+			let streamController;
+			let keepAliveTimer = void 0;
+			const readable = new ReadableStream({
+				start: (controller) => {
+					streamController = controller;
+				},
+				cancel: () => {
+					if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+					if (this._streamMapping.get(streamId)?.controller === streamController) this._streamMapping.delete(streamId);
+				}
+			});
+			const headers = {
+				"Content-Type": "text/event-stream",
+				"Cache-Control": "no-cache, no-transform",
+				Connection: "keep-alive",
+				"X-Accel-Buffering": "no"
+			};
+			if (this.sessionId !== void 0) headers["mcp-session-id"] = this.sessionId;
+			for (const message of messages) if (isJSONRPCRequest(message)) {
+				this._streamMapping.set(streamId, {
+					controller: streamController,
+					encoder,
+					cleanup: () => {
+						if (keepAliveTimer !== void 0) clearInterval(keepAliveTimer);
+						this._streamMapping.delete(streamId);
+						try {
+							streamController.close();
+						} catch {}
+					}
+				});
+				this._requestToStreamMapping.set(message.id, streamId);
+			}
+			try {
+				await this.writePrimingEvent(streamController, encoder, streamId, clientProtocolVersion);
+				for (const message of messages) {
+					let closeSSEStream;
+					let closeStandaloneSSEStream;
+					if (isJSONRPCRequest(message) && this._eventStore && clientProtocolVersion >= "2025-11-25") {
+						closeSSEStream = () => {
+							this.closeSSEStream(message.id);
+						};
+						closeStandaloneSSEStream = () => {
+							this.closeStandaloneSSEStream();
+						};
+					}
+					this.onmessage?.(message, {
+						authInfo: options?.authInfo,
+						requestInfo,
+						closeSSEStream,
+						closeStandaloneSSEStream
+					});
+				}
+			} catch (error) {
+				this._streamMapping.get(streamId)?.cleanup();
+				this._resumableStreams.delete(streamId);
+				for (const message of messages) if (isJSONRPCRequest(message)) this._requestToStreamMapping.delete(message.id);
+				throw error;
+			}
+			if (this._streamMapping.get(streamId)?.controller === streamController) keepAliveTimer = this.startKeepAlive(streamController, encoder);
+			return new Response(readable, {
+				status: 200,
+				headers
+			});
+		} catch (error) {
+			this.onerror?.(error);
+			return this.createJsonErrorResponse(400, -32700, "Parse error", { data: String(error) });
+		}
+	}
+	/**
+	* Handles DELETE requests to terminate sessions
+	*/
+	async handleDeleteRequest(req) {
+		const sessionError = this.validateSession(req);
+		if (sessionError) return sessionError;
+		const protocolError = this.validateProtocolVersion(req);
+		if (protocolError) return protocolError;
+		try {
+			await Promise.resolve(this._onsessionclosed?.(this.sessionId));
+			return new Response(null, { status: 200 });
+		} finally {
+			await this.close();
+		}
+	}
+	/**
+	* Validates session ID for non-initialization requests.
+	* Returns Response error if invalid, undefined otherwise
+	*/
+	validateSession(req) {
+		if (this.sessionIdGenerator === void 0) return;
+		if (!this._initialized) {
+			this.onerror?.(/* @__PURE__ */ new Error("Bad Request: Server not initialized"));
+			return this.createJsonErrorResponse(400, -32e3, "Bad Request: Server not initialized");
+		}
+		const sessionId = req.headers.get("mcp-session-id");
+		if (!sessionId) {
+			this.onerror?.(/* @__PURE__ */ new Error("Bad Request: Mcp-Session-Id header is required"));
+			return this.createJsonErrorResponse(400, -32e3, "Bad Request: Mcp-Session-Id header is required");
+		}
+		if (sessionId !== this.sessionId) {
+			this.onerror?.(/* @__PURE__ */ new Error("Session not found"));
+			return this.createJsonErrorResponse(404, -32001, "Session not found");
+		}
+	}
+	/**
+	* Validates the MCP-Protocol-Version header on incoming requests.
+	*
+	* For initialization: Version negotiation handles unknown versions gracefully
+	* (server responds with its supported version).
+	*
+	* For subsequent requests with MCP-Protocol-Version header:
+	* - Accept if in supported list
+	* - 400 if unsupported
+	*
+	* For HTTP requests without the MCP-Protocol-Version header:
+	* - Accept and default to the version negotiated at initialization
+	*/
+	validateProtocolVersion(req) {
+		const protocolVersion = req.headers.get("mcp-protocol-version");
+		if (protocolVersion !== null && !SUPPORTED_PROTOCOL_VERSIONS.includes(protocolVersion)) {
+			this.onerror?.(/* @__PURE__ */ new Error(`Bad Request: Unsupported protocol version: ${protocolVersion} (supported versions: ${SUPPORTED_PROTOCOL_VERSIONS.join(", ")})`));
+			return this.createJsonErrorResponse(400, -32e3, `Bad Request: Unsupported protocol version: ${protocolVersion} (supported versions: ${SUPPORTED_PROTOCOL_VERSIONS.join(", ")})`);
+		}
+	}
+	async close() {
+		if (this._closed) return;
+		this._closed = true;
+		this._streamMapping.forEach(({ cleanup }) => {
+			cleanup();
+		});
+		this._streamMapping.clear();
+		this._requestResponseMap.clear();
+		this._resumableStreams.clear();
+		this.onclose?.();
+	}
+	/**
+	* Close an SSE stream for a specific request, triggering client reconnection.
+	* Use this to implement polling behavior during long-running operations -
+	* client will reconnect after the retry interval specified in the priming event.
+	*/
+	closeSSEStream(requestId) {
+		const streamId = this._requestToStreamMapping.get(requestId);
+		if (!streamId) return;
+		const stream = this._streamMapping.get(streamId);
+		if (stream) stream.cleanup();
+	}
+	/**
+	* Close the standalone GET SSE stream, triggering client reconnection.
+	* Use this to implement polling behavior for server-initiated notifications.
+	*/
+	closeStandaloneSSEStream() {
+		const stream = this._streamMapping.get(this._standaloneSseStreamId);
+		if (stream) stream.cleanup();
+	}
+	async send(message, options) {
+		let requestId = options?.relatedRequestId;
+		if (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) requestId = message.id;
+		if (requestId === void 0) {
+			if (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) throw new Error("Cannot send a response on a standalone SSE stream unless resuming a previous client request");
+			let eventId;
+			if (this._eventStore) eventId = await this._eventStore.storeEvent(this._standaloneSseStreamId, message);
+			const standaloneSse = this._streamMapping.get(this._standaloneSseStreamId);
+			if (standaloneSse === void 0) return;
+			if (standaloneSse.controller && standaloneSse.encoder && (eventId === void 0 || !standaloneSse.replayedEventIds?.has(eventId))) this.writeSSEEvent(standaloneSse.controller, standaloneSse.encoder, message, eventId);
+			return;
+		}
+		const streamId = this._requestToStreamMapping.get(requestId);
+		if (!streamId) throw new Error(`No connection established for request ID: ${String(requestId)}`);
+		let stream = this._streamMapping.get(streamId);
+		if (!this._enableJsonResponse) {
+			let eventId;
+			if (this._eventStore) {
+				eventId = await this._eventStore.storeEvent(streamId, message);
+				stream = this._streamMapping.get(streamId);
+			}
+			if (stream?.controller && stream?.encoder && (eventId === void 0 || !stream.replayedEventIds?.has(eventId))) {
+				if (this.writeSSEEvent(stream.controller, stream.encoder, message, eventId) && eventId !== void 0) this._resumableStreams.add(streamId);
+			}
+		}
+		if (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) {
+			this._requestResponseMap.set(requestId, message);
+			const relatedIds = Array.from(this._requestToStreamMapping.entries()).filter(([_, sid]) => sid === streamId).map(([id]) => id);
+			if (relatedIds.every((id) => this._requestResponseMap.has(id))) {
+				if (!stream) {
+					if (this._closed) {
+						for (const id of relatedIds) {
+							this._requestResponseMap.delete(id);
+							this._requestToStreamMapping.delete(id);
+						}
+						return;
+					}
+					if (!this._enableJsonResponse && this._eventStore && this._resumableStreams.has(streamId)) {
+						for (const id of relatedIds) {
+							this._requestResponseMap.delete(id);
+							this._requestToStreamMapping.delete(id);
+						}
+						this._resumableStreams.delete(streamId);
+						return;
+					}
+					for (const id of relatedIds) {
+						this._requestResponseMap.delete(id);
+						this._requestToStreamMapping.delete(id);
+					}
+					throw new Error(`No connection established for request ID: ${String(requestId)}`);
+				}
+				if (this._enableJsonResponse && stream.resolveJson) {
+					const headers = { "Content-Type": "application/json" };
+					if (this.sessionId !== void 0) headers["mcp-session-id"] = this.sessionId;
+					const responses = relatedIds.map((id) => this._requestResponseMap.get(id));
+					if (responses.length === 1) stream.resolveJson(new Response(JSON.stringify(responses[0]), {
+						status: 200,
+						headers
+					}));
+					else stream.resolveJson(new Response(JSON.stringify(responses), {
+						status: 200,
+						headers
+					}));
+				} else stream.cleanup();
+				for (const id of relatedIds) {
+					this._requestResponseMap.delete(id);
+					this._requestToStreamMapping.delete(id);
+				}
+				this._resumableStreams.delete(streamId);
+			}
+		}
+	}
+};
+// src/mcp/http.ts
+var CORS = {
+	"Access-Control-Allow-Origin": "*",
+	"Access-Control-Allow-Methods": "POST, OPTIONS",
+	"Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
+	"Access-Control-Expose-Headers": "Mcp-Session-Id"
+};
+function withCors(response) {
+	const headers = new Headers(response.headers);
+	for (const [key, value] of Object.entries(CORS)) headers.set(key, value);
+	return new Response(response.body, {
+		status: response.status,
+		statusText: response.statusText,
+		headers
+	});
+}
+/**
+* Stateless streamable HTTP: a fresh server per request, so any instance can
+* answer any call and nothing has to survive between them. The index and the
+* latent space are module-level, so a warm instance reuses them.
+*/
+async function handleMcp(request) {
+	if (request.method === "OPTIONS") return new Response(null, {
+		status: 204,
+		headers: CORS
+	});
+	if (request.method !== "POST") return withCors(Response.json({
+		jsonrpc: "2.0",
+		error: {
+			code: -32e3,
+			message: "Method not allowed. This server is stateless: POST only."
+		},
+		id: null
+	}, {
+		status: 405,
+		headers: { Allow: "POST, OPTIONS" }
+	}));
+	const transport = new WebStandardStreamableHTTPServerTransport({
+		sessionIdGenerator: void 0,
+		enableJsonResponse: true
+	});
+	const server = createServer();
+	await server.connect(transport);
+	try {
+		return withCors(await transport.handleRequest(request));
+	} finally {
+		await server.close();
+	}
+}
 // src/mcp/main.ts
-var server = createServer();
-server.server.oninitialized = () => setTimeout(warmSemanticSpace);
-await server.connect(new StdioServerTransport());
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+	const server = createServer();
+	server.server.oninitialized = () => setTimeout(warmSemanticSpace);
+	await server.connect(new StdioServerTransport());
+}
+export { handleMcp };

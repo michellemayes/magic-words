@@ -1,4 +1,4 @@
-import { handleMcp } from '../src/mcp/http'
+import { handleMcp } from '../plugins/magic-words/mcp/server.mjs'
 
 export const GET = handleMcp
 export const POST = handleMcp
