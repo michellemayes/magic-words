@@ -38,6 +38,7 @@ import { camera } from './camera'
 import { gameWorld } from './gameworld'
 import { gameAudio } from './gameaudio'
 import { gameProduction } from './gameproduction'
+import { agentCraft } from './agentcraft'
 
 export const CONCEPTS: Concept[] = [
   ...framing,
@@ -54,6 +55,7 @@ export const CONCEPTS: Concept[] = [
   ...strategy,
   ...design,
   ...steering,
+  ...agentCraft,
   ...testing,
   ...patterns,
   ...distributed,
