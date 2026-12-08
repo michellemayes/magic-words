@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": true,
     "types": ["node"]
   },
-  "include": ["src/skill"]
+  "include": ["src/skill", "src/mcp"]
 }

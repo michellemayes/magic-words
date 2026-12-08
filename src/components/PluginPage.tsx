@@ -7,6 +7,14 @@ cp -r magic-words/plugins/magic-words/skills/magic-words ~/.claude/skills/`
 
 const CLI = `magic-words "the plan looks fine and nobody is objecting"`
 
+const MCP_COMMAND = `claude mcp add magic-words -- npx -y github:${REPO}`
+
+const MCP_CONFIG = `{
+  "mcpServers": {
+    "magic-words": { "command": "npx", "args": ["-y", "github:${REPO}"] }
+  }
+}`
+
 /**
  * The install page.
  *
@@ -89,6 +97,27 @@ export function PluginPage() {
         <code>--json</code> for structured output, <code>--show &lt;id&gt;</code> for one concept in
         full, <code>--list</code> for everything in the index. It also reads stdin, which is the
         reliable way to hand it a paragraph full of quotes and newlines.
+      </p>
+
+      <h2 className="section-label">As an MCP server</h2>
+      <div className="code">
+        <div className="code-head">
+          <span className="label">Claude Desktop, Cursor, or any MCP client</span>
+          <CopyButton text={MCP_CONFIG} label="Copy" />
+        </div>
+        <pre>{MCP_CONFIG}</pre>
+      </div>
+      <div className="code">
+        <div className="code-head">
+          <span className="label">Claude Code without the plugin</span>
+          <CopyButton text={MCP_COMMAND} label="Copy" />
+        </div>
+        <pre>{MCP_COMMAND}</pre>
+      </div>
+      <p className="note">
+        Three read-only tools: <code>find_magic_words</code> for a request, <code>get_concept</code>{' '}
+        for one technique in full, and <code>list_concepts</code> to browse. Same index and ranking
+        as the plugin, running locally over stdio.
       </p>
 
       <h2 className="section-label">Without the plugin system</h2>
