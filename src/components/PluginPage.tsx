@@ -1,5 +1,6 @@
 import { CopyButton } from './CopyButton'
 import { Install, MARKETPLACE, REPO } from './Install'
+import { MCP_URL, McpInstall } from './McpInstall'
 import { CONCEPTS } from '../data/concepts'
 
 const MANUAL = `git clone https://github.com/${REPO}
@@ -7,15 +8,7 @@ cp -r magic-words/plugins/magic-words/skills/magic-words ~/.claude/skills/`
 
 const CLI = `magic-words "the plan looks fine and nobody is objecting"`
 
-const MCP_URL = 'https://magic-words-xi.vercel.app/mcp'
-
 const MCP_COMMAND = `claude mcp add --transport http magic-words ${MCP_URL}`
-
-const MCP_CONFIG = `{
-  "mcpServers": {
-    "magic-words": { "command": "npx", "args": ["-y", "github:${REPO}"] }
-  }
-}`
 
 /**
  * The install page.
@@ -102,26 +95,13 @@ export function PluginPage() {
       </p>
 
       <h2 className="section-label">As an MCP server</h2>
-      <div className="code">
-        <div className="code-head">
-          <span className="label">Hosted, for any client that connects by URL</span>
-          <CopyButton text={MCP_URL} label="Copy" />
-        </div>
-        <pre>{MCP_URL}</pre>
-      </div>
+      <McpInstall />
       <div className="code">
         <div className="code-head">
           <span className="label">In Claude Code</span>
           <CopyButton text={MCP_COMMAND} label="Copy" />
         </div>
         <pre>{MCP_COMMAND}</pre>
-      </div>
-      <div className="code">
-        <div className="code-head">
-          <span className="label">Run it locally instead</span>
-          <CopyButton text={MCP_CONFIG} label="Copy" />
-        </div>
-        <pre>{MCP_CONFIG}</pre>
       </div>
       <p className="note">
         Three read-only tools: <code>find_magic_words</code> for a request, <code>get_concept</code>{' '}
