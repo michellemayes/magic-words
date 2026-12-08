@@ -17,7 +17,7 @@ describe('the MCP server over streamable HTTP', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('mcp-session-id')).toBeNull()
     expect(res.headers.get('access-control-allow-origin')).toBe('*')
-    const body = await res.json()
+    const body = (await res.json()) as { result: Record<string, any> }
     expect(body.result.serverInfo.name).toBe('magic-words')
   })
 
@@ -28,7 +28,7 @@ describe('the MCP server over streamable HTTP', () => {
       method: 'tools/call',
       params: { name: 'get_concept', arguments: { id: 'least-privilege' } },
     })
-    const body = await res.json()
+    const body = (await res.json()) as { result: Record<string, any> }
     expect(body.result.structuredContent.concept.id).toBe('least-privilege')
   })
 
