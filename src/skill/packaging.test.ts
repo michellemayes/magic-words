@@ -114,3 +114,17 @@ describe('the magic-words plugin', () => {
     )
   })
 })
+
+describe('the MCP server', () => {
+  const pkg = readJson('package.json')
+
+  it('ships an executable bundle that the npm bin points at', () => {
+    const bundle = pkg.bin['magic-words-mcp']
+    expect(read(bundle).startsWith('#!/usr/bin/env node')).toBe(true)
+    accessSync(join(ROOT, bundle), constants.X_OK)
+  })
+
+  it('is the only bin, so npx github:michellemayes/magic-words runs it', () => {
+    expect(Object.keys(pkg.bin)).toEqual(['magic-words-mcp'])
+  })
+})

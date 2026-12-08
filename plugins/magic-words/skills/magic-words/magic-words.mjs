@@ -34437,6 +34437,20 @@ var CONCEPTS_BY_ID = new Map(CONCEPTS.map((c) => [c.id, c]));
 function getConcept(id) {
 	return CONCEPTS_BY_ID.get(id);
 }
+// src/lib/compose.ts
+/** The one line of scaffolding the composed prompt is allowed. */
+var INJECTION_HEADER = "Apply these named techniques as you do it:";
+/**
+* The user's text with the chosen magic words appended, ready to paste into
+* Claude. Given nothing to inject it returns the text untouched, which is the
+* correct behaviour rather than a degenerate one: a request that already says
+* what it wants should be sent as written.
+*/
+function composePrompt(input, picks) {
+	const original = input.trim();
+	if (!picks.length) return original;
+	return `${original}\n\n${INJECTION_HEADER}\n\n${picks.map((p) => `**${p.concept.name}.** ${p.concept.prompt}`).join("\n\n")}`;
+}
 // src/data/types.ts
 var DOMAIN_LABELS = {
 	product: "Product",
@@ -34468,20 +34482,6 @@ var INTENT_LABELS = {
 };
 Object.keys(DOMAIN_LABELS);
 Object.keys(INTENT_LABELS);
-// src/lib/compose.ts
-/** The one line of scaffolding the composed prompt is allowed. */
-var INJECTION_HEADER = "Apply these named techniques as you do it:";
-/**
-* The user's text with the chosen magic words appended, ready to paste into
-* Claude. Given nothing to inject it returns the text untouched, which is the
-* correct behaviour rather than a degenerate one: a request that already says
-* what it wants should be sent as written.
-*/
-function composePrompt(input, picks) {
-	const original = input.trim();
-	if (!picks.length) return original;
-	return `${original}\n\n${INJECTION_HEADER}\n\n${picks.map((p) => `**${p.concept.name}.** ${p.concept.prompt}`).join("\n\n")}`;
-}
 // src/lib/embeddings.ts
 /**
 * Dense semantic vectors for the corpus, learned from the corpus itself.
@@ -36538,6 +36538,68 @@ function triage(input, options = {}) {
 		others: whole.filter((r) => !picked.has(r.concept.id))
 	};
 }
+// src/skill/render.ts
+/**
+* Plain-text renderings shared by the CLI and the MCP server, so a pick reads
+* the same whichever door it came through.
+*/
+function wrap(text, width, indent) {
+	const words = text.split(/\s+/);
+	const lines = [];
+	let line = "";
+	for (const word of words) if (line && line.length + word.length + 1 > width) {
+		lines.push(line);
+		line = word;
+	} else line = line ? `${line} ${word}` : word;
+	if (line) lines.push(line);
+	return lines.map((l) => indent + l).join("\n");
+}
+function renderPick(pick, index) {
+	const c = pick.concept;
+	const out = [];
+	const flag = pick.confidence === "strong" ? "" : "  [thin evidence — offer it, do not assume it]";
+	out.push(`${index}. ${c.name}${flag}`);
+	if (pick.fromWholeInput) out.push(`   from: the request as a whole`);
+	else out.push(wrap(`from: "${pick.because}"`, 88, "   "));
+	out.push(wrap(c.oneLiner, 88, "   "));
+	out.push("");
+	out.push(wrap(c.prompt, 88, "   → "));
+	out.push("");
+	out.push(wrap(`why it works: ${c.why}`, 88, "   "));
+	if (c.watchOut) out.push(wrap(`watch out: ${c.watchOut}`, 88, "   "));
+	const alternatives = c.related.map(getConcept).filter(Boolean).slice(0, 3);
+	if (alternatives.length) out.push(wrap(`if that is not it: ${alternatives.map((a) => a.name).join(", ")}`, 88, "   "));
+	return out.join("\n");
+}
+function renderConcept(id) {
+	const c = getConcept(id);
+	if (!c) {
+		const near = CONCEPTS.filter((x) => x.id.includes(id) || x.name.toLowerCase().includes(id.toLowerCase()));
+		return `No concept with the id "${id}".${near.length ? `\nDid you mean: ${near.map((n) => n.id).join(", ")}` : ""}`;
+	}
+	const out = [
+		c.name,
+		c.origin ? `${c.origin}${c.aka?.length ? ` · also called ${c.aka.join(", ")}` : ""}` : "",
+		c.domains.map((d) => DOMAIN_LABELS[d]).join(" · "),
+		"",
+		wrap(c.oneLiner, 88, ""),
+		"",
+		"The magic words:",
+		wrap(c.prompt, 88, "  "),
+		"",
+		wrap(`Why it works: ${c.why}`, 88, "")
+	];
+	if (c.watchOut) out.push(wrap(`Watch out: ${c.watchOut}`, 88, ""));
+	for (const v of c.variants ?? []) out.push("", `Variant — ${v.label}:`, wrap(v.prompt, 88, "  "));
+	out.push("", `Use when: ${c.useWhen.join("; ")}`);
+	out.push(`Related: ${c.related.join(", ")}`);
+	return out.filter((l) => l !== void 0).join("\n");
+}
+/** Substring match on name, aliases, one-liner and tags, alphabetical. */
+function filterConcepts(filter = "") {
+	const needle = filter.trim().toLowerCase();
+	return allConcepts().filter((c) => !needle || c.name.toLowerCase().includes(needle) || c.oneLiner.toLowerCase().includes(needle) || c.tags.some((t) => t.includes(needle)) || (c.aka ?? []).some((a) => a.toLowerCase().includes(needle)));
+}
 // src/skill/cli.ts
 /**
 * The command line behind the Claude Code skill.
@@ -36595,65 +36657,11 @@ async function readStdin() {
 	for await (const chunk of process.stdin) chunks.push(Buffer.from(chunk));
 	return Buffer.concat(chunks).toString("utf8");
 }
-function wrap(text, width, indent) {
-	const words = text.split(/\s+/);
-	const lines = [];
-	let line = "";
-	for (const word of words) if (line && line.length + word.length + 1 > width) {
-		lines.push(line);
-		line = word;
-	} else line = line ? `${line} ${word}` : word;
-	if (line) lines.push(line);
-	return lines.map((l) => indent + l).join("\n");
-}
-var WIDTH = 88;
-function renderPick(pick, index) {
-	const c = pick.concept;
-	const out = [];
-	const flag = pick.confidence === "strong" ? "" : "  [thin evidence — offer it, do not assume it]";
-	out.push(`${index}. ${c.name}${flag}`);
-	if (pick.fromWholeInput) out.push(`   from: the request as a whole`);
-	else out.push(wrap(`from: "${pick.because}"`, WIDTH, "   "));
-	out.push(wrap(c.oneLiner, WIDTH, "   "));
-	out.push("");
-	out.push(wrap(c.prompt, WIDTH, "   → "));
-	out.push("");
-	out.push(wrap(`why it works: ${c.why}`, WIDTH, "   "));
-	if (c.watchOut) out.push(wrap(`watch out: ${c.watchOut}`, WIDTH, "   "));
-	const alternatives = c.related.map(getConcept).filter(Boolean).slice(0, 3);
-	if (alternatives.length) out.push(wrap(`if that is not it: ${alternatives.map((a) => a.name).join(", ")}`, WIDTH, "   "));
-	return out.join("\n");
-}
-function renderConcept(id) {
-	const c = getConcept(id);
-	if (!c) {
-		const near = CONCEPTS.filter((x) => x.id.includes(id) || x.name.toLowerCase().includes(id.toLowerCase()));
-		return `No concept with the id "${id}".${near.length ? `\nDid you mean: ${near.map((n) => n.id).join(", ")}` : ""}`;
-	}
-	const out = [
-		c.name,
-		c.origin ? `${c.origin}${c.aka?.length ? ` · also called ${c.aka.join(", ")}` : ""}` : "",
-		c.domains.map((d) => DOMAIN_LABELS[d]).join(" · "),
-		"",
-		wrap(c.oneLiner, WIDTH, ""),
-		"",
-		"The magic words:",
-		wrap(c.prompt, WIDTH, "  "),
-		"",
-		wrap(`Why it works: ${c.why}`, WIDTH, "")
-	];
-	if (c.watchOut) out.push(wrap(`Watch out: ${c.watchOut}`, WIDTH, ""));
-	for (const v of c.variants ?? []) out.push("", `Variant — ${v.label}:`, wrap(v.prompt, WIDTH, "  "));
-	out.push("", `Use when: ${c.useWhen.join("; ")}`);
-	out.push(`Related: ${c.related.join(", ")}`);
-	return out.filter((l) => l !== void 0).join("\n");
-}
 function main(text, args) {
 	if (args.help) return USAGE;
 	if (args.show) return renderConcept(args.show);
 	if (args.list !== void 0) {
-		const needle = args.list.trim().toLowerCase();
-		const matches = allConcepts().filter((c) => !needle || c.name.toLowerCase().includes(needle) || c.oneLiner.toLowerCase().includes(needle) || c.tags.some((t) => t.includes(needle)) || (c.aka ?? []).some((a) => a.toLowerCase().includes(needle)));
+		const matches = filterConcepts(args.list);
 		return [
 			...matches.map((c) => `${c.id.padEnd(30)} ${c.name} — ${c.oneLiner}`),
 			"",
@@ -36693,7 +36701,7 @@ function main(text, args) {
 		"",
 		...picks.map((p, i) => renderPick(p, i + 1)).join("\n\n").split("\n")
 	];
-	if (strong.length) out.push("", "─".repeat(WIDTH), "The request with those phrases folded in — use this as the working brief,", "and tell the user which techniques you applied and why:", "", composePrompt(text, strong));
+	if (strong.length) out.push("", "─".repeat(88), "The request with those phrases folded in — use this as the working brief,", "and tell the user which techniques you applied and why:", "", composePrompt(text, strong));
 	return out.join("\n");
 }
 var args = parseArgs(process.argv.slice(2));

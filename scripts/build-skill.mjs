@@ -14,39 +14,7 @@
 import { build } from 'vite'
 import { chmodSync, readFileSync, writeFileSync } from 'node:fs'
 
-const OUT_DIR = 'plugins/magic-words/skills/magic-words'
-const OUT_FILE = `${OUT_DIR}/magic-words.mjs`
-
-await build({
-  // Not the site's config: no React plugin, no test block, nothing that would
-  // pull a browser assumption into a file that runs under node.
-  configFile: false,
-  logLevel: 'warn',
-  build: {
-    outDir: OUT_DIR,
-    emptyOutDir: false,
-    copyPublicDir: false,
-    // Legible on purpose. This file gets reviewed in diffs like any other, and
-    // the bulk of it is the corpus, which minifying would not shrink much.
-    minify: false,
-    target: 'node20',
-    lib: {
-      entry: 'src/skill/cli.ts',
-      formats: ['es'],
-      fileName: () => 'magic-words.mjs',
-    },
-    rollupOptions: {
-      // Every import in the entry graph is relative, so nothing is external and
-      // the output is genuinely standalone.
-      external: [],
-      output: { banner: '#!/usr/bin/env node' },
-    },
-  },
-})
-
-// Vite writes the banner but not the note explaining why the file is here.
-const bundled = readFileSync(OUT_FILE, 'utf8')
-const notice = `#!/usr/bin/env node
+const NOTICE = `#!/usr/bin/env node
 /*
  * GENERATED FILE — do not edit.
  *
@@ -57,10 +25,49 @@ const notice = `#!/usr/bin/env node
  */
 `
 
-writeFileSync(OUT_FILE, bundled.replace(/^#!\/usr\/bin\/env node\n/, notice))
+const BUNDLES = [
+  { entry: 'src/skill/cli.ts', outDir: 'plugins/magic-words/skills/magic-words', fileName: 'magic-words.mjs' },
+  // The MCP server: same corpus and ranking, plus the MCP SDK, still one file.
+  { entry: 'src/mcp/main.ts', outDir: 'plugins/magic-words/mcp', fileName: 'server.mjs' },
+]
 
-// bin/magic-words execs this directly; without the bit, only the shim works.
-chmodSync(OUT_FILE, 0o755)
+for (const { entry, outDir, fileName } of BUNDLES) {
+  const outFile = `${outDir}/${fileName}`
 
-const kb = (Buffer.byteLength(readFileSync(OUT_FILE)) / 1024).toFixed(0)
-console.log(`skill bundled → ${OUT_FILE} (${kb} kB)`)
+  await build({
+    // Not the site's config: no React plugin, no test block, nothing that would
+    // pull a browser assumption into a file that runs under node.
+    configFile: false,
+    logLevel: 'warn',
+    build: {
+      outDir,
+      emptyOutDir: false,
+      copyPublicDir: false,
+      // Legible on purpose. This file gets reviewed in diffs like any other, and
+      // the bulk of it is the corpus, which minifying would not shrink much.
+      minify: false,
+      target: 'node20',
+      lib: {
+        entry,
+        formats: ['es'],
+        fileName: () => fileName,
+      },
+      rollupOptions: {
+        // Node built-ins stay imports; everything else is inlined, so the
+        // output is genuinely standalone.
+        external: [/^node:/],
+        output: { banner: '#!/usr/bin/env node' },
+      },
+    },
+  })
+
+  // Vite writes the banner but not the note explaining why the file is here.
+  const bundled = readFileSync(outFile, 'utf8')
+  writeFileSync(outFile, bundled.replace(/^#!\/usr\/bin\/env node\n/, NOTICE))
+
+  // bin/magic-words and the npm bin exec these directly.
+  chmodSync(outFile, 0o755)
+
+  const kb = (Buffer.byteLength(readFileSync(outFile)) / 1024).toFixed(0)
+  console.log(`bundled → ${outFile} (${kb} kB)`)
+}

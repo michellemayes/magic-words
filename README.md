@@ -77,6 +77,7 @@ plugins/magic-words/
   bin/magic-words                      shim, on PATH while the plugin is enabled
   skills/magic-words/SKILL.md          when to fire, what to inject, when not to
   skills/magic-words/magic-words.mjs   generated bundle of src/
+  mcp/server.mjs                       generated MCP server, same index
 ```
 
 `.claude/skills/magic-words` is a symlink into the plugin, so this repo uses the skill it publishes
@@ -88,6 +89,44 @@ nothing. CI rebuilds it, fails on any difference, and runs it through the shim.
 both scripts are executable. None of that surfaces until someone runs `/plugin install` and nothing
 happens.
 </details>
+
+## The MCP server
+
+Same index and ranking for any MCP client: Claude Desktop, Cursor, VS Code, or Claude Code without
+the plugin. It runs locally over stdio and makes no network calls.
+
+```json
+{
+  "mcpServers": {
+    "magic-words": {
+      "command": "npx",
+      "args": ["-y", "github:michellemayes/magic-words"]
+    }
+  }
+}
+```
+
+In Claude Code:
+
+```bash
+claude mcp add magic-words -- npx -y github:michellemayes/magic-words
+```
+
+From a clone, point the client at `node <clone>/plugins/magic-words/mcp/server.mjs` instead, which
+skips the npx install.
+
+| Tool | Does |
+| --- | --- |
+| `find_magic_words` | Splits a request into its problems, picks a technique for each, returns the brief with the phrasing folded in |
+| `get_concept` | One technique in full: prompt, variants, why it works, where it misfires |
+| `list_concepts` | Browse the index, filtered by text or domain, paged |
+
+There's also a `magic-words` prompt for clients that show prompts as slash commands. The tools
+return structured output alongside the text, and the server's instructions tell the model the same
+thing the skill does: drop weak picks, keep two or three, say which ones it used.
+
+The server is bundled by `npm run build:skill` into one checked-in file, like the skill. CI rebuilds
+it and calls it over stdio.
 
 ## The index
 
@@ -197,6 +236,7 @@ npm run typecheck
 npm run build        # static output in dist/
 npm run build:skill  # regenerate the plugin's bundle of src/
 npm run skill -- "the plan looks fine and nobody is objecting"
+npm run mcp          # the MCP server on stdio
 ```
 
 Deployed on Vercel as a static build. `vercel.json` pins the framework, build command and output

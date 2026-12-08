@@ -42,3 +42,11 @@ jobs:
             < /dev/null | grep -q 'Pre-mortem'
           magic-words --show least-privilege < /dev/null | grep -q 'Least Privilege'
           magic-words --list < /dev/null | grep -qE '[0-9]+ concepts'
+
+      - name: MCP server answers over stdio
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_concept","arguments":{"id":"least-privilege"}}}' \
+            | timeout 20 node plugins/magic-words/mcp/server.mjs | grep -q 'Least Privilege'
