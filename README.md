@@ -92,8 +92,23 @@ happens.
 
 ## The MCP server
 
-Same index and ranking for any MCP client: Claude Desktop, Cursor, VS Code, or Claude Code without
-the plugin. It runs locally over stdio and makes no network calls.
+Same index and ranking for any MCP client: Claude, Claude Desktop, Cursor, VS Code, or Claude Code
+without the plugin.
+
+The hosted server speaks streamable HTTP at:
+
+```
+https://magic-words-xi.vercel.app/mcp
+```
+
+Add it as a custom connector in Claude or Claude Desktop, or in Claude Code:
+
+```bash
+claude mcp add --transport http magic-words https://magic-words-xi.vercel.app/mcp
+```
+
+It's stateless and needs no sign-in. It does receive whatever text you send it, so if that matters,
+run it locally over stdio instead, where nothing leaves your machine:
 
 ```json
 {
@@ -106,14 +121,9 @@ the plugin. It runs locally over stdio and makes no network calls.
 }
 ```
 
-In Claude Code:
-
-```bash
-claude mcp add magic-words -- npx -y github:michellemayes/magic-words
-```
-
-From a clone, point the client at `node <clone>/plugins/magic-words/mcp/server.mjs` instead, which
-skips the npx install.
+That's `claude mcp add magic-words -- npx -y github:michellemayes/magic-words` in Claude Code. From a
+clone, point the client at `node <clone>/plugins/magic-words/mcp/server.mjs`, which skips the npx
+install.
 
 | Tool | Does |
 | --- | --- |
@@ -125,8 +135,9 @@ There's also a `magic-words` prompt for clients that show prompts as slash comma
 return structured output alongside the text, and the server's instructions tell the model the same
 thing the skill does: drop weak picks, keep two or three, say which ones it used.
 
-The server is bundled by `npm run build:skill` into one checked-in file, like the skill. CI rebuilds
-it and calls it over stdio.
+The stdio server is bundled by `npm run build:skill` into one checked-in file, like the skill. CI
+rebuilds it and calls it over stdio. The hosted one is `api/mcp.ts`, a Vercel function deployed with
+the site, and `/mcp` rewrites to it.
 
 ## The index
 
