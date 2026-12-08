@@ -1053,3 +1053,28 @@ details.narrow > summary .hint { display: inline; font-size: 13.5px; margin: 0; 
     to { opacity: 1; }
   }
 }
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+}
+.tab {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 14px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-faint);
+  transition: background 0.12s, color 0.12s;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected='true'] {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

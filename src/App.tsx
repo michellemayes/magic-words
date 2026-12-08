@@ -10,7 +10,7 @@ import { Browse } from './components/Browse'
 import { Spell } from './components/Spell'
 import { Untangled } from './components/Untangled'
 import { PluginPage } from './components/PluginPage'
-import { Install } from './components/Install'
+import { McpInstall } from './components/McpInstall'
 import { GitHubStar } from './components/GitHubStar'
 import { CONCEPTS } from './data/concepts'
 
@@ -112,19 +112,19 @@ export default function App() {
                 Or never come back here again
               </h2>
               <p>
-                The same {CONCEPTS.length} concepts as a Claude Code plugin. It reads the request
-                you were going to send anyway, works out which named techniques it needs, and puts
-                the phrasing in before the work starts — then tells you which words it used.
+                The same {CONCEPTS.length} concepts as an MCP server for Claude, Cursor, or any
+                client. It reads the request you were going to send anyway, works out which named
+                techniques it needs, and puts the phrasing in before the work starts.
               </p>
-              <Install />
+              <McpInstall />
               <p className="pitch-foot">
-                Two commands, no dependencies, nothing leaves your machine.{' '}
+                Hosted needs nothing installed; local keeps everything on your machine.{' '}
                 <button
                   type="button"
                   className="linkish"
                   onClick={() => navigate({ name: 'plugin' })}
                 >
-                  What it does, and when it stays out of the way →
+                  Using Claude Code? Get the plugin →
                 </button>
               </p>
             </section>
