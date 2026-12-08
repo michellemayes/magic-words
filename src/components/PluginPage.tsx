@@ -7,7 +7,7 @@ cp -r magic-words/plugins/magic-words/skills/magic-words ~/.claude/skills/`
 
 const CLI = `magic-words "the plan looks fine and nobody is objecting"`
 
-const MCP_URL = `${window.location.origin}/mcp`
+const MCP_URL = 'https://magic-words-xi.vercel.app/mcp'
 
 const MCP_COMMAND = `claude mcp add --transport http magic-words ${MCP_URL}`
 
