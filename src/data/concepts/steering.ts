@@ -113,7 +113,7 @@ export const steering: Concept[] = [
       'Making the passes visible and labelled is what forces genuine revision. Asked to "write a really good X", a model produces one draft; asked to critique and revise, it produces measurably different output because the critique is in context when it rewrites.',
     watchOut:
       'Self-critique catches structural and completeness problems well and factual errors poorly — it cannot check what it does not know.',
-    related: ['role-and-rubric', 'rubric-grading', 'red-teaming', 'sample-and-compare'],
+    related: ['role-and-rubric', 'rubric-grading', 'red-teaming', 'sample-and-compare', 'clean-context-reviewer'],
     tags: ['prompting', 'quality', 'revision', 'drafting', 'ai'],
   },
 
@@ -333,7 +333,7 @@ export const steering: Concept[] = [
       'Models default to conversational turn-taking and treat ambiguity as a reason to ask, which hangs an unattended run. Stating up front that nobody is there converts each question into a logged assumption, and the fixed result shape lets a script check the outcome instead of a person reading prose.',
     watchOut:
       'Conservative defaults can quietly produce a no-op that reports success. Make the success check something observable, like tests passing, not the model\'s own judgement.',
-    related: ['output-contract', 'interview-me-first', 'constraint-stacking'],
+    related: ['output-contract', 'interview-me-first', 'constraint-stacking', 'closed-loop-check', 'deterministic-guardrails'],
     tags: ['automation', 'agents', 'ci', 'non-interactive', 'headless', 'scripting'],
   },
 
@@ -489,7 +489,7 @@ export const steering: Concept[] = [
       'Summaries default to narrating what happened. Ordering the brief around what the next reader must do, and calling out rejected options and dead ends, preserves the information that is expensive to rediscover and most often lost when context resets.',
     watchOut:
       'The brief reflects what the model thinks mattered. Read it before handing it on and add anything it dropped, especially your own preferences.',
-    related: ['context-priming', 'bluf', 'plan-then-execute', 'headless-run'],
+    related: ['context-priming', 'bluf', 'plan-then-execute', 'headless-run', 'structured-note-taking', 'clear-and-reprompt'],
     tags: ['agents', 'context', 'handoff', 'summary', 'long conversations'],
   },
 
