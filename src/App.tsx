@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { getConcept } from './data/concepts'
 import { warmSemanticSpace } from './lib/search'
 import { triage } from './lib/triage'
 import { useRoute } from './lib/router'
+import { useRouteAnnouncement } from './lib/useRouteAnnouncement'
 import { ConceptCard } from './components/ConceptCard'
 import { SearchForm, type FormValue } from './components/SearchForm'
 import { Browse } from './components/Browse'
@@ -18,6 +19,8 @@ const EMPTY: FormValue = { text: '', domains: [], intents: [] }
 
 export default function App() {
   const [route, navigate] = useRoute()
+  const main = useRef<HTMLElement>(null)
+  useRouteAnnouncement(route, main)
 
   /**
    * The latent space takes about 40ms to build. That is worth paying, but not
@@ -57,21 +60,21 @@ export default function App() {
         <nav>
           <button
             className="navlink"
-            aria-current={route.name === 'home' || route.name === 'search'}
+            aria-current={route.name === 'home' || route.name === 'search' ? 'page' : undefined}
             onClick={() => navigate({ name: 'home' })}
           >
             Search
           </button>
           <button
             className="navlink"
-            aria-current={route.name === 'browse'}
+            aria-current={route.name === 'browse' ? 'page' : undefined}
             onClick={() => navigate({ name: 'browse' })}
           >
             Browse all
           </button>
           <button
             className="navlink"
-            aria-current={route.name === 'plugin'}
+            aria-current={route.name === 'plugin' ? 'page' : undefined}
             onClick={() => navigate({ name: 'plugin' })}
           >
             Plugin
@@ -80,7 +83,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main>
+      <main ref={main}>
         {route.name === 'home' && (
           <>
             <section className="hero">
@@ -193,7 +196,7 @@ function SearchResults({
     return (
       <>
         <div className="empty">
-          <p>Nothing in the index matches that yet.</p>
+          <h1 className="empty-title">Nothing in the index matches that yet.</h1>
           <p style={{ color: 'var(--text-faint)', fontSize: 14 }}>
             Try describing the symptom rather than the solution — “the plan looks fine and nobody
             is objecting” finds more than “risk framework”.
@@ -209,7 +212,7 @@ function SearchResults({
   return (
     <>
       <div className="results-head">
-        <p className="echo">
+        <h1 className="echo">
           {query.trim() ? (
             <>
               For <strong>“{query.trim()}”</strong>
@@ -217,7 +220,7 @@ function SearchResults({
           ) : (
             <>Ranked by what you picked above.</>
           )}
-        </p>
+        </h1>
       </div>
 
       <Untangled threads={threads} picks={picks} onOpenConcept={onOpenConcept} />
@@ -306,7 +309,7 @@ function ConceptPage({
   if (!concept) {
     return (
       <div className="empty">
-        <p>No concept with the id “{id}”.</p>
+        <h1 className="empty-title">No concept with the id “{id}”.</h1>
         <button className="ghost" onClick={onBack}>
           Go back
         </button>
@@ -320,7 +323,7 @@ function ConceptPage({
         ← Back
       </button>
       <div style={{ height: 12 }} />
-      <ConceptCard concept={concept} onOpenConcept={onOpenConcept} />
+      <ConceptCard concept={concept} onOpenConcept={onOpenConcept} headingLevel={1} />
     </>
   )
 }
