@@ -35,10 +35,10 @@ export function Browse({ onOpenConcept }: { onOpenConcept: (id: string) => void 
   return (
     <div>
       <div className="results-head">
-        <p className="echo">
+        <h1 className="echo">
           Every concept in the index, grouped by where it is primarily used.{' '}
           <strong>{total} shown.</strong>
-        </p>
+        </h1>
       </div>
 
       <div className="browse-filter field">

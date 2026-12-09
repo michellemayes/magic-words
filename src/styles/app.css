@@ -6,9 +6,10 @@
   --border-soft: #1c1c28;
   --text: #eceaf5;
   --text-dim: #9b98ad;
-  --text-faint: #6c6980;
+  --text-faint: #86839a;
   --accent: #a78bfa;
-  --accent-strong: #8b5cf6;
+  --accent-strong: #7a4fe0;
+  --accent-strong-hover: #6d43d6;
   --accent-dim: #2a2140;
   --gold: #f0c674;
   --radius: 12px;
@@ -27,11 +28,12 @@
     --border-soft: #e9e6e1;
     --text: #1b1a22;
     --text-dim: #57545f;
-    --text-faint: #86828f;
+    --text-faint: #6b6774;
     --accent: #6d3fd4;
     --accent-strong: #5b2ec4;
+    --accent-strong-hover: #6d3fd4;
     --accent-dim: #efe9fd;
-    --gold: #9a6b12;
+    --gold: #8a600f;
     --shadow: 0 1px 2px rgb(20 16 40 / 0.06), 0 8px 24px -14px rgb(20 16 40 / 0.22);
     color-scheme: light;
   }
@@ -110,7 +112,7 @@ a { color: var(--accent); }
   color: var(--text-dim);
 }
 .navlink:hover { color: var(--text); background: var(--bg-raised); }
-.navlink[aria-current='true'] { color: var(--accent); background: var(--accent-dim); }
+.navlink[aria-current='page'] { color: var(--accent); background: var(--accent-dim); }
 
 /*
  * The repo link, in GitHub's own two-part star-button shape: the mark and name
@@ -245,7 +247,7 @@ textarea.problem:focus {
   font-weight: 600;
   box-shadow: var(--shadow);
 }
-.primary:hover { background: var(--accent); }
+.primary:hover { background: var(--accent-strong-hover); }
 .primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .ghost {
@@ -286,7 +288,10 @@ textarea.problem:focus {
   padding: 8px 0 22px;
 }
 .results-head .echo {
+  margin: 1em 0;
   font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--text-faint);
   max-width: 62ch;
 }
@@ -502,6 +507,9 @@ details.variant > summary:hover { color: var(--text); }
   color: var(--text-dim);
 }
 .empty p { margin: 0 0 8px; }
+.empty-title { margin: 0 0 8px; font-size: inherit; font-weight: inherit; line-height: inherit; }
+
+[tabindex='-1']:focus { outline: none; }
 
 footer.foot {
   margin-top: 72px;

@@ -14,6 +14,7 @@ interface Props {
   /** Play the arrival animation. Off for a concept opened from a link. */
   conjure?: boolean
   onOpenConcept: (id: string) => void
+  headingLevel?: 1 | 2
 }
 
 export function ConceptCard({
@@ -23,7 +24,9 @@ export function ConceptCard({
   looseMatch,
   conjure,
   onOpenConcept,
+  headingLevel = 2,
 }: Props) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2'
   const related = concept.related.map(getConcept).filter((c): c is Concept => Boolean(c))
 
   return (
@@ -36,9 +39,9 @@ export function ConceptCard({
             <span>{eyebrow}</span>
           </div>
         )}
-        <h2 className="concept-name">
+        <Heading className="concept-name">
           {conjure ? <RuneReveal text={concept.name} /> : concept.name}
-        </h2>
+        </Heading>
         <p className="provenance">
           {concept.origin && <span>{concept.origin}</span>}
           {concept.origin && concept.aka?.length ? <span> · </span> : null}
