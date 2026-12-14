@@ -48,6 +48,13 @@ describe('semantic space', () => {
     expect(space.fold([])).toBeNull()
   })
 
+  it('gives no position to a term spread evenly across every document', () => {
+    const documents = corpus().map((tf) => new Map([...tf, ['everywher', 1]]))
+    const space = buildSemanticSpace(documents, 4)
+    expect(space.fold(['everywher'])).toBeNull()
+    expect(space.fold(['everywher', 'leak'])).not.toBeNull()
+  })
+
   it('is deterministic, so rankings do not drift between page loads', () => {
     const a = buildSemanticSpace(corpus(), 4)
     const b = buildSemanticSpace(corpus(), 4)
