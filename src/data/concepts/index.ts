@@ -30,6 +30,10 @@ import { mlSystems } from './mlsystems'
 import { gameFeel } from './gamefeel'
 import { gameDesign } from './gamedesign'
 import { gameUx } from './gameux'
+import { gameHud } from './gamehud'
+import { gameMenus } from './gamemenus'
+import { gameFlow } from './gameflow'
+import { gameUiTech } from './gameuitech'
 import { netcode } from './netcode'
 import { gamePerf } from './gameperf'
 import { lighting } from './lighting'
@@ -73,6 +77,10 @@ export const CONCEPTS: Concept[] = [
   ...gameFeel,
   ...gameDesign,
   ...gameUx,
+  ...gameHud,
+  ...gameMenus,
+  ...gameFlow,
+  ...gameUiTech,
   ...netcode,
   ...gamePerf,
   ...lighting,

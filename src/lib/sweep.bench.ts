@@ -47,7 +47,7 @@ describe('tuning grid', () => {
     line('  default', {})
 
     console.log('\n--- latent dimensions ---')
-    for (const semanticDims of [24, 48, 64, 80, 96, 118]) line(`  dims ${semanticDims}`, { semanticDims })
+    for (const semanticDims of [24, 48, 64, 80, 96, 110, 118]) line(`  dims ${semanticDims}`, { semanticDims })
 
     console.log('\n--- semantic weight (0 = BM25 only) ---')
     for (const semanticWeight of [0, 0.5, 1, 1.5, 2, 2.5, 3, 4]) line(`  weight ${semanticWeight}`, { semanticWeight })
