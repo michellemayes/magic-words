@@ -1,10 +1,11 @@
-import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
+import { createMcpHandler } from '@modelcontextprotocol/server'
 import { createServer } from './server'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID',
+  'Access-Control-Allow-Headers':
+    'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id, Last-Event-ID',
   'Access-Control-Expose-Headers': 'Mcp-Session-Id',
 }
 
@@ -15,10 +16,13 @@ function withCors(response: Response): Response {
 }
 
 /**
- * Stateless streamable HTTP: a fresh server per request, so any instance can
- * answer any call and nothing has to survive between them. The index and the
- * latent space are module-level, so a warm instance reuses them.
+ * Speaks MCP 2026-07-28 (per-request envelope, server/discover) and falls back
+ * to stateless 2025-era serving for clients that still open with initialize.
+ * Every request gets a fresh server; the index and latent space are
+ * module-level, so a warm instance reuses them.
  */
+const handler = createMcpHandler(() => createServer())
+
 export async function handleMcp(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'POST') {
@@ -29,16 +33,5 @@ export async function handleMcp(request: Request): Promise<Response> {
       ),
     )
   }
-
-  const transport = new WebStandardStreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  })
-  const server = createServer()
-  await server.connect(transport)
-  try {
-    return withCors(await transport.handleRequest(request))
-  } finally {
-    await server.close()
-  }
+  return withCors(await handler.fetch(request))
 }
