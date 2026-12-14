@@ -133,7 +133,7 @@ const PHRASE_BONUS = 3.5
 const ALIAS_PHRASE_BONUS = 2.5
 
 export const DEFAULT_TUNING: Tuning = {
-  semanticDims: 96,
+  semanticDims: 110,
   lexicalWeight: 1,
   semanticWeight: 2.5,
   semanticFloor: 0.1,

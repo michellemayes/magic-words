@@ -141,7 +141,7 @@ the site, and `/mcp` rewrites to it.
 
 ## The index
 
-972 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
+1,173 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
 research, strategy, data, learning, people & career, and working with AI.
 
 Engineering is the deepest at roughly 500 entries, organised into sixteen families: architecture,
@@ -168,7 +168,7 @@ Hybrid retrieval, entirely in the browser.
 
 - BM25 over weighted fields gives precision. Type a concept's name and you get that concept.
 - Latent semantic embeddings handle everything else. The term-document matrix is decomposed by
-  truncated SVD at load, which puts documents and queries in a 96-dimensional space where words
+  truncated SVD at load, which puts documents and queries in a 110-dimensional space where words
   that keep company point the same way. That's what finds the concept when you share no vocabulary
   with it at all.
 - Query expansion maps colloquial words onto corpus ones (`stuck` → `blocked, impasse`; `outage` →

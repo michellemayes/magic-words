@@ -12,6 +12,10 @@ import { learning } from './learning'
 import { research } from './research'
 import { strategy } from './strategy'
 import { design } from './design'
+import { interactionDesign } from './interaction'
+import { spatialUi } from './spatialui'
+import { humanFactors } from './humanfactors'
+import { narrativeCraft } from './narrativecraft'
 import { steering } from './steering'
 import { testing } from './testing'
 import { patterns } from './patterns'
@@ -30,6 +34,10 @@ import { mlSystems } from './mlsystems'
 import { gameFeel } from './gamefeel'
 import { gameDesign } from './gamedesign'
 import { gameUx } from './gameux'
+import { gameHud } from './gamehud'
+import { gameMenus } from './gamemenus'
+import { gameFlow } from './gameflow'
+import { gameUiTech } from './gameuitech'
 import { netcode } from './netcode'
 import { gamePerf } from './gameperf'
 import { lighting } from './lighting'
@@ -54,6 +62,10 @@ export const CONCEPTS: Concept[] = [
   ...research,
   ...strategy,
   ...design,
+  ...interactionDesign,
+  ...spatialUi,
+  ...humanFactors,
+  ...narrativeCraft,
   ...steering,
   ...agentCraft,
   ...testing,
@@ -73,6 +85,10 @@ export const CONCEPTS: Concept[] = [
   ...gameFeel,
   ...gameDesign,
   ...gameUx,
+  ...gameHud,
+  ...gameMenus,
+  ...gameFlow,
+  ...gameUiTech,
   ...netcode,
   ...gamePerf,
   ...lighting,

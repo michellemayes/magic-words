@@ -32263,6 +32263,3931 @@ var design = [
 		]
 	}
 ];
+// src/data/concepts/interaction.ts
+var interactionDesign = [
+	{
+		id: "direct-manipulation",
+		name: "Direct Manipulation",
+		aka: [
+			"manipulate the object itself",
+			"drag and drop interaction",
+			"WYSIWYG interaction",
+			"object-oriented interaction"
+		],
+		origin: "Ben Shneiderman, early 1980s; later analysed by Hutchins, Hollan and Norman",
+		domains: ["design", "product"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Let people act on visible objects with continuous, reversible, immediately reflected actions instead of describing what they want through forms and commands.",
+		useWhen: [
+			"users have to fill in a form to change something they can already see on screen",
+			"editing feels indirect, like filling in a request and waiting",
+			"people cannot tell what changed until they press save",
+			"resizing or reordering things takes several dialogs",
+			"the tool feels like configuring rather than making"
+		],
+		prompt: "Review this interface through the lens of direct manipulation as Shneiderman defined it: continuous representation of the objects of interest, physical actions or labelled buttons instead of typed syntax, and rapid, incremental, reversible operations whose effect is visible at once. List every place where the user edits an object indirectly (a settings form, a modal, a numeric field standing in for a drag, a save-then-see loop). For each, propose the direct version: what the user grabs, what handle or affordance shows it can be grabbed, what live preview appears during the action, and how they undo it. Then be honest about where direct manipulation is the wrong choice: bulk operations across many objects, precise numeric values, actions on things that are not visible, accessibility for keyboard and screen reader users. For those, specify the parallel command or field that must coexist with the direct path. Finish with the three conversions that would most change how the product feels.",
+		why: "Naming the three properties (continuous representation, physical action, rapid reversible feedback) gives the model a test to apply to each screen, and the mandated counter-cases stop it from recommending drag and drop for everything.",
+		watchOut: "Direct manipulation scales badly to bulk, abstract or precise operations, and drag interactions are often inaccessible unless a keyboard alternative is designed alongside.",
+		related: [
+			"affordance",
+			"gulfs-of-execution-and-evaluation",
+			"feedforward",
+			"keyboard-navigation",
+			"mental-model"
+		],
+		tags: [
+			"interaction design",
+			"drag and drop",
+			"editing",
+			"feedback",
+			"shneiderman"
+		]
+	},
+	{
+		id: "gulfs-of-execution-and-evaluation",
+		name: "Gulfs of Execution and Evaluation",
+		aka: [
+			"gulf of execution",
+			"gulf of evaluation",
+			"seven stages of action",
+			"Norman action cycle"
+		],
+		origin: "Don Norman, The Design of Everyday Things, building on work with Hutchins and Hollan",
+		domains: ["design", "research"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Split usability failures into two gaps: not knowing how to do what you want, and not being able to tell whether it worked.",
+		useWhen: [
+			"users say they did not know how to do it even though the button is there",
+			"people repeat an action because they could not tell it happened",
+			"usability test notes are a pile of complaints with no pattern",
+			"users get the outcome wrong and do not notice",
+			"I want to know whether the problem is the controls or the feedback"
+		],
+		prompt: "Analyse this flow using Norman's gulfs of execution and evaluation. Walk the seven stages of action for the main task: form the goal, plan, specify the action, perform it, perceive the state, interpret it, compare with the goal. For each step in the flow, mark whether the user is stuck crossing the gulf of execution (cannot work out what to do, which control maps to their intent, or how to phrase it) or the gulf of evaluation (cannot perceive what happened, cannot interpret the state, or cannot tell whether the goal is met). Cite the specific element causing each gap. Then propose fixes appropriate to the gulf: execution gaps need signifiers, constraints, mappings and better labels; evaluation gaps need visible state, feedback, confirmation and comparison with the intended outcome. Do not fix an evaluation gap with a tooltip on the button. End with a table: step, gulf, cause, fix, and which gulf dominates overall.",
+		why: "Forcing every finding into one of two gulfs turns a list of complaints into a diagnosis with a matching class of fix, and the warning against tooltips blocks the most common lazy answer.",
+		watchOut: "The model describes a single user task; it does not capture motivation, social context or whether the goal itself is worth pursuing.",
+		related: [
+			"mental-model",
+			"signifiers",
+			"heuristic-evaluation",
+			"think-aloud-usability-test",
+			"feedforward"
+		],
+		tags: [
+			"usability",
+			"norman",
+			"feedback",
+			"diagnosis",
+			"action cycle"
+		]
+	},
+	{
+		id: "feedforward",
+		name: "Feedforward",
+		aka: [
+			"preview before commit",
+			"action preview",
+			"what will happen if I click"
+		],
+		origin: "Djajadiningrat, Overbeeke and Wensveen, early 2000s; popularised by Tom Djajadiningrat and Jo Vermeulen",
+		domains: ["design", "product"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Tell people what an action will do before they take it, as distinct from feedback, which tells them what it did afterwards.",
+		useWhen: [
+			"users are scared to click because they do not know what it will do",
+			"the button label says Apply and nobody knows to what",
+			"people only find out the consequence after it is too late",
+			"hover states exist but say nothing useful",
+			"users undo things constantly because the result surprised them"
+		],
+		prompt: "Audit this interface for feedforward: information available before an action that predicts its outcome. For each consequential control, check what the user can know in advance about scope (what it affects, how many items), effect (what will change and how it will look), reversibility, and cost (time, money, notifications sent to others). Distinguish feedforward from affordance (that something can be acted on) and from feedback (what happened after). Flag controls with generic verbs like Apply, Submit, Continue or OK and rewrite them with outcome-specific labels. Propose concrete mechanisms where a label is not enough: hover or press previews, ghosted results, counts in the button (Delete 14 files), before-and-after thumbnails, dry-run summaries. Prioritise by how costly a surprise would be. List the five changes with the biggest reduction in unexpected outcomes.",
+		why: "Separating feedforward from affordance and feedback stops the model from collapsing all three into \"add better feedback\", and the scope, effect, reversibility and cost checklist gives each control a concrete test.",
+		watchOut: "Previews have a cost in latency and visual noise; reserve rich feedforward for consequential or unfamiliar actions rather than every button.",
+		related: [
+			"signifiers",
+			"affordance",
+			"destructive-confirmation",
+			"gulfs-of-execution-and-evaluation",
+			"microinteractions"
+		],
+		tags: [
+			"feedback",
+			"previews",
+			"labels",
+			"interaction design",
+			"predictability"
+		]
+	},
+	{
+		id: "natural-mapping",
+		name: "Natural Mapping",
+		aka: [
+			"control mapping",
+			"spatial correspondence",
+			"stove-top problem",
+			"control-display compatibility"
+		],
+		origin: "Don Norman, The Design of Everyday Things; stimulus-response compatibility research in human factors",
+		domains: ["design", "engineering"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Arrange controls so their layout, direction and grouping correspond to the things they affect, making the relationship obvious without labels.",
+		useWhen: [
+			"people keep pressing the wrong switch or button for the thing they want",
+			"the settings panel is laid out differently from the thing it controls",
+			"users need a label to know which control does what",
+			"slider direction or scroll direction confuses people",
+			"a row of identical controls for different targets"
+		],
+		prompt: "Evaluate the mapping between controls and their effects in this design. For each control or group, identify what it affects and test four kinds of correspondence: spatial (does the control sit in a layout that mirrors the target, like the classic stove-top arrangement), directional (up or right means more, clockwise means increase, drag follows the object), grouping (controls for the same object are together and separate from others), and cultural or platform convention (where reading direction, locale or platform overrides intuition). Flag every case where the user must read a label to work out which control drives which target, and every case where direction is ambiguous or inconsistent. Propose re-layouts that make the label redundant, not ones that add more labels. Note where no natural mapping exists and a clear, consistent arbitrary one is the honest answer.",
+		why: "Breaking mapping into spatial, directional, grouping and convention gives the model four concrete checks, and banning \"add a label\" as the fix forces genuine layout changes.",
+		watchOut: "Directional conventions differ by culture, platform and domain (for example scroll direction), so a mapping natural to the designer may not be natural to the user.",
+		related: [
+			"affordance",
+			"consistency-and-standards",
+			"gestalt-principles",
+			"mental-model"
+		],
+		tags: [
+			"controls",
+			"layout",
+			"human factors",
+			"norman",
+			"mapping"
+		]
+	},
+	{
+		id: "forcing-functions",
+		name: "Forcing Functions",
+		aka: [
+			"poka-yoke",
+			"interlocks",
+			"lock-ins and lockouts",
+			"mistake-proofing"
+		],
+		origin: "Shigeo Shingo's poka-yoke in manufacturing; interlocks, lock-ins and lockouts described by Don Norman",
+		domains: [
+			"design",
+			"engineering",
+			"product"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Design the system so the wrong action cannot be taken, or the next step cannot happen until a required one is done, instead of warning about it.",
+		useWhen: [
+			"we keep adding warnings and people still make the same mistake",
+			"users forget a required step and only find out later",
+			"people can leave without saving and lose work",
+			"a dangerous action can be triggered in the wrong state",
+			"support tickets are all the same preventable error"
+		],
+		prompt: "Identify where this product should use forcing functions instead of warnings. List the errors users actually make (from the flows or support issues given), and for each choose the right mechanism: an interlock (an action cannot proceed until a condition holds, such as payment details before submit), a lock-in (the user cannot leave a state until something is done, such as unsaved work prompts), a lockout (an unsafe action is blocked or delayed, such as disabling delete while syncing), or a constraint built into the input so the wrong value cannot be entered at all. For each, state what failure it prevents, how the user learns why they are blocked, and the legitimate override path for experts or emergencies. Flag any existing warnings that should be replaced by a forcing function, and any forcing functions that are too strict and will get worked around. Rank by severity of the error prevented.",
+		why: "The interlock, lock-in, lockout taxonomy gives the model specific mechanisms rather than a vague \"prevent errors\", and demanding an override path keeps it from designing something people bypass.",
+		watchOut: "Over-constrained flows provoke workarounds and frustration; forcing functions that block legitimate edge cases get disabled, and then protect nothing.",
+		related: [
+			"slips-vs-mistakes",
+			"destructive-confirmation",
+			"illegal-states-unrepresentable",
+			"intentional-friction",
+			"form-ux-validation"
+		],
+		tags: [
+			"error prevention",
+			"poka-yoke",
+			"safety",
+			"constraints",
+			"human factors"
+		]
+	},
+	{
+		id: "slips-vs-mistakes",
+		name: "Slips vs Mistakes",
+		aka: [
+			"human error taxonomy",
+			"slips lapses and mistakes",
+			"Reason error types",
+			"execution versus intention errors"
+		],
+		origin: "James Reason, Human Error; Don Norman's analysis of slips and mistakes",
+		domains: [
+			"design",
+			"research",
+			"engineering"
+		],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Classify user errors as slips (right intention, wrong execution) or mistakes (wrong intention or plan), because each needs a different design fix.",
+		useWhen: [
+			"people keep doing the wrong thing and we just blame them",
+			"we added training and the errors did not go down",
+			"some users click the wrong item and others misunderstand the whole task",
+			"we need to understand why errors happen, not just count them",
+			"an incident review says user error and stops there"
+		],
+		prompt: "Classify the errors in this product or incident using Reason and Norman's taxonomy. For each error, decide whether it is a slip (correct goal, wrong action: capture slips, description-similarity slips, mode errors, memory-lapse slips such as forgetting a step) or a mistake (wrong goal or plan: rule-based mistakes where a usually-correct rule was misapplied, knowledge-based mistakes where the user's mental model was wrong). Show the evidence for each classification. Then match fixes to class: slips need better layout, distinct controls, forcing functions, undo and confirmation of the right object; mistakes need clearer conceptual models, better feedback about system state, and explanations at the point of decision. Explicitly reject fixes that blame or retrain the user where the design caused the error. Summarise which class dominates and what that says about the design.",
+		why: "The sub-types give the model precise categories with known remedies, so it stops recommending more training for errors that are really caused by similar-looking buttons.",
+		watchOut: "Classification from logs alone is guesswork; distinguishing a slip from a mistake usually needs observation or asking what the person intended.",
+		related: [
+			"mode-errors",
+			"forcing-functions",
+			"mental-model",
+			"blameless-postmortem",
+			"error-message-design"
+		],
+		tags: [
+			"human error",
+			"error prevention",
+			"diagnosis",
+			"human factors",
+			"incidents"
+		]
+	},
+	{
+		id: "mode-errors",
+		name: "Mode Errors",
+		aka: [
+			"modal errors",
+			"mode confusion",
+			"wrong mode",
+			"caps lock problem"
+		],
+		origin: "Larry Tesler's campaign against modes; Don Norman and Jef Raskin on mode errors",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Errors where the same action does different things depending on a state the user has not noticed, so they do the right thing in the wrong mode.",
+		useWhen: [
+			"users typed into the wrong place because it was in a different state",
+			"the same button does different things depending on some setting",
+			"people did not realise they were editing the live version",
+			"something got deleted because the app was in a selection state",
+			"users keep getting confused about which state the tool is in"
+		],
+		prompt: "Find the mode errors in this interface. List every mode: any state in which the same user action produces a different result (edit versus view, draft versus live, selection mode, tool modes, toggles like caps lock, test versus production environments, filtered versus unfiltered views). For each mode, assess how visible it is at the user's locus of attention (not just somewhere on screen), how long it persists, how the user entered it, and what the worst action in the wrong mode could do. Flag high-risk combinations: persistent, poorly signalled modes where a habitual action is destructive. Propose fixes in order of preference: remove the mode, make it quasi-modal (held, like a key held down, so it ends when released), make it visible where the user is looking, or make actions in that mode reversible. Finish with the single mode most likely to cause a serious error.",
+		why: "Asking for visibility at the point of attention, persistence and worst-case action gives a real risk ranking, and the ordered fix list pushes toward removing modes rather than adding indicators.",
+		watchOut: "Some modes are worth their cost because they make an expert workflow fast; the aim is to make them visible and safe, not to eliminate every mode.",
+		related: [
+			"modeless-design",
+			"slips-vs-mistakes",
+			"locus-of-attention",
+			"state-transition-testing"
+		],
+		tags: [
+			"modes",
+			"human error",
+			"state",
+			"usability",
+			"raskin"
+		]
+	},
+	{
+		id: "modeless-design",
+		name: "Modeless Design",
+		aka: [
+			"no modes",
+			"quasi-modes",
+			"spring-loaded modes",
+			"non-modal interaction"
+		],
+		origin: "Larry Tesler at Xerox PARC and Apple; Jef Raskin, The Humane Interface",
+		domains: ["design", "product"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Design interfaces where actions mean the same thing everywhere, using quasi-modes and inline editing instead of persistent states that change behaviour.",
+		useWhen: [
+			"there is an edit button you must press before you can change anything",
+			"popups block the rest of the screen for minor choices",
+			"users must remember which state the tool is in",
+			"we want the tool to feel faster and less fiddly",
+			"too many dialogs interrupt the main flow"
+		],
+		prompt: "Redesign this flow to be as modeless as is practical. Inventory every modal state: blocking dialogs, separate edit modes, tool selections that persist, wizards that lock the rest of the interface. For each, decide whether to eliminate it (inline editing, autosave, actions that are always available), convert it to a quasi-mode (active only while a key or gesture is held, ending automatically), convert a blocking modal to a non-blocking panel or popover, or keep it with justification (genuinely needing focused attention, such as authentication or irreversible confirmation). Spell out the replacement interaction for each, including how undo works once explicit save and cancel disappear. Note any risk the change introduces, such as accidental edits without an edit mode, and how the design catches them. End with a before and after count of modes and the user-facing benefit.",
+		why: "The four outcomes for each mode (remove, quasi-mode, non-blocking, justify) give a structured redesign rather than a slogan, and requiring an undo story addresses the main risk of going modeless.",
+		watchOut: "Removing an edit mode can increase accidental changes in content people mostly read; modeless works best when undo is robust.",
+		related: [
+			"mode-errors",
+			"direct-manipulation",
+			"locus-of-attention",
+			"command-pattern"
+		],
+		tags: [
+			"modes",
+			"dialogs",
+			"interaction design",
+			"undo",
+			"tesler"
+		]
+	},
+	{
+		id: "locus-of-attention",
+		name: "Locus of Attention",
+		aka: [
+			"point of attention",
+			"focus of attention",
+			"single locus of attention",
+			"where the user is looking"
+		],
+		origin: "Jef Raskin, The Humane Interface",
+		domains: ["design", "product"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "People attend to one thing at a time, so status, warnings and feedback only work if they appear where the user is already looking.",
+		useWhen: [
+			"the error message is on screen but nobody sees it",
+			"status is shown in a corner that people ignore",
+			"users miss that something saved or failed",
+			"warnings appear far from the thing being edited",
+			"people say I never noticed that"
+		],
+		prompt: "Audit this interface against Raskin's locus of attention. For each key task, trace where the user's attention is at each moment (the field they are typing in, the item they are dragging, the cursor, the thing they just clicked). Then list every piece of status, feedback, warning or error the system produces and record where it appears relative to that locus, how long it lasts and whether it changes anything the user is currently looking at. Flag information that appears outside the locus at the moment it matters: toasts in a far corner, banners at the top of a long page, status bars, icons that change silently. For each, propose moving the signal to the locus (inline next to the field, on the dragged object, in the button that was pressed) or making it persist until the user's attention naturally returns. Distinguish signals that must be noticed now from ones that can wait.",
+		why: "Tracing the user's attention step by step gives the model a concrete position to compare each message against, which is far more actionable than \"make errors more visible\".",
+		watchOut: "Attention is inferred, not observed; eye tracking or session recordings will reveal places where the assumed locus is wrong.",
+		related: [
+			"change-blindness",
+			"banner-blindness",
+			"mode-errors",
+			"visual-hierarchy",
+			"form-ux-validation"
+		],
+		tags: [
+			"attention",
+			"feedback",
+			"status",
+			"raskin",
+			"errors"
+		]
+	},
+	{
+		id: "microinteractions",
+		name: "Microinteractions",
+		aka: [
+			"micro-interactions",
+			"trigger rules feedback loops",
+			"small interaction details",
+			"interaction moments"
+		],
+		origin: "Dan Saffer, Microinteractions: Designing with Details",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["structure", "plan"],
+		oneLiner: "Design each single-purpose moment, like a toggle, a like or a password field, as a small system of trigger, rules, feedback, and loops and modes.",
+		useWhen: [
+			"the big flows are fine but the small details feel cheap",
+			"a toggle or like button behaves oddly in edge cases",
+			"nobody specified what happens on the second click",
+			"engineers are guessing at the details of a small interaction",
+			"the product works but has no polish"
+		],
+		prompt: "Specify this interaction using Saffer's microinteraction structure. Trigger: what starts it (user-initiated control or system condition), how it is discovered, and what it looks like at rest. Rules: exactly what happens, in what order, with what constraints, including the edge cases (pressed twice, pressed while loading, offline, no permission, empty input). Feedback: what the user sees, hears or feels at each rule step, using the least amount needed and reusing what is already on screen before adding new elements. Loops and modes: what changes on repeat use, over time or for returning users, and any mode the interaction introduces. Write it as a spec an engineer could build without guessing. Then identify one place the existing version could be made more humane: smart defaults, remembering the last choice, or bringing data the system already has into the interaction.",
+		why: "Saffer's four parts turn a vague request for polish into a complete specification, and the explicit edge cases (double press, loading, offline) are exactly what models skip when asked to describe a button.",
+		watchOut: "Polishing microinteractions cannot rescue a flow that is wrong at the macro level; check the journey first.",
+		related: [
+			"functional-motion",
+			"feedforward",
+			"instant-feedback",
+			"empty-state-design",
+			"user-journey-mapping"
+		],
+		tags: [
+			"interaction design",
+			"details",
+			"polish",
+			"specification",
+			"saffer"
+		]
+	},
+	{
+		id: "functional-motion",
+		name: "Functional Motion",
+		aka: [
+			"meaningful motion",
+			"motion design for UI",
+			"transition design",
+			"purposeful animation"
+		],
+		origin: "Interface motion guidance in Material Design and Apple Human Interface Guidelines; Val Head and Rachel Nabors on UI animation",
+		domains: ["design", "engineering"],
+		intents: ["critique", "plan"],
+		oneLiner: "Use animation to explain what changed, where things came from and went, and how elements relate, rather than as decoration.",
+		useWhen: [
+			"content jumps around and users lose their place",
+			"animations feel slow and decorative",
+			"people do not notice that a list changed",
+			"opening a panel feels disorienting",
+			"we added animation and it made the product feel worse"
+		],
+		prompt: "Audit the motion in this interface and propose a functional motion spec. For each state change (item added or removed, panel opened, view navigated, list reordered, content loaded), state what the user needs to understand: where it came from, where it went, what caused it, or what is related to what. Assign motion only where it serves that: spatial continuity (the element travels from source to destination), causality (the change originates from the control that triggered it), relationship (parent and child expand from each other), or attention (a single, brief cue to a change outside the locus of attention). Remove or shorten motion that serves none of these. Give durations (most interface transitions in roughly the 150 to 300 ms range, longer for larger distances), easing (decelerate into view, accelerate out), and interruptibility. Require a reduced-motion alternative that preserves meaning with cross-fades or instant changes.",
+		why: "Tying every animation to a job (continuity, causality, relationship, attention) gives the model a reason to delete as well as add, and the reduced-motion requirement keeps accessibility in the spec.",
+		watchOut: "Durations are rules of thumb, not laws; test on real devices, and remember vestibular disorders make some motion actively harmful.",
+		related: [
+			"easing-curves",
+			"change-blindness",
+			"microinteractions",
+			"perceived-performance",
+			"accessibility-audit"
+		],
+		tags: [
+			"motion",
+			"animation",
+			"transitions",
+			"interface",
+			"reduced motion"
+		]
+	},
+	{
+		id: "forgiving-input-formats",
+		name: "Forgiving Input Formats",
+		aka: [
+			"liberal input parsing",
+			"robustness principle for forms",
+			"accept any reasonable format",
+			"Postel's law for UX"
+		],
+		origin: "Jon Postel's robustness principle applied to forms; Luke Wroblewski, Web Form Design; Patrick McKenzie, Falsehoods Programmers Believe About Names",
+		domains: ["design", "engineering"],
+		intents: ["critique", "plan"],
+		oneLiner: "Accept dates, phone numbers, names, card numbers and addresses the way people naturally type them, and normalise on your side instead of rejecting them.",
+		useWhen: [
+			"the form rejects the phone number because of a space or bracket",
+			"people get errors for typing a date the way they normally write it",
+			"our name field rejects real names with apostrophes or accents",
+			"users paste a card number and it fails",
+			"validation errors are mostly formatting complaints"
+		],
+		prompt: "Review every input in this form and make it forgiving. For each field, list the formats real people will type or paste (spaces, dashes, brackets, leading zeros, country codes, different date orders, full-width digits, trailing whitespace, autofill output) and specify how the system will normalise them silently. Separate formatting from validity: strip and reformat what is unambiguous, ask only when the input is genuinely ambiguous (03/04 could be two dates) or genuinely invalid. Challenge assumptions about names (single names, apostrophes, hyphens, non-Latin scripts, very long or very short), addresses (no postcode, multiple lines) and phone numbers (international, extensions). Recommend input masks only where they do not block paste or editing. Give the user-visible format hint for each field and the error message for the residual invalid cases. List the current rejections that should become silent normalisation.",
+		why: "Distinguishing formatting from validity is the key expert move; without it a model writes stricter regexes. The prompts about names and pasting bring in the well-known real-world failure cases.",
+		watchOut: "Being liberal in what you accept can hide genuinely ambiguous input; normalising 03/04 silently to the wrong date is worse than asking.",
+		related: [
+			"form-ux-validation",
+			"internationalization",
+			"error-message-design",
+			"character-encoding-issues"
+		],
+		tags: [
+			"forms",
+			"input",
+			"validation",
+			"robustness",
+			"usability"
+		]
+	},
+	{
+		id: "intentional-friction",
+		name: "Intentional Friction",
+		aka: [
+			"positive friction",
+			"deliberate friction",
+			"speed bumps in UX",
+			"good friction"
+		],
+		origin: "Design practice discussed by researchers and practitioners in responsible and behavioural design",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Add deliberate effort at specific moments, like typing a name to delete or a pause before posting, where speed would cause harm or regret.",
+		useWhen: [
+			"everything is one click and people do irreversible things by accident",
+			"users regret sending or posting things too fast",
+			"we optimised the flow and now mistakes are more costly",
+			"deleting the whole account is as easy as liking a post",
+			"how do we slow people down only where it matters"
+		],
+		prompt: "Decide where this product should add friction on purpose and where it should remove it. List the actions in the flow and score each on irreversibility, impact on others, financial or privacy cost, and likelihood of regret. For the high-scoring ones, choose the lightest friction that works: a confirmation naming the specific consequence, typing the resource name, a short delay or cooling-off period, an undo window instead of a prompt, a review step, a second person approving. Match the strength of friction to the stakes, and prefer reversibility over prompts where possible, because habitual confirmations get clicked through. For every friction point, say what behaviour it is meant to change and how we would measure whether it works. Separately list friction that exists today and serves no one, to remove. Be explicit about friction that would only serve the business at the user's expense, and reject it.",
+		why: "Scoring actions on stakes and matching friction strength forces calibrated choices, and the rule to prefer undo over prompts reflects the expert finding that confirmations become habitual.",
+		watchOut: "Friction is easy to justify and hard to remove; it can slide into obstruction or a retention trick if the user benefit is not explicit.",
+		related: [
+			"destructive-confirmation",
+			"forcing-functions",
+			"dark-patterns",
+			"hold-to-confirm"
+		],
+		tags: [
+			"friction",
+			"confirmation",
+			"safety",
+			"behaviour",
+			"ethics"
+		]
+	},
+	{
+		id: "dark-patterns",
+		name: "Dark Patterns",
+		aka: [
+			"deceptive design",
+			"deceptive patterns",
+			"manipulative UX",
+			"anti-patterns in consent"
+		],
+		origin: "Harry Brignull, 2010; later academic taxonomies and regulator guidance on deceptive design",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Interface tricks that steer people into choices against their interests, such as hidden costs, confirmshaming, roach motels and pre-ticked boxes.",
+		useWhen: [
+			"cancelling is much harder than signing up",
+			"the decline button says no thanks I do not want to save money",
+			"extra items or charges appear at checkout",
+			"the cookie banner makes accepting easy and refusing hard",
+			"growth wants us to make unsubscribing harder"
+		],
+		prompt: "Audit this flow for deceptive design. Check against the established patterns: sneaking (hidden costs, items added to basket, drip pricing), obstruction (roach motel cancellation, hard-to-find opt-outs), interface interference (visual hierarchy favouring the business choice, disguised ads, trick questions, double negatives, pre-ticked boxes), confirmshaming, forced action (account required, bundled consent), nagging, false urgency and scarcity, and asymmetric consent (accept in one click, reject in five). For each finding, quote the element, name the pattern, explain who it harms and how, and note regulatory exposure in general terms (consumer protection, data protection consent rules) without giving legal advice. Propose a fair alternative that still meets the legitimate business goal. Include a symmetry check: compare the effort to opt in with the effort to opt out, in clicks and screens.",
+		why: "A named taxonomy makes the model check systematically instead of spotting only obvious tricks, and the symmetry check is a concrete, quantifiable test that is hard to argue with.",
+		watchOut: "Not every persuasive design is deceptive; the line is whether the user would agree with the choice if they fully understood it. Legal standards vary by jurisdiction.",
+		related: [
+			"intentional-friction",
+			"visual-hierarchy",
+			"banner-blindness",
+			"consistency-and-standards"
+		],
+		tags: [
+			"ethics",
+			"deceptive design",
+			"consent",
+			"conversion",
+			"trust"
+		]
+	},
+	{
+		id: "command-palette",
+		name: "Command Palette",
+		aka: [
+			"command bar",
+			"command K menu",
+			"quick actions launcher",
+			"go to anything"
+		],
+		origin: "Keyboard launchers and editor palettes such as Sublime Text and VS Code; later web apps adopting Cmd or Ctrl plus K",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["plan", "structure"],
+		oneLiner: "A searchable, keyboard-invoked list of every action and destination, giving power users speed without cluttering the interface.",
+		useWhen: [
+			"power users dig through nested menus for actions they use daily",
+			"power users want to do everything from the keyboard",
+			"we keep adding toolbar buttons for rarely used actions",
+			"people cannot remember where a setting lives",
+			"we want a fast way to jump between records"
+		],
+		prompt: "Design a command palette for this product. Specify: how it is invoked (shortcut and a visible entry point so it is discoverable), what it indexes (actions, navigation destinations, records, settings, recent items) and how results are grouped and ranked (fuzzy matching, synonyms and aliases for actions, recency and frequency, context of the current screen). Define how actions with parameters work (nested steps, inline arguments), how keyboard shortcuts are displayed beside each command so the palette teaches them, and what happens on empty query (recent and suggested actions). Cover permissions (do not list what the user cannot do), destructive commands (confirmation or undo), screen reader and focus behaviour, and performance with large datasets. Be explicit that the palette complements, not replaces, visible navigation for new users. End with a starting list of commands and aliases.",
+		why: "Requiring discoverability, aliases and shortcut hints steers away from a bare search box toward a palette that actually teaches the product, which is the expert pattern.",
+		watchOut: "A palette helps people who know what they want; it does nothing for those who do not know a capability exists, so visible navigation still matters.",
+		related: [
+			"keyboard-navigation",
+			"recognition-over-recall",
+			"information-architecture",
+			"hicks-law",
+			"spatial-memory"
+		],
+		tags: [
+			"keyboard",
+			"search",
+			"power users",
+			"navigation",
+			"shortcuts"
+		]
+	},
+	{
+		id: "spatial-memory",
+		name: "Spatial Memory",
+		aka: [
+			"stable layout",
+			"muscle memory",
+			"positional consistency",
+			"stable placement"
+		],
+		origin: "HCI research on spatial memory and adaptive menus; widely cited in Raskin and in usability guidance on stable layouts",
+		domains: ["design", "product"],
+		intents: ["critique", "decide"],
+		oneLiner: "People learn where things are, so keeping controls and content in stable positions lets them act from memory without reading.",
+		useWhen: [
+			"users hate that the menu reorders itself",
+			"after the redesign experienced users are suddenly slow",
+			"buttons move depending on what is selected",
+			"the most-used items list keeps shuffling",
+			"people miss-click because something moved under their cursor"
+		],
+		prompt: "Assess this interface for spatial stability. Identify every element whose position changes: menus that reorder by recency or frequency, toolbars that change with selection, lists that re-sort when data updates, buttons that shift when content loads, responsive layouts that rearrange at common sizes, and items that move during a redesign. For each, judge how often users access it from memory and the cost when it moves (slower lookups, wrong clicks, lost trust). Recommend fixes: fixed positions with disabled rather than hidden states, separate stable areas from adaptive suggestion areas, reserve space for content that loads late to prevent layout shift, and only re-sort on explicit user action. For a redesign, propose how to preserve the positions of the most-used controls or offer a transition path. Note where motion can help users track an element that must move.",
+		why: "Listing the specific sources of instability (recency menus, selection toolbars, late loading) gives the model a checklist, and the \"disabled rather than hidden\" rule is a precise, testable recommendation.",
+		watchOut: "Stability can conflict with relevance and with small screens; some adaptation is worthwhile if it happens in a clearly separate area.",
+		related: [
+			"adaptive-vs-adaptable-ui",
+			"consistency-and-standards",
+			"core-web-vitals",
+			"recognition-over-recall"
+		],
+		tags: [
+			"layout",
+			"memory",
+			"consistency",
+			"expert users",
+			"stability"
+		]
+	},
+	{
+		id: "information-density",
+		name: "Information Density",
+		aka: [
+			"data density",
+			"compact versus comfortable",
+			"density modes",
+			"whitespace trade-off"
+		],
+		origin: "Edward Tufte on data density; long-running practice in professional tools, trading terminals and dense dashboards",
+		domains: [
+			"design",
+			"product",
+			"data"
+		],
+		intents: ["decide", "critique"],
+		oneLiner: "Decide how much information belongs on a screen based on the user's expertise, task and need to compare, rather than defaulting to airy or cramped.",
+		useWhen: [
+			"expert users say they have to scroll forever to see anything",
+			"the new design looks clean but shows half as much",
+			"the dashboard is a wall of numbers nobody can read",
+			"should this table be compact or spacious",
+			"we cannot compare things because they are on different screens"
+		],
+		prompt: "Decide the right density for this screen. First describe the users and tasks: frequency of use, expertise, whether the task is scanning, comparing, monitoring or editing, and screen sizes. Then assess the current design: how many meaningful data points are visible at once, how much space is decorative padding, and whether comparisons the user needs are visible together or split across pages. Recommend a target density and how to achieve it legibly: tighter row heights with strong alignment, typographic hierarchy instead of boxes, grouping with whitespace rather than borders, tabular numerals, removing redundant labels and chrome. Where users vary, propose density settings (compact and comfortable) and which should be default. Identify the point beyond which more density hurts: touch target size, accessibility, unfamiliar users. Give specific measurements, not adjectives.",
+		why: "Anchoring density to task and expertise stops the model defaulting to the fashionable spacious look, and demanding measurements forces a concrete answer.",
+		watchOut: "Dense layouts can fail accessibility and touch-target requirements; density is a property of the task and user, not a universal good.",
+		related: [
+			"visual-hierarchy",
+			"data-ink-ratio",
+			"fitts-law",
+			"progressive-disclosure-ui",
+			"cognitive-load-types"
+		],
+		tags: [
+			"layout",
+			"dashboards",
+			"tables",
+			"whitespace",
+			"expert users"
+		]
+	},
+	{
+		id: "progressive-reduction",
+		name: "Progressive Reduction",
+		aka: [
+			"fading guidance",
+			"interface that simplifies as you learn",
+			"scaffolding removal",
+			"experience-based UI"
+		],
+		origin: "Coined by Allan Grinshtein at LayerVault, around 2013",
+		domains: ["design", "product"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Gradually remove labels, hints and hand-holding as a person becomes proficient, so the interface gets lighter for experts without abandoning beginners.",
+		useWhen: [
+			"the tooltips and labels that help new users annoy experienced ones",
+			"long-term users want a cleaner screen",
+			"our onboarding hints never go away",
+			"icons need labels for newcomers but take too much space",
+			"we design for first use and forget the hundredth"
+		],
+		prompt: "Design a progressive reduction plan for this interface. Identify the scaffolding that helps new users (text labels beside icons, coach marks, explanatory copy, confirmation steps, empty-state guidance). For each, define the proficiency signal that justifies reducing it (number of successful uses of that specific feature, not just account age), what the reduced state looks like (icon only, shorter label, hint on hover), and how it comes back after a long absence or when the user seems stuck. Keep reductions per feature rather than global, make them reversible in settings, and never remove information needed for accessibility, such as accessible names. Specify the instrumentation needed to measure proficiency and to check that reduction does not increase errors. Point out any scaffolding that should never be reduced because it carries safety or consent information.",
+		why: "Requiring per-feature proficiency signals and a regression path stops the naive version where the interface strips itself after a fixed time and strands returning users.",
+		watchOut: "Shifting interfaces can undermine spatial memory and confuse people who share accounts or return after a break; keep layout stable while reducing labels.",
+		related: [
+			"progressive-disclosure-ui",
+			"adaptive-vs-adaptable-ui",
+			"spatial-memory",
+			"empty-state-design"
+		],
+		tags: [
+			"onboarding",
+			"expert users",
+			"labels",
+			"learnability",
+			"personalisation"
+		]
+	},
+	{
+		id: "adaptive-vs-adaptable-ui",
+		name: "Adaptive vs Adaptable Interfaces",
+		aka: [
+			"adaptive interfaces",
+			"adaptable interfaces",
+			"automatic versus user customisation",
+			"personalisation control"
+		],
+		origin: "HCI research on adaptive user interfaces and user-controlled customisation, including work by Findlater and McGrenere",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose between the system changing itself for the user (adaptive) and giving users control to change it (adaptable), with predictability as the deciding factor.",
+		useWhen: [
+			"should the app personalise itself or let people customise it",
+			"users complain the menus change on their own",
+			"nobody uses our customisation settings",
+			"the recommendations rearrange the screen unpredictably",
+			"we want personalisation without confusing people"
+		],
+		prompt: "Decide how this product should handle personalisation, distinguishing adaptive (system changes the interface automatically) from adaptable (user changes it explicitly). For each candidate area (navigation, toolbars, home screen, defaults, content ordering), assess predictability, the cost of a wrong adaptation, how much users would actually customise if given the option, and whether the signal for adaptation is reliable. Recommend one of: fixed, adaptable, adaptive in a separate clearly labelled area (such as a recent or suggested section beside a stable one), or mixed-initiative (the system suggests a change and the user accepts it). For every adaptive behaviour, specify how the user sees why it happened, how they undo or turn it off, and how it avoids moving things people rely on. Note that defaults chosen well are often worth more than any customisation feature.",
+		why: "Forcing the choice per area with mixed-initiative as an option stops the model from treating personalisation as a single on-off decision, and the explain-and-undo requirement addresses the main failure of adaptive UIs.",
+		watchOut: "Adaptivity depends on good data; with sparse or noisy signals it mostly produces unpredictability. Customisation features are often used by only a small minority.",
+		related: [
+			"spatial-memory",
+			"progressive-reduction",
+			"context-aware-interfaces",
+			"trust-calibration"
+		],
+		tags: [
+			"personalisation",
+			"customisation",
+			"predictability",
+			"settings",
+			"adaptive ui"
+		]
+	},
+	{
+		id: "context-aware-interfaces",
+		name: "Context-Aware Interfaces",
+		aka: [
+			"context-aware computing",
+			"situational awareness in apps",
+			"contextual UI",
+			"context sensing"
+		],
+		origin: "Ubiquitous computing research, including Schilit, Adams and Want, and Anind Dey's definition of context",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["ideate", "critique"],
+		oneLiner: "Interfaces that use location, time, activity, device and history to adjust what they show, while staying predictable and respecting privacy.",
+		useWhen: [
+			"the app shows the same thing whether I am at home or travelling",
+			"we have location and calendar data but do nothing useful with it",
+			"the phone version should behave differently in the car",
+			"notifications arrive at the wrong moment",
+			"personalisation feels creepy rather than helpful"
+		],
+		prompt: "Design context-aware behaviour for this product. List the context signals available (location, time, motion and activity, device and screen, connectivity, calendar, recent actions, ambient conditions) and for each, the inference it supports, how reliable that inference is, and what the user would expect. Propose specific adaptations, ranked by benefit and risk. For each, specify: the trigger, what changes, how the user can see why (a visible reason, not silent magic), how they override it, and what happens when the inference is wrong. Classify each signal by sensitivity and state the consent, retention and on-device processing approach. Flag adaptations that would feel intrusive or reveal information to people nearby. Prefer suggestions the user confirms over automatic changes where confidence is low.",
+		why: "Separating signal, inference and reliability makes the model reason about wrong guesses, and the explicit privacy and visibility requirements stop it proposing creepy, opaque automation.",
+		watchOut: "Context inference is often wrong, and the cost of a wrong guess (hiding something the user needs) usually outweighs the convenience of a right one.",
+		related: [
+			"adaptive-vs-adaptable-ui",
+			"interruption-timing",
+			"calm-technology",
+			"trust-calibration",
+			"data-minimization"
+		],
+		tags: [
+			"context",
+			"personalisation",
+			"privacy",
+			"mobile",
+			"ubiquitous computing"
+		]
+	},
+	{
+		id: "interface-metaphor",
+		name: "Interface Metaphor",
+		aka: [
+			"desktop metaphor",
+			"UI metaphor",
+			"conceptual metaphor in design",
+			"metaphor mismatch"
+		],
+		origin: "Xerox PARC desktop metaphor; critiques and analysis by Alan Cooper, Don Norman and others",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["reframe", "critique"],
+		oneLiner: "Borrow a familiar real-world concept to explain a new system, knowing that the metaphor sets expectations the software must then honour or break deliberately.",
+		useWhen: [
+			"people do not understand what our product is",
+			"we call it a folder but it behaves like a tag",
+			"users expect it to work like the physical thing it resembles",
+			"the naming of core objects confuses newcomers",
+			"we need a way to explain a new kind of tool"
+		],
+		prompt: "Analyse the metaphors in this product. Identify the governing metaphor (explicit or implied by names and visuals: desktop, inbox, folder, cart, canvas, feed, workspace) and the local metaphors for key objects and actions. For each, list the expectations it imports from the real-world source, then check which ones the software honours, which it breaks and which it extends beyond the source (the power the metaphor cannot explain). Flag breaks that cause errors or confusion (a folder that is really a tag, a trash that deletes immediately, a cart that does not keep items). For each break, recommend: change the behaviour to match, change the name and visual to a better-fitting metaphor, or drop the metaphor for a plain idiom the product teaches. Propose alternative metaphors if the governing one is wrong, with what each would make easier and harder to understand.",
+		why: "Mapping imported expectations against actual behaviour turns metaphor from a branding choice into a testable model, and the three repair options give concrete next steps.",
+		watchOut: "Metaphors help early learning but can cap capability; Cooper argued many good interfaces rely on learned idioms rather than literal metaphor.",
+		related: [
+			"mental-model",
+			"skeuomorphism",
+			"naming-as-design",
+			"consistency-and-standards"
+		],
+		tags: [
+			"metaphor",
+			"naming",
+			"mental models",
+			"onboarding",
+			"concepts"
+		]
+	},
+	{
+		id: "skeuomorphism",
+		name: "Skeuomorphism",
+		aka: [
+			"skeuomorphic design",
+			"realistic UI",
+			"flat versus skeuomorphic",
+			"neumorphism and flat design"
+		],
+		origin: "Term from material culture studies; associated with early Apple iOS design and the shift to flat design around iOS 7 and Windows Metro",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Making digital elements imitate the look and behaviour of physical objects, a trade between instant familiarity and visual weight, constraint and dated imitation.",
+		useWhen: [
+			"should our controls look like real buttons or flat shapes",
+			"people cannot tell what is clickable in the flat design",
+			"the realistic textures feel dated",
+			"older or less technical users struggle with the minimal style",
+			"we are debating realism for a music or note-taking tool"
+		],
+		prompt: "Help me decide how realistic or flat this interface should be. Separate three layers that are often conflated: visual realism (texture, lighting, materials), behavioural realism (controls that behave like physical ones, such as knobs, page turns, pull handles), and signifier clarity (whether interactive elements look interactive). For each key element, judge whether familiarity from a physical counterpart helps the target users, whether the physical behaviour is actually efficient on this input device (a rotary knob is poor for a mouse), and whether flatness has removed signifiers. Recommend a position on the spectrum per element, typically keeping signifiers clear and behaviour efficient while letting visual realism follow brand. Flag any imitation that brings physical constraints without benefit. Consider accessibility (contrast, legibility on textured backgrounds) and how the choice will age.",
+		why: "Splitting visual realism, behavioural realism and signifier clarity is the expert distinction; without it, the debate collapses into taste and misses that flat design's real failure was lost clickability.",
+		watchOut: "Visual trends swing; ground the decision in user familiarity and signifier clarity rather than what currently looks modern.",
+		related: [
+			"interface-metaphor",
+			"signifiers",
+			"affordance",
+			"depth-and-elevation",
+			"skeuomorphic-game-ui"
+		],
+		tags: [
+			"visual design",
+			"realism",
+			"flat design",
+			"signifiers",
+			"ui style"
+		]
+	},
+	{
+		id: "depth-and-elevation",
+		name: "Depth and Elevation",
+		aka: [
+			"elevation system",
+			"shadows and z-index",
+			"material metaphor",
+			"layering in UI"
+		],
+		origin: "Google Material Design elevation and material metaphor; Apple Human Interface Guidelines on layering and materials",
+		domains: ["design", "engineering"],
+		intents: ["structure", "critique"],
+		oneLiner: "Use a consistent system of shadow, layering and z-order to show what sits above what, what is interactive, and what is temporary.",
+		useWhen: [
+			"dropdowns and dialogs overlap in weird ways",
+			"everything has a drop shadow and nothing stands out",
+			"z-index values are random numbers in the code",
+			"people cannot tell a modal from the page beneath it",
+			"shadows do not work in dark theme"
+		],
+		prompt: "Define an elevation system for this interface. Establish a small, ordered set of layers (for example base surface, raised cards, sticky headers, dropdowns and popovers, dialogs, toasts, overlays and tooltips) and for each give its meaning, its visual treatment (shadow, border, tint, blur or backdrop) and its z-index token. Explain what elevation communicates: interactivity, temporariness, focus and stacking order, and audit where the current design uses shadow decoratively without that meaning. Specify how elevation renders in dark theme, where shadows are weak and surface lightness or borders must carry it, and in high-contrast modes. Cover stacking conflicts: what happens when a dropdown opens inside a dialog, scrim behaviour, focus trapping for modal layers. Give tokens an engineer can use, replacing arbitrary z-index values.",
+		why: "Tying each layer to a meaning gives the model a reason to remove decorative shadows, and requiring dark-theme and stacking-conflict rules covers where elevation systems usually break.",
+		watchOut: "Elevation is a signal, not a style; too many levels dilute it, and shadow alone fails in dark and high-contrast themes.",
+		related: [
+			"visual-hierarchy",
+			"theming-and-dark-mode",
+			"design-system-governance",
+			"skeuomorphism",
+			"screen-stack"
+		],
+		tags: [
+			"visual design",
+			"design system",
+			"layering",
+			"shadows",
+			"tokens"
+		]
+	},
+	{
+		id: "change-blindness",
+		name: "Change Blindness",
+		aka: [
+			"inattentional blindness",
+			"missed updates",
+			"unnoticed changes",
+			"invisible gorilla effect"
+		],
+		origin: "Perception research by Rensink, Simons and Levin; inattentional blindness by Mack and Rock and by Simons and Chabris",
+		domains: ["design", "research"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "People routinely fail to notice changes on a screen, especially during a page reload, scroll or other visual disruption, or when attending to something else.",
+		useWhen: [
+			"users did not notice the total changed after they edited the basket",
+			"the page reloads and people miss what is different",
+			"a new item appeared in the list and nobody saw it",
+			"the error appeared but people swear it was not there",
+			"live data updates silently and users act on stale assumptions"
+		],
+		prompt: "Find where users are likely to miss changes in this interface. List every change the system makes while the user is working: recalculated totals, inserted or removed items, validation states, live data refreshes, content replaced after navigation or reload, status changes. For each, ask whether it happens during a visual disruption (full reload, scroll, modal close, layout shift), outside the user's focus of attention, or gradually. Classify the risk: change blindness (the change occurs during a disruption and is not compared) or inattentional blindness (it is visible but the user is busy with something else). Propose specific fixes: avoid full reloads for small changes, use a brief functional animation to draw attention to the changed element, highlight the delta temporarily, show before and after values, keep a persistent marker for unseen updates, and move critical changes into the locus of attention. Rank by consequence of missing the change.",
+		why: "Distinguishing disruption-driven change blindness from attention-driven inattentional blindness gives two different remedy sets, which steers the model past the generic \"make it more prominent\".",
+		watchOut: "Highlighting every change creates noise and trains users to ignore highlights; reserve it for changes that matter to the task.",
+		related: [
+			"locus-of-attention",
+			"functional-motion",
+			"banner-blindness",
+			"preattentive-attributes"
+		],
+		tags: [
+			"attention",
+			"perception",
+			"feedback",
+			"live data",
+			"psychology"
+		]
+	},
+	{
+		id: "banner-blindness",
+		name: "Banner Blindness",
+		aka: [
+			"ad blindness",
+			"ignored banners",
+			"alert blindness",
+			"notification blindness"
+		],
+		origin: "Benway and Lane, 1998; extended by Nielsen Norman Group eye-tracking research",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "People learn to ignore anything that looks like an advert or a generic announcement, including important messages styled that way.",
+		useWhen: [
+			"we put the announcement in a big coloured box and nobody read it",
+			"users miss the important notice at the top of the page",
+			"the alert bar is always there so people stopped noticing it",
+			"our promo looks like an ad and gets zero clicks",
+			"critical warnings are ignored because there are so many banners"
+		],
+		prompt: "Audit this page for messages users will filter out. List every banner, alert, promo, callout and notice: its position, styling, persistence and how many others compete with it. Flag those that sit in ad-like positions (top strip, right rail, between content blocks), use ad-like styling (boxed, saturated, with stock imagery), are permanent, or are one of several. For each important message, propose how to make it read as content rather than advertising: place it inline at the point it is relevant to the task, use the product's own type and components, make it specific to this user and moment, make it dismissible and actually go away, and limit the number of simultaneous notices. Recommend a policy for severity levels so critical warnings never share styling with marketing. Remove or consolidate messages that are not earning attention.",
+		why: "Separating position, styling and persistence explains why a message is ignored, and the policy on severity styling prevents the common cause: marketing and critical alerts looking the same.",
+		watchOut: "Making messages look like content can slide into disguised advertising, which is itself a deceptive pattern.",
+		related: [
+			"locus-of-attention",
+			"change-blindness",
+			"dark-patterns",
+			"notification-queue",
+			"scanning-patterns"
+		],
+		tags: [
+			"attention",
+			"alerts",
+			"messaging",
+			"eye tracking",
+			"content design"
+		]
+	}
+];
+// src/data/concepts/spatialui.ts
+var spatialUi = [
+	{
+		id: "calm-technology",
+		name: "Calm Technology",
+		aka: [
+			"calm computing",
+			"calm design",
+			"technology that informs without demanding attention",
+			"periphery and centre"
+		],
+		origin: "Mark Weiser and John Seely Brown, Xerox PARC, mid-1990s; later extended by Amber Case",
+		domains: ["design", "product"],
+		intents: ["critique", "reframe"],
+		oneLiner: "Design technology to live mostly in the periphery of attention and move to the centre only when it genuinely needs the person.",
+		useWhen: [
+			"our device keeps demanding attention for things that do not matter",
+			"people turn the notifications off within a week",
+			"the smart home gadget feels needy and annoying",
+			"everything lights up, beeps or buzzes at the same volume",
+			"we want the product to feel quiet and trustworthy rather than busy"
+		],
+		prompt: "Apply Calm Technology to this product. List every signal it emits (light, sound, vibration, notification, screen change) and for each one decide where it should live: in the periphery, where it can be ignored and picked up without effort, or at the centre, where it interrupts. Justify every centre-of-attention signal with what goes wrong if the person misses it for an hour. For peripheral signals, specify the encoding (a slow colour shift, a glow, a quiet tone, an object position) and how the person moves it to the centre when they want detail. Check the core principles: require the smallest possible amount of attention, inform and create calm, use the periphery, amplify the best of technology and of people, communicate without speaking where possible, work when it fails, and use the minimum technology needed. Flag any place the product talks when silence would do, and any failure state that is noisy rather than graceful. Finish with a redesigned signal inventory and the two changes that would most reduce how often it grabs attention.",
+		why: "Forcing a periphery-or-centre decision per signal and a cost-of-missing justification turns a vibe (\"make it calmer\") into a concrete inventory that can be cut.",
+		watchOut: "Calm can slide into invisible: safety-critical or time-sensitive events still need to interrupt, and some users rely on explicit alerts for accessibility reasons.",
+		related: [
+			"ambient-displays",
+			"zero-ui",
+			"alert-fatigue",
+			"interruption-timing",
+			"notification-queue"
+		],
+		tags: [
+			"ubiquitous computing",
+			"attention",
+			"notifications",
+			"smart home",
+			"ambient"
+		]
+	},
+	{
+		id: "ambient-displays",
+		name: "Ambient Displays",
+		aka: [
+			"peripheral display",
+			"ambient information display",
+			"ambient media",
+			"ambient orb"
+		],
+		origin: "Hiroshi Ishii and colleagues at the MIT Media Lab (ambientROOM); Jennifer Mankoff and colleagues proposed heuristics for evaluating them",
+		domains: ["design", "product"],
+		intents: ["ideate", "critique"],
+		oneLiner: "Show low-urgency, continuously changing information through light, motion, sound or objects in the environment so it can be absorbed at a glance without reading.",
+		useWhen: [
+			"people want to know the status without opening an app",
+			"a dashboard on the wall nobody actually reads",
+			"how do we show energy use or air quality in the home",
+			"a status light that nobody understands",
+			"we want awareness of something without constant alerts"
+		],
+		prompt: "Design or critique this as an ambient display. First state exactly which piece of information it carries, how often it changes, and what decision a person makes from it; if there is no decision, question whether it should exist. Choose an encoding (colour, brightness, motion speed, position, sound texture, physical form) and write the mapping explicitly: which values map to which states, how many states a person can reliably tell apart from across a room, and how a change is noticed without being startling. Specify the transition rate so updates are perceived in the periphery rather than as alerts. Then evaluate it against the ambient display heuristics: useful and relevant information, peripherality, a match between design and the information, sufficient information without overload, consistent and intuitive mapping, easy transition to more in-depth information, visibility of state, and aesthetic fit with the space. Say how someone learns the mapping, what it looks like when the data source fails, and whether it is still legible to someone with colour vision deficiency.",
+		why: "Naming the decision it supports and writing the value-to-state mapping exposes the commonest failure: a pretty light nobody can decode.",
+		watchOut: "Ambient encodings have a learning cost and low precision; anything needing exact values or urgent action belongs on a focal display or an alert.",
+		related: [
+			"calm-technology",
+			"glanceable-interfaces",
+			"preattentive-attributes",
+			"redundant-encoding",
+			"sonification"
+		],
+		tags: [
+			"peripheral",
+			"smart home",
+			"status",
+			"awareness",
+			"iot"
+		]
+	},
+	{
+		id: "glanceable-interfaces",
+		name: "Glanceable Interfaces",
+		aka: [
+			"glanceability",
+			"at-a-glance design",
+			"watch complications",
+			"lock screen widgets"
+		],
+		origin: "Smartwatch and mobile widget design practice, building on peripheral display research",
+		domains: ["design", "product"],
+		intents: ["critique", "prioritize"],
+		oneLiner: "Design a surface so the one thing that matters can be read in a couple of seconds, with no interaction and no scrolling.",
+		useWhen: [
+			"the watch screen is a shrunk-down phone app",
+			"users have to tap in to find out anything useful",
+			"our widget has too much on it to read quickly",
+			"designing a complication or lock screen card",
+			"people check it while walking and cannot take it in"
+		],
+		prompt: "Make this surface glanceable. Identify the single question a person is answering when they raise their wrist or look at the widget, and the one value or state that answers it. Rank every other element by whether it changes what they do next, and remove or demote anything that does not. Specify the hierarchy: the primary value at the largest size and highest contrast, at most one supporting line, and an icon or colour that encodes state redundantly. Check legibility at arm's length, in bright sunlight and in always-on dimmed mode, with the largest system text setting. Write how stale data is shown so a glance never presents an old number as current. Then list what moves to the tap-through view and what never belongs on the device at all. Give a before-and-after layout description and the number of seconds a person would need to extract the answer in each.",
+		why: "Anchoring on one question per glance stops the default behaviour of porting a phone layout to a smaller screen, and the staleness rule catches a subtle trust-breaker.",
+		watchOut: "Over-reducing can hide context people need to trust the number; test with real tasks, not just aesthetics.",
+		related: [
+			"ambient-displays",
+			"peripheral-glanceability",
+			"visual-hierarchy",
+			"five-second-test",
+			"calm-technology"
+		],
+		tags: [
+			"wearables",
+			"smartwatch",
+			"widgets",
+			"mobile",
+			"legibility"
+		]
+	},
+	{
+		id: "zero-ui",
+		name: "Zero UI",
+		aka: [
+			"screenless interface",
+			"invisible interface",
+			"no interface",
+			"the best interface is no interface"
+		],
+		origin: "Term popularised by Andy Goodman at Fjord in the mid-2010s; related argument in Golden Krishna's The Best Interface Is No Interface",
+		domains: ["design", "product"],
+		intents: ["reframe", "ideate"],
+		oneLiner: "Remove the screen from an interaction by relying on voice, sensors, context, automation or physical objects, so the task happens without a visible interface.",
+		useWhen: [
+			"we keep adding a screen to every device",
+			"could this work without an app at all",
+			"the setup flow is more effort than the task itself",
+			"people forget to open the app so the feature goes unused",
+			"designing for a product with no display"
+		],
+		prompt: "Rethink this with a Zero UI lens. Describe the task as the person's goal, not as screens. For each step, ask whether it could be removed entirely by sensing context (location, time, presence, motion, device state), inferring intent from past behaviour, automating with a sensible default, or replacing with voice, a gesture or a physical control. For every screen you remove, specify what replaces three things the screen used to provide: feedback that the action happened, a way to see current state, and a way to undo or override. Identify where an invisible system would surprise or overstep, and where the person needs a fallback visual surface (a companion app, a status light, a summary). Cover privacy implications of the sensing you propose. End with a flow in which the common case needs no screen and the exceptions are handled explicitly.",
+		why: "Requiring a replacement for feedback, state and undo for every removed screen stops \"no UI\" from turning into \"no control\", which is the usual failure.",
+		watchOut: "Invisible interfaces are hard to discover, debug and trust, and sensing raises privacy concerns; many people prefer a visible control for anything consequential.",
+		related: [
+			"calm-technology",
+			"voice-user-interface",
+			"context-aware-interfaces",
+			"automation-surprise",
+			"tangible-user-interfaces"
+		],
+		tags: [
+			"screenless",
+			"automation",
+			"voice",
+			"iot",
+			"reframe"
+		]
+	},
+	{
+		id: "tangible-user-interfaces",
+		name: "Tangible User Interfaces",
+		aka: [
+			"TUI",
+			"tangible bits",
+			"tangible interaction",
+			"physical controls for digital information"
+		],
+		origin: "Hiroshi Ishii and Brygg Ullmer, Tangible Bits, MIT Media Lab, 1997",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["ideate", "critique"],
+		oneLiner: "Give digital information a physical form that people can grasp and manipulate, so the object is both the control and the display.",
+		useWhen: [
+			"everything is a touchscreen and it feels lifeless",
+			"should this have a physical knob or button",
+			"designing a device for children or older people",
+			"people want to adjust it without looking",
+			"collaborative tools where several people work around a table"
+		],
+		prompt: "Design this as a tangible interface. Identify which digital state or parameter deserves a physical embodiment, and why touch, weight, position or resistance would help more than a screen. For each physical element, specify: what it represents, how manipulating it changes the digital state, how the digital state is reflected back (and whether the object can show it, for example a motorised slider, or whether it can drift out of sync), and what it feels like at limits and detents. Address the coupling problem: what happens when state changes from elsewhere (an app, another person, automation) and the physical object is now wrong. Consider eyes-free use, multi-person use, durability, cost and what is lost compared with a screen (undo, search, precision, remote access). Finish with a recommendation on which controls should be physical and which should stay digital.",
+		why: "Focusing on the physical-digital coupling and what happens when state changes elsewhere surfaces the main engineering and UX risk that concept sketches skip.",
+		watchOut: "Physical controls cost money, wear out and are hard to update after shipping; they suit a few high-frequency or high-feel parameters, not a whole feature set.",
+		related: [
+			"natural-mapping",
+			"direct-manipulation",
+			"embodied-interaction",
+			"affordance",
+			"haptic-patterns"
+		],
+		tags: [
+			"physical",
+			"hardware",
+			"controls",
+			"industrial design",
+			"iot"
+		]
+	},
+	{
+		id: "natural-user-interfaces",
+		name: "Natural User Interfaces",
+		aka: [
+			"NUI",
+			"natural interaction",
+			"intuitive input",
+			"post-WIMP interfaces"
+		],
+		origin: "Popularised by Bill Buxton and Microsoft researchers, and Daniel Wigdor and Dennis Wixon's Brave NUI World; critiqued by Don Norman's essay that natural user interfaces are not natural",
+		domains: ["design", "research"],
+		intents: ["critique", "reframe"],
+		oneLiner: "Build on skills people already have (touch, speech, gesture, gaze) while recognising that every such interface still has to be learned and needs clear feedback.",
+		useWhen: [
+			"we assumed gestures would be intuitive and nobody gets them",
+			"people do not know what they can say to it",
+			"the touch or motion input feels magical in demos and confusing in use",
+			"moving from mouse and keyboard to touch, voice or hands",
+			"stakeholders keep saying it should just feel intuitive"
+		],
+		prompt: "Critique this as a natural user interface, taking Norman's warning seriously. For each input (touch, gesture, speech, gaze, body movement), state which existing human skill it borrows and where the borrowed skill breaks down: commands with no real-world equivalent, actions that are natural to perform but ambiguous to recognise, and actions that are easy to trigger by accident. Check for missing guidance: how does a first-time person discover what is possible, what feedback confirms the system understood, and how do they recover from a misrecognition? Separate the claims that depend on a mature recogniser from the ones that hold even with errors. Propose concrete fixes: visible signifiers, coaching overlays, constrained vocabularies, confirmation for destructive actions, and fallbacks to conventional controls. End with which interactions are genuinely easier this way and which should go back to buttons.",
+		why: "Invoking the natural-is-not-natural critique stops a model from repeating marketing claims and makes it look for discoverability, recognition errors and accidental activation.",
+		watchOut: "The term is fuzzy and used loosely in marketing; anchor any critique in specific tasks and measured error rates rather than the label.",
+		related: [
+			"gesture-vocabulary",
+			"affordance",
+			"signifiers",
+			"embodied-interaction",
+			"multimodal-interaction"
+		],
+		tags: [
+			"touch",
+			"gesture",
+			"voice",
+			"discoverability",
+			"input"
+		]
+	},
+	{
+		id: "embodied-interaction",
+		name: "Embodied Interaction",
+		aka: [
+			"embodiment in HCI",
+			"Where the Action Is",
+			"situated and social computing",
+			"phenomenology of interaction"
+		],
+		origin: "Paul Dourish, Where the Action Is: The Foundations of Embodied Interaction, 2001",
+		domains: ["design", "research"],
+		intents: ["reframe", "explain"],
+		oneLiner: "Treat interaction as something people do with their bodies, in physical and social settings, where meaning arises from use rather than from the interface alone.",
+		useWhen: [
+			"the product works in the lab but not in real homes or offices",
+			"we designed for a person at a desk and they are moving around",
+			"people use the device in ways we never planned for",
+			"the social setting changes how people use it",
+			"designing for shared spaces rather than one user"
+		],
+		prompt: "Analyse this through embodied interaction. Describe the physical setting the product is used in, the posture and movement of the body, who else is present, and what they can see and hear. Identify where meaning is made in use: how people appropriate the device, coordinate with others around it, and signal to bystanders what they are doing. List the assumptions in the current design that only hold for a single, stationary, focused user, and show where they fail. Consider both tangible coupling (how actions on things map to effects) and social coupling (how use is visible and accountable to others). Propose design changes that let people adapt the system to their setting rather than forcing one way of use, and suggest a short contextual study (where to observe, what to watch for) to test your claims.",
+		why: "Pointing the model at setting, body and bystanders breaks the default screen-centred analysis and surfaces failures that only appear in real environments.",
+		watchOut: "It is a theoretical lens, not a checklist; without fieldwork its conclusions are informed guesses.",
+		related: [
+			"tangible-user-interfaces",
+			"proxemic-interaction",
+			"natural-user-interfaces",
+			"context-aware-interfaces",
+			"think-aloud-usability-test"
+		],
+		tags: [
+			"hci theory",
+			"context",
+			"physical",
+			"social",
+			"fieldwork"
+		]
+	},
+	{
+		id: "spatial-interface-design",
+		name: "Spatial Interface Design",
+		aka: [
+			"spatial computing UX",
+			"mixed reality interface design",
+			"XR app design",
+			"headset app UX",
+			"AR interface design"
+		],
+		origin: "Mixed reality and headset platform design guidance and HCI research on 3D user interfaces",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Design apps for headsets and AR glasses around depth, comfort, the person's real surroundings and body-based input rather than flat screens floating in space.",
+		useWhen: [
+			"we ported our tablet app to a headset and it feels wrong",
+			"people get neck strain or tired arms using our app",
+			"where should windows and panels go around the user",
+			"designing a productivity app for a mixed reality headset",
+			"text and buttons are hard to hit or read in the headset"
+		],
+		prompt: "Review this headset or AR app using spatial interface design principles, for a general productivity or utility context. Cover: placement (content at a comfortable distance and slightly below eye level, a primary zone that needs no head turning, nothing pinned to the head unless it is brief), scale (angular size rather than pixels, so text and targets stay legible and hittable), depth (use it to separate layers and show focus, not for decoration; avoid conflicting depth cues), input (gaze, hand rays, direct touch, voice, controllers: which suits each task and how each gives hover and press feedback), ergonomics (arm fatigue for raised hands, seated versus standing, session length), and the real environment (lighting, furniture, other people, safe space). For each issue give the element, the problem, the person it affects and a fix. Finish with what should stay a familiar 2D window and what genuinely benefits from being spatial.",
+		why: "Listing placement, angular scale, depth, input and ergonomics as separate axes stops the model from giving generic VR advice and makes it reason about the body.",
+		watchOut: "Platform conventions differ and change quickly; check the current guidelines for the specific headset before committing to numbers.",
+		related: [
+			"vr-ui-placement",
+			"diegetic-ui",
+			"gaze-and-dwell-selection",
+			"spatial-anchoring",
+			"world-space-ui-scaling"
+		],
+		tags: [
+			"ar",
+			"vr",
+			"mixed reality",
+			"headset",
+			"spatial computing"
+		]
+	},
+	{
+		id: "reality-blending",
+		name: "Reality Blending",
+		aka: [
+			"reality-virtuality continuum",
+			"passthrough mixed reality",
+			"virtual and real mixing",
+			"immersion dial"
+		],
+		origin: "Paul Milgram and Fumio Kishino's reality-virtuality continuum, 1994; current passthrough headset practice",
+		domains: ["design", "engineering"],
+		intents: ["decide", "plan"],
+		oneLiner: "Decide deliberately how much of the real world a person sees versus virtual content, and how the two are lit, occluded and transitioned between.",
+		useWhen: [
+			"virtual objects look pasted on rather than in the room",
+			"people feel cut off from their surroundings in the headset",
+			"should this be fully immersive or show the room",
+			"the transition into and out of the app is jarring",
+			"virtual panels sit in front of real people and objects"
+		],
+		prompt: "Plan the blend between real and virtual for this experience. Place each part of the experience on the reality-virtuality continuum and justify it by task and safety: what must the person keep seeing (people, obstacles, their hands, their keyboard), and what benefits from being replaced. For blended content, specify how it fits the room: lighting and shadows that match, occlusion by real objects and hands, scale against known references, and colour consistency against passthrough. Define the transitions: how immersion is dialled up and down, what brings the real world back automatically (someone approaching, the person standing up, a boundary), and how the person controls it. Flag passthrough limits that affect design: latency, distortion close up, low light, and colour shifts. End with a short table of states (mostly real, blended, mostly virtual) with what triggers each and what the person sees.",
+		why: "Framing it as a continuum with explicit states and triggers turns a vague goal (\"feel present but safe\") into decisions engineers can implement.",
+		watchOut: "Convincing blending depends heavily on hardware, scene understanding and lighting estimation; the design may need to degrade gracefully on weaker devices.",
+		related: [
+			"spatial-interface-design",
+			"spatial-anchoring",
+			"presence-and-plausibility",
+			"diegetic-ui",
+			"graceful-degradation"
+		],
+		tags: [
+			"mixed reality",
+			"passthrough",
+			"ar",
+			"immersion",
+			"headset"
+		]
+	},
+	{
+		id: "spatial-anchoring",
+		name: "Spatial Anchoring",
+		aka: [
+			"spatial anchors",
+			"AR anchors",
+			"persistent AR content",
+			"plane and image anchoring",
+			"world tracking"
+		],
+		origin: "AR platform tracking and scene understanding practice",
+		domains: ["design", "engineering"],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Attach virtual content to real surfaces, objects or locations so it stays put, persists between sessions and recovers gracefully when tracking is lost.",
+		useWhen: [
+			"the AR content drifts or jumps around",
+			"labels float in the wrong place after a while",
+			"content does not reappear where we left it next time",
+			"what happens when the camera loses track",
+			"sharing the same virtual object between two devices"
+		],
+		prompt: "Specify the anchoring strategy for this AR feature. For each piece of content, choose what it is attached to (a detected plane, a recognised image or object, a mesh point, a geo-location, the person's body, or the device) and justify the choice by how stable that reference is and how far the content sits from it, since error grows with distance from the anchor. Define persistence: what is saved, how it is relocalised on return, and what the person sees while relocalising. Define failure handling: what happens on tracking loss, low light, featureless surfaces or moved furniture, and how content fades, freezes or re-places itself rather than jumping. For shared experiences, describe how anchors are shared and how disagreement between devices is shown. Include the user-facing guidance (scan this area, point at a surface) and the diagnostics engineers should log to debug drift.",
+		why: "Naming anchor type, distance from anchor, persistence and failure as separate decisions gets a model past \"place the object on the table\" to the parts that break in the field.",
+		watchOut: "Tracking quality varies widely by device and environment; validate in real rooms, not only in the office where it was tuned.",
+		related: [
+			"spatial-interface-design",
+			"reality-blending",
+			"world-space-ui-scaling",
+			"diegetic-ui",
+			"connection-error-ux"
+		],
+		tags: [
+			"ar",
+			"tracking",
+			"persistence",
+			"mixed reality",
+			"mobile ar"
+		]
+	},
+	{
+		id: "proxemic-interaction",
+		name: "Proxemic Interaction",
+		aka: [
+			"proxemics in HCI",
+			"distance-aware interfaces",
+			"proximity-based interaction"
+		],
+		origin: "Edward T. Hall's proxemics (1960s); applied to ubiquitous computing by Saul Greenberg, Nicolai Marquardt and colleagues",
+		domains: ["design", "product"],
+		intents: ["ideate", "plan"],
+		oneLiner: "Let a device change what it shows and how it responds based on how near people are, which way they face, and who they are.",
+		useWhen: [
+			"the screen shows the same thing whether you are across the room or right in front of it",
+			"the kiosk should react when someone approaches",
+			"private information shows on a shared display",
+			"designing a smart display, TV or signage",
+			"multiple people stand around the device at once"
+		],
+		prompt: "Design proxemic behaviour for this device. Define zones by distance and orientation (far and passing by, approaching and attending, near and interacting, and personal close range) and for each zone specify: what is displayed, at what size and density, what input is available, and what is hidden for privacy. Cover the five proxemic dimensions: distance, orientation, movement, identity and location, and say which the device can actually sense and how reliably. Handle transitions smoothly so content does not flicker as someone hovers at a boundary, and add hysteresis. Address multiple people: who gets control, what happens when a second person approaches, and how private content is protected from onlookers. Include how a person can tell the device is sensing them and how to opt out, and list misfires to test for (pets, people walking past, mirrors).",
+		why: "Explicit zones with per-zone content, input and privacy rules, plus the hysteresis requirement, produce a buildable spec instead of a general \"it reacts to you\" idea.",
+		watchOut: "Sensing people raises privacy and consent concerns, and over-eager reactions feel creepy; default to subtle responses.",
+		related: [
+			"context-aware-interfaces",
+			"embodied-interaction",
+			"calm-technology",
+			"legibility-at-distance",
+			"adaptive-vs-adaptable-ui"
+		],
+		tags: [
+			"ubiquitous computing",
+			"sensing",
+			"smart display",
+			"privacy",
+			"context"
+		]
+	},
+	{
+		id: "gaze-and-dwell-selection",
+		name: "Gaze and Dwell Selection",
+		aka: [
+			"Midas touch problem",
+			"eye-tracking selection",
+			"dwell-time selection",
+			"look and pinch",
+			"gaze input"
+		],
+		origin: "Robert Jacob's work on eye-movement-based interaction, around 1990, which named the Midas touch problem",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Use where people look as input while avoiding the Midas touch problem, where everything you look at gets activated.",
+		useWhen: [
+			"things activate just because I looked at them",
+			"eye tracking selection is slow or tiring",
+			"designing an eye-controlled interface for accessibility",
+			"hover states flicker as the eyes move around",
+			"how long should someone stare before it clicks"
+		],
+		prompt: "Design or audit gaze input for this interface with the Midas touch problem in mind. Separate looking from committing: specify whether selection is confirmed by dwell, by a separate trigger (pinch, button, blink, voice), or by a gaze gesture, and justify the choice for this user group and task frequency. If dwell is used, make the dwell time adjustable, show progress so the person can look away to cancel, and prevent re-triggering. Set target sizes and spacing from eye-tracking accuracy rather than pixel size, and add snapping or magnification where precision matters. Make hover feedback subtle so it does not pull the eye and cause a loop. Handle tracking noise, calibration drift, glasses and drooping eyelids, and reading versus selecting (text should not become clickable just because it was read). Note privacy: gaze data reveals interest, so say what is processed on device and what is exposed to apps.",
+		why: "Naming the Midas touch problem makes the model separate attention from intent first, which is the design decision everything else depends on.",
+		watchOut: "Gaze accuracy and comfort vary a lot between people and devices; assistive-technology users may need very different settings from headset users.",
+		related: [
+			"spatial-interface-design",
+			"fitts-law",
+			"multimodal-interaction",
+			"accessibility-audit",
+			"intentional-friction"
+		],
+		tags: [
+			"eye tracking",
+			"headset",
+			"accessibility",
+			"input",
+			"selection"
+		]
+	},
+	{
+		id: "gesture-vocabulary",
+		name: "Gesture Vocabulary",
+		aka: [
+			"gesture set",
+			"gesture language",
+			"mid-air gestures",
+			"gesture elicitation"
+		],
+		origin: "HCI research on gesture design, including Jacob Wobbrock and colleagues' user-defined gesture studies, around 2009",
+		domains: ["design", "research"],
+		intents: ["structure", "critique"],
+		oneLiner: "Define a small, consistent, learnable set of gestures with clear meanings, so hand and touch input does not become an accidental, unmemorable grab bag.",
+		useWhen: [
+			"nobody remembers which swipe does what",
+			"hand tracking keeps triggering commands by accident",
+			"every feature team invents its own swipe or pinch",
+			"how do we teach people the hand controls",
+			"two motions are too similar and get confused"
+		],
+		prompt: "Define the gesture vocabulary for this product. List every command that needs a gesture and every gesture currently in use, then build a mapping table: gesture, meaning, context where it is valid, feedback on recognition, and how to undo. Apply these tests: is each gesture physically distinct enough to be recognised reliably (and from what it might be confused with), does it map to a sensible metaphor, is the same gesture used for the same meaning everywhere, is it comfortable to repeat without fatigue, does it work for left-handed people and those with limited mobility, and can it be performed accidentally during normal movement? Keep the core set small and put rare commands behind menus or voice. Describe how gestures are discovered and taught (signifiers, coaching, cheat sheet) and how recognition confidence is shown. Recommend an elicitation study to check that the mappings match what people would guess.",
+		why: "A mapping table with confusability, consistency, fatigue and accidental-trigger tests gives the model a structure that exposes collisions a feature-by-feature list hides.",
+		watchOut: "Gestures elicited from users are not always the most recognisable or comfortable; balance guessability against recognition accuracy and ergonomics.",
+		related: [
+			"natural-user-interfaces",
+			"signifiers",
+			"multimodal-interaction",
+			"mode-errors",
+			"feedforward"
+		],
+		tags: [
+			"gesture",
+			"hand tracking",
+			"touch",
+			"consistency",
+			"input"
+		]
+	},
+	{
+		id: "multimodal-interaction",
+		name: "Multimodal Interaction",
+		aka: [
+			"multimodal interface",
+			"put that there",
+			"voice plus pointing",
+			"modality fusion"
+		],
+		origin: "Richard Bolt's Put-That-There system at MIT, 1980; Sharon Oviatt's ten myths of multimodal interaction, 1999",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Combine voice, touch, gaze, gesture and physical controls so each does what it is best at, and the system fuses them into one intent.",
+		useWhen: [
+			"voice works but saying where is awkward",
+			"should this be voice, touch or both",
+			"people want to switch between talking and tapping",
+			"the car or headset has several input methods that fight each other",
+			"designing input for people who cannot use one of the senses"
+		],
+		prompt: "Design the multimodal input for this product. For each task, say which modality fits best and why: voice for naming and commands, pointing or gaze for location, touch for precise adjustment, physical controls for eyes-free repetition. Specify how modalities combine: complementary (say \"move that\" while pointing), redundant (either works), or sequential (start by voice, finish by touch), and define the fusion rules, including the time window in which a gesture and an utterance are treated as one command. Cover conflict resolution when inputs disagree, how the system shows what it understood, and how to correct one part without redoing everything. Address Oviatt's myths: people do not always use multiple modes, do not always combine them simultaneously, and speech is not always primary. Include accessibility: every task should be completable with at least two independent modalities.",
+		why: "Asking for fusion rules, time windows and conflict handling pushes the model past \"support voice and touch\" into the integration problems that make multimodal systems fail.",
+		watchOut: "Every added modality multiplies the test matrix and the chances of misrecognition; add one only when it clearly helps a real task.",
+		related: [
+			"voice-user-interface",
+			"gaze-and-dwell-selection",
+			"gesture-vocabulary",
+			"feedback-layering",
+			"accessibility-audit"
+		],
+		tags: [
+			"input",
+			"voice",
+			"gesture",
+			"accessibility",
+			"automotive"
+		]
+	},
+	{
+		id: "voice-user-interface",
+		name: "Voice User Interface",
+		aka: [
+			"VUI",
+			"voice interface design",
+			"voice assistant design",
+			"speech interface"
+		],
+		origin: "Michael Cohen, James Giangola and Jennifer Balogh, Voice User Interface Design, 2004; Cathy Pearl, Designing Voice User Interfaces, 2016",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Design spoken interactions around the limits of listening: no visible menu, short memory, recognition errors and the need for clear confirmation.",
+		useWhen: [
+			"the assistant keeps misunderstanding people",
+			"users do not know what they can ask",
+			"our voice prompts are long and people tune out",
+			"designing a feature for a smart speaker or in-car assistant",
+			"error handling just says sorry I did not get that"
+		],
+		prompt: "Design or audit this voice interface. Write sample dialogues for the happy path and for at least three failure paths (no input, no match, partial match) before any flow diagram. Keep prompts short and put the most important information last where it is remembered; offer no more than a few options at a time. Design for discoverability without a screen: example phrasing, progressive help, and gentle hints after failure rather than repeating the same prompt. Choose confirmation by risk: implicit for low-stakes, explicit for anything costly or irreversible. Handle a wide range of phrasings for each intent and list the ones you expect. Define escalating error recovery that changes strategy rather than looping. Specify persona and tone consistently, and how the system handles interruptions, corrections (\"no, I said Tuesday\") and context carried between turns. Flag accessibility needs (speech differences, accents, hearing) and privacy around always-listening devices.",
+		why: "Starting from sample dialogues and failure paths makes the model write for the ear and confront recognition errors, instead of designing a screen flow read aloud.",
+		watchOut: "Voice is poor for browsing, comparing and private information in shared spaces; pair it with a screen when the task needs it.",
+		related: [
+			"conversational-turn-taking",
+			"multimodal-interaction",
+			"zero-ui",
+			"error-message-design",
+			"voice-profile"
+		],
+		tags: [
+			"voice",
+			"conversation design",
+			"smart speaker",
+			"assistant",
+			"dialogue"
+		]
+	},
+	{
+		id: "conversational-turn-taking",
+		name: "Conversational Turn-Taking",
+		aka: [
+			"turn-taking",
+			"barge-in",
+			"endpointing",
+			"floor management in dialogue"
+		],
+		origin: "Harvey Sacks, Emanuel Schegloff and Gail Jefferson's conversation analysis of turn-taking, 1974; applied in voice interface design",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Manage who speaks when in a voice exchange: detecting when the person has finished, allowing interruption, and handing the turn back clearly.",
+		useWhen: [
+			"the assistant cuts people off mid-sentence",
+			"it waits awkwardly long before answering",
+			"you cannot cut in once the voice assistant starts speaking",
+			"people are not sure whether it is still listening",
+			"the voice agent talks over the user on phone calls"
+		],
+		prompt: "Audit and specify turn-taking for this voice system. Cover end-of-turn detection: how silence, intonation and incomplete grammar are used to decide the person has finished, and how this differs for long dictation versus short commands. Cover barge-in: when the person can interrupt, how quickly output stops, and how the system recovers what was being said. Cover the gap: acceptable response latency, and what fills it (a short acknowledgement, a sound) when processing takes longer. Cover signalling: how the system shows it is listening, thinking and speaking (light, sound, on-screen state), and how it hands the turn back. Address overlaps, backchannels (\"mm-hm\") that should not count as interruptions, and background speech. List the failure cases you expect (cutting off slow speakers, waiting forever on noisy lines) and the tuning or design change for each, noting the trade-off between responsiveness and cutting people off.",
+		why: "Breaking turn-taking into endpointing, barge-in, gap and signalling gives the model concrete levers instead of vague advice to \"sound more natural\".",
+		watchOut: "Turn-taking norms vary across cultures, ages and speech conditions; tune with diverse speakers, not just the team.",
+		related: [
+			"voice-user-interface",
+			"perceived-performance",
+			"doherty-threshold",
+			"multimodal-interaction",
+			"instant-feedback"
+		],
+		tags: [
+			"voice",
+			"dialogue",
+			"latency",
+			"speech",
+			"conversation design"
+		]
+	},
+	{
+		id: "driver-distraction-budget",
+		name: "Driver Distraction Budget",
+		aka: [
+			"glance time budget",
+			"eyes-off-road time",
+			"in-vehicle distraction",
+			"driver workload"
+		],
+		origin: "Automotive human factors research and government and industry visual-manual distraction guidelines for in-vehicle systems",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["critique", "estimate"],
+		oneLiner: "Treat a driver's attention as a strict budget of short glances and brief manual actions, and design in-car interfaces to fit within it.",
+		useWhen: [
+			"the infotainment screen needs too many taps while driving",
+			"should this feature be locked out when the car is moving",
+			"everything moved from buttons to the touchscreen",
+			"drivers look down too long to adjust the climate",
+			"reviewing a dashboard or car app for safety"
+		],
+		prompt: "Review this in-vehicle interface against a driver distraction budget. Break each task into steps and estimate, for each step, the number of glances away from the road, the length of each glance, and whether a hand leaves the wheel. Flag any single glance or total task time that is long, and any task that cannot be paused and resumed safely. Distinguish visual, manual, auditory and cognitive demand, and do not assume voice is free: it still adds cognitive load. Recommend: which tasks to lock out or simplify while moving, which controls should be physical with tactile landmarks for eyes-free use, larger targets with fixed positions to build muscle memory, and information that belongs on a head-up or cluster display rather than the centre screen. Reference the relevant current guidelines and test methods for the target market rather than quoting thresholds from memory, and propose an occlusion or driving-simulator test to validate.",
+		why: "Framing attention as a budget of glances and hands-off time makes the model count costs per step, which exposes tasks that look simple but need many long glances.",
+		watchOut: "Estimates on paper are not a substitute for measured glance behaviour in a simulator or on road; regulations and thresholds differ by market and change over time.",
+		related: [
+			"heads-up-display",
+			"situation-awareness",
+			"multimodal-interaction",
+			"cognitive-load-types",
+			"locus-of-attention"
+		],
+		tags: [
+			"automotive",
+			"safety",
+			"in-car",
+			"attention",
+			"human factors"
+		]
+	},
+	{
+		id: "presence-and-plausibility",
+		name: "Presence and Plausibility",
+		aka: [
+			"place illusion",
+			"plausibility illusion",
+			"sense of presence",
+			"immersion versus presence"
+		],
+		origin: "Mel Slater's distinction between place illusion and plausibility illusion in virtual reality, 2009",
+		domains: ["design", "research"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Separate feeling that you are in a place from believing that what happens there is really happening, and design for both in immersive experiences.",
+		useWhen: [
+			"the virtual training does not feel real enough to matter",
+			"people feel like they are watching rather than being there",
+			"the virtual meeting room feels hollow",
+			"the simulation looks great but people do not react naturally",
+			"one glitch and the whole experience falls apart"
+		],
+		prompt: "Diagnose this immersive experience using Slater's distinction. For place illusion, check the sensorimotor contingencies: does the view, sound and touch respond correctly to head and body movement, are latency and tracking good enough, is the person's own body represented, and what breaks it (clipping, frame drops, lack of a body)? For plausibility illusion, check whether the environment responds to the person (others notice them, objects react, events are caused by their actions) and whether events are credible and consistent with expectations. List the breaks in presence you expect, ranked by how often they happen and how badly they undermine the purpose (training transfer, empathy, collaboration, therapy). Propose fixes for each and say how you would measure presence beyond a questionnaire, for example behavioural or physiological responses.",
+		why: "The two-illusion split stops the model from equating presence with graphics fidelity and directs attention to responsiveness and credibility.",
+		watchOut: "Presence is hard to measure and does not by itself mean the experience works; aim for the level of presence the purpose needs.",
+		related: [
+			"reality-blending",
+			"spatial-interface-design",
+			"input-to-photon-latency",
+			"diegetic-ui",
+			"social-presence"
+		],
+		tags: [
+			"vr",
+			"immersion",
+			"simulation",
+			"training",
+			"research"
+		]
+	},
+	{
+		id: "haptic-patterns",
+		name: "Haptic Patterns",
+		aka: [
+			"haptic language",
+			"vibration patterns",
+			"tactons",
+			"haptic design system",
+			"tactile vocabulary"
+		],
+		origin: "Stephen Brewster and Lorna Brown's tactons research, early 2000s; mobile and wearable platform haptic guidelines",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["structure", "critique"],
+		oneLiner: "Build a small, consistent set of vibration patterns with distinct meanings, so touch feedback across a phone, watch or device is informative rather than random buzzing.",
+		useWhen: [
+			"every notification buzzes the same way",
+			"the vibration feels cheap and rattly",
+			"people cannot tell success from error by feel",
+			"designers and engineers pick vibrations ad hoc",
+			"the watch should tell me what happened without looking"
+		],
+		prompt: "Create a haptic pattern library for this product. List every moment that currently vibrates or could, then group them into a small number of meanings (confirmation, warning, error, selection tick, incoming attention, progress) and design one pattern per meaning using the parameters available: intensity, sharpness, duration, rhythm and spatial location if there are several actuators. Make patterns distinguishable without looking, and keep subtle feedback (ticks, detents) clearly different from attention-grabbing alerts. Pair each haptic with its visual and sound counterpart and say when it should play alone. Specify rules: no haptic without a cause the person initiated or cares about, rate limits, respect for system settings and silent modes, and battery cost. Note hardware differences between actuators and how patterns degrade on weaker motors. Deliver a table of meaning, pattern description, trigger, and paired feedback.",
+		why: "Treating haptics as a vocabulary of meanings rather than per-feature effects yields a consistent system and exposes overuse, which is the most common complaint.",
+		watchOut: "Perception of vibration varies with how the device is held or worn and with the person; some people find haptics unpleasant and must be able to turn them off.",
+		related: [
+			"haptic-feedback",
+			"feedback-layering",
+			"microinteractions",
+			"sound-branding",
+			"tangible-user-interfaces"
+		],
+		tags: [
+			"haptics",
+			"wearables",
+			"mobile",
+			"feedback",
+			"design system"
+		]
+	},
+	{
+		id: "sonification",
+		name: "Sonification",
+		aka: [
+			"auditory display",
+			"data sonification",
+			"parameter mapping sonification",
+			"audification"
+		],
+		origin: "The auditory display research community (ICAD), including Gregory Kramer; The Sonification Handbook edited by Thomas Hermann, Andy Hunt and John Neuhoff, 2011",
+		domains: [
+			"design",
+			"data",
+			"research"
+		],
+		intents: ["ideate", "plan"],
+		oneLiner: "Represent data or system state as non-speech sound, so people can monitor trends and changes with their ears while their eyes are busy or unavailable.",
+		useWhen: [
+			"operators cannot watch the screen all the time",
+			"making a chart accessible to blind users",
+			"we want to hear when something changes in a stream of data",
+			"a monitoring room full of beeps nobody can tell apart",
+			"could sound show the trend in this data"
+		],
+		prompt: "Design a sonification for this data or system. State the listening task first: monitoring for change, spotting anomalies, comparing values, or following a trend. Choose the technique (parameter mapping, earcons for discrete events, auditory icons, model-based, or direct audification of a signal) and justify it. For parameter mapping, specify which data dimension maps to pitch, tempo, loudness, timbre or stereo position, the polarity (does higher pitch mean more?), the scaling, and why it is perceptually sensible. Provide a reference such as a baseline tone or tick so values can be judged, not just changes. Address masking by other sounds, listening fatigue over long periods, how to move from sound back to the exact value, and accessibility for people with hearing loss. Describe a quick test with listeners to check they can do the task.",
+		why: "Starting from the listening task and making the model state mapping and polarity explicitly avoids the common outcome of pleasant but uninterpretable sound.",
+		watchOut: "Sound is poor at precise values and can annoy people around the listener; it usually complements a visual display rather than replacing it.",
+		related: [
+			"ambient-displays",
+			"ui-sound-design",
+			"spatial-audio",
+			"accessibility-audit",
+			"alert-fatigue"
+		],
+		tags: [
+			"audio",
+			"accessibility",
+			"data",
+			"monitoring",
+			"sound design"
+		]
+	},
+	{
+		id: "sound-branding",
+		name: "Sound Branding",
+		aka: [
+			"sonic branding",
+			"sonic identity",
+			"audio logo",
+			"product sound language"
+		],
+		origin: "Brand and product sound design practice",
+		domains: ["design", "product"],
+		intents: ["structure", "plan"],
+		oneLiner: "Create a coherent family of product sounds (start-up, alerts, confirmations) that share a recognisable character while each remains functional.",
+		useWhen: [
+			"our device sounds are a random mix from different suppliers",
+			"the alert tones sound cheap or harsh",
+			"people cannot tell our product sound from a phone notification",
+			"designing the start-up chime and alerts for new hardware",
+			"marketing wants an audio logo and the product team wants usable alerts"
+		],
+		prompt: "Develop a sound identity for this product. Start with brand attributes and translate them into sonic qualities (timbre, tempo, key or mode, material feel, rhythm) and a small motif that can be varied. Then build the functional family: list every sound event, assign each a role (identity moment, confirmation, attention, warning, error, ambient state), and design them so the family feels related while each role stays unmistakable; urgency must come from function, not just from the brand. Check sounds against their environment: speaker quality, noise level, how often they play, and whether they clash with system or other device sounds. Define rules for loudness, duration, silence and repetition, and for accessibility (pair with visual and haptic cues, avoid relying on pitch alone). Deliver a sound map table and a short brief a sound designer could execute.",
+		why: "Separating the identity motif from functional roles stops the model from making every sound a jingle and keeps warnings working as warnings.",
+		watchOut: "Brand ambition can make sounds longer and more frequent than people tolerate; test in the real setting over days, not in a studio.",
+		related: [
+			"ui-sound-design",
+			"haptic-patterns",
+			"feedback-layering",
+			"calm-technology",
+			"voice-profile"
+		],
+		tags: [
+			"sound design",
+			"branding",
+			"audio",
+			"hardware",
+			"identity"
+		]
+	},
+	{
+		id: "see-through-display-legibility",
+		name: "See-Through Display Legibility",
+		aka: [
+			"AR text readability",
+			"optical see-through legibility",
+			"additive display contrast",
+			"text over the real world"
+		],
+		origin: "AR human factors research, including Joseph Gabbard and J. Edward Swan's studies of text legibility on optical see-through displays",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Keep text and symbols readable when they are drawn over a changing real-world background, especially on optical displays that can only add light.",
+		useWhen: [
+			"text on the AR glasses disappears against bright sky",
+			"dark UI looks invisible on the smart glasses",
+			"labels are readable indoors and unreadable outside",
+			"the overlay clashes with whatever is behind it",
+			"colours look washed out on the glasses"
+		],
+		prompt: "Audit the legibility of this see-through display UI. First state the display type: optical see-through, which is additive and cannot show black or darken the world, or video passthrough, which can. For additive displays, remove reliance on dark colours and dark backgrounds, since black renders as transparent, and use brightness, weight and outlines for contrast instead. Evaluate against varied backgrounds: bright sky, snow, textured foliage, dark rooms and busy streets. Recommend techniques: placing text against stable or dimmer regions, billboard backing plates where the display supports them, heavier type weights and larger angular sizes, adaptive brightness and colour, outlines or drop shadows, and reducing text to short labels. Address colour shifts and how colour is used for meaning, and check readability for people with low vision. Specify a test matrix of backgrounds and lighting levels to validate.",
+		why: "Forcing the model to name the display type first prevents the classic mistake of applying screen dark-mode advice to a display that cannot render black.",
+		watchOut: "Hardware brightness and optics set hard limits; some content may not be legible in direct sunlight on any current optical display.",
+		related: [
+			"heads-up-display",
+			"spatial-interface-design",
+			"high-contrast-mode",
+			"legibility-at-distance",
+			"redundant-encoding"
+		],
+		tags: [
+			"ar",
+			"smart glasses",
+			"legibility",
+			"contrast",
+			"typography"
+		]
+	},
+	{
+		id: "heads-up-display",
+		name: "Heads-Up Display",
+		aka: [
+			"head-up display",
+			"windshield display",
+			"combiner display",
+			"conformal symbology"
+		],
+		origin: "Military and civil aviation, later automotive and AR glasses; Christopher Wickens and colleagues on attention capture and cognitive tunnelling",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Show essential information in the line of sight so people keep their eyes on the world, while guarding against clutter and attention capture.",
+		useWhen: [
+			"what should we project on the windscreen",
+			"pilots or drivers stare at the overlay and miss what is outside",
+			"the glasses show too much in the middle of the view",
+			"the overlay distracts more than it helps",
+			"should this information be on the dashboard or in front of the driver"
+		],
+		prompt: "Design or review this head-up display. List candidate information and keep only what is needed often and quickly while looking outside; everything else stays on head-down displays. Distinguish conformal symbology, which is registered to the world (lane guidance, horizon lines), from non-conformal readouts, and check that conformal elements stay aligned under motion, latency and head movement. Specify optical distance so the eyes do not refocus between the display and the world, and placement that avoids blocking critical areas of the view. Review clutter and the risk of attention capture or cognitive tunnelling, where people fixate on the symbology and miss unexpected events in the world; propose decluttering modes and priority rules. Check legibility across lighting from night to direct sun. Finish with a prioritised content list and the events that should change what is shown.",
+		why: "Naming conformal versus non-conformal symbology and the cognitive tunnelling risk pushes the model beyond \"show speed on the windscreen\" to the trade-offs aviation learned the hard way.",
+		watchOut: "The right design depends heavily on optics, field of view and the vehicle; validate with simulator or flight-test data rather than mockups.",
+		related: [
+			"driver-distraction-budget",
+			"see-through-display-legibility",
+			"situation-awareness",
+			"dark-cockpit",
+			"dynamic-hud"
+		],
+		tags: [
+			"aviation",
+			"automotive",
+			"ar",
+			"displays",
+			"human factors"
+		]
+	},
+	{
+		id: "dark-cockpit",
+		name: "Dark Cockpit",
+		aka: [
+			"quiet dark cockpit",
+			"lights-out philosophy",
+			"annunciate by exception",
+			"quiet when normal"
+		],
+		origin: "Civil flight deck design philosophy, notably at Airbus; also used in control rooms and process industries",
+		domains: ["design", "engineering"],
+		intents: ["critique", "structure"],
+		oneLiner: "Keep displays and indicators dark and quiet when everything is normal, so anything that lights up or sounds is by definition worth attention.",
+		useWhen: [
+			"the control panel is a wall of green lights",
+			"nobody notices the one indicator that matters",
+			"every status shows something even when nothing is wrong",
+			"operators ignore the dashboard because it is always busy",
+			"redesigning a monitoring or control room display"
+		],
+		prompt: "Apply the dark cockpit philosophy to this interface. Inventory every indicator, light, badge, sound and status message, and classify each as normal state, advisory, caution or warning. Remove or dim indications that merely confirm normal operation, unless the person needs to verify state on demand, in which case make them available but quiet. For abnormal states, define a clear hierarchy: colour, position, sound and persistence for each level, and the rule for what is shown when several fire at once. Check that a dark indicator cannot be confused with a failed or unpowered one, and provide a lamp test or self-check. Make sure the person can still build situation awareness during normal operation, without relying on lights to confirm everything. Deliver the before and after indicator list and the alerting hierarchy.",
+		why: "Classifying every indicator by state and stripping the normal ones makes the model act on signal-to-noise rather than adding yet another warning colour.",
+		watchOut: "Dark is ambiguous if a failed indicator looks the same as a normal one, and some operators rely on positive confirmation; provide self-tests and state on demand.",
+		related: [
+			"alert-fatigue",
+			"calm-technology",
+			"situation-awareness",
+			"signal-detection-theory",
+			"heads-up-display"
+		],
+		tags: [
+			"aviation",
+			"alerts",
+			"control room",
+			"monitoring",
+			"human factors"
+		]
+	},
+	{
+		id: "ecological-interface-design",
+		name: "Ecological Interface Design",
+		aka: [
+			"EID",
+			"abstraction hierarchy",
+			"work domain analysis",
+			"skills rules knowledge framework"
+		],
+		origin: "Kim Vicente and Jens Rasmussen, early 1990s, building on Rasmussen's abstraction hierarchy and skills-rules-knowledge framework",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["structure", "reframe"],
+		oneLiner: "Design displays for complex systems that make the underlying constraints and relationships visible, so operators can handle situations nobody anticipated.",
+		useWhen: [
+			"the operators cope with routine cases but freeze in unusual ones",
+			"the screen shows hundreds of numbers and none of the relationships",
+			"our process control or energy dashboard is just a list of sensors",
+			"we cannot write procedures for every possible failure",
+			"designing for engineers monitoring a complex physical system"
+		],
+		prompt: "Apply ecological interface design to this system. Start with a work domain analysis using the abstraction hierarchy: functional purpose, abstract function (mass, energy, information balances), generalised functions, physical functions, and physical form. Identify the key constraints and relationships that govern the system, independent of any particular task or procedure. Then design displays that make those constraints directly perceivable: show relationships and limits graphically so violations are visible, support skill-based behaviour through direct manipulation and perception, rule-based behaviour through consistent signs, and knowledge-based problem solving through a faithful representation of the domain. Compare with the current display and point out where operators must compute or remember relationships in their head. Highlight how the design supports novel, unanticipated faults. Deliver the abstraction hierarchy, a list of display elements, and the constraint each one reveals.",
+		why: "Requiring the abstraction hierarchy first makes the model represent the domain rather than the current procedures, which is what makes EID robust to unforeseen events.",
+		watchOut: "Work domain analysis takes real expertise and time, and the resulting displays need training; it pays off for complex, safety-critical systems, not simple apps.",
+		related: [
+			"situation-awareness",
+			"abstraction-laddering",
+			"direct-manipulation",
+			"mental-model",
+			"dark-cockpit"
+		],
+		tags: [
+			"human factors",
+			"process control",
+			"complex systems",
+			"displays",
+			"safety"
+		]
+	}
+];
+// src/data/concepts/humanfactors.ts
+var humanFactors = [
+	{
+		id: "situation-awareness",
+		name: "Situation Awareness",
+		aka: [
+			"Endsley model",
+			"SA levels",
+			"perception comprehension projection",
+			"operator awareness"
+		],
+		origin: "Mica Endsley, human factors research on pilots and operators, 1990s",
+		domains: [
+			"design",
+			"data",
+			"product"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Design displays so operators can perceive what is happening, understand what it means, and project what will happen next.",
+		useWhen: [
+			"the dashboard shows every number but nobody knows if things are fine",
+			"operators keep missing that a problem is building until it is too late",
+			"people can read the screen but cannot tell what it means for them",
+			"the control room relies on one expert who just knows",
+			"our monitoring tells us what happened, never what is about to happen"
+		],
+		prompt: "Audit this display for situation awareness using Endsley's three levels. Level 1, perception: list the elements the operator must notice and say whether each is visible, salient and current, or buried, stale or off screen. Level 2, comprehension: for each element, does the display say what it means against a goal or threshold, or does the operator have to do the arithmetic in their head? Level 3, projection: what does the operator need to anticipate in the next few minutes, and does anything show trend, rate of change or time to limit? Map each operator goal to the information requirements at all three levels, then mark gaps. Flag classic demons: attention tunnelling, data overload, misplaced salience, complexity creep, errant mental models and out-of-the-loop syndrome. Finish with the five changes that most raise level 2 and level 3 awareness, not just level 1.",
+		why: "Naming three levels stops the model treating awareness as \"show more data\". Most dashboards stop at perception, and asking explicitly for comprehension and projection exposes that.",
+		watchOut: "It assumes you know the operator's goals. Without a goal-directed task analysis the information requirements are guesses, and the audit inherits them.",
+		related: [
+			"dashboard-design",
+			"ecological-interface-design",
+			"dark-cockpit",
+			"automation-surprise",
+			"preattentive-attributes"
+		],
+		tags: [
+			"human factors",
+			"monitoring",
+			"control room",
+			"dashboards",
+			"operators"
+		]
+	},
+	{
+		id: "signal-detection-theory",
+		name: "Signal Detection Theory",
+		aka: [
+			"SDT",
+			"d prime",
+			"hit rate and false alarm rate",
+			"response criterion",
+			"sensitivity and bias"
+		],
+		origin: "Tanner, Swets and Green, psychophysics and radar research, 1950s and 1960s",
+		domains: [
+			"data",
+			"design",
+			"research"
+		],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Separate how well a detector can tell signal from noise from where it sets the threshold, so you tune the right thing.",
+		useWhen: [
+			"we keep arguing about where to set the threshold",
+			"lowering the cutoff catches more problems but buries us in false positives",
+			"the reviewers miss real issues and we cannot tell if they need training or a nudge",
+			"our classifier looks good overall but the trade-off feels wrong",
+			"people say the alerts are both too noisy and missing things"
+		],
+		prompt: "Analyse this as a signal detection problem. First lay out the four outcomes: hits, misses, false alarms and correct rejections, with what each one costs in this context and who pays. Then separate the two quantities that people conflate: sensitivity (how well signal and noise can be told apart at all, d prime or the area under the ROC curve) and criterion (where the yes or no line sits). Say which one the current complaint is really about. If the distributions overlap badly, moving the threshold only trades misses for false alarms, so recommend ways to raise sensitivity: better features, more context, combining cues. If sensitivity is fine, set the criterion from base rates and the cost ratio of a miss to a false alarm, and show the expected outcome counts at two or three candidate thresholds. Note how a low base rate makes even a good detector produce mostly false alarms.",
+		why: "The sensitivity versus criterion split is the expert move. Without it, a model treats every detection complaint as threshold tuning, which cannot fix overlapping distributions.",
+		watchOut: "The costs of misses and false alarms are value judgements, not outputs of the maths, and base rates often shift. Revisit the criterion when either changes.",
+		related: [
+			"alert-fatigue",
+			"anomaly-detection-alerting",
+			"human-in-the-loop-review",
+			"calibrated-uncertainty"
+		],
+		tags: [
+			"thresholds",
+			"false positives",
+			"detection",
+			"roc",
+			"base rates"
+		]
+	},
+	{
+		id: "automation-surprise",
+		name: "Automation Surprise",
+		aka: [
+			"mode awareness",
+			"what is it doing now",
+			"mode confusion",
+			"automation transparency"
+		],
+		origin: "Sarter and Woods, cockpit automation research, 1990s; Bainbridge, Ironies of Automation, 1983",
+		domains: [
+			"design",
+			"product",
+			"meta"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Find the moments when an automated system does something its user did not expect, because its mode, intent or limits were hidden.",
+		useWhen: [
+			"users ask why did it do that after the system acts on its own",
+			"the agent changed something and nobody noticed until later",
+			"people do not know which settings the autopilot is following",
+			"the tool silently switches behaviour depending on conditions",
+			"when the automation gives up, the human is suddenly left holding a mess"
+		],
+		prompt: "Audit this automated system for automation surprise. List every mode, state or autonomy level it can be in, and for each: what triggers entry and exit, whether the change is commanded by the user or by the system, and how the user is told. Mark uncommanded mode transitions and silent ones first, because those produce surprise. For each action the system takes on its own, ask: can the user see what it is about to do, why, and how to stop it? Check the hand-back: when the automation reaches its limits, does it warn early, explain the state it is leaving, and give the human time to re-engage, or does it drop control at the worst moment? Give a table of surprise risks with the scenario, the user's likely mistaken belief, the consequence, and a fix: announce the transition, show intent ahead of action, reduce modes, or make limits visible.",
+		why: "Framing it as \"the user's mistaken belief\" forces the model to reason from the human's mental model rather than the system spec, which is where surprises actually live.",
+		watchOut: "Announcing every transition causes its own noise. Prioritise uncommanded and safety-relevant transitions over cosmetic ones.",
+		related: [
+			"mode-errors",
+			"trust-calibration",
+			"situation-awareness",
+			"human-in-the-loop-review",
+			"act-or-advise-dial"
+		],
+		tags: [
+			"automation",
+			"ai agents",
+			"modes",
+			"transparency",
+			"handover"
+		]
+	},
+	{
+		id: "trust-calibration",
+		name: "Trust Calibration",
+		aka: [
+			"appropriate reliance",
+			"overtrust and undertrust",
+			"automation bias",
+			"calibrated reliance"
+		],
+		origin: "Lee and See, Trust in Automation, 2004; Parasuraman and Riley on use, misuse and disuse",
+		domains: [
+			"design",
+			"product",
+			"meta"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Design so people rely on an automated or AI system exactly as much as its real reliability deserves, case by case.",
+		useWhen: [
+			"users accept the AI suggestions without checking them",
+			"nobody uses the recommendation feature because it got one thing wrong once",
+			"people rubber-stamp the model output in review",
+			"how do we show users when the assistant might be wrong",
+			"the tool is right most of the time but the wrong cases are costly"
+		],
+		prompt: "Assess trust calibration for this system. Start from where the system is actually reliable and where it is not: by input type, data quality, edge case or task. Then describe how much users currently rely on it in each of those regions, and mark overtrust (misuse, automation bias, rubber-stamping) and undertrust (disuse, redoing the work by hand). For each mismatch, propose design levers: showing uncertainty or confidence in a form users can act on, explaining the basis for an output, making verification cheap (sources, diffs, previews), adding friction only where error cost is high, and giving users feedback on past accuracy. Distinguish calibrating trust in the system overall from calibrating it per output, since the second is usually what matters. End with how you would measure calibration: agreement rates split by whether the system was right or wrong.",
+		why: "Asking for overtrust and undertrust separately prevents the default answer of \"build more trust\", which makes overreliance worse in the regions where the system fails.",
+		watchOut: "Confidence scores are only useful if they are themselves calibrated. A poorly calibrated percentage misleads users more than no number at all.",
+		related: [
+			"automation-surprise",
+			"calibrated-uncertainty",
+			"human-in-the-loop-review",
+			"intentional-friction",
+			"evidence-not-claims"
+		],
+		tags: [
+			"ai ux",
+			"trust",
+			"automation bias",
+			"reliance",
+			"uncertainty"
+		]
+	},
+	{
+		id: "interruption-timing",
+		name: "Interruption Timing",
+		aka: [
+			"breakpoint notification",
+			"notification deferral",
+			"notification bundling",
+			"attention-aware notifications"
+		],
+		origin: "HCI research on interruption cost, notably Iqbal and Bailey, and Mark, Gudith and Klocke",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Deliver notifications at natural task breakpoints, defer or bundle the rest, so interruptions cost less attention.",
+		useWhen: [
+			"our notifications arrive in the middle of whatever people are doing",
+			"users turn off all notifications because there are too many",
+			"people lose their place every time a message pops up",
+			"we need to tell users something but not derail them",
+			"everything we send is marked urgent"
+		],
+		prompt: "Design an interruption timing policy for these notifications. First classify each type by urgency (must act now, should act today, informational) and by the cost of delay. Then identify the natural breakpoints in the user's tasks: finishing a step, saving, switching apps, closing a dialog, idle time. Specify which notifications interrupt immediately, which wait for the next coarse breakpoint, which are bundled into a digest at a set time, and which are only pulled when the user looks. For each immediate interruption, justify why waiting until a breakpoint is unacceptable. Add resumption support: how the user gets back to exactly where they were after being interrupted. Include user controls for quiet periods, and a rule for escalating a deferred item if it becomes urgent. Finish with what you would measure: dismissal rates, response latency and opt-out rates per notification type.",
+		why: "Breakpoints, deferral and bundling give the model three concrete delivery options instead of the binary send or do not send, and the resumption step is often forgotten.",
+		watchOut: "Detecting breakpoints automatically is imprecise. Start with coarse, reliable signals such as task completion rather than inferred mental state.",
+		related: [
+			"alert-fatigue",
+			"interrupt-management",
+			"calm-technology",
+			"zeigarnik-effect",
+			"locus-of-attention"
+		],
+		tags: [
+			"notifications",
+			"attention",
+			"interruptions",
+			"focus",
+			"messaging"
+		]
+	},
+	{
+		id: "jakobs-law",
+		name: "Jakob's Law",
+		aka: [
+			"users spend most time on other sites",
+			"convention over novelty",
+			"familiar patterns",
+			"design conventions"
+		],
+		origin: "Jakob Nielsen, Nielsen Norman Group",
+		domains: ["design", "product"],
+		intents: ["critique", "decide"],
+		oneLiner: "Users spend most of their time in other products, so they expect yours to work the way those already do.",
+		useWhen: [
+			"we invented our own way of doing navigation and people are confused",
+			"the redesign is original but users hate it",
+			"should we follow the standard pattern or do something different",
+			"people keep looking for the settings in the wrong place",
+			"our checkout works differently from every other shop"
+		],
+		prompt: "Review this design against established conventions. List every interaction and layout pattern it uses: navigation, search, account menu, forms, checkout, tables, keyboard shortcuts, icons. For each, name the convention users will bring from the products they use most, and mark where this design departs from it. For every departure, ask what the novelty buys: is it a measurable improvement for this task, or just different? Recommend reverting departures that only add learning cost, and keep the ones that earn their place, with a note on how to teach them (affordance, onboarding hint, gradual migration). Be specific about which reference products the target users actually use, because conventions differ between, say, consumer apps and enterprise software. If a convention is genuinely poor, suggest migrating users gradually rather than breaking it outright.",
+		why: "Asking what each departure buys turns a vague \"follow conventions\" into a cost-benefit check, so the model neither defends every novelty nor flattens genuine improvements.",
+		watchOut: "Conventions vary by audience and platform. Following web conventions in a desktop power tool, or consumer conventions in a specialist domain, can be its own mistake.",
+		related: [
+			"heuristic-evaluation",
+			"interface-metaphor",
+			"gulfs-of-execution-and-evaluation",
+			"spatial-memory",
+			"think-aloud-usability-test"
+		],
+		tags: [
+			"conventions",
+			"usability",
+			"ux laws",
+			"familiarity",
+			"redesign"
+		]
+	},
+	{
+		id: "doherty-threshold",
+		name: "Doherty Threshold",
+		aka: [
+			"400 millisecond rule",
+			"sub-second response",
+			"interactive response time",
+			"system response time and productivity"
+		],
+		origin: "Walter Doherty and Ahrvind Thadani, IBM Systems Journal, 1982",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Keep system responses under roughly 400 milliseconds so users stay in flow instead of waiting on the machine.",
+		useWhen: [
+			"every click feels sluggish even though nothing is technically slow",
+			"people lose their train of thought waiting for the tool",
+			"users click twice because nothing seems to happen",
+			"the product feels heavy compared to competitors",
+			"how fast does this interaction actually need to be"
+		],
+		prompt: "Audit the interaction latency of this product against the Doherty threshold. List the core interactions in a typical session (typing, filtering, navigating, saving, searching) and estimate or measure the time from input to useful response for each. Classify them against bands: under 100 milliseconds feels instantaneous, under about 400 keeps the user in flow, around one second is noticed, and beyond several seconds needs progress feedback and lets attention wander. For each interaction over the threshold, propose fixes in order of cost: optimistic updates, immediate acknowledgement while work continues, prefetching likely next steps, caching, doing the work in the background, and only then backend speedups. Separate acknowledgement latency from completion latency, because a fast acknowledgement often matters more. End with a short latency budget per interaction type.",
+		why: "Separating acknowledgement from completion gives the model cheap design fixes to offer, rather than defaulting to \"make the backend faster\".",
+		watchOut: "The 400 millisecond figure is a rule of thumb from mainframe-era work, not a hard law. Optimistic updates also need a clear failure path when the work later fails.",
+		related: [
+			"perceived-performance",
+			"skeleton-vs-spinner",
+			"performance-budget",
+			"core-web-vitals",
+			"microinteractions"
+		],
+		tags: [
+			"latency",
+			"responsiveness",
+			"performance",
+			"flow",
+			"ux laws"
+		]
+	},
+	{
+		id: "aesthetic-usability-effect",
+		name: "Aesthetic-Usability Effect",
+		aka: [
+			"attractive things work better",
+			"beauty bias in usability",
+			"visual polish halo"
+		],
+		origin: "Kurosu and Kashimura, Hitachi Design Center, 1995; popularised by Don Norman",
+		domains: [
+			"design",
+			"research",
+			"product"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "People perceive attractive designs as easier to use and forgive their problems, which helps adoption and hides flaws in testing.",
+		useWhen: [
+			"users say they love it but they keep failing the tasks",
+			"the ugly internal tool gets more complaints than the pretty one despite working better",
+			"test participants rate it highly and then cannot complete checkout",
+			"is visual polish worth the time before launch",
+			"stakeholders judge the prototype on how it looks"
+		],
+		prompt: "Apply the aesthetic-usability effect to this design and its research. First, separate stated satisfaction from observed performance: list where users rate the experience well but task success, time or error rates say otherwise, and treat those as problems the polish is masking. Second, look at the reverse: places where a plain or dated visual treatment is causing users to perceive a working feature as broken or untrustworthy. Recommend where visual polish will genuinely pay off (first impressions, trust-sensitive moments, conversion steps) and where it is lipstick on a usability problem. For research, suggest how to reduce the bias: test lower-fidelity versions for task flow, rely on behavioural measures over ratings, and ask about specific moments rather than overall liking.",
+		why: "Pointing the model at the gap between ratings and behaviour turns a pop-psychology effect into a concrete test of whether your research is being fooled.",
+		watchOut: "The effect is about perception. It does not mean beautiful designs are actually more usable, and it is a poor argument for polish over fixing real friction.",
+		related: [
+			"think-aloud-usability-test",
+			"heuristic-evaluation",
+			"peak-end-rule",
+			"design-critique"
+		],
+		tags: [
+			"aesthetics",
+			"perception",
+			"usability testing",
+			"ux laws",
+			"visual design"
+		]
+	},
+	{
+		id: "peak-end-rule",
+		name: "Peak-End Rule",
+		aka: [
+			"peak end effect",
+			"remembered experience",
+			"duration neglect",
+			"experiencing versus remembering self"
+		],
+		origin: "Daniel Kahneman, Barbara Fredrickson and colleagues, 1990s",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["prioritize", "plan"],
+		oneLiner: "People judge an experience mostly by its most intense moment and how it ended, not by the average or the duration.",
+		useWhen: [
+			"the onboarding is fine overall but people still describe it as painful",
+			"which part of the flow should we polish first",
+			"support calls end on a sour note even when solved",
+			"our cancellation process leaves a bad taste",
+			"people remember the one awful step and nothing else"
+		],
+		prompt: "Map this experience using the peak-end rule. Walk through it step by step and mark the emotional intensity of each moment, positive and negative, based on what users actually say or do. Identify the negative peak (the single worst moment), any positive peak, and the ending. Recommend changes in this order: soften or remove the worst negative peak, deliberately design the ending (confirmation, summary of what was achieved, a clear next step, a graceful exit even when cancelling or failing), and create one positive peak if none exists. Note where shortening the experience would not help much because duration is largely neglected in memory. Be explicit about which endings matter: the end of a task, a session and a relationship can all be redesigned separately.",
+		why: "It reorders priorities away from averaging everything. The model concentrates fixes on two specific moments instead of spreading polish thinly across the whole flow.",
+		watchOut: "Remembered experience drives return intent, but bad middle steps still cause drop-off in the moment. Do not polish the ending while people abandon halfway.",
+		related: [
+			"user-journey-mapping",
+			"goal-gradient-effect",
+			"aesthetic-usability-effect",
+			"serial-position-effect"
+		],
+		tags: [
+			"memory",
+			"experience design",
+			"onboarding",
+			"endings",
+			"behavioural psychology"
+		]
+	},
+	{
+		id: "serial-position-effect",
+		name: "Serial Position Effect",
+		aka: [
+			"primacy and recency effect",
+			"first and last items remembered",
+			"list position bias"
+		],
+		origin: "Hermann Ebbinghaus, memory research; later Murdock and others",
+		domains: [
+			"design",
+			"writing",
+			"product"
+		],
+		intents: ["structure", "critique"],
+		oneLiner: "People best remember the first and last items in a sequence, so put what matters at the ends and not in the middle.",
+		useWhen: [
+			"nobody notices the middle items in our navigation",
+			"people only remember the first and last thing in the presentation",
+			"the important option is buried in the middle of the list",
+			"how should I order these menu items or bullet points",
+			"users always pick the first or the last choice"
+		],
+		prompt: "Reorder this sequence using the serial position effect. List the items as they stand, then rank them by how much it matters that users notice or remember each one. Place the most important items at the start (primacy) and the end (recency), and push routine or low-stakes items into the middle. Where the list is long, split it into shorter groups so each group gets its own beginning and end. For navigation, put key destinations at the outer positions of the bar. For a talk, report or onboarding sequence, make the opening and closing statements carry the one message to remember. Flag any case where order also implies ranking or recommendation, because position effects can bias choice in ways that are unfair to users, and say when a neutral or randomised order is more appropriate.",
+		why: "Ranking by importance before reordering keeps the model from shuffling for its own sake, and the bias check stops it from turning a memory effect into a manipulation.",
+		watchOut: "Position effects compete with grouping, visual emphasis and user expectations. A conventional order (alphabetical, chronological) often beats an importance order for lookup tasks.",
+		related: [
+			"von-restorff-effect",
+			"visual-hierarchy",
+			"hicks-law",
+			"scanning-patterns",
+			"pyramid-principle"
+		],
+		tags: [
+			"memory",
+			"ordering",
+			"lists",
+			"navigation",
+			"ux laws"
+		]
+	},
+	{
+		id: "von-restorff-effect",
+		name: "Von Restorff Effect",
+		aka: [
+			"isolation effect",
+			"distinctiveness effect",
+			"the odd one out is remembered"
+		],
+		origin: "Hedwig von Restorff, 1933",
+		domains: [
+			"design",
+			"data",
+			"writing"
+		],
+		intents: ["critique", "structure"],
+		oneLiner: "An item that differs clearly from its surroundings is noticed and remembered, but only while it stays the exception.",
+		useWhen: [
+			"the main call to action does not stand out",
+			"everything is highlighted so nothing is",
+			"users miss the one warning that actually matters",
+			"the key number in the chart gets lost",
+			"every button on the page is the same bright colour"
+		],
+		prompt: "Apply the isolation principle to this screen, chart or document. List everything that is currently emphasised: colour, weight, size, badges, icons, borders, animation. Count them, then decide the one or two things that genuinely need to stand out, given the user's main task. Strip emphasis from the rest so the chosen items are truly isolated. For each chosen item, specify how it differs (colour, size, shape, position or motion) and check that the difference survives colour blindness, greyscale printing and dark mode. Do not rely on colour alone. For charts, highlight the one series or data point that carries the message and grey the context. Watch for distinctiveness that becomes noise over time, such as a badge that is always present, and say how to keep the exception rare.",
+		why: "Counting current emphasis before adding any makes the model confront over-highlighting, which is the usual reason something important fails to stand out.",
+		watchOut: "Highly distinctive items can be skipped if they look like ads or decoration. Distinct does not mean loud, and accessibility contrast still applies.",
+		related: [
+			"visual-hierarchy",
+			"preattentive-attributes",
+			"banner-blindness",
+			"serial-position-effect",
+			"data-ink-ratio"
+		],
+		tags: [
+			"emphasis",
+			"call to action",
+			"highlighting",
+			"attention",
+			"ux laws"
+		]
+	},
+	{
+		id: "zeigarnik-effect",
+		name: "Zeigarnik Effect",
+		aka: [
+			"unfinished tasks are remembered",
+			"open loops",
+			"incompletion tension"
+		],
+		origin: "Bluma Zeigarnik, Kurt Lewin's lab, 1927",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "People remember and feel pulled back to unfinished tasks, which you can use to help them resume or abuse to nag them.",
+		useWhen: [
+			"people start setting up their account and never come back",
+			"users lose their half-finished work and give up",
+			"how do we get people to complete their profile without spamming them",
+			"our product keeps showing incomplete badges and users find it stressful",
+			"nobody remembers where they left off"
+		],
+		prompt: "Use the Zeigarnik effect to design how this product handles unfinished work. First list the multi-step tasks users can abandon midway, and what is currently lost or kept when they do. Then specify: autosave and draft states so nothing is lost; a clear resume point that shows exactly what is done and what remains; reminders that name the specific next step rather than a generic nudge; and a way to dismiss or close a loop the user no longer wants. Separate helpful open loops (the user wants to finish, we make resuming easy) from manipulative ones (artificial incompleteness, nagging badges, streak pressure), and remove the latter. Finish with the reminder cadence and the stop rule: when the product should give up asking.",
+		why: "Forcing the split between helpful and manipulative open loops stops the model reaching straight for completion badges and nag emails.",
+		watchOut: "The original memory finding has replicated inconsistently. Use it as a design heuristic about resumption, not as a guarantee that open loops motivate.",
+		related: [
+			"goal-gradient-effect",
+			"interruption-timing",
+			"dark-patterns",
+			"empty-state-design"
+		],
+		tags: [
+			"task completion",
+			"resumption",
+			"drafts",
+			"reminders",
+			"behavioural psychology"
+		]
+	},
+	{
+		id: "goal-gradient-effect",
+		name: "Goal-Gradient Effect",
+		aka: [
+			"goal gradient hypothesis",
+			"progress acceleration",
+			"endowed progress",
+			"closer to the finish"
+		],
+		origin: "Clark Hull, 1932; applied to loyalty programmes by Kivetz, Urminsky and Zheng, 2006",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Effort and motivation rise as people get closer to a goal, so visible progress and a shorter apparent distance help completion.",
+		useWhen: [
+			"people drop out of the setup flow halfway",
+			"users do not know how many steps are left",
+			"the form feels endless",
+			"how do we encourage people to finish onboarding",
+			"our progress bar starts at zero and crawls"
+		],
+		prompt: "Apply the goal-gradient effect to this multi-step flow. Identify the goal from the user's point of view, not ours. Show how progress is currently communicated and where people drop off. Then redesign: make the remaining distance visible and honest (steps left, time left), count genuinely completed work as progress so users do not start at zero (endowed progress, such as account creation counting as step one), chunk long flows so each chunk ends near a visible milestone, and move optional steps after the main goal. Put the hardest or most tedious steps early, while motivation is still building, or late, when it peaks, but not in the sagging middle. State where the effect could tip into manipulation, such as fake progress, and avoid it.",
+		why: "Specifying honest remaining distance and endowed progress gives the model concrete levers beyond \"add a progress bar\".",
+		watchOut: "Progress indicators that lie, or that jump backwards when steps appear, damage trust more than having no indicator at all.",
+		related: [
+			"zeigarnik-effect",
+			"peak-end-rule",
+			"form-ux-validation",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"progress",
+			"onboarding",
+			"motivation",
+			"completion",
+			"forms"
+		]
+	},
+	{
+		id: "teslers-law",
+		name: "Tesler's Law",
+		aka: [
+			"law of conservation of complexity",
+			"irreducible complexity",
+			"who absorbs the complexity"
+		],
+		origin: "Larry Tesler, Xerox PARC and Apple, 1980s",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["reframe", "decide"],
+		oneLiner: "Every task has complexity that cannot be removed, only moved, so decide whether the system or the user carries it.",
+		useWhen: [
+			"we simplified the interface and now support tickets went up",
+			"leadership wants it simpler but the domain is genuinely complicated",
+			"we hid the options and power users are furious",
+			"the settings page keeps growing",
+			"simple to use but impossible to configure"
+		],
+		prompt: "Apply Tesler's law to this product decision. List the inherent complexity of the task itself: the decisions, inputs and edge cases that exist whatever the interface looks like. Separate that from accidental complexity introduced by our design, which we should simply remove. For each piece of inherent complexity, say who currently carries it: the user (fields, settings, choices), the system (defaults, inference, automation), or a third party (support, admins, documentation). Recommend where each piece should live, based on who is best placed to resolve it and how often it varies by user. Call out complexity that a previous simplification merely pushed onto support or onto rare users. Finish with the trade-off: engineering cost of absorbing complexity versus repeated cost to every user of exposing it.",
+		why: "Asking \"who carries it\" reframes simplification as relocation, which stops the model from proposing cuts that quietly move work elsewhere.",
+		watchOut: "Absorbing complexity with smart defaults or inference can produce automation surprise. Hidden complexity still needs an escape hatch for when the system guesses wrong.",
+		related: [
+			"progressive-disclosure-ui",
+			"cognitive-load-types",
+			"automation-surprise",
+			"api-ergonomics",
+			"adaptive-vs-adaptable-ui"
+		],
+		tags: [
+			"complexity",
+			"simplicity",
+			"trade-offs",
+			"defaults",
+			"ux laws"
+		]
+	},
+	{
+		id: "scanning-patterns",
+		name: "Scanning Patterns",
+		aka: [
+			"Z-pattern layout",
+			"layer-cake scanning",
+			"eye-tracking reading patterns",
+			"how people scan web pages"
+		],
+		origin: "Nielsen Norman Group eye-tracking studies, from Jakob Nielsen's 2006 work onwards",
+		domains: ["design", "writing"],
+		intents: ["critique", "structure"],
+		oneLiner: "People scan rather than read, in predictable shapes driven by layout and headings, so design the page for the scan.",
+		useWhen: [
+			"nobody reads past the first paragraph",
+			"people miss information that is clearly on the page",
+			"the right-hand side of the page is ignored",
+			"our help article is accurate but people still ask the question",
+			"the landing page has a lot of text and low engagement"
+		],
+		prompt: "Audit this page for how people will actually scan it. Identify which scanning pattern the current layout invites: the F-shape of dense unformatted text, the Z-shape of sparse marketing layouts, the layer-cake pattern of reading headings and skipping body, the spotted pattern of hunting for a specific word or number, or commitment reading for motivated users. Say whether that pattern matches the user's goal. Then restructure for the desired pattern: front-load the information-carrying words in headings, links and the first two words of each paragraph; make headings descriptive rather than clever; break long blocks so layer-cake scanning works; place the key action where the scan naturally ends. List the five things a scanning user currently misses, and what they would see first after your changes.",
+		why: "Naming several patterns, not just the famous F, lets the model diagnose which one the layout is causing and pick the pattern that fits the task.",
+		watchOut: "Patterns come from eye-tracking on specific content and devices. They describe tendencies, and a highly motivated user will read thoroughly regardless.",
+		related: [
+			"visual-hierarchy",
+			"information-scent",
+			"inverted-pyramid",
+			"banner-blindness",
+			"serial-position-effect"
+		],
+		tags: [
+			"reading",
+			"layout",
+			"content design",
+			"eye tracking",
+			"web"
+		]
+	},
+	{
+		id: "preattentive-attributes",
+		name: "Preattentive Attributes",
+		aka: [
+			"preattentive processing",
+			"pop-out effect",
+			"visual encoding channels",
+			"visual salience"
+		],
+		origin: "Anne Treisman's feature integration work; applied to visualisation by Colin Ware and Stephen Few",
+		domains: ["data", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Colour, size, position, orientation and motion are processed before conscious attention, so use them for what must be seen instantly.",
+		useWhen: [
+			"the dashboard takes ages to read",
+			"people cannot spot the outlier in the chart",
+			"the important status is shown only as a number in small text",
+			"which colour or shape should I use to make this stand out",
+			"operators have to read every row to find the problem"
+		],
+		prompt: "Review this chart or display for its use of preattentive attributes. List what the viewer must notice within a glance (an outlier, a breached threshold, a change in state). For each, say which visual channel currently encodes it: hue, intensity, size, position, length, orientation, shape, enclosure or motion. Flag anything important that relies on reading text or numbers rather than a preattentive channel. Recommend one channel per message, giving the strongest channels (position and length) to the most important quantitative comparisons, and saving hue and motion for categorical alerts. Remove channels that compete with each other, because two pop-out cues at once cancel the effect. Check colour choices for colour-vision deficiency and pair them with a second channel. End with a before and after description of what the eye lands on first.",
+		why: "Tying each must-see message to one named visual channel gives the model a precise encoding decision rather than a vague \"make it stand out\".",
+		watchOut: "Preattentive pop-out works for one target at a time. Combinations of features (red and large) require serial search and are not instant.",
+		related: [
+			"von-restorff-effect",
+			"data-ink-ratio",
+			"dashboard-design",
+			"situation-awareness",
+			"accessibility-audit"
+		],
+		tags: [
+			"data visualisation",
+			"perception",
+			"colour",
+			"charts",
+			"dashboards"
+		]
+	},
+	{
+		id: "data-ink-ratio",
+		name: "Data-Ink Ratio",
+		aka: [
+			"chartjunk",
+			"Tufte minimalism",
+			"remove non-data ink",
+			"erase redundant ink"
+		],
+		origin: "Edward Tufte, The Visual Display of Quantitative Information, 1983",
+		domains: ["data", "design"],
+		intents: ["critique"],
+		oneLiner: "Maximise the share of a chart's ink that represents data, and erase gridlines, borders and decoration that do not.",
+		useWhen: [
+			"the chart looks busy and the point is lost",
+			"our report has 3D pie charts and gradient bars",
+			"the gridlines are louder than the data",
+			"someone said the slides look cluttered",
+			"too many legends, labels and borders on one graph"
+		],
+		prompt: "Critique this chart using the data-ink ratio. Inventory every visual element: axes, gridlines, tick marks, borders, backgrounds, legends, labels, shading, 3D effects, icons, and the data marks themselves. Classify each as data ink, supporting ink (helps read the data) or non-data ink. Recommend erasing non-data ink and lightening supporting ink, for example: remove the border and background, mute gridlines or drop them, label lines directly instead of using a legend, remove redundant axis labels, and replace 3D with flat marks. Keep anything that genuinely aids comparison or accuracy, even if it is not data. Then check the chart still answers its question at a glance. Give a numbered list of deletions and a sentence on what the reader now sees first.",
+		why: "Classifying every element into three bins makes the model justify each piece of ink, rather than applying \"minimal\" as a style.",
+		watchOut: "Taken to extremes it strips useful context and memorability. Research suggests some embellishment can help recall, so judge against the reader, not the ratio alone.",
+		related: [
+			"preattentive-attributes",
+			"small-multiples",
+			"sparklines",
+			"dashboard-design",
+			"von-restorff-effect"
+		],
+		tags: [
+			"data visualisation",
+			"charts",
+			"clutter",
+			"tufte",
+			"reports"
+		]
+	},
+	{
+		id: "small-multiples",
+		name: "Small Multiples",
+		aka: [
+			"trellis chart",
+			"lattice plot",
+			"faceted chart",
+			"panel chart",
+			"grid of charts"
+		],
+		origin: "Edward Tufte, Envisioning Information, 1990; trellis displays by William Cleveland and colleagues",
+		domains: ["data", "design"],
+		intents: ["structure", "communicate"],
+		oneLiner: "Repeat the same small chart across categories with shared scales, so comparison happens by eye instead of by legend.",
+		useWhen: [
+			"the line chart has twelve overlapping series and is unreadable",
+			"I need to compare the same metric across regions or segments",
+			"people keep toggling filters to compare one group against another",
+			"the legend has more colours than anyone can tell apart",
+			"spaghetti chart"
+		],
+		prompt: "Redesign this as small multiples. Choose the dimension to split by (segment, region, product, time period) and the single chart type to repeat. Specify: a shared x and y scale across all panels, unless you justify independent scales and label them loudly; a consistent order for the panels (by value, by a meaningful sequence, or alphabetical for lookup); minimal per-panel ink with axes shown only on the outer edge; and the grid shape suited to the medium. Add a faint background copy of the overall total or of all series in each panel, if that aids comparison. State how many panels are practical before the grid stops working and how to handle a long tail (group into other, or page). Describe what comparison now pops out that the original chart hid.",
+		why: "Specifying shared scales, ordering and edge-only axes covers the decisions that separate useful small multiples from a wall of unrelated tiny charts.",
+		watchOut: "Shared scales can flatten small groups into nothing next to a large one. Sometimes an indexed or percentage view is needed to make the panels comparable.",
+		related: [
+			"data-ink-ratio",
+			"sparklines",
+			"cohort-analysis",
+			"dashboard-design",
+			"overview-zoom-filter"
+		],
+		tags: [
+			"data visualisation",
+			"comparison",
+			"charts",
+			"faceting",
+			"tufte"
+		]
+	},
+	{
+		id: "sparklines",
+		name: "Sparklines",
+		aka: [
+			"word-sized graphics",
+			"inline trend chart",
+			"micro chart",
+			"trend in a table cell"
+		],
+		origin: "Edward Tufte, Beautiful Evidence, 2006",
+		domains: ["data", "design"],
+		intents: ["structure", "communicate"],
+		oneLiner: "Put tiny, word-sized trend lines next to numbers so readers see the history and context without opening a chart.",
+		useWhen: [
+			"the table shows current values but not whether they are going up or down",
+			"the KPI tile says 4.2 percent and I cannot tell if that is good",
+			"we have too many charts on the dashboard and no space",
+			"people want a trend for every row without clicking in",
+			"a number without context is meaningless"
+		],
+		prompt: "Design sparklines for this table or set of metrics. For each metric, decide the time window that shows meaningful context, and whether all sparklines share a y scale (for comparing magnitude) or each has its own (for comparing shape), and label that choice. Specify the mark: a thin line, with dots on the first, last, minimum and maximum points if useful, and an optional shaded band for the normal range or target. Place the current value as a number beside the line. Keep them the height of a line of text, with no axes or gridlines. Say which metrics benefit (trends, volatility, seasonality) and which do not (rare events, categorical states, very short histories). Describe what a reader can now answer from a glance at the table that they could not before.",
+		why: "Forcing the shared-versus-independent scale decision and the normal-range band turns a decorative squiggle into a readable comparison.",
+		watchOut: "Without a labelled scale, sparklines show shape, not magnitude. Readers will misjudge small changes that look dramatic on an autoscaled axis.",
+		related: [
+			"small-multiples",
+			"data-ink-ratio",
+			"dashboard-design",
+			"glanceable-interfaces"
+		],
+		tags: [
+			"data visualisation",
+			"kpis",
+			"trends",
+			"tables",
+			"tufte"
+		]
+	},
+	{
+		id: "overview-zoom-filter",
+		name: "Overview, Zoom and Filter",
+		aka: [
+			"Shneiderman mantra",
+			"visual information seeking mantra",
+			"details on demand",
+			"overview first"
+		],
+		origin: "Ben Shneiderman, The Eyes Have It, 1996",
+		domains: [
+			"data",
+			"design",
+			"product"
+		],
+		intents: ["structure", "plan"],
+		oneLiner: "Show the whole dataset first, let users zoom and filter to what interests them, then give details on demand.",
+		useWhen: [
+			"the analytics tool opens on a giant table and people get lost",
+			"users cannot see the big picture before drilling in",
+			"there is no way to narrow down thousands of records",
+			"every detail is shown at once",
+			"people export to a spreadsheet because the tool will not let them explore"
+		],
+		prompt: "Design the exploration flow for this data interface using the visual information seeking mantra: overview first, zoom and filter, then details on demand. Overview: specify a single view that shows the whole collection at once, with its shape, distribution and outliers visible, and say what aggregation makes that possible. Zoom and filter: list the dimensions users need to narrow by, with the control for each (range slider, facet, search, brush on a chart), and make filtering fast enough to feel direct. Details on demand: define what appears when a user selects one item, and keep it beside the overview rather than replacing it. Also cover the remaining tasks Shneiderman listed: relate items, keep a history of steps so users can go back, and extract results. Note where the current design skips a stage.",
+		why: "The three stages give the model a sequence to check the design against, and naming the extra tasks (relate, history, extract) covers what most exploratory tools forget.",
+		watchOut: "An overview of truly massive or high-dimensional data needs aggregation that can hide important outliers. Say what the overview leaves out.",
+		related: [
+			"focus-plus-context",
+			"semantic-zoom",
+			"small-multiples",
+			"progressive-disclosure-ui",
+			"dashboard-design"
+		],
+		tags: [
+			"data visualisation",
+			"exploration",
+			"analytics",
+			"filtering",
+			"shneiderman"
+		]
+	},
+	{
+		id: "focus-plus-context",
+		name: "Focus Plus Context",
+		aka: [
+			"fisheye view",
+			"distortion display",
+			"detail in context",
+			"degree of interest"
+		],
+		origin: "George Furnas, generalised fisheye views, 1986; Card, Mackinlay and Shneiderman readings in visualisation",
+		domains: ["data", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Show the item of interest in full detail while keeping its surroundings visible in compressed form, so users never lose their place.",
+		useWhen: [
+			"when users open a detail they lose sight of where it sits in the whole",
+			"zooming in on the timeline hides everything else",
+			"people keep zooming in and out to stay oriented",
+			"the large diagram is unreadable at full size and meaningless when zoomed",
+			"I want detail and the big picture on one screen"
+		],
+		prompt: "Design a focus plus context view for this interface. Identify the focus (what the user is working on in detail) and the context (what they need to keep in peripheral view to stay oriented, such as neighbours, hierarchy, time range or position in the whole). Choose a technique and justify it: an overview plus detail pair (minimap, linked panels), a distortion such as a fisheye lens, collapsing distant items into summaries, or degree-of-interest filtering that keeps important distant items visible. Specify how the transition between focus areas works and how the user always knows where the focus sits within the whole. Point out the costs: distortion breaks distance and size judgements, so avoid it where users must compare magnitudes. End with what users can now do without zooming back out.",
+		why: "Listing the competing techniques with their costs stops the model defaulting to a fancy fisheye when a linked minimap would serve better.",
+		watchOut: "Distortion techniques often test poorly with general users because they disturb spatial memory. Overview plus detail is usually the safer first choice.",
+		related: [
+			"overview-zoom-filter",
+			"semantic-zoom",
+			"spatial-memory",
+			"information-architecture"
+		],
+		tags: [
+			"data visualisation",
+			"navigation",
+			"orientation",
+			"fisheye",
+			"detail"
+		]
+	},
+	{
+		id: "semantic-zoom",
+		name: "Semantic Zoom",
+		aka: [
+			"level of detail by zoom",
+			"zoomable user interface",
+			"meaningful zoom levels",
+			"ZUI"
+		],
+		origin: "Ken Perlin and colleagues, Pad zoomable interface, 1993; Bederson's Pad++ and later zoomable UIs",
+		domains: ["design", "data"],
+		intents: ["structure", "plan"],
+		oneLiner: "Change what is shown, not just its size, as users zoom, so each level displays the representation that suits it.",
+		useWhen: [
+			"zoomed out, the map is a blur of unreadable labels",
+			"zoomed in, the diagram shows nothing more than a bigger version",
+			"our canvas tool shows every detail at every scale",
+			"how should the calendar look at year, month and day level",
+			"the graph becomes a hairball when there are too many nodes"
+		],
+		prompt: "Design semantic zoom levels for this interface. Define three to five scale levels that match real user tasks (for example, portfolio, project, task, detail). For each level, specify what objects are shown, how they are represented (dots, clusters, cards, full forms), which attributes are labelled, and which interactions are available. Make the representation change at each threshold rather than simply scaling: aggregate into clusters or counts when far out, reveal labels, then attributes, then editable fields as users come closer. Define the transitions so objects keep a stable identity and position across levels, which protects orientation. Specify what happens to search results and selections when the level changes. Finish with the one task that is now faster at each level.",
+		why: "Defining levels from tasks and demanding a different representation at each stops the model from treating zoom as magnification.",
+		watchOut: "Thresholds that switch representation abruptly can disorient. Users also need a way to jump to a level directly, not just scroll through every one.",
+		related: [
+			"focus-plus-context",
+			"overview-zoom-filter",
+			"progressive-disclosure-ui",
+			"spatial-memory"
+		],
+		tags: [
+			"zoom",
+			"canvas",
+			"maps",
+			"data visualisation",
+			"level of detail"
+		]
+	},
+	{
+		id: "isotype-pictograms",
+		name: "Isotype Pictograms",
+		aka: [
+			"Isotype",
+			"International System of Typographic Picture Education",
+			"pictorial statistics",
+			"icon arrays"
+		],
+		origin: "Otto Neurath, Marie Neurath and Gerd Arntz, Vienna, 1920s and 1930s",
+		domains: [
+			"data",
+			"design",
+			"writing"
+		],
+		intents: ["communicate", "explain"],
+		oneLiner: "Show quantities as rows of repeated, identical symbols, each standing for a fixed amount, so non-experts can count and compare.",
+		useWhen: [
+			"the audience does not read charts",
+			"I need to explain risk numbers to patients or the public",
+			"one in a thousand means nothing to people",
+			"our infographic scales up icons and looks misleading",
+			"how do I make statistics in a public report understandable"
+		],
+		prompt: "Design an Isotype-style pictogram chart for these figures. Choose one simple, recognisable symbol per category and fix what one symbol represents (for example, one figure equals 1,000 people), stating that unit clearly. Show larger quantities with more symbols, never with bigger symbols. Arrange symbols in rows of a consistent count, such as tens, so totals can be read without counting individually. Use partial symbols only when unavoidable and say how they are cut. For risk communication, use an icon array of 100 or 1,000 with affected cases highlighted, and give the matching natural frequency in words. Limit colours to a few meaningful categories. Check the symbols are culturally neutral for the audience. End with the one sentence the chart should let a reader say aloud.",
+		why: "The \"more symbols, never bigger symbols\" rule is the core of Neurath's method, and stating it keeps the model from producing area-distorted infographics.",
+		watchOut: "Pictograms do not scale to precise or many-category data, and a cute icon can trivialise serious numbers. Use them for a few big comparisons.",
+		related: [
+			"data-ink-ratio",
+			"audience-ladder",
+			"preattentive-attributes",
+			"small-multiples"
+		],
+		tags: [
+			"data visualisation",
+			"infographics",
+			"risk communication",
+			"public audiences",
+			"icons"
+		]
+	},
+	{
+		id: "desire-paths",
+		name: "Desire Paths",
+		aka: [
+			"desire lines",
+			"paving the cow paths",
+			"observed workarounds",
+			"emergent user behaviour"
+		],
+		origin: "Urban planning and landscape architecture; adopted into product and UX design",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["diagnose", "ideate"],
+		oneLiner: "Find the routes users create around your intended design, then pave the ones that reveal a real need.",
+		useWhen: [
+			"users keep using the product in a way we never intended",
+			"people paste things into the notes field because there is no proper place",
+			"everyone exports to a spreadsheet to do the real work",
+			"support sees the same workaround over and over",
+			"the hacky shortcut is more popular than the official feature"
+		],
+		prompt: "Look for the user-made routes in this product. Gather evidence of workarounds: misused fields, repeated exports, copy-paste between screens, browser extensions, saved searches used as navigation, features used for an unintended purpose, and shadow spreadsheets. For each one, describe the path users take, the intended path they are avoiding, and the underlying need it reveals. Rate each by how many users take it and how much friction it costs them. Then decide: pave it (make the workaround an official, supported flow), redirect it (the need is real but the path is risky, so offer a better route), or leave it (niche and harmless). Be careful not to pave paths that exist only because the official design is broken elsewhere; fix the cause instead. End with the top three paths to pave and how you would confirm demand.",
+		why: "The pave, redirect or leave decision turns an observation into an action, and the check on root cause stops the model enshrining symptoms of other bugs.",
+		watchOut: "Visible workarounds come from your most engaged users. Silent users who gave up leave no path, so pair this with drop-off data.",
+		related: [
+			"think-aloud-usability-test",
+			"jobs-to-be-done",
+			"user-journey-mapping",
+			"forgiving-input-formats"
+		],
+		tags: [
+			"user research",
+			"workarounds",
+			"behaviour",
+			"discovery",
+			"product"
+		]
+	},
+	{
+		id: "cognitive-load-types",
+		name: "Cognitive Load Types",
+		aka: [
+			"cognitive load theory",
+			"intrinsic extraneous germane load",
+			"Sweller load types",
+			"mental effort in interfaces"
+		],
+		origin: "John Sweller, cognitive load theory, 1988 onwards; applied to interface design",
+		domains: [
+			"design",
+			"learning",
+			"product"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Split mental effort into the task's own difficulty, effort wasted on the presentation, and effort that builds understanding, then cut the waste.",
+		useWhen: [
+			"users say the tool is overwhelming but every feature is needed",
+			"people have to remember things from one screen on the next",
+			"the setup is hard and we cannot tell if the problem is the domain or our design",
+			"experts love it and newcomers drown",
+			"the documentation is accurate but nobody can follow it"
+		],
+		prompt: "Analyse this interface or material in terms of the three types of cognitive load. Intrinsic: what is genuinely hard about the task itself, given the user's expertise? Do not try to remove it; sequence it, chunk it, or offer worked examples. Extraneous: list everything that consumes effort without helping the task, such as remembering values across screens, split attention between a diagram and distant text, inconsistent terminology, decoding unclear icons, hunting for controls, and redundant information. Remove or redesign each item. Germane: where does effort build a useful mental model, such as seeing a consistent structure or a meaningful example? Protect and support that. Note how the balance differs for novices and experts, because guidance that helps novices can burden experts. Finish with a ranked list of extraneous load to cut first.",
+		why: "Separating the three types stops the model from \"simplifying\" away the real task, and gives it named extraneous culprits like split attention to hunt for.",
+		watchOut: "The germane load category is contested in the research and hard to measure. Use the split as a design lens, not as a precise metric.",
+		related: [
+			"teslers-law",
+			"progressive-disclosure-ui",
+			"worked-example-fading",
+			"hicks-law",
+			"information-density"
+		],
+		tags: [
+			"cognitive load",
+			"complexity",
+			"learnability",
+			"onboarding",
+			"mental effort"
+		]
+	}
+];
+// src/data/concepts/narrativecraft.ts
+var narrativeCraft = [
+	{
+		id: "diegetic-sound",
+		name: "Diegetic Sound",
+		aka: [
+			"source sound",
+			"actual sound",
+			"non-diegetic sound",
+			"source music versus score",
+			"trans-diegetic sound"
+		],
+		origin: "Film sound theory; the diegesis term comes from narratology (Genette, Souriau), applied to sound by film scholars such as Claudia Gorbman and Michel Chion",
+		domains: ["writing", "design"],
+		intents: ["critique", "plan"],
+		oneLiner: "Sort every sound by whether the characters in the world can hear it or only the audience can, and use the line between the two deliberately.",
+		useWhen: [
+			"the music in my video feels like it is telling people what to feel",
+			"should this song be playing on the radio in the scene or over the top",
+			"the sound mix feels flat and generic",
+			"my product video has music wall to wall and nothing else",
+			"I want a moment where the soundtrack becomes real"
+		],
+		prompt: "Do a diegetic sound pass on this script, cut or storyboard. List every sound cue and label it diegetic (the characters can hear it: dialogue, room tone, a radio, footsteps), non-diegetic (only the audience hears it: score, narration, stingers) or deliberately ambiguous. For each, say what job it is doing: building place, carrying information, setting emotion or covering a cut. Flag score that is doing emotional work the images and performances should be doing, and stretches with no in-world sound at all, which usually feel weightless. Suggest at least one crossing: a source cue that swells into score, score that turns out to be playing in the room, or a hard drop to silence. Also check sound perspective: does the volume and colour of each diegetic sound match where the camera or listener is? Return a cue sheet with timing, category, purpose and the change you recommend.",
+		why: "Forcing a label on every cue exposes the default habit of laying generic score over everything, and asking for the purpose of each cue makes the model reason about sound as storytelling rather than decoration.",
+		watchOut: "The categories blur on purpose in good work, and some forms (music videos, explainers) are rightly non-diegetic throughout. Use the split to make choices visible, not to police them.",
+		related: [
+			"diegetic-ui",
+			"adaptive-music",
+			"ui-sound-design",
+			"breaking-the-fourth-wall"
+		],
+		tags: [
+			"film",
+			"sound design",
+			"video",
+			"music",
+			"editing"
+		]
+	},
+	{
+		id: "breaking-the-fourth-wall",
+		name: "Breaking the Fourth Wall",
+		aka: [
+			"direct address",
+			"aside to camera",
+			"metafiction",
+			"talking to the audience"
+		],
+		origin: "Theatre term from the imagined wall between stage and audience, associated with Diderot; direct address runs from Shakespearean asides to Brecht and modern television",
+		domains: ["writing", "design"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Have a character or the work itself acknowledge the audience directly, which buys intimacy or comedy at the cost of immersion.",
+		useWhen: [
+			"should my narrator talk directly to the viewer",
+			"the host looking into camera feels cheesy",
+			"I want the brand video to wink at the audience",
+			"the self-aware joke landed once and then got annoying",
+			"how do I make the presenter feel like they are in on it with us"
+		],
+		prompt: "Review every moment in this piece where it addresses the audience directly or acknowledges that it is a story, a video or an advert. For each one, say what it buys (complicity, a laugh, a confession, a shortcut through exposition, credibility through candour) and what it costs (immersion, stakes, the sense that the world continues without us). Distinguish a convention the form already permits, such as a presenter speaking to camera, from a true break that violates a frame the piece set up earlier; only the second carries real charge. Check that the rules are established early: if the narrator will turn to us, do it in the first minute. Flag breaks that are repeated so often they stop being breaks, and any that undercut an emotional beat that needed belief. Recommend which to keep, which to cut, and one place where a single well-timed break would do more work.",
+		why: "Separating conventional direct address from a genuine frame violation stops the model treating every look to camera as daring, and the buys and costs framing produces a decision instead of a list of examples.",
+		watchOut: "Audiences raised on knowing comedy are tired of the self-aware wink; for sincere material the cost is usually higher than it looks on the page.",
+		related: [
+			"alienation-effect",
+			"fourth-wall-ui",
+			"narrative-transportation",
+			"unreliable-narrator"
+		],
+		tags: [
+			"direct address",
+			"film",
+			"theatre",
+			"presenting",
+			"tone"
+		]
+	},
+	{
+		id: "montage",
+		name: "Montage",
+		aka: [
+			"montage sequence",
+			"Soviet montage",
+			"training montage",
+			"intellectual montage",
+			"time compression edit"
+		],
+		origin: "Soviet film theory of the 1920s (Eisenstein, Kuleshov, Pudovkin); the Hollywood montage sequence is the later compression usage",
+		domains: ["writing", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "Cut a sequence of shots so that their juxtaposition creates a meaning or a passage of time that no single shot contains.",
+		useWhen: [
+			"I need to show months of progress in thirty seconds",
+			"how do I cut a sequence that shows the team building the thing",
+			"my sizzle reel is just a pile of nice shots",
+			"the sequence has no shape, it just goes on",
+			"I want two images side by side to say something neither says alone"
+		],
+		prompt: "Plan this as a montage and say which kind it is: compression (time passes, a process completes), collision (two shots in sequence produce an idea, as in Eisenstein), or rhythmic (cutting to music or movement). For a compression montage, define the start state and end state and make every shot show measurable change between them; cut any shot that could sit anywhere in the order. For a collision montage, write each pair as A plus B equals idea and check the idea is legible without narration. Give the sequence an internal arc with a turn or setback two thirds through, otherwise it reads as a slideshow. Specify shot length trend (accelerating or slowing), the visual or sonic through-line that holds it together, and the image it lands on. Return a numbered shot list with duration, content and the change or idea each shot contributes.",
+		why: "Naming the three kinds of montage forces a decision about what the sequence is for, and the A plus B test catches the commonest failure: a reel of attractive shots that add up to nothing.",
+		watchOut: "Montage summarises, so it distances the audience from experience; if the struggle is the point, play it as a scene instead.",
+		related: [
+			"kuleshov-effect",
+			"eye-trace",
+			"show-dont-tell",
+			"story-spine"
+		],
+		tags: [
+			"editing",
+			"film",
+			"video",
+			"pacing",
+			"sequence"
+		]
+	},
+	{
+		id: "chekhovs-gun",
+		name: "Chekhov's Gun",
+		aka: [
+			"setup and payoff",
+			"planting and payoff",
+			"narrative economy",
+			"plant and pay off"
+		],
+		origin: "Advice attributed to Anton Chekhov in letters and recollections: an element prominently introduced should be used",
+		domains: ["writing"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Anything given prominence early creates a promise, so either pay it off later or stop drawing attention to it.",
+		useWhen: [
+			"readers keep asking what happened to that thing from chapter one",
+			"my ending feels like it came out of nowhere",
+			"there is a detail I lingered on and never used",
+			"the twist feels unearned",
+			"my talk introduces things it never comes back to"
+		],
+		prompt: "Audit this draft for setups and payoffs. List every element given emphasis (a lingering description, an object handled, a skill mentioned, a line repeated, a question raised) and find where, if anywhere, it pays off. Produce three lists: orphan setups that promise and never deliver; unplanted payoffs that arrive without preparation and so feel like convenience; and good pairs. For orphans, recommend either a payoff or reducing the emphasis so no promise is made. For unplanted payoffs, propose where to plant the element earlier, in a way that serves a different purpose in its own scene so the plant does not announce itself. Note the distance between plant and payoff; too close and it is obvious, too far and the reader has forgotten. Apply the same audit to a presentation or essay if that is what this is.",
+		why: "Asking for both directions, orphan setups and unplanted payoffs, catches the twin failures; most prompts only look for loose threads. The instruction that a plant should do a second job is the craft distinction that stops payoffs being telegraphed.",
+		watchOut: "Strict economy makes fiction feel engineered. Red herrings and texture are legitimate, as long as they are weighted as texture rather than as promises.",
+		related: [
+			"foreshadowing",
+			"dramatic-irony",
+			"story-spine",
+			"hero-props"
+		],
+		tags: [
+			"setup",
+			"payoff",
+			"plot",
+			"fiction",
+			"editing"
+		]
+	},
+	{
+		id: "foreshadowing",
+		name: "Foreshadowing",
+		aka: [
+			"prefiguring",
+			"planting clues",
+			"narrative hints",
+			"advance mention"
+		],
+		origin: "Long-standing literary device, discussed by narratologists such as Gérard Genette under prolepsis and advance mention",
+		domains: ["writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Hint at what is coming early enough that the later event feels inevitable in hindsight without being predictable in advance.",
+		useWhen: [
+			"the ending feels random",
+			"everyone guesses the twist by page ten",
+			"how do I prepare the reader for a dark turn without spoiling it",
+			"the tone shift in act three feels jarring",
+			"I want the second viewing to reward people"
+		],
+		prompt: "Plan the hints for the key turn in this story. First state the turn in one line. Then design three to five hints across the work at different registers: a thematic echo, an image or motif, a line of dialogue that reads one way now and another way later, a structural mirror, and a tonal tremor that prepares the audience emotionally. Each hint must have a plausible surface reason to exist so it hides in plain sight. Calibrate: say which hints a first-time reader should half-notice and which only a re-reader will catch. Flag any existing hint that is so heavy it gives the game away, and any turn that has no preparation at all. Distinguish this from setup and payoff of a specific object: here the aim is for the audience to feel the shape of the future, not to find the key. Return the hints in story order with placement and intended effect.",
+		why: "Asking for hints at different registers and calibrating first-read versus re-read visibility moves the model past the clumsy ominous-line approach it defaults to.",
+		watchOut: "Over-foreshadowing is more common than under; genre-savvy audiences read every lingering shot as a clue.",
+		related: [
+			"chekhovs-gun",
+			"dramatic-irony",
+			"in-medias-res",
+			"story-spine"
+		],
+		tags: [
+			"plot",
+			"fiction",
+			"twist",
+			"structure",
+			"screenwriting"
+		]
+	},
+	{
+		id: "dramatic-irony",
+		name: "Dramatic Irony",
+		aka: [
+			"suspense through knowledge",
+			"Hitchcock bomb under the table",
+			"audience knows more",
+			"tragic irony"
+		],
+		origin: "Greek tragedy (Sophocles' Oedipus is the classic case); Alfred Hitchcock's bomb-under-the-table explanation of suspense versus surprise",
+		domains: ["writing", "design"],
+		intents: ["plan", "critique"],
+		oneLiner: "Let the audience know something a character does not, so tension comes from watching them walk towards it.",
+		useWhen: [
+			"my scene has no tension until the reveal",
+			"should I tell the audience the secret now or save it",
+			"the surprise only works once",
+			"I want people to shout at the screen",
+			"my case study is boring because the outcome is hidden till the end"
+		],
+		prompt: "Look at where information sits in this story and whether dramatic irony would serve it better than surprise. Map, scene by scene, what the audience knows against what each character knows. For each key secret, compare two versions: hidden until the reveal (a jolt of surprise, lasting seconds) versus disclosed early to the audience only (sustained suspense for the whole stretch in between). Recommend which, and if disclosing, where and how the audience learns it. Then build the scenes that exploit the gap: moments where a character says something with a double meaning, nearly discovers the truth, or acts confidently on a false belief. Make sure the audience's knowledge is unambiguous; irony fails if viewers are unsure what they know. Return the knowledge map and revised scene beats.",
+		why: "The knowledge map is a concrete artefact the model can build and check, and the explicit surprise versus suspense trade forces a structural recommendation instead of generic tension tips.",
+		watchOut: "Disclosing early sacrifices the twist entirely; mysteries and some reveals genuinely need withholding. It also fails if the character's ignorance looks like stupidity.",
+		related: [
+			"foreshadowing",
+			"unreliable-narrator",
+			"narrative-point-of-view",
+			"chekhovs-gun"
+		],
+		tags: [
+			"suspense",
+			"plot",
+			"screenwriting",
+			"information",
+			"tension"
+		]
+	},
+	{
+		id: "suspension-of-disbelief",
+		name: "Suspension of Disbelief",
+		aka: [
+			"willing suspension of disbelief",
+			"internal consistency",
+			"plausibility",
+			"buying the premise"
+		],
+		origin: "Samuel Taylor Coleridge, Biographia Literaria (1817); Tolkien later reframed it as secondary belief in On Fairy-Stories",
+		domains: ["writing", "design"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Audiences will accept a large impossible premise but reject small inconsistencies within it, so spend credibility on the premise and keep everything else true to its rules.",
+		useWhen: [
+			"people accept the dragons but complained about the train timetable",
+			"readers say it broke the spell",
+			"the future scenario feels fake",
+			"my concept video makes people roll their eyes",
+			"a plot hole is getting all the comments"
+		],
+		prompt: "Diagnose where this piece loses the audience's belief. First write down the premise the audience is being asked to grant, the one big impossible or unproven thing. Then list everything else that asks for credit: coincidences, convenient technology, out-of-character choices, implausible logistics, glossy demo moments where nothing goes wrong, details that contradict the rules set up earlier. Rate each by how much belief it costs. Distinguish what the audience will grant freely (the premise, genre conventions) from what they will not (inconsistency with established rules, characters behaving stupidly to serve the plot, real-world details any expert would catch). For each costly item, propose a fix: plant it earlier, give it a price, show friction, or cut it. Keep one large ask; remove the small ones.",
+		why: "The one large ask principle gives the model a decision rule, and listing glossy frictionless moments makes it useful for product films and speculative pieces as well as fiction.",
+		watchOut: "Some forms run on stylisation (farce, musicals, fable) where realism checks miss the point; judge consistency against the work's own rules, not against reality.",
+		related: [
+			"narrative-transportation",
+			"world-bible",
+			"design-fiction",
+			"iceberg-theory"
+		],
+		tags: [
+			"plausibility",
+			"worldbuilding",
+			"fiction",
+			"consistency",
+			"immersion"
+		]
+	},
+	{
+		id: "narrative-transportation",
+		name: "Narrative Transportation",
+		aka: [
+			"transportation theory",
+			"being absorbed in a story",
+			"immersion in narrative",
+			"lost in a book"
+		],
+		origin: "Melanie Green and Timothy Brock's transportation-imagery model in persuasion research, building on Richard Gerrig's work on narrative experience",
+		domains: [
+			"writing",
+			"research",
+			"strategy"
+		],
+		intents: ["explain", "communicate"],
+		oneLiner: "People absorbed in a story scrutinise its claims less and are more changed by it, so persuasion through narrative depends on absorption more than argument.",
+		useWhen: [
+			"facts are not changing anyone's mind",
+			"my case study reads like a report not a story",
+			"why do anecdotes beat statistics with this audience",
+			"the campaign keeps breaking its own spell to make a point",
+			"how do I get people to actually feel the problem"
+		],
+		prompt: "Rewrite this so the audience is absorbed in it rather than evaluating it. Anchor it in one specific person in a specific situation with a concrete want and an obstacle. Build vivid imagery the reader can picture and keep the scene continuous; every aside, statistic or caveat dropped into the middle pulls them out. Move the explicit argument and data to after the story or before it, not inside. Identify the moments where the current draft breaks absorption (jargon, hedging, a sudden pitch, a change of voice) and remove or relocate them. Then state honestly what the story asks the reader to believe and check that the evidence elsewhere actually supports it, since absorbed readers check less and that is a responsibility. Return the rewrite plus a short list of what was moved and why.",
+		why: "Telling the model that interruptions break absorption gives it a concrete edit rule, and the closing honesty check stops a persuasion technique becoming manipulation.",
+		watchOut: "Effects in research vary with audience and topic, and sceptical or expert readers often resent being storied at. Do not cite it as a guaranteed persuasion boost.",
+		related: [
+			"suspension-of-disbelief",
+			"show-dont-tell",
+			"story-spine",
+			"and-but-therefore"
+		],
+		tags: [
+			"persuasion",
+			"storytelling",
+			"psychology",
+			"immersion",
+			"communication"
+		]
+	},
+	{
+		id: "frame-narrative",
+		name: "Frame Narrative",
+		aka: [
+			"frame story",
+			"story within a story",
+			"nested narrative",
+			"embedded narrative"
+		],
+		origin: "Ancient form seen in One Thousand and One Nights, the Decameron and The Canterbury Tales; later Frankenstein, Heart of Darkness, Wuthering Heights",
+		domains: ["writing"],
+		intents: ["structure", "plan"],
+		oneLiner: "Wrap the main story in an outer story about who is telling it and why, so the act of telling becomes part of the meaning.",
+		useWhen: [
+			"I need a reason the story is being told at all",
+			"my flashback-heavy plot feels disjointed",
+			"I want to bring several short stories together into one piece",
+			"the old character remembering their youth feels like a cliché",
+			"how do I tell a story from the past with a present-day hook"
+		],
+		prompt: "Design a frame for this story and test whether it earns its place. Specify the teller, the listener and the occasion: why is this story being told now, to this person, and what does the teller want from telling it? The frame must have its own small arc that the inner story changes; if the frame ends exactly as it began, cut it. Decide how often to return to the frame (bookends only, or interruptions) and what each return adds: a reaction, a correction, a doubt about the teller. Consider whether the teller is reliable and whether the listener's response reframes the inner tale. For a collection, make the frame the thing that connects and orders the pieces. Return the frame's beats, the points where it interrupts, and the line or image that closes it.",
+		why: "Most frames are inert bookends; requiring the frame to have its own arc that the inner story alters is the test that separates Heart of Darkness from a narrator clearing their throat.",
+		watchOut: "A frame adds distance, which cools emotion. If the inner story needs immediacy, a frame may be the wrong choice.",
+		related: [
+			"unreliable-narrator",
+			"epistolary-form",
+			"in-medias-res",
+			"narrative-point-of-view"
+		],
+		tags: [
+			"structure",
+			"fiction",
+			"framing",
+			"narrator",
+			"form"
+		]
+	},
+	{
+		id: "unreliable-narrator",
+		name: "Unreliable Narrator",
+		aka: [
+			"untrustworthy narrator",
+			"fallible narrator",
+			"naive narrator",
+			"biased narrator"
+		],
+		origin: "Term coined by Wayne C. Booth in The Rhetoric of Fiction (1961)",
+		domains: ["writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Tell the story through a narrator whose account the reader gradually learns not to trust, so the gap between what is said and what happened becomes the story.",
+		useWhen: [
+			"I want readers to realise the narrator is lying",
+			"my twist relies on the narrator hiding things and it feels like cheating",
+			"how do I write a character who is deluded about themselves",
+			"the reader should see through the voice before the character does",
+			"a first person voice that is not quite telling the truth"
+		],
+		prompt: "Help me build an unreliable narrator that plays fair. First decide the kind: lying (deliberate deception), self-deceived (believes their own account), naive (lacks understanding, as a child narrator might), or compromised (drunk, ill, biased by interest). Define the true events and the narrator's version side by side. Then plant the tells that let an alert reader see the gap: contradictions between statements, other characters reacting oddly, details the narrator reports without grasping their meaning, over-insistence, conspicuous omissions. Pace them so suspicion grows rather than arriving all at once. Check that the revelation, if any, recontextualises earlier scenes rather than simply negating them. Flag places where the narrator withholds something they would naturally think about, which reads as authorial cheating rather than character. Return the true and told timelines and a list of tells by chapter.",
+		why: "Distinguishing kinds of unreliability and asking for both timelines gives the model the structure it needs to keep the deception consistent, and the fair-play tells requirement stops the cheap twist.",
+		watchOut: "Readers who feel tricked rather than enlightened turn against the book; unreliability also needs a strong voice to be worth the reader's distrust.",
+		related: [
+			"narrative-point-of-view",
+			"dramatic-irony",
+			"frame-narrative",
+			"epistolary-form"
+		],
+		tags: [
+			"narrator",
+			"voice",
+			"fiction",
+			"twist",
+			"first person"
+		]
+	},
+	{
+		id: "in-medias-res",
+		name: "In Medias Res",
+		aka: [
+			"start in the middle",
+			"cold open",
+			"start with action",
+			"begin late"
+		],
+		origin: "Horace, Ars Poetica, describing Homer's method of starting in the midst of things",
+		domains: ["writing", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Open in the middle of the action and supply the backstory later, so the audience is pulled in before they are told why to care.",
+		useWhen: [
+			"my opening is all backstory",
+			"the first ten minutes are set up and people drop off",
+			"how do I start this talk without a boring agenda slide",
+			"chapter one is the character waking up",
+			"readers say it only gets good on page forty"
+		],
+		prompt: "Find the true starting point of this piece. Identify the first moment of real change or conflict and show me what would happen if we opened there or just before it. List everything currently placed before that point and sort it: what the audience must know to follow the opening scene (keep, compressed to a line or two), what can be revealed later when it becomes relevant, and what is not needed at all. Make sure the opening is disorienting in a productive way: the audience should have questions, not confusion, so ground them with a clear who, where and want even while withholding why. Plan how and when backstory enters afterwards, preferably through conflict rather than flashback. If this is a talk or a pitch, open on the most vivid moment of the problem, not the agenda. Return a new opening and the redistribution plan.",
+		why: "Asking for the first moment of change and a triage of everything before it is more actionable than \"start with action\", which models interpret as adding an explosion.",
+		watchOut: "Starting too late can leave the audience with no baseline to measure change against; some stories need the ordinary world first.",
+		related: [
+			"frame-narrative",
+			"foreshadowing",
+			"story-spine",
+			"and-but-therefore"
+		],
+		tags: [
+			"openings",
+			"structure",
+			"hook",
+			"pacing",
+			"backstory"
+		]
+	},
+	{
+		id: "narrative-point-of-view",
+		name: "Narrative Point of View",
+		aka: [
+			"POV",
+			"narrative perspective",
+			"close third person",
+			"free indirect discourse",
+			"narrative distance"
+		],
+		origin: "Long-studied in narratology; Henry James and Percy Lubbock on point of view, Gérard Genette on focalisation",
+		domains: ["writing"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose whose eyes and mind the story comes through and at what distance, then hold it consistently, because that choice controls what the reader can know and feel.",
+		useWhen: [
+			"should I write this in first or third person",
+			"my editor says I am head hopping",
+			"the reader does not feel close to the character",
+			"I cannot decide whose story this is",
+			"the voice keeps drifting between characters within a scene"
+		],
+		prompt: "Review the point of view in this draft. Identify the person (first, second, third), the focal character for each scene, and the narrative distance, from distant omniscient to close third or free indirect style where the narration takes on the character's vocabulary. Flag every slip: knowledge the viewpoint character could not have, unexplained shifts into another head mid-scene, narration that sounds like the author rather than the character at a close distance. Then assess the choice itself: which character has the most at stake, the most to learn, or the most interesting gap between what they see and what is true? Compare two candidate POVs for one key scene by rewriting a short paragraph in each. Recommend the rules for this work (one or several viewpoints, how scene breaks mark changes, how close) and list the passages that break them.",
+		why: "Naming narrative distance and focalisation, not just person, gives the model the finer controls editors actually use, and the side-by-side paragraph makes the choice concrete.",
+		watchOut: "Omniscience and roving viewpoints are legitimate when done with control; flag inconsistency, not multiplicity.",
+		related: [
+			"unreliable-narrator",
+			"dramatic-irony",
+			"frame-narrative",
+			"show-dont-tell"
+		],
+		tags: [
+			"pov",
+			"voice",
+			"fiction",
+			"perspective",
+			"editing"
+		]
+	},
+	{
+		id: "one-eighty-degree-rule",
+		name: "180-Degree Rule",
+		aka: [
+			"axis of action",
+			"the line",
+			"crossing the line",
+			"screen direction",
+			"continuity of direction"
+		],
+		origin: "Classical continuity editing convention of the Hollywood studio era",
+		domains: ["design", "writing"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Keep the camera on one side of an imaginary line between subjects so their screen positions and directions stay consistent across cuts.",
+		useWhen: [
+			"in the edit the two people suddenly seem to be facing the same way",
+			"viewers get confused about who is where in the conversation",
+			"the car seems to reverse direction between shots",
+			"my interview two-camera setup looks wrong when cut together",
+			"storyboarding a conversation and the shots do not join up"
+		],
+		prompt: "Check the coverage of this scene against the axis of action. For each beat, identify the line (between two speakers, or along a direction of travel) and mark which side each planned or captured shot sits on. Flag every cut that crosses the line and what it will do to the viewer: swapped screen positions, eyelines that no longer meet, movement that appears to reverse. For each crossing, offer the standard fixes: a shot on the line itself, visible camera movement across it, a cutaway or neutral shot, or a character move that redraws the line. Note where crossing is deliberate and earns its disorientation, such as a power shift or a breakdown, and keep those. For multi-camera interviews or presentations, specify camera placement and the side each camera must stay on. Return an annotated shot list or overhead diagram description.",
+		why: "Asking for side-of-line labels per shot turns a vague \"continuity looks off\" into a checkable list, and listing the standard fixes keeps the model from simply saying \"reshoot\".",
+		watchOut: "It is a convention, not a law; many directors cross it on purpose, and in fast handheld or documentary work audiences tolerate more.",
+		related: [
+			"eye-trace",
+			"establishing-shot",
+			"kuleshov-effect",
+			"montage"
+		],
+		tags: [
+			"cinematography",
+			"editing",
+			"continuity",
+			"video",
+			"storyboard"
+		]
+	},
+	{
+		id: "eye-trace",
+		name: "Eye Trace",
+		aka: [
+			"cutting on the point of interest",
+			"eye tracing",
+			"eye-trace editing",
+			"visual continuity across cuts"
+		],
+		origin: "Walter Murch, In the Blink of an Eye; one of the criteria in his rule of six for choosing a cut",
+		domains: ["design", "writing"],
+		intents: ["critique", "plan"],
+		oneLiner: "Place the point of interest in the incoming shot where the viewer's eye already is at the end of the outgoing shot, so cuts feel smooth or deliberately jolting.",
+		useWhen: [
+			"the edit feels choppy even though the shots are fine",
+			"viewers miss the key detail after a cut",
+			"my motion graphics transitions feel jarring",
+			"people do not know where to look in this video",
+			"fast cutting is giving people a headache"
+		],
+		prompt: "Review the cuts in this sequence for eye trace. For each cut, note where the viewer's attention is at the end of the outgoing shot (face, moving object, bright area, text) and where the point of interest lies in the first frames of the incoming shot. Classify each as matched (the eye lands right on it), short travel, or long jump across the frame. Matched cuts feel invisible; long jumps cost the viewer a beat to re-find the subject, which hurts fast sequences and text-heavy motion graphics. Recommend fixes: reframe or reposition the element, slip the cut to a frame where the subject has moved, add a lead-in movement. Keep deliberate jumps where the jolt serves the moment. Also note Murch's other priorities so eye trace is not optimised at the expense of emotion or story. Return a cut-by-cut table with recommended adjustments.",
+		why: "Asking for a classification per cut makes an editor's intuition explicit and auditable, and the reminder about Murch's ordering stops the model over-indexing on smoothness.",
+		watchOut: "Murch ranks emotion and story above eye trace; a technically smooth cut at the wrong moment is still the wrong cut.",
+		related: [
+			"montage",
+			"one-eighty-degree-rule",
+			"kinetic-typography",
+			"visual-hierarchy"
+		],
+		tags: [
+			"editing",
+			"motion design",
+			"attention",
+			"video",
+			"cuts"
+		]
+	},
+	{
+		id: "establishing-shot",
+		name: "Establishing Shot",
+		aka: [
+			"master shot",
+			"wide shot to set the scene",
+			"scene-setting shot",
+			"opening wide"
+		],
+		origin: "Classical continuity filmmaking convention",
+		domains: ["design", "writing"],
+		intents: ["structure", "critique"],
+		oneLiner: "Open a scene or section with a view that tells the audience where they are and how the space and people relate before going close.",
+		useWhen: [
+			"viewers do not know where this scene is taking place",
+			"the video jumps straight into close-ups and people feel lost",
+			"my slide deck dives into detail without showing the big picture",
+			"readers cannot picture the room",
+			"how do I orient people at the start of a new section"
+		],
+		prompt: "Check whether each scene or section in this piece orients the audience before going into detail. For each one, ask: does the audience know where they are, when they are, who is present, and how things are arranged in space? Where the answer is no, propose an establishing beat: a wide shot, a sentence of setting, an overview diagram, a map, a title card. Make it do more than geography by setting mood or a small piece of story at the same time. Then identify places where withholding orientation is a better choice, such as opening tight for mystery and revealing the space later, and mark those as deliberate. Flag repetitive establishing beats that waste time once the location is known. Return a list of sections with current orientation, a recommendation, and the specific shot or line.",
+		why: "Breaking orientation into where, when, who and arrangement gives the model a checklist it can apply equally to film, prose and decks, and the deliberate-withholding option keeps it from adding wide shots everywhere.",
+		watchOut: "Conventional establishing shots can feel stock and slow; modern editing often establishes through detail and sound instead.",
+		related: [
+			"one-eighty-degree-rule",
+			"eye-trace",
+			"in-medias-res",
+			"environmental-storytelling"
+		],
+		tags: [
+			"orientation",
+			"cinematography",
+			"scene",
+			"video",
+			"context"
+		]
+	},
+	{
+		id: "kuleshov-effect",
+		name: "Kuleshov Effect",
+		aka: [
+			"context editing",
+			"juxtaposition effect",
+			"editing creates meaning",
+			"Mosjoukine experiment"
+		],
+		origin: "Lev Kuleshov's editing experiments in 1910s and 1920s Soviet cinema, intercutting an actor's neutral face with different images",
+		domains: ["design", "writing"],
+		intents: ["explain", "critique"],
+		oneLiner: "Viewers read the meaning of a shot from what is cut next to it, so the same image can be made to signify very different things.",
+		useWhen: [
+			"the same footage feels different depending on what follows it",
+			"my product shot looks cold in one edit and warm in another",
+			"the reaction shot is saying something I did not intend",
+			"can I change what this scene means without reshooting",
+			"why does this testimonial feel sarcastic in context"
+		],
+		prompt: "Analyse this sequence for meaning created by juxtaposition. For each pair of adjacent shots, images or slides, state what the audience is likely to infer from the combination that neither element says alone: an emotion read into a face, a cause and effect, an association between a product and a feeling. Flag unintended inferences, such as a neutral face next to something tragic reading as callousness, or a chart followed by a smiling executive reading as complacency. Then show how reordering or swapping one element would change the reading, using the existing material where possible. Recommend the sequence that produces the intended meaning, and note where an inference is doing persuasive work the audience did not consent to, so we can decide if that is fair. Return pairs, inferred meanings, and the recommended order.",
+		why: "Asking for the inference each pair creates makes a model surface implied meanings it would otherwise ignore, which is where accidental tone problems in edits come from.",
+		watchOut: "The original experiment is poorly documented and later replications show the effect is real but modest and context-dependent; treat it as a principle, not a precise law.",
+		related: [
+			"montage",
+			"eye-trace",
+			"show-dont-tell",
+			"iceberg-theory"
+		],
+		tags: [
+			"editing",
+			"context",
+			"meaning",
+			"film",
+			"juxtaposition"
+		]
+	},
+	{
+		id: "iceberg-theory",
+		name: "Iceberg Theory",
+		aka: [
+			"theory of omission",
+			"subtext",
+			"leave it unsaid",
+			"Hemingway iceberg"
+		],
+		origin: "Ernest Hemingway, Death in the Afternoon (1932)",
+		domains: ["writing"],
+		intents: ["critique", "steer"],
+		oneLiner: "Know far more than you put on the page and leave most of it out, so the reader feels the weight of what is omitted.",
+		useWhen: [
+			"my dialogue says exactly what everyone feels",
+			"the writing explains itself to death",
+			"there is no subtext",
+			"the worldbuilding is all exposition dumps",
+			"the story feels thin even though it has lots of detail"
+		],
+		prompt: "Edit this for omission. First, write out in a few lines the submerged material: what the characters feel but do not say, the history behind the scene, the rules of the world. Then go through the draft and cut or convert every sentence that states that material outright: named emotions, explained motives, characters telling each other what they both know, lore paragraphs. Replace with what remains visible above the waterline: an action, a choice of words that avoids the subject, a detail that implies a history. Keep enough that an attentive reader can infer the submerged part; omission only works if the author knows what was cut and it leaves a shape. Flag any place where cutting would leave genuine confusion rather than resonance. Return the edited passage and the list of what is now implied rather than stated.",
+		why: "Making the model write the submerged material first is the key step: it can only leave things out meaningfully if it has decided what they are. Otherwise \"add subtext\" produces vagueness.",
+		watchOut: "Omission can tip into obscurity; readers need enough signal to infer what is missing, and some genres and audiences want things said plainly.",
+		related: [
+			"show-dont-tell",
+			"kuleshov-effect",
+			"world-bible",
+			"environmental-storytelling"
+		],
+		tags: [
+			"subtext",
+			"omission",
+			"editing",
+			"dialogue",
+			"prose"
+		]
+	},
+	{
+		id: "epistolary-form",
+		name: "Epistolary Form",
+		aka: [
+			"epistolary novel",
+			"found document narrative",
+			"story in letters",
+			"found footage",
+			"documents novel"
+		],
+		origin: "Novel in letters tradition: Richardson's Pamela and Clarissa, Laclos' Les Liaisons dangereuses, Stoker's Dracula; modern forms use emails, texts and logs",
+		domains: ["writing", "design"],
+		intents: ["structure", "ideate"],
+		oneLiner: "Tell a story entirely through documents written within the world, such as letters, emails, logs, transcripts or screenshots, so the reader assembles it themselves.",
+		useWhen: [
+			"I want to tell the story through emails and chat logs",
+			"how do I make a fictional scenario feel like real evidence",
+			"my story needs several unreliable voices",
+			"a future scenario told through the documents people would leave behind",
+			"the narrator voice is getting in the way"
+		],
+		prompt: "Restructure this story as a sequence of in-world documents. Choose the document types and justify each by who would write it, to whom, and why (a letter, an incident report, a text thread, a receipt, a meeting transcript, a support ticket). Every document must have a plausible in-world reason to exist and to be written that way; nobody narrates their own feelings in a delivery note. Use the gaps between documents to carry action the reader infers, and contradictions between authors to create tension. Give each writer a distinct register and set of blind spots. Decide who assembled the collection and why, since that is an implied frame. Plan pacing by document length and type, short and urgent for climaxes. Return the document list in order with author, recipient, format, purpose and what the reader learns from each.",
+		why: "Requiring an in-world reason for every document blocks the commonest failure, letters that read as disguised narration, and asking for authors' blind spots builds in the gaps that make the form work.",
+		watchOut: "The form struggles with immediate action and climaxes; writers often cheat with impossibly detailed letters written mid-crisis.",
+		related: [
+			"frame-narrative",
+			"unreliable-narrator",
+			"hero-props",
+			"design-fiction"
+		],
+		tags: [
+			"form",
+			"documents",
+			"fiction",
+			"found footage",
+			"structure"
+		]
+	},
+	{
+		id: "alienation-effect",
+		name: "Alienation Effect",
+		aka: [
+			"Verfremdungseffekt",
+			"distancing effect",
+			"estrangement effect",
+			"V-effekt",
+			"epic theatre"
+		],
+		origin: "Bertolt Brecht, epic theatre, from the 1930s onwards",
+		domains: ["writing", "design"],
+		intents: ["reframe", "critique"],
+		oneLiner: "Deliberately prevent the audience from losing themselves in the story so they think critically about what they are shown.",
+		useWhen: [
+			"I want people to think about the issue not just feel sad",
+			"the audience cries and then forgets the message",
+			"how do I make a familiar situation look strange",
+			"my piece is too comfortable and nobody questions it",
+			"I want viewers to notice the system not just the characters"
+		],
+		prompt: "Apply Brechtian distancing to this piece. State the social or systemic point you want the audience to examine, separate from the characters' feelings. Then propose devices that interrupt absorption at chosen moments: titles or captions that announce what will happen so attention shifts from what to why; an actor stepping out to comment; visible machinery of production; songs or interludes that contrast with the scene; showing an everyday action as if it were strange or historical. For each device, name the moment, what it interrupts, and what question it should provoke. Keep enough empathy that the audience cares what happens; the aim is critical engagement, not boredom. Flag places where the current draft offers catharsis that lets the audience off the hook. Return the devices in sequence with their intended effect.",
+		why: "Separating the systemic point from the characters' feelings tells the model what the interruptions are for; otherwise it produces arbitrary gimmicks.",
+		watchOut: "Distancing done badly is just alienating; and it can feel dated or preachy. It is a political tool and the audience should be able to see the argument.",
+		related: [
+			"breaking-the-fourth-wall",
+			"narrative-transportation",
+			"speculative-design",
+			"design-fiction"
+		],
+		tags: [
+			"theatre",
+			"brecht",
+			"critical thinking",
+			"distance",
+			"political"
+		]
+	},
+	{
+		id: "fictional-user-interfaces",
+		name: "Fictional User Interfaces",
+		aka: [
+			"FUI",
+			"screen graphics",
+			"movie UI",
+			"playback graphics",
+			"sci-fi interfaces"
+		],
+		origin: "Film and television screen graphics practice; studied in Nathan Shedroff and Christopher Noessel's Make It So (2012)",
+		domains: ["design", "writing"],
+		intents: ["critique", "plan"],
+		oneLiner: "Design on-screen interfaces seen in films and videos to communicate story and character at a glance rather than to be usable.",
+		useWhen: [
+			"the screens in my short film look like generic hacker graphics",
+			"I need a computer interface for a scene that reads in two seconds",
+			"how do I show a futuristic app in a concept video",
+			"the phone screen in the scene is unreadable",
+			"the sci-fi interface looks cool but tells us nothing"
+		],
+		prompt: "Design or critique the screen graphics for this scene. Start from the story beat: what must the audience understand from this screen, and in how many seconds of screen time? Make that one piece of information dominate through scale, colour, motion and position, readable at the shot's framing and resolution. Everything else is texture that sets the world, the era, the institution and the character (a messy desktop, a corporate system, a cheap device). Make it plausible enough that domain experts do not wince, but prioritise legibility over usability. Match the interface's style to the world's technology level and the user's competence. Animate state changes so they read as events. Flag clichés like spinning globes, scrolling code and giant ACCESS DENIED unless the tone wants them. Return a screen-by-screen spec with the beat, hero information, texture elements and motion.",
+		why: "Starting from the beat and the seconds of screen time sets the real constraint, and separating hero information from texture prevents the over-busy screens models usually describe.",
+		watchOut: "FUI is not real UX; ideas that read well on screen often make terrible real products, and borrowing them back into product design needs scepticism.",
+		related: [
+			"diegetic-ui",
+			"hero-props",
+			"kinetic-typography",
+			"design-fiction"
+		],
+		tags: [
+			"screen graphics",
+			"film",
+			"motion design",
+			"interfaces",
+			"sci-fi"
+		]
+	},
+	{
+		id: "design-fiction",
+		name: "Design Fiction",
+		aka: [
+			"diegetic prototype",
+			"future artefacts",
+			"speculative prototype",
+			"near future laboratory"
+		],
+		origin: "Term coined by Bruce Sterling (Shaping Things, 2005); developed by Julian Bleecker; diegetic prototype from David Kirby",
+		domains: [
+			"design",
+			"strategy",
+			"research",
+			"writing"
+		],
+		intents: [
+			"ideate",
+			"reframe",
+			"communicate"
+		],
+		oneLiner: "Make tangible artefacts from a possible future, such as products, adverts, manuals or news stories, so people can react to that future as if it already exists.",
+		useWhen: [
+			"our future vision deck is abstract and nobody engages with it",
+			"I want stakeholders to feel what this technology would be like day to day",
+			"how do I make a strategy scenario concrete",
+			"the workshop keeps discussing the future in buzzwords",
+			"what would the instruction manual for this look like in ten years"
+		],
+		prompt: "Create a design fiction for this possible future. State the premise in one line and the date. Then design three to five artefacts that would exist in that world and imply it without explaining it: a product packaging label, a terms of service clause, a classified advert, a customer complaint, a user manual page, a news headline. Choose mundane artefacts over hero gadgets; the ordinary details of a future make it believable and reveal its consequences. Each artefact should imply who benefits, who is left out, what broke, and what new habits formed. Include at least one artefact that shows friction or unintended use. Make them specific enough to provoke a reaction and plausible enough not to be dismissed. Finish with three questions the artefacts should provoke in the audience and how to use them in a discussion.",
+		why: "Steering towards mundane artefacts and friction, a lesson from the Near Future Laboratory's work, keeps the model away from the shiny gadget utopia it defaults to.",
+		watchOut: "Polished fictions can be mistaken for plans or real products; label them clearly, and remember they provoke discussion rather than predict.",
+		related: [
+			"speculative-design",
+			"hero-props",
+			"epistolary-form",
+			"backcasting",
+			"fictional-user-interfaces"
+		],
+		tags: [
+			"futures",
+			"speculative",
+			"prototyping",
+			"strategy",
+			"artefacts"
+		]
+	},
+	{
+		id: "speculative-design",
+		name: "Speculative Design",
+		aka: [
+			"critical design",
+			"speculative and critical design",
+			"SCD",
+			"futures cone",
+			"what if design"
+		],
+		origin: "Anthony Dunne and Fiona Raby, Speculative Everything (2013) and their critical design work; futures cone from futures studies (Joseph Voros and others)",
+		domains: [
+			"design",
+			"strategy",
+			"research"
+		],
+		intents: [
+			"reframe",
+			"ideate",
+			"critique"
+		],
+		oneLiner: "Design for possible futures rather than present problems, using objects and scenarios to question assumptions instead of to solve them.",
+		useWhen: [
+			"all our ideas are incremental",
+			"we need to question what we should be building, not just how",
+			"how do I run a workshop about possible futures without it being sci-fi fluff",
+			"the roadmap assumes the world stays the same",
+			"I want a project that provokes debate rather than sells something"
+		],
+		prompt: "Run a speculative design exercise on this topic. Map the futures cone: probable, plausible, possible and preferable futures, with one short scenario for each. Pick the scenario most likely to challenge our assumptions, not the most likely one. Identify the current assumption it questions (about ownership, privacy, labour, care, value). Propose one or two speculative objects or services from that world that make the assumption visible, designed to be ambiguous rather than either utopian or dystopian, so audiences argue about them. For each, write the what if question it embodies and who in today's world would react strongly. Close by bringing it back: which present-day decisions does this speculation inform, and what would we do differently? Return scenarios, chosen object concepts and implications.",
+		why: "The futures cone forces a spread beyond the probable, and asking for ambiguity rather than utopia or dystopia is the Dunne and Raby distinction that keeps the work provocative instead of preachy.",
+		watchOut: "Speculative design has been criticised for coming from a narrow, privileged perspective and for staying in galleries; involve the people affected and tie it to decisions.",
+		related: [
+			"design-fiction",
+			"alienation-effect",
+			"backcasting",
+			"pre-mortem"
+		],
+		tags: [
+			"futures",
+			"critical design",
+			"speculative",
+			"strategy",
+			"provocation"
+		]
+	},
+	{
+		id: "transmedia-storytelling",
+		name: "Transmedia Storytelling",
+		aka: [
+			"cross-media storytelling",
+			"storyworld",
+			"multiplatform narrative",
+			"franchise storytelling"
+		],
+		origin: "Henry Jenkins, Convergence Culture (2006), building on Marsha Kinder's transmedia intertextuality",
+		domains: [
+			"writing",
+			"strategy",
+			"design"
+		],
+		intents: ["plan", "structure"],
+		oneLiner: "Spread a single story world across several media where each piece contributes something distinct, rather than retelling the same story in every channel.",
+		useWhen: [
+			"our campaign just posts the same thing on every channel",
+			"how do the podcast, the newsletter and the video fit together",
+			"we have a world big enough for more than one story",
+			"fans want more but a sequel is not the answer",
+			"every platform gets a cut-down version of the same content"
+		],
+		prompt: "Plan this as transmedia storytelling. Start with the story world: its rules, places, characters and unresolved questions. For each medium or channel, assign a distinct contribution that plays to its strengths: a video for a key emotional moment, a podcast for intimate voices, documents or a site for exploration, social posts for a character's live perspective, an event for participation. Each piece must stand alone for a newcomer and reward someone who has seen the others. Specify entry points, how audiences move between pieces, and what each adds to the whole. Keep a canon reference so details stay consistent. Distinguish this from adaptation (same story, new medium) and from simple cross-posting. Return a map of pieces with medium, audience, contribution and connections.",
+		why: "Jenkins's distinction between transmedia and adaptation gives the model a clear test, and the stand-alone plus reward requirement covers both newcomers and fans.",
+		watchOut: "It is expensive and coordination-heavy; most audiences only see one piece, so no essential information should live only in an obscure channel.",
+		related: [
+			"world-bible",
+			"epistolary-form",
+			"design-fiction",
+			"narrative-transportation"
+		],
+		tags: [
+			"multiplatform",
+			"storyworld",
+			"campaign",
+			"content strategy",
+			"media"
+		]
+	},
+	{
+		id: "kinetic-typography",
+		name: "Kinetic Typography",
+		aka: [
+			"moving type",
+			"animated text",
+			"type in motion",
+			"lyric video",
+			"motion typography"
+		],
+		origin: "Film title design (Saul Bass and others) and later motion graphics practice",
+		domains: ["design", "writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Animate words so that their motion, timing and scale carry tone and emphasis like a voice does, not just display text.",
+		useWhen: [
+			"my animated text video is hard to read",
+			"the words fly around for no reason",
+			"how do I make a quote video feel like someone speaking",
+			"text on screen goes by too fast",
+			"the explainer video needs more energy without footage"
+		],
+		prompt: "Plan or critique the animated type in this piece. Script it by phrase, and for each phrase decide the emphasis word, the emotional tone and the timing, using spoken delivery as the reference: what would a voice stress, slow down or pause on? Map that to motion: scale and weight for emphasis, speed and easing for tone, holds for pauses. Keep reading time realistic, allowing time for every line to be read comfortably after it settles, and never move text while it should be read. Limit the motion vocabulary to a few consistent behaviours so that changes signal meaning. Check hierarchy and contrast for legibility on small screens and with sound off. Flag gratuitous motion that competes with the words. Return a phrase-by-phrase timing sheet with emphasis, motion behaviour and hold duration.",
+		why: "Using a spoken reading as the reference grounds motion choices in meaning, and the readable hold rule fixes the commonest failure, text that moves while people try to read it.",
+		watchOut: "Heavy motion causes accessibility problems for people with vestibular disorders or reading difficulties; provide reduced-motion versions and captions.",
+		related: [
+			"ui-motion-timing",
+			"easing-curves",
+			"eye-trace",
+			"visual-hierarchy"
+		],
+		tags: [
+			"motion design",
+			"typography",
+			"animation",
+			"video",
+			"text"
+		]
+	},
+	{
+		id: "hero-props",
+		name: "Hero Props",
+		aka: [
+			"hero prop",
+			"story objects",
+			"key props",
+			"MacGuffin",
+			"in-world artefacts"
+		],
+		origin: "Film and theatre production practice: the hero prop is the detailed version made for close-ups and story-critical moments",
+		domains: ["design", "writing"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Choose a few objects in the world to carry story, character and history, and design them in detail because the camera and the audience will look closely.",
+		useWhen: [
+			"I need an object that tells you who this character is",
+			"the key object in the story feels generic",
+			"what should be on the table in this scene",
+			"our concept video needs something people can hold",
+			"the object that matters in the plot looks like everything else"
+		],
+		prompt: "Identify and design the key story objects for this piece. Pick two to four objects that recur or matter in key moments, and for each, write a brief: what story job it does (reveal character, carry history, drive the plot, embody the theme), who made and owned it, how old it is and how it has been used, and what it looks like up close: wear, repairs, labels, personalisation. The object should carry information the audience can read without exposition, such as a cracked phone case with a child's sticker. Plan how it changes across the story, since an object that is damaged, given away or transformed marks an arc. Distinguish story objects from set dressing so effort goes where the camera goes. For a speculative piece, make the object imply its world through mundane details like packaging or instructions. Return the object briefs and the scenes where each appears.",
+		why: "Asking who made, owned and used the object produces specific, readable wear and history, which is where props carry story; a generic \"design a cool prop\" prompt yields aesthetics without meaning.",
+		watchOut: "Too many meaningful objects dilute each other, and a heavily emphasised object creates a promise that has to be paid off.",
+		related: [
+			"chekhovs-gun",
+			"environmental-storytelling",
+			"design-fiction",
+			"fictional-user-interfaces"
+		],
+		tags: [
+			"props",
+			"production design",
+			"objects",
+			"character",
+			"film"
+		]
+	}
+];
 // src/data/concepts/steering.ts
 var steering = [
 	{
@@ -53094,6 +57019,3936 @@ var gameUx = [
 		]
 	}
 ];
+// src/data/concepts/gamehud.ts
+var gameHud = [
+	{
+		id: "hud-information-hierarchy",
+		name: "HUD Information Hierarchy",
+		aka: [
+			"HUD priority tiers",
+			"HUD triage",
+			"what goes on the HUD",
+			"HUD information budget"
+		],
+		origin: "Game UI design practice, applying visual hierarchy and attention research to heads-up displays",
+		domains: ["games", "design"],
+		intents: ["prioritize", "structure"],
+		oneLiner: "Rank every piece of information the HUD could show by how urgently and how often the player needs it, then give each tier a matching place, size and persistence on screen.",
+		useWhen: [
+			"everything on screen is shouting at the same volume",
+			"players miss the one warning that actually matters",
+			"the screen is cluttered but every element has a defender",
+			"we keep adding widgets to the corners and nobody removes any",
+			"testers cannot tell me what their health was when they died"
+		],
+		prompt: "Build an information hierarchy for this game's HUD. List every element the HUD shows or could show, then score each on two axes: urgency (does ignoring it for two seconds get the player killed or cost them the run?) and frequency (does the player consult it every few seconds, every minute, or rarely?). Sort them into tiers: critical and constant (health, ammo in a shooter), critical but occasional (low-health warning, incoming threat), ambient (score, currency, objective text) and on request (full map, stats). For each tier specify screen placement relative to the player's focal point, size, contrast, whether it is always visible or appears on change, and what animation or sound may draw attention to it. Cap the number of elements allowed to animate at once. Flag any element that sits in the wrong tier today, and any information the player needs that is missing or only available in a menu. Finish with a list of elements to cut or move off the HUD entirely, and say what the player loses if each one goes.",
+		why: "Scoring urgency and frequency separately stops the common mistake of making rare but important things permanently loud. Forcing a cut list makes the model argue for removal rather than only rearranging clutter.",
+		watchOut: "The hierarchy shifts between game modes and moments, so a single static ranking can be wrong in a boss fight or a menu-heavy downtime section. Validate the tiers with playtest recall, not designer opinion.",
+		related: [
+			"visual-hierarchy",
+			"dynamic-hud",
+			"peripheral-glanceability",
+			"diegetic-ui",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"hud",
+			"ui",
+			"hierarchy",
+			"clutter",
+			"game ui"
+		]
+	},
+	{
+		id: "dynamic-hud",
+		name: "Dynamic HUD",
+		aka: [
+			"contextual HUD",
+			"auto-hiding HUD",
+			"HUD fade when idle",
+			"adaptive HUD",
+			"minimal HUD mode"
+		],
+		origin: "Common practice in action and open-world games that hide interface elements until they become relevant",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "HUD elements appear when their value changes or becomes relevant and fade out when idle, so the screen stays clean during exploration without hiding information in combat.",
+		useWhen: [
+			"the interface covers the scenery when nothing is happening",
+			"we want a clean screen but players lose track of their ammo",
+			"the health bar is always there even at full health",
+			"elements pop in and out so often it is distracting",
+			"players do not know where to look for a value that is hidden"
+		],
+		prompt: "Design show and hide rules for each HUD element in this game. For every element, define the triggers that reveal it (value changes, entering combat, drawing a weapon, taking damage, a threshold such as health below a third, a dedicated button), how long it lingers after the last trigger, and how it leaves (fade duration, not a hard cut). Specify which elements must never hide because the player needs them for split-second decisions, and which should stay visible while below a safe threshold even with no change. Add hysteresis so an element does not flicker when a trigger toggles rapidly, and group related elements so they appear together rather than one by one. Give every hidden element a fixed home position so players learn where it will appear. Provide a button to summon the full HUD and settings to choose between always on, dynamic and off per element. Finish by listing the moments where a hidden value could surprise the player, such as running out of ammo mid-fight, and how the rules prevent it.",
+		why: "Naming triggers, linger time and hysteresis turns a vague wish for a cleaner screen into rules a programmer can implement. Asking for surprise cases targets the main failure, which is hiding something the player needed.",
+		watchOut: "Auto-hiding can hurt players who rely on constant reference, including some players with memory or attention differences. Always offer an always-on option and keep positions fixed.",
+		related: [
+			"hud-information-hierarchy",
+			"hud-customisation",
+			"diegetic-ui",
+			"game-accessibility-options"
+		],
+		tags: [
+			"hud",
+			"ui",
+			"contextual",
+			"immersion",
+			"game ui"
+		]
+	},
+	{
+		id: "health-bar-design",
+		name: "Health Bar Design",
+		aka: [
+			"ghost bar",
+			"delayed damage bar",
+			"chip damage indicator",
+			"segmented health",
+			"HP bar"
+		],
+		origin: "Fighting game and action game convention, refined across many genres",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "A health display that communicates current value, recent loss, recoverable portions and danger thresholds at a glance, using techniques like a delayed ghost bar and segments.",
+		useWhen: [
+			"players cannot tell how much damage that hit just did",
+			"my health went down and I did not notice",
+			"it is hard to judge whether I can survive one more hit",
+			"shields, armour and health all blur together",
+			"regenerating health is confusing to read"
+		],
+		prompt: "Specify the health display for this game. Show the current value instantly, then add a delayed ghost bar in a contrasting colour that holds the previous value for a short beat and drains down, so the size of each hit is readable. Decide whether healing previews the same way, filling ahead in a lighter tone. If some damage is recoverable, such as chip damage, grey health or a rally window, give it a distinct fill and say how the player learns the rule. Decide whether to segment the bar: segments help players count hits and plan around regeneration that refills only to the next segment, but clutter long bars. For layered pools (shield, armour, health, overheal), define order, colour and how the break of each layer is announced. Mark danger thresholds and say what happens at them. State whether the number is shown and when. Check readability with colour removed, at minimum UI scale and over bright and dark scenes, and list every effect that can occlude the bar.",
+		why: "Naming the ghost bar, recoverable damage and layered pools gives the model the distinctions that separate a functional bar from a merely present one. The colour-removed and occlusion checks catch the usual legibility failures.",
+		watchOut: "Too many layers and fills make the bar harder to read than a plain number. Add complexity only where the mechanic needs the player to reason about it.",
+		related: [
+			"low-health-warning",
+			"boss-health-bar",
+			"redundant-encoding",
+			"feedback-layering",
+			"character-anchored-gauges"
+		],
+		tags: [
+			"hud",
+			"health",
+			"feedback",
+			"combat",
+			"game ui"
+		]
+	},
+	{
+		id: "damage-direction-indicators",
+		name: "Damage Direction Indicators",
+		aka: [
+			"hit direction indicator",
+			"damage arcs",
+			"incoming fire indicator",
+			"threat direction marker"
+		],
+		origin: "Shooter and action game convention for showing where damage came from",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Screen markers, usually arcs around the centre, that point toward the source of incoming damage so the player can turn and respond instead of dying confused.",
+		useWhen: [
+			"players die without knowing who shot them",
+			"I got hit from behind and had no idea where to turn",
+			"testers spin around looking for the enemy",
+			"the red flash tells me I am hurt but not from where",
+			"damage from grenades and fire all looks the same"
+		],
+		prompt: "Design the incoming damage direction feedback for this game. Place indicators in a ring around the screen centre or reticle, not at the screen edges, so the eye does not travel. Point each indicator at the attacker's position relative to the camera, updating as the player turns, and decide whether it tracks the attacker's current position or freezes at the moment of the hit. Scale opacity or size with damage dealt, and fade over roughly one to two seconds. Distinguish types where it matters to the response: direct fire, explosive splash, damage over time, environmental hazards and fall damage should not all look the same, and some should show no direction at all. Specify how simultaneous attackers stack without merging into a solid ring. Pair the visual with spatial audio and, where available, directional haptics. For third person, decide whether direction is relative to the camera or the character and stay consistent. Add an option for players who need stronger indicators, and test whether players turn the correct way within a second.",
+		why: "Asking for placement near the centre, tracking behaviour and type distinctions covers the decisions teams usually leave to default. The turn-correctly test gives a measurable pass condition.",
+		watchOut: "In competitive games, persistent tracking indicators can leak information the designers wanted hidden, such as a sniper's live position. Decide deliberately how much the indicator reveals.",
+		related: [
+			"meta-ui-screen-effects",
+			"spatial-audio",
+			"feedback-layering",
+			"peripheral-glanceability",
+			"haptic-feedback"
+		],
+		tags: [
+			"hud",
+			"combat",
+			"feedback",
+			"shooter",
+			"awareness"
+		]
+	},
+	{
+		id: "hit-markers",
+		name: "Hit Markers",
+		aka: [
+			"hit confirmation",
+			"hit feedback",
+			"hit indicator",
+			"kill confirm marker",
+			"headshot marker"
+		],
+		origin: "Popularised in console first-person shooters and now standard across shooters",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "A brief mark near the reticle, usually with a sound, that confirms a shot connected and distinguishes ordinary hits, critical hits, shield breaks and kills.",
+		useWhen: [
+			"I cannot tell if my shots are landing",
+			"shooting enemies feels like firing into nothing",
+			"headshots do not feel any different from body shots",
+			"players do not know when an enemy's armour broke",
+			"it is unclear whether the target died or just ran off"
+		],
+		prompt: "Specify hit confirmation for this game. Define distinct marker states for a body hit, a critical or weak-point hit, a hit on armour or shields, a shield break, damage that was blocked or resisted, and a kill, and give each its own shape, colour and sound so they remain distinct without colour. Place the marker at the reticle and keep it short, around a tenth to a quarter of a second, stacking or scaling for rapid fire rather than flickering. Decide whether markers confirm client-predicted hits or wait for the server, and explain the trade between responsiveness and false confirmations. Layer with enemy reactions, hitstop where appropriate and controller haptics, so the marker is not the only feedback. Say whether markers appear for damage over time and splash, and whether they show through walls. Provide options to toggle, resize and recolour markers. Finish by describing a five second firefight and the exact sequence of feedback the player receives.",
+		why: "Listing the states forces the model to cover shield breaks and resisted damage, which are the cases players most often misread. Raising client versus server confirmation surfaces the networking trade-off that decides whether markers can be trusted.",
+		watchOut: "Strong hit feedback can mask poor enemy reactions or weapon feel. Markers confirm hits; they do not make shooting satisfying on their own.",
+		related: [
+			"reticle-design",
+			"floating-damage-numbers",
+			"feedback-layering",
+			"hitstop",
+			"lag-compensation"
+		],
+		tags: [
+			"hud",
+			"shooter",
+			"feedback",
+			"combat",
+			"game feel"
+		]
+	},
+	{
+		id: "reticle-design",
+		name: "Reticle Design",
+		aka: [
+			"crosshair design",
+			"crosshair bloom",
+			"dynamic crosshair",
+			"reticle states",
+			"aim indicator"
+		],
+		origin: "Shooter design practice, drawing on optical sight conventions",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The aiming mark at the centre of the screen, designed to communicate accuracy, range, target type and weapon state without obscuring the target.",
+		useWhen: [
+			"the crosshair covers the enemy at long range",
+			"players do not understand why their shots miss",
+			"aiming feels inaccurate even when it is not",
+			"every weapon has the same aiming mark",
+			"the aim point gets lost against bright backgrounds"
+		],
+		prompt: "Design the reticle system for this game. For each weapon class, specify the shape and what it communicates: spread (bloom that expands with movement and sustained fire and shows the real cone, not a decorative one), effective range, projectile drop, charge or lock-on progress. Define states and how each looks: neutral, over an enemy, over an ally (with firing blocked or warned), out of range, reloading, unable to fire. Keep the centre point visible and the gap around it large enough not to cover a distant target's head. Ensure contrast on every background with an outline or adaptive colour. Decide how the reticle behaves when aiming down sights, in third person where camera and muzzle disagree, and when cover blocks the shot. Show whether bloom is honest by comparing it to the actual spread model. Offer options for shape, colour, size, opacity and a static centre dot. Finish with the states a player could confuse and how to separate them.",
+		why: "Asking whether bloom matches the actual spread catches a common source of players feeling cheated. Enumerating states, including ally and blocked-shot cases, covers behaviour that otherwise goes unspecified.",
+		watchOut: "A reticle that conveys too many states becomes noisy at the exact point the player stares at. Push secondary information to the ring around it or to audio.",
+		related: [
+			"hit-markers",
+			"peripheral-glanceability",
+			"game-accessibility-options",
+			"redundant-encoding"
+		],
+		tags: [
+			"hud",
+			"shooter",
+			"aiming",
+			"crosshair",
+			"game ui"
+		]
+	},
+	{
+		id: "ammo-and-resource-readouts",
+		name: "Ammo and Resource Readouts",
+		aka: [
+			"ammo counter",
+			"resource display",
+			"mana and stamina display",
+			"magazine counter",
+			"resource HUD"
+		],
+		origin: "Game UI convention across shooters, action and role-playing games",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The display of consumable resources such as ammunition, mana or fuel, designed so the player knows when to reload, conserve or switch before running dry.",
+		useWhen: [
+			"players keep running out of bullets mid-fight without warning",
+			"reloading at the wrong moment gets people killed",
+			"nobody looks at the counter in the corner",
+			"it is unclear how much reserve is left versus what is loaded",
+			"mana and stamina are hard to tell apart"
+		],
+		prompt: "Specify how this game shows consumable resources. For each resource, state what the player must decide from it (reload now, conserve, switch weapon, retreat) and design the readout to answer that decision, not just show a number. Separate the immediately usable amount (loaded magazine, current mana) from reserve, and decide which deserves prominence. Choose between a numeric count, a bar, discrete pips or a diegetic display on the weapon, based on how precisely the player needs to know. Define the low threshold and how it escalates: colour shift, pulse, a distinct sound on the last few shots, and an empty click with a prompt. Consider placing a small duplicate near the reticle for fast-firing weapons. Show how pickups and regeneration are announced. Check that similar resources use different shape as well as colour. Finish with a list of moments where the player is most likely to run dry unexpectedly and what the readout does at each.",
+		why: "Tying each readout to a decision stops the model from producing decorative counters. Separating loaded from reserve and designing the low escalation addresses the two most common complaints.",
+		watchOut: "Low ammunition warnings that fire too often train players to ignore them. Tune thresholds per weapon rather than using one global percentage.",
+		related: [
+			"hud-information-hierarchy",
+			"low-health-warning",
+			"character-anchored-gauges",
+			"diegetic-ui",
+			"redundant-encoding"
+		],
+		tags: [
+			"hud",
+			"resources",
+			"shooter",
+			"ammo",
+			"game ui"
+		]
+	},
+	{
+		id: "cooldown-indicators",
+		name: "Cooldown Indicators",
+		aka: [
+			"ability cooldown display",
+			"radial cooldown",
+			"ability readiness",
+			"cooldown sweep",
+			"skill timer"
+		],
+		origin: "Role-playing, MOBA and action game convention",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Visual and audio signals that show which abilities are ready, how long until others return, and the exact moment something comes off cooldown.",
+		useWhen: [
+			"I press an ability and nothing happens because it is not ready",
+			"players do not notice when their ultimate is available",
+			"I have to stare at the ability bar instead of the fight",
+			"it is not clear why an ability is greyed out",
+			"abilities with charges are confusing"
+		],
+		prompt: "Design ability readiness feedback for this game. For each ability, show four distinct states: ready, recharging, unavailable for another reason (no resource, silenced, out of range, no target) and ready with charges. Use a radial sweep or fill for recharging and add a remaining-seconds number when the cooldown is long enough for players to plan around. Make the reason an ability is unavailable visible, because a grey icon alone does not say whether to wait or to fix something. Announce readiness with a brief flash and, for important abilities, a sound or a cue near the character, so players can track it without looking at the bar. For charge systems, show both the charge count and the next charge's progress. When an input is rejected, give a clear refusal rather than silence. Decide whether cooldowns are shown on enemies and allies. Finish by listing which abilities need a peripheral cue and which can rely on the bar alone.",
+		why: "Separating recharging from unavailable for another reason addresses the most frequent confusion. Asking which abilities need peripheral cues keeps the player's eyes on the action.",
+		watchOut: "Readiness sounds for every ability turn into noise. Reserve audio cues for long or decisive cooldowns.",
+		related: [
+			"instant-feedback",
+			"peripheral-glanceability",
+			"status-effect-display",
+			"character-anchored-gauges",
+			"ui-sound-design"
+		],
+		tags: [
+			"hud",
+			"abilities",
+			"cooldowns",
+			"combat",
+			"game ui"
+		]
+	},
+	{
+		id: "status-effect-display",
+		name: "Status Effect Display",
+		aka: [
+			"buff and debuff icons",
+			"status icons",
+			"aura display",
+			"condition indicators",
+			"effect tray"
+		],
+		origin: "Role-playing and MMO convention, now common in action games",
+		domains: ["games", "design"],
+		intents: ["structure", "prioritize"],
+		oneLiner: "A system for showing temporary effects on the player and others, prioritising the ones that demand action and keeping the rest readable but quiet.",
+		useWhen: [
+			"there are so many little icons nobody reads them",
+			"players do not notice they are poisoned until they die",
+			"I cannot tell good effects from bad ones",
+			"nobody knows what that icon means",
+			"effects stack and the tray overflows"
+		],
+		prompt: "Design the status effect display for this game. Sort every effect into tiers: those that demand immediate action (cleanse, dodge, stop moving), those that change tactics, and those that are informational. Give only the first tier strong cues on the character itself, such as a tint, particle effect or animation, plus a sound, and keep the icon tray for the rest. Separate positive and negative effects by position and by frame shape, not only colour. Show duration with a radial sweep or bar, and stack counts with a number. Set a maximum number of visible icons and define how the overflow collapses. Make every icon inspectable, on hover or a held button, with a plain description. Decide which effects are visible on enemies and allies, and where. Check that icons remain distinct at minimum scale and in greyscale. Finish with any effect that currently gives no cue at all and how the player should learn about it.",
+		why: "Tiering by required action prevents the tray of identical icons that nobody reads. Requiring cues on the character for the urgent tier moves critical information to where the player is already looking.",
+		watchOut: "Effects designed with dozens of variants defeat any display. Sometimes the fix is fewer effects, not better icons.",
+		related: [
+			"hud-information-hierarchy",
+			"redundant-encoding",
+			"cooldown-indicators",
+			"nameplates",
+			"recognition-over-recall"
+		],
+		tags: [
+			"hud",
+			"status effects",
+			"buffs",
+			"icons",
+			"game ui"
+		]
+	},
+	{
+		id: "floating-damage-numbers",
+		name: "Floating Damage Numbers",
+		aka: [
+			"damage numbers",
+			"damage popups",
+			"floating combat text",
+			"damage text",
+			"crit numbers"
+		],
+		origin: "Role-playing and looter game convention for showing damage dealt in the world",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Numbers that pop out of targets when they take damage, styled to show critical hits, damage types and resistance without burying the fight in text.",
+		useWhen: [
+			"players cannot tell whether a new weapon is better",
+			"the screen fills with numbers during big fights",
+			"critical hits do not feel special",
+			"players want to see how much damage they are doing",
+			"I cannot tell which numbers are mine in co-op"
+		],
+		prompt: "Specify floating damage numbers for this game. Decide first what question they answer for the player (is this build stronger, is this enemy resistant, did I crit) and whether that question matters in this genre. Define styles for ordinary hits, critical hits, damage types, resisted or immune damage, healing and damage to shields. Set motion: spawn near the hit point, rise or arc with a short ease, then fade in under a second. Handle volume: merge rapid hits from the same source into a running total, cap the number on screen, and shrink or drop small values during busy moments. Scale size with distance only within limits so distant numbers stay readable and near ones do not cover the target. In co-op, separate your numbers from others or hide others by default. Give options to turn them off, show only crits, or show totals. Finish by describing what the screen looks like in the busiest fight and whether the numbers still help.",
+		why: "Starting from the question the numbers answer keeps the model from adding them by default. Merging, capping and co-op ownership address the clutter that makes numbers useless at scale.",
+		watchOut: "Numbers reward optimisation and can pull attention from the fight. In tense or atmospheric games, other feedback is often better.",
+		related: [
+			"hit-markers",
+			"world-space-ui-scaling",
+			"combo-and-streak-display",
+			"juice"
+		],
+		tags: [
+			"hud",
+			"damage",
+			"feedback",
+			"rpg",
+			"combat"
+		]
+	},
+	{
+		id: "nameplates",
+		name: "Nameplates",
+		aka: [
+			"overhead health bars",
+			"unit frames over heads",
+			"enemy health bars",
+			"ally markers",
+			"name tags"
+		],
+		origin: "MMO and strategy game convention, now common across multiplayer and action games",
+		domains: ["games", "design"],
+		intents: ["structure", "prioritize"],
+		oneLiner: "Labels and small bars attached to characters in the world that show identity, allegiance, health and status, filtered so crowds stay readable.",
+		useWhen: [
+			"big fights turn into a wall of floating bars",
+			"I cannot tell allies from enemies in a crowd",
+			"the bars above enemies cover their attacks",
+			"players cannot find their healer in a raid",
+			"names are unreadable at a distance"
+		],
+		prompt: "Design overhead labels for characters in this game. Decide what each shows (name, level, allegiance, health, cast bar, key status effects) and for which unit types, because a common enemy needs less than a boss or a party member. Encode allegiance with shape and position as well as colour. Define visibility rules: always, when damaged, when targeted, in combat, within a range, and with line of sight. Set a priority so the current target, threats to the player and party members win when space is limited, and fade or shrink others. Prevent overlap with stacking or offset rules, and decide whether labels clamp to screen edges when the unit is off screen. Keep labels from covering attack tells by placing them above the silhouette and lowering opacity during wind-ups. Specify size limits with distance so they remain readable but do not grow huge up close. Offer per-type toggles. Finish with how the screen reads in the largest crowd the game allows.",
+		why: "Per-type content and priority rules address the crowd problem directly. Mentioning attack tells stops labels from hiding the information combat depends on.",
+		watchOut: "Players often want full control over these, and defaults that suit new players annoy experts. Ship sensible defaults and detailed options.",
+		related: [
+			"world-space-ui-scaling",
+			"status-effect-display",
+			"telegraphing",
+			"redundant-encoding",
+			"legibility-at-distance"
+		],
+		tags: [
+			"hud",
+			"world-space ui",
+			"multiplayer",
+			"mmo",
+			"readability"
+		]
+	},
+	{
+		id: "boss-health-bar",
+		name: "Boss Health Bar",
+		aka: [
+			"boss bar",
+			"boss HP bar",
+			"phase indicator",
+			"boss name banner",
+			"encounter health bar"
+		],
+		origin: "Long-standing action game convention, from arcade games to modern soulslikes",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "A large, dedicated health display for a major enemy that frames the encounter, shows progress and phases, and marks the fight as special.",
+		useWhen: [
+			"players do not know if they are making progress in the big fight",
+			"the boss transformation came out of nowhere",
+			"the final enemy feels like any other enemy",
+			"nobody knows how close they were when they died",
+			"multiple bosses at once are confusing"
+		],
+		prompt: "Design the health display for this game's major encounters. Place a wide bar with the boss's name in a consistent location away from the player's own vitals, usually top or bottom centre, and introduce it with a beat that marks the fight as special. Use a delayed ghost bar so heavy hits are visible. Decide how phases are shown: notches at transition thresholds, separate bars, or a hidden phase that is announced on arrival, and be deliberate about how much to reveal in advance. Show armour, stagger or break gauges as separate elements if they drive tactics. For multiple bosses or a boss with parts, define stacking and which bar is emphasised. Decide whether to show numbers and whether to reveal remaining health exactly or only approximately. On death, show how far the player got, because near misses motivate retries. Finish with how the bar handles healing, invulnerable windows and any fight where health is not the real win condition.",
+		why: "Naming phases, stagger gauges and the progress-on-death screen covers the design choices that shape a boss fight's drama and retry motivation, not just its look.",
+		watchOut: "Revealing exact phase thresholds can drain tension, and hiding them can feel unfair. The right answer depends on the game's tone.",
+		related: [
+			"health-bar-design",
+			"telegraphing",
+			"hud-information-hierarchy",
+			"juice"
+		],
+		tags: [
+			"hud",
+			"boss",
+			"combat",
+			"encounter design",
+			"game ui"
+		]
+	},
+	{
+		id: "objective-tracker",
+		name: "Objective Tracker",
+		aka: [
+			"quest tracker",
+			"mission tracker",
+			"objective list",
+			"task HUD",
+			"current goal display"
+		],
+		origin: "Common in open-world and mission-based games",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "An on-screen summary of what the player is currently trying to do, updated as steps complete, so they can resume after a break or distraction.",
+		useWhen: [
+			"players come back after a break and do not know what to do next",
+			"testers ask what they are supposed to be doing",
+			"the quest list on screen is a wall of text",
+			"it is unclear when a step has been completed",
+			"too many quests are tracked at once"
+		],
+		prompt: "Design the on-screen goal display for this game. Show the active goal as a short imperative phrase with a verb and a target, under about eight words, plus a progress count where relevant. Decide how many goals can be tracked at once and how the player chooses them. Define the update moments: a new step should appear with a brief animation and sound, a completed step should tick off visibly before disappearing, and failed or changed steps need their own state. Link the text to waypoints and the map where the game uses them, and say how the player turns guidance down. Decide when the tracker hides, such as during cutscenes, combat or exploration, and how it returns. Make the full description available on demand rather than on screen. Check that the tracker answers the question 'what should I do right now?' for a player returning after a week. Finish by rewriting any current objectives that are vague, passive or too long.",
+		why: "The eight-word imperative rule and the returning-player test give concrete quality bars. Asking for rewrites of current text produces immediately useful output.",
+		watchOut: "Highly explicit trackers can reduce exploration and discovery. Some games are better served by a journal the player opens than by persistent text.",
+		related: [
+			"waypoint-markers",
+			"minimap-and-compass",
+			"dynamic-hud",
+			"recognition-over-recall"
+		],
+		tags: [
+			"hud",
+			"quests",
+			"navigation",
+			"objectives",
+			"game ui"
+		]
+	},
+	{
+		id: "kill-feed",
+		name: "Kill Feed",
+		aka: [
+			"event feed",
+			"killfeed",
+			"combat log ticker",
+			"elimination feed",
+			"obituary list"
+		],
+		origin: "Multiplayer shooter convention dating back to early online first-person shooters",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "A short scrolling list of recent eliminations and major events that lets players track the state of a match without seeing every fight.",
+		useWhen: [
+			"players do not know their teammate just died",
+			"the list of who killed whom scrolls by too fast to read",
+			"it is hard to tell which names are on my team",
+			"big events in other parts of the map go unnoticed",
+			"the event list covers part of the play area"
+		],
+		prompt: "Design the match event list for this multiplayer game. Decide which events earn a line: eliminations, objective captures, revives, streaks, disconnects. Format each line as actor, icon for the method, target, and use team colour plus a side marker or shape so allegiance reads without colour. Highlight lines involving the player and their squad. Set a maximum number of lines and a lifetime, and decide how bursts are handled so a multi-kill does not push out the line the player needed. Position the list where it does not cover sightlines and keep it out of the reticle area. Decide what the method icon shows (weapon, ability, headshot, environmental) and whether it reveals information that should be hidden, such as an enemy's location. Consider whether certain events should also be announced by voice or a central banner. Offer options to filter, shrink or hide it. Finish by checking it is readable at the end of a chaotic team fight.",
+		why: "Specifying line format, burst handling and allegiance encoding gives a buildable spec. Questioning what the icon reveals catches competitive information leaks.",
+		watchOut: "For some players, a public list of who killed them invites toxicity. Consider how names are shown and whether to hide them in casual modes.",
+		related: [
+			"hud-information-hierarchy",
+			"redundant-encoding",
+			"combo-and-streak-display",
+			"peripheral-glanceability"
+		],
+		tags: [
+			"hud",
+			"multiplayer",
+			"shooter",
+			"events",
+			"game ui"
+		]
+	},
+	{
+		id: "hud-customisation",
+		name: "HUD Customisation",
+		aka: [
+			"HUD layout editor",
+			"HUD scale and opacity",
+			"movable HUD",
+			"UI scale setting",
+			"interface customisation"
+		],
+		origin: "MMO and competitive game practice, increasingly standard as an accessibility feature",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "Player controls over the size, opacity, position and visibility of HUD elements, so the interface fits their screen, their eyesight and their playstyle.",
+		useWhen: [
+			"the text is too small on my TV and too big on my monitor",
+			"players with ultrawide screens have the interface pushed to the edges",
+			"competitive players want to move things around",
+			"some players say the interface is too busy and others want more",
+			"the interface gets cut off on some televisions"
+		],
+		prompt: "Plan the player-facing HUD options for this game. Start with a global UI scale with a range that covers handheld and couch distances, and a safe-zone adjustment for televisions that crop the image. Add per-element visibility (always, dynamic, off), per-element scale and opacity where it matters, and colour options for allegiance, reticle and markers. Decide whether to offer a layout editor; if so, specify snapping, anchoring to screen edges or centre, a constraint on overlapping critical elements, and a reset to default. For ultrawide displays, provide an option to keep the HUD within a 16:9 area. Include presets, such as minimal, default and full, so most players never need the editor. Show changes live over gameplay rather than in a blank preview. Make sure every option can be reached with a controller. Finish by listing which elements must stay fixed for gameplay clarity and why.",
+		why: "Covering scale, safe zones, ultrawide and presets alongside a layout editor reflects what players actually request. The fixed-element list forces the model to protect gameplay clarity.",
+		watchOut: "Full layout freedom multiplies test cases and can let players hide critical information. Presets and constraints keep it manageable.",
+		related: [
+			"game-accessibility-options",
+			"legibility-at-distance",
+			"dynamic-hud",
+			"hud-information-hierarchy"
+		],
+		tags: [
+			"hud",
+			"accessibility",
+			"settings",
+			"customisation",
+			"game ui"
+		]
+	},
+	{
+		id: "peripheral-glanceability",
+		name: "Peripheral Glanceability",
+		aka: [
+			"eye travel",
+			"screen zones",
+			"focal area",
+			"glanceable HUD",
+			"HUD placement"
+		],
+		origin: "Human factors research on peripheral vision and cockpit display design, applied to game HUDs",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Place information according to how far the player's eyes must travel from the action, keeping critical values near the focal point and using peripheral vision only for changes.",
+		useWhen: [
+			"players have to look away from the fight to check their health",
+			"nobody notices the warning in the corner",
+			"the interface works on a monitor but not on a big TV",
+			"the important stuff is in the corners of the screen",
+			"players die while reading the screen"
+		],
+		prompt: "Map this game's HUD against the player's gaze. Identify the focal point (usually the reticle or the character) and draw zones: the central area seen without moving the eyes, a near zone readable with a quick glance, and the periphery where only motion, brightness change and colour shifts are noticed, not detail. Place every element in a zone based on how often and how fast it must be read. Anything requiring precise reading should not sit in the periphery; peripheral elements should signal change with motion or a pulse so the player knows when to glance. Measure eye travel in degrees of visual angle for typical setups, such as a monitor at arm's length and a television across a room, because the same layout spreads differently. Check for ultrawide and handheld screens. Finish with the three elements whose placement costs the player most and a proposed new position for each.",
+		why: "Talking in zones and visual angle replaces vague clutter complaints with a measurable layout problem. The distinction between reading detail and noticing change explains why corner warnings get missed.",
+		watchOut: "Pulling everything toward the centre clutters the area the player must see clearly. The goal is the right zone for each element, not proximity for all.",
+		related: [
+			"hud-information-hierarchy",
+			"character-anchored-gauges",
+			"legibility-at-distance",
+			"visual-hierarchy",
+			"meta-ui-screen-effects"
+		],
+		tags: [
+			"hud",
+			"layout",
+			"attention",
+			"human factors",
+			"game ui"
+		]
+	},
+	{
+		id: "meta-ui-screen-effects",
+		name: "Meta UI Screen Effects",
+		aka: [
+			"damage vignette",
+			"blood on screen",
+			"low-health desaturation",
+			"screen-space feedback",
+			"full-screen status effects"
+		],
+		origin: "The meta category of game interfaces, as distinct from diegetic, spatial and non-diegetic UI",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Full-screen effects tied to the character's state, such as a red vignette when hurt or desaturation near death, that communicate without adding a widget.",
+		useWhen: [
+			"players do not realise they are about to die",
+			"the screen goes so red I cannot see the enemy",
+			"getting hit does not feel like anything",
+			"the blurry effect when hurt makes people feel sick",
+			"status effects have no visible impact"
+		],
+		prompt: "Specify the full-screen effects this game uses to communicate the player's state. For each state (damage taken, low health, poison, stun, drowning, being spotted), define the effect (vignette, colour shift, desaturation, blur, chromatic distortion, pulse), its intensity curve against the underlying value, its onset and recovery timing, and the sound that accompanies it. Keep the centre of the screen clear: effects should live in the edges so the player can still aim and see threats at the moment they most need to. Make sure the effect scales so heavy damage looks different from light damage, and that combined states do not stack into an unreadable screen. Avoid effects that impair the player's ability to recover, such as heavy blur during low health, unless that is a deliberate design choice. Offer an intensity slider and separate toggles for blur, distortion and flashing. Finish by checking each effect with colour vision deficiency simulation and in the darkest and brightest scenes.",
+		why: "Mapping each state to an intensity curve and timing turns screen effects into a designed system rather than a collection of filters. Keeping the centre clear addresses the main usability cost.",
+		watchOut: "Screen effects can cause discomfort or trigger photosensitivity. Flashing and pulsing effects need limits and options.",
+		related: [
+			"diegetic-ui",
+			"low-health-warning",
+			"vignetting",
+			"feedback-layering",
+			"game-accessibility-options"
+		],
+		tags: [
+			"hud",
+			"screen effects",
+			"feedback",
+			"immersion",
+			"accessibility"
+		]
+	},
+	{
+		id: "world-space-ui-scaling",
+		name: "World-Space UI Scaling",
+		aka: [
+			"billboarding",
+			"distance scaling",
+			"UI occlusion",
+			"world-anchored UI",
+			"screen-space versus world-space UI"
+		],
+		origin: "Game UI and rendering practice for interface elements placed in the 3D scene",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["structure", "decide"],
+		oneLiner: "Rules for how interface elements attached to objects in the 3D world face the camera, change size with distance, and handle being hidden behind geometry.",
+		useWhen: [
+			"labels over objects are tiny far away and huge up close",
+			"markers show through walls when they should not",
+			"markers disappear behind walls when they should not",
+			"text in the world turns into a smear at an angle",
+			"world icons jitter as the camera moves"
+		],
+		prompt: "Specify behaviour for every interface element anchored in this game's 3D world. For each type, choose an orientation: full billboard facing the camera, cylindrical billboard that only rotates around the vertical axis, or fixed in the world for diegetic elements. Choose a scaling rule: constant screen size, true world scaling, or world scaling clamped between a minimum readable size and a maximum that never covers the target. Define fade by distance and an optional fade when the element is very close or behind the camera. Decide occlusion per type: hidden behind geometry, shown with a silhouette or reduced opacity, or always on top; and whether objectives clamp to the screen edge when off screen. Handle jitter by snapping to pixels or smoothing the anchor, and handle depth sorting when several overlap. Render text with a method that stays sharp at all scales. Finish with a table of element types and their rules.",
+		why: "Splitting orientation, scaling, occlusion and off-screen behaviour gives the model the four independent decisions most teams merge into one. The final table makes it implementable.",
+		watchOut: "Showing everything through walls can break stealth and competitive balance. Occlusion is a design decision as much as a rendering one.",
+		related: [
+			"nameplates",
+			"waypoint-markers",
+			"diegetic-ui",
+			"legibility-at-distance",
+			"interactable-highlighting"
+		],
+		tags: [
+			"world-space ui",
+			"rendering",
+			"hud",
+			"3d",
+			"game ui"
+		]
+	},
+	{
+		id: "low-health-warning",
+		name: "Low-Health Warning",
+		aka: [
+			"critical health alert",
+			"danger state",
+			"near-death feedback",
+			"heartbeat warning",
+			"low HP indicator"
+		],
+		origin: "Long-standing game convention, from early console beeps to modern audiovisual danger states",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "A layered alert that tells the player they are close to death, strong enough to notice in combat but not so harsh that it blocks recovery or becomes noise.",
+		useWhen: [
+			"players die without realising they were nearly dead",
+			"the beeping when nearly dead is unbearable",
+			"nobody notices the bar turned red",
+			"players do not know to retreat or heal",
+			"the danger effect makes it impossible to see"
+		],
+		prompt: "Design the danger state for when the player is close to death. Pick the threshold based on how many typical hits remain, not a fixed percentage, and consider two stages: caution and critical. For each stage define the layers: health bar change (colour plus pulse or shape change), screen edge effect, audio (heartbeat, muffled mix, breathing) and haptics, and how each scales as health drops further. Keep the centre of the screen clear so the player can still fight or flee. Make the cue point to an action: highlight the heal button, show the nearest health pickup, or prompt to retreat. Make sure the alert ends clearly when the player recovers. Avoid sounds that loop endlessly at the same pitch; vary or reduce them over time so players do not mute the game. Provide an intensity option. Finish by checking the warning against the loudest, busiest fight in the game.",
+		why: "Basing the threshold on hits remaining and tying the cue to an action makes the warning useful rather than just alarming. Addressing audio fatigue covers why such warnings get muted.",
+		watchOut: "Some games deliberately hide exact danger to create tension. Decide whether uncertainty is part of the experience before maximising clarity.",
+		related: [
+			"health-bar-design",
+			"meta-ui-screen-effects",
+			"feedback-layering",
+			"ui-sound-design"
+		],
+		tags: [
+			"hud",
+			"health",
+			"warning",
+			"feedback",
+			"combat"
+		]
+	},
+	{
+		id: "combo-and-streak-display",
+		name: "Combo and Streak Display",
+		aka: [
+			"combo counter",
+			"kill streak display",
+			"multiplier display",
+			"style meter",
+			"chain counter"
+		],
+		origin: "Fighting, character action and arcade game convention",
+		domains: ["games", "design"],
+		intents: ["structure", "ideate"],
+		oneLiner: "A display that celebrates consecutive successes and shows how close the player is to losing the chain, turning sustained skill into visible reward.",
+		useWhen: [
+			"players do not realise they are building a multiplier",
+			"the chain breaks and nobody knows why",
+			"long combos do not feel rewarding",
+			"players do not know how long they have before the chain drops",
+			"the counter is distracting in the middle of the action"
+		],
+		prompt: "Design the display for consecutive successes in this game. Define what extends the chain, what breaks it and the timeout, and make the timeout visible with a draining bar or shrinking ring so the player can pace themselves. Escalate presentation with the chain: size, colour, rank names or letters, sound pitch and music layers, with clear tiers rather than continuous growth. Show the reward the chain is building (score multiplier, resource gain) next to the count. When the chain breaks, show why and what the final value was, then fade without punishing the player with a loud failure sting. Place the counter near the action but away from the reticle and the enemy telegraph area. For multiplayer streaks, decide what other players see. Finish by checking the display at the highest realistic chain and making sure it does not obscure play.",
+		why: "Making the timeout visible and showing the reason for breaks are the two details that turn a counter into a skill loop. Tiered escalation keeps celebration readable.",
+		watchOut: "Streak displays can push players into one optimal play pattern. If variety matters, reward it explicitly in the chain rules.",
+		related: [
+			"juice",
+			"floating-damage-numbers",
+			"kill-feed",
+			"timer-and-countdown-display"
+		],
+		tags: [
+			"hud",
+			"combos",
+			"feedback",
+			"scoring",
+			"game feel"
+		]
+	},
+	{
+		id: "timer-and-countdown-display",
+		name: "Timer and Countdown Display",
+		aka: [
+			"countdown timer",
+			"match timer",
+			"time limit display",
+			"round clock",
+			"urgency timer"
+		],
+		origin: "Arcade and competitive game convention",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Presenting time limits and countdowns so players can plan, while escalating urgency as time runs out without creating unreadable panic.",
+		useWhen: [
+			"players run out of time without noticing",
+			"the clock is too small to matter",
+			"the final seconds do not feel tense",
+			"players cannot tell how long until the next wave",
+			"there are several timers and nobody knows which matters"
+		],
+		prompt: "Design timer presentation for this game. List every timer (match clock, round timer, respawn, wave countdown, timed objective, buff duration) and rank them by how much the player plans around each. Choose the format for each: digits for precise planning, a bar or ring for rough sense, or audio only. Use a format suited to the scale, such as minutes and seconds for long timers and tenths only in the last seconds. Define escalation stages: a gentle cue at a planning threshold, a stronger cue near the end, and a final count with ticking sound, colour and scale change. Keep digit widths fixed so the number does not jitter. Make sure the most important timer wins when several are visible. Announce pauses, extensions and overtime clearly. Finish by checking the final ten seconds for readability during the most hectic moment.",
+		why: "Ranking timers by planning value and specifying staged escalation prevents both missed deadlines and noisy clutter. The fixed digit width detail catches a common polish issue.",
+		watchOut: "Visible countdowns add stress, which some players find unpleasant. Consider options to hide non-critical timers.",
+		related: [
+			"hud-information-hierarchy",
+			"combo-and-streak-display",
+			"ui-sound-design",
+			"peripheral-glanceability"
+		],
+		tags: [
+			"hud",
+			"timers",
+			"urgency",
+			"game ui",
+			"competitive"
+		]
+	},
+	{
+		id: "character-anchored-gauges",
+		name: "Character-Anchored Gauges",
+		aka: [
+			"stamina wheel",
+			"gauge near the character",
+			"local HUD",
+			"contextual meter",
+			"floating player gauge"
+		],
+		origin: "Action and open-world game practice of placing temporary meters beside the player character",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Small, temporary meters placed beside the player character, such as a stamina wheel, so a fast-changing value is read without leaving the action.",
+		useWhen: [
+			"players run out of stamina because the bar is in the corner",
+			"climbing or sprinting ends without warning",
+			"the player looks away from the character to check a meter",
+			"a temporary meter clutters the corner HUD",
+			"it is hard to judge how much breath is left underwater"
+		],
+		prompt: "Identify which meters in this game should live beside the player character instead of in the corner HUD. Good candidates change quickly, matter during movement or combat, and are needed only some of the time: stamina, breath, charge, heat, grip. For each, specify shape (a ring or arc reads well around a point), position relative to the character and camera, size, and how it avoids covering the character's silhouette or incoming threats. Define when it appears and fades, ideally only when the value is not full. Show depletion with a colour change and a pulse near empty, and a distinct state for exhaustion or the penalty that follows. Decide how it behaves when the camera moves, zooms or the character is off-centre, and in split screen. Make sure it reads at minimum UI scale. Finish by listing which corner HUD elements can be removed as a result.",
+		why: "The selection criteria give the model a test for which meters belong near the character. Asking what can be removed from the corner turns the move into a net reduction in clutter.",
+		watchOut: "Too many meters around the character crowd the most important part of the screen. Limit it to one or two at a time.",
+		related: [
+			"peripheral-glanceability",
+			"dynamic-hud",
+			"diegetic-ui",
+			"health-bar-design"
+		],
+		tags: [
+			"hud",
+			"stamina",
+			"layout",
+			"game ui",
+			"feedback"
+		]
+	},
+	{
+		id: "detection-meter",
+		name: "Detection Meter",
+		aka: [
+			"stealth awareness indicator",
+			"alert meter",
+			"suspicion meter",
+			"enemy awareness indicator",
+			"visibility meter"
+		],
+		origin: "Stealth game convention showing how close enemies are to spotting the player",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "A display of enemy awareness that fills as the player is noticed, giving a readable window to react before being fully spotted.",
+		useWhen: [
+			"players get caught and do not know why",
+			"being spotted feels random",
+			"players cannot tell if they are hidden in the shadows",
+			"the guard suddenly attacks with no warning",
+			"there is no way to know which enemy has noticed me"
+		],
+		prompt: "Design the awareness feedback for this stealth game. Decide what the meter represents: per-enemy suspicion (an indicator over each guard or an arc pointing at them) or the player's own visibility (light and noise exposure), and consider showing both. Define the stages, such as unaware, suspicious, searching and alerted, with distinct icons, colours, audio barks and animations, and the fill rate that drives each stage based on distance, light, movement and noise. Make the warning window long enough for the player to react and make the reason readable: is it light, noise or line of sight? Point off-screen indicators toward the enemy who is noticing. Show the decay when the player breaks line of sight. Pair every stage with an enemy behaviour change so the world confirms the meter. Finish by listing situations where detection would feel unfair and how the feedback addresses each.",
+		why: "Separating enemy suspicion from player visibility, and requiring the cause to be readable, addresses why detection feels random. Pairing each stage with enemy behaviour keeps HUD and world consistent.",
+		watchOut: "A very explicit meter can turn stealth into watching a bar instead of the world. Lean on enemy behaviour and audio where the game's tone allows.",
+		related: [
+			"telegraphing",
+			"damage-direction-indicators",
+			"diegetic-ui",
+			"spatial-audio"
+		],
+		tags: [
+			"hud",
+			"stealth",
+			"awareness",
+			"ai",
+			"feedback"
+		]
+	},
+	{
+		id: "hold-to-confirm",
+		name: "Hold-to-Confirm",
+		aka: [
+			"hold to interact",
+			"press and hold",
+			"progress ring on hold",
+			"long press confirm",
+			"hold button prompt"
+		],
+		origin: "Game interaction convention for preventing accidental actions, common in console games",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "Requiring the player to hold a button for a short time, with a filling ring, before a consequential or accidental-prone action completes.",
+		useWhen: [
+			"players keep accidentally selling items",
+			"pressing the wrong button skipped the cutscene",
+			"opening doors takes forever and feels sluggish",
+			"players cannot tell how long they need to hold",
+			"holding buttons is hard for some players"
+		],
+		prompt: "Decide which actions in this game should require a held press, and specify how they work. Use holds for actions that are destructive, irreversible, expensive or easily triggered by accident, such as selling, deleting, skipping, quitting or spending premium currency, and for actions that sit on the same button as something frequent. Do not use holds for routine interactions where a tap is safe. For each, set the duration (usually under a second, longer only for truly destructive actions), and show a filling ring or bar on the prompt that starts instantly on press. Decide what happens on early release: cancel cleanly with no partial effect. Add a sound that rises with progress and a confirm sound on completion. Provide accessibility options to switch holds to toggles or taps and to adjust duration. Finish by listing every current hold and saying whether each should stay, shorten or become a tap.",
+		why: "Giving criteria for when a hold is justified stops the model from adding holds everywhere. The accessibility options and the review of current holds make the output practical.",
+		watchOut: "Holds slow down frequent actions and cause strain for some players. They are a safeguard for rare, costly actions, not a default.",
+		related: [
+			"contextual-prompts",
+			"instant-feedback",
+			"game-accessibility-options",
+			"interactable-highlighting"
+		],
+		tags: [
+			"interaction",
+			"input",
+			"accessibility",
+			"prompts",
+			"game ui"
+		]
+	},
+	{
+		id: "interactable-highlighting",
+		name: "Interactable Highlighting",
+		aka: [
+			"object outlines",
+			"hover glow",
+			"interaction highlight",
+			"loot glow",
+			"detective vision"
+		],
+		origin: "Game UI practice for marking objects the player can use, pick up or interact with",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Visual treatment that marks which objects in the world the player can interact with and which one their input will affect, without flattening the art.",
+		useWhen: [
+			"players do not know which objects they can pick up",
+			"I pressed interact and grabbed the wrong item",
+			"testers walk past the key item",
+			"everything glows and the world looks like a theme park",
+			"it is unclear which lever the button will pull"
+		],
+		prompt: "Design how this game marks objects the player can use. Separate three layers: ambient signals that are always present (art direction, placement, signifiers in the environment), a proximity highlight that appears when the player is in range, and a focus highlight on the single object the next press will affect. Choose the treatment for each (outline, rim light, glow, shimmer, icon) and how it handles distance, clutter and occlusion. Define the target-selection rule when several objects are in range, such as nearest to the screen centre or to the reticle, and make the selected one unmistakable. Decide whether highlights differ by type (loot, door, climbable, enemy), using shape or icon as well as colour. If there is a scan or sense mode that reveals everything, specify when and how it is used. Offer intensity options. Finish by checking that highlights remain visible in the darkest and busiest areas, and that the world still looks authored when they are off.",
+		why: "Splitting ambient, proximity and focus layers clarifies which problem each highlight solves. The target-selection rule addresses the frequent wrong-object complaint.",
+		watchOut: "Heavy highlighting can make the world look artificial and remove discovery. Prefer environmental signifiers, and use highlights to confirm rather than replace them.",
+		related: [
+			"signifiers",
+			"affordance",
+			"contextual-prompts",
+			"hold-to-confirm",
+			"world-space-ui-scaling"
+		],
+		tags: [
+			"interaction",
+			"world-space ui",
+			"readability",
+			"game ui",
+			"feedback"
+		]
+	}
+];
+// src/data/concepts/gamemenus.ts
+var gameMenus = [
+	{
+		id: "inventory-layout",
+		name: "Inventory Layout",
+		aka: [
+			"grid inventory",
+			"list inventory",
+			"spatial inventory",
+			"tetris inventory",
+			"backpack UI"
+		],
+		origin: "Game interface practice; grid, list and spatial inventories each have long histories across role-playing, survival and action games",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "The choice of how carried items are arranged on screen, as a grid of icons, a sortable list or a spatial puzzle of shapes, which decides whether managing the bag is quick admin or a deliberate part of play.",
+		useWhen: [
+			"players spend ages scrolling the bag to find one potion",
+			"the item grid is pretty but nobody can tell the swords apart",
+			"we want carrying capacity to matter but weight limits feel like spreadsheets",
+			"the backpack screen works with a mouse and is painful on a controller",
+			"players keep asking for a list view"
+		],
+		prompt: "Recommend an inventory layout for this game and specify it. First decide whether managing the inventory is meant to be play or admin. If it is play, as in survival or extraction games where packing under pressure is the tension, a spatial grid where items have shapes can carry that. If it is admin, choose between a grid of icons, which suits fewer visually distinct items and fast recognition, and a list, which suits many similar items that differ by numbers, names or stats. Estimate the typical and maximum item count, and how many items share an icon. Specify slot size, how stacks and counts are shown, where the details panel sits, and how a selected item is described without opening another screen. Define the controller path: how focus moves across the grid, how to jump between categories, and how many presses a common action such as equip, use or drop takes. Finish with the three most frequent inventory tasks and their press counts with mouse and with gamepad.",
+		why: "Asking whether inventory is play or admin settles the grid, list or spatial argument on design intent rather than taste. Counting items per icon and presses per task turns a layout debate into numbers you can compare.",
+		watchOut: "Spatial inventories are slow by design and frustrate players who did not come for that tension. A layout tuned for a hundred items can feel empty and over-engineered early in the game.",
+		related: [
+			"inventory-sorting-filtering",
+			"controller-focus-navigation",
+			"item-comparison-tooltips",
+			"hotbar-quick-slots",
+			"hicks-law"
+		],
+		tags: [
+			"inventory",
+			"ui",
+			"menus",
+			"layout",
+			"game design"
+		]
+	},
+	{
+		id: "inventory-sorting-filtering",
+		name: "Inventory Sorting and Filtering",
+		aka: [
+			"sort inventory",
+			"inventory filters",
+			"auto sort",
+			"item categories",
+			"new item markers"
+		],
+		origin: "Game interface practice, borrowing from list and table design in general software",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Giving players fast ways to reorder and narrow a large collection of items, by category, value, recency or relevance, so the item they want is reachable in a press or two.",
+		useWhen: [
+			"my bag is full of junk and I cannot find anything",
+			"players complain they cannot tell which items are new",
+			"auto sort keeps moving things I placed on purpose",
+			"there is no way to see only the gear I can actually equip",
+			"selling junk takes forever one item at a time"
+		],
+		prompt: "Design sorting and filtering for this game's inventory. List the questions players ask of their bag, such as what is new, what is better than what I wear, what can I sell, what do I need for this recipe, and map each to a sort key or a filter. Specify default sort, whether the chosen sort persists between visits, and whether sort is stable so items do not jump when one is added. Define categories as tabs or filters, and say which items belong to more than one. Add markers for new and unseen items and say when they clear: on hover, on opening the tab, or on a clear-all button. Give junk handling: a mark-as-junk action, a sell-all-junk button, and protection through favourites or locks so a valuable item is never sold by accident. For controller play, map sort and filter to face or shoulder buttons with on-screen glyphs. Finish with the tasks that should take one press after this change.",
+		why: "Starting from the questions players ask of their bag produces filters that match real needs instead of a generic category list. Stable sorting, clear rules for new-item markers and lock protection address the three things players resent most.",
+		watchOut: "Too many filters become their own menu to learn. If players need heavy sorting just to cope, the real problem may be too many low-value item drops.",
+		related: [
+			"inventory-layout",
+			"progressive-disclosure-ui",
+			"hicks-law",
+			"shoulder-button-tabs",
+			"information-scent"
+		],
+		tags: [
+			"inventory",
+			"sorting",
+			"filters",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "item-comparison-tooltips",
+		name: "Item Comparison Tooltips",
+		aka: [
+			"gear comparison",
+			"stat comparison",
+			"side-by-side tooltip",
+			"upgrade arrows",
+			"stat deltas"
+		],
+		origin: "Role-playing and loot game interface practice, popularised by games with frequent gear drops",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Showing a candidate item next to what the player currently has equipped, with the differences highlighted, so the upgrade decision takes a glance rather than mental arithmetic.",
+		useWhen: [
+			"players cannot tell whether a new sword is better than theirs",
+			"people open the character screen after every drop to check stats",
+			"the tooltip lists ten numbers and nobody reads them",
+			"players equip gear that is objectively worse because it looks rarer",
+			"the green and red arrows are confusing with two weapon slots"
+		],
+		prompt: "Specify item comparison for this game. When the player focuses an item, show it beside the item it would replace, and define which equipped item is compared when there are several candidate slots, such as two rings or main and off hand, and how the player cycles between them. Show differences as deltas next to each stat, positive and negative, and say what counts as better for stats where lower is better, such as cooldown or weight. Add one summary line that answers the real question, such as overall damage per second or a power score, and state its formula honestly so players can trust it. Do not rely on red and green alone: add arrows or plus and minus signs. Order stats so the ones that change are first, and collapse unchanged lines. Say how comparisons work in shops, loot pickups and crafting previews, not just the inventory. Finish with the hardest case in the game, such as items with conditional effects, and how its comparison will read.",
+		why: "Naming the slot-selection rule and the direction of better catches the bugs that make comparisons lie. The summary line plus honest formula answers the player's actual question while still letting experts check the detail.",
+		watchOut: "A single power score can flatten build-defining effects and push players to equip by number. Conditional or set-bonus effects rarely compare cleanly and need words rather than deltas.",
+		related: [
+			"nested-tooltips",
+			"rarity-colour-coding",
+			"shop-and-vendor-ui",
+			"game-accessibility-options",
+			"visual-hierarchy"
+		],
+		tags: [
+			"tooltips",
+			"loot",
+			"stats",
+			"ui",
+			"comparison"
+		]
+	},
+	{
+		id: "rarity-colour-coding",
+		name: "Rarity Colour Coding",
+		aka: [
+			"item rarity colours",
+			"loot tiers",
+			"item quality colours",
+			"loot colour scale"
+		],
+		origin: "Long-standing convention in loot-driven role-playing and shooter games, where a shared colour ladder for item quality became widely recognised",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "A consistent colour ladder for item quality, applied everywhere items appear, that lets players judge value at a glance and is backed up by a second cue for those who cannot rely on colour.",
+		useWhen: [
+			"players cannot tell good loot from junk on the ground",
+			"our purple means different things in different menus",
+			"colour-blind players say every item looks the same",
+			"we added a new top tier and ran out of colours that read as special",
+			"the loot beam colours clash with the environment"
+		],
+		prompt: "Define a rarity colour system for this game. List the tiers, keep them few enough to memorise, and assign each a colour, saying whether you follow the widely recognised genre ladder or deliberately depart from it and why. Check each colour against every background it appears on: inventory panels, the world, loot beams, chat and tooltips. Pair colour with at least one other cue, such as a frame shape, a pip count, a name label or an icon border pattern, so tiers are distinguishable without colour vision. Make sure the colours stay reserved for rarity and are not reused for factions, damage types or UI states. Specify where rarity shows: dropped items, beams or glints, pickup notifications, tooltips, shops and chat links. Leave headroom for tiers you might add later. Finish with a greyscale screenshot test and a simulated colour-vision check of the inventory and a loot drop.",
+		why: "Requiring a second cue and a greyscale test builds accessibility into the system rather than bolting a filter on later. Reserving the colours and listing every surface where rarity appears stops the ladder from eroding as features are added.",
+		watchOut: "Strong rarity colours teach players to chase colour over fit, which can undermine build variety. Following genre convention helps recognition but makes the game look like every other loot game.",
+		related: [
+			"game-accessibility-options",
+			"consistency-and-standards",
+			"item-comparison-tooltips",
+			"loot-reveal",
+			"icon-language"
+		],
+		tags: [
+			"loot",
+			"colour",
+			"rarity",
+			"accessibility",
+			"ui"
+		]
+	},
+	{
+		id: "radial-menu",
+		name: "Radial Menu",
+		aka: [
+			"weapon wheel",
+			"pie menu",
+			"selection wheel",
+			"ring menu"
+		],
+		origin: "Pie menus come from human-computer interaction research; games adopted them as weapon and item wheels because they map naturally to analogue sticks",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "A circular menu where options sit at directions around a centre and are chosen by flicking a stick or the mouse, so selection depends on direction rather than distance and becomes muscle memory.",
+		useWhen: [
+			"switching weapons on a controller takes too many presses",
+			"players open the wheel and still pick the wrong item",
+			"we have more consumables than buttons",
+			"the game pauses for the wheel and it kills the pace",
+			"the selection flickers when the stick returns to centre"
+		],
+		prompt: "Specify a radial menu for this game. Set the number of slices, keeping to around eight so each maps to a clear stick direction, and say what happens when there are more items: a second ring, pages on shoulder buttons, or nested wheels. Define input: hold to open and release to select, or tap to toggle; the dead zone at the centre that means cancel; how selection is kept when the stick springs back so the last direction wins; and whether mouse selection uses angle only. Decide whether the game pauses, slows time or keeps running while the wheel is open, and why that fits the pacing. Keep slot positions fixed so players learn them, and let players assign what goes where. Show the item name and key info for the highlighted slice in the centre. Add a quick-swap tap that returns to the previous selection without opening the wheel. Finish with the error cases: empty slots, items out of ammo and accidental opens.",
+		why: "Naming the release behaviour, centre dead zone and time scaling fixes the details that make wheels feel either crisp or slippery. Fixed slot positions and a quick-swap tap are what turn a wheel into muscle memory.",
+		watchOut: "Radial menus are poor for long or frequently changing lists and awkward for some players with motor impairments. Offer direct bindings or a list alternative, and allow remapping.",
+		related: [
+			"hotbar-quick-slots",
+			"quick-chat-wheel",
+			"dead-zones-response-curves",
+			"game-accessibility-options",
+			"controller-focus-navigation"
+		],
+		tags: [
+			"radial menu",
+			"weapon wheel",
+			"controller",
+			"ui",
+			"input"
+		]
+	},
+	{
+		id: "hotbar-quick-slots",
+		name: "Hotbar and Quick Slots",
+		aka: [
+			"action bar",
+			"quick bar",
+			"quick slots",
+			"belt slots",
+			"skill bar"
+		],
+		origin: "Game interface practice from role-playing, survival and online multiplayer games",
+		domains: ["games", "design"],
+		intents: ["structure", "prioritize"],
+		oneLiner: "A small set of player-assigned slots bound to direct inputs, so the few things used in the moment are one press away while the full inventory stays in a menu.",
+		useWhen: [
+			"players keep opening the inventory mid-fight to drink a potion",
+			"the action bar has thirty slots and nobody uses half",
+			"the PC layout does not translate to a controller",
+			"players forget what they put on each slot",
+			"the hotbar empties when an item runs out and never refills"
+		],
+		prompt: "Design the hotbar and quick slots for this game. Start by listing what players need during play without pausing, ranked by how often and how urgently, and size the bar to that, not to the screen width. Specify bindings for keyboard and controller separately: on a gamepad, say whether slots are cycled with the D-pad, chorded with a held shoulder button, or reached through a wheel. Define assignment: drag and drop with a mouse, and a focus-and-press path with a controller. Say what happens when a consumable runs out: the slot greys out with a count of zero and refills when more is picked up, rather than vanishing. Show cooldowns, counts and unavailability clearly on each slot. Decide whether the bar is always visible or fades when not in use. Allow several saved bars or loadouts if the game supports switching roles. Finish with the press count to use the most common consumable in combat on each input method.",
+		why: "Sizing the bar from a ranked list of urgent actions keeps it focused. Treating keyboard and controller bindings as separate designs, and defining the empty-slot behaviour, avoid the two failures players report most.",
+		watchOut: "A large hotbar can become a substitute for good contextual design and overwhelm newer players. Chorded controller layouts are hard for some players and need remapping options.",
+		related: [
+			"radial-menu",
+			"loadout-screen",
+			"inventory-layout",
+			"hicks-law",
+			"game-accessibility-options"
+		],
+		tags: [
+			"hotbar",
+			"quick slots",
+			"controls",
+			"ui",
+			"hud"
+		]
+	},
+	{
+		id: "shoulder-button-tabs",
+		name: "Shoulder-Button Tabs",
+		aka: [
+			"bumper tabs",
+			"LB RB tabs",
+			"L1 R1 tab switching",
+			"tabbed menus on controller"
+		],
+		origin: "Console menu convention, where shoulder buttons switch top-level tabs and triggers often switch sub-tabs",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Using the shoulder buttons to move between a menu's top-level tabs, with on-screen glyphs beside the tab bar, so players can jump sections without walking focus up to the top of the screen.",
+		useWhen: [
+			"switching sections means pushing up through the whole list to reach the tab bar",
+			"players do not realise there are more tabs",
+			"the bumper buttons do different things on different screens",
+			"the tab bar wraps around and players get lost",
+			"we have tabs inside tabs and it is confusing on a gamepad"
+		],
+		prompt: "Audit how this game's menus switch between sections on a controller and specify shoulder-button tabs. Map the top-level tabs to the bumpers and, only where a second level is genuinely needed, sub-tabs to the triggers, and use that same mapping on every screen. Show the button glyphs at either end of the tab bar, matching the current input device. Decide whether tabs wrap from last to first and apply it consistently. Say where focus lands when a tab changes: the first item, or the item last focused on that tab, and prefer remembering it. Keep the tab content area responsive while the switch happens, with no loading delay. Check that the tab bar is visible and labelled so players know how many tabs exist and which is current. Finish with a list of screens that break the convention today and the fix for each.",
+		why: "Specifying one mapping for every screen, focus memory per tab and the wrap rule targets the inconsistencies that make console menus feel clumsy. Asking for a list of screens that break the convention makes the audit actionable.",
+		watchOut: "Two levels of shoulder-and-trigger tabs is the practical limit; deeper structures need a different layout. Some platforms and players remap shoulder buttons, so tabs must also be reachable by normal focus navigation.",
+		related: [
+			"controller-focus-navigation",
+			"consistency-and-standards",
+			"menu-depth-flattening",
+			"contextual-prompts"
+		],
+		tags: [
+			"controller",
+			"menus",
+			"tabs",
+			"navigation",
+			"console"
+		]
+	},
+	{
+		id: "menu-depth-flattening",
+		name: "Menu Depth Flattening",
+		aka: [
+			"clicks to anything",
+			"menu depth",
+			"hub versus drill-down",
+			"shallow menus",
+			"menu tree audit"
+		],
+		origin: "Information architecture practice on breadth versus depth of navigation, applied to game menus",
+		domains: ["games", "design"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Measuring how many presses each common task takes from where players start, and reshaping the menu tree so frequent tasks are shallow while rare ones can stay deeper.",
+		useWhen: [
+			"it takes six screens to change one weapon mod",
+			"players get lost in the menus and back out to start again",
+			"every feature got its own submenu",
+			"the main menu is a maze on a controller",
+			"players do not know where a setting lives"
+		],
+		prompt: "Map this game's menu tree and flatten it where it matters. Draw every screen as a node, with the press count from both the pause menu and the main menu to reach it. List the twenty tasks players perform most often, with their frequency if you have data, and record the presses for each on mouse and on controller, including confirm and back steps. Flag any frequent task deeper than three levels or more than about five presses. For each, choose a fix: promote it to a hub screen, add a shortcut button from the place players already are, merge sibling screens, or add a context action on the item itself. Decide between a hub layout, where one screen shows many sections, and drill-down, where each choice opens the next, based on how often players move sideways between sections. Keep back behaviour predictable so the player always returns to where they came from. Finish with a before and after table of press counts.",
+		why: "Counting presses per task from real starting points replaces a vague sense that menus are too deep with a ranked list. Distinguishing hub from drill-down by how often players move sideways gives a principled reason to choose.",
+		watchOut: "Flattening everything produces a cluttered hub that is slower to scan. Depth is fine for rare tasks; optimise the frequent ones and leave the rest.",
+		related: [
+			"information-architecture",
+			"hicks-law",
+			"controller-focus-navigation",
+			"shoulder-button-tabs",
+			"menu-funnel-analytics"
+		],
+		tags: [
+			"menus",
+			"navigation",
+			"information architecture",
+			"ui",
+			"flow"
+		]
+	},
+	{
+		id: "pause-menu-design",
+		name: "Pause Menu Design",
+		aka: [
+			"pause screen",
+			"escape menu",
+			"in-game menu",
+			"start menu"
+		],
+		origin: "Game interface practice; the pause menu is a near-universal convention across platforms",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Designing the screen players reach by pressing pause so it stops play reliably, offers the few things people need mid-session, and returns them to the action exactly as they left it.",
+		useWhen: [
+			"the game does not actually pause when the menu is up",
+			"players quit to the main menu by accident and lose progress",
+			"the pause screen is a wall of options",
+			"pressing pause during a cutscene does something weird",
+			"players do not know whether the game saved before they quit"
+		],
+		prompt: "Audit and specify this game's pause menu. Confirm what pausing actually stops: simulation, timers, audio, physics, cutscenes and network play, and say clearly what happens in online modes where the world cannot pause. Order the options by how often players need them mid-session, typically resume, settings, controls, objective or map, and quit, and keep the list short. Make resume the default focus and make the pause button itself close the menu. Guard destructive actions such as quit, restart and load with a confirmation that states what will be lost since the last save, and show the time of the last save. Say how pause behaves when the controller disconnects, the window loses focus or the console is suspended, and make all of those pause automatically. Show useful context on the screen, such as the current objective, without crowding the options. Finish with every way the player can leave this menu and where each one lands.",
+		why: "Asking what pausing really stops surfaces the bugs where timers or audio keep running. Tying the quit confirmation to the last save time and auto-pausing on disconnect directly protect player progress.",
+		watchOut: "Online and multiplayer games cannot truly pause and need clear messaging instead. Do not let the pause menu become the dumping ground for every feature that lacks a home.",
+		related: [
+			"save-system-ux",
+			"settings-menu-organisation",
+			"menu-depth-flattening",
+			"unsaved-changes-guard",
+			"platform-certification-ui"
+		],
+		tags: [
+			"pause menu",
+			"menus",
+			"ui",
+			"flow",
+			"game design"
+		]
+	},
+	{
+		id: "settings-menu-organisation",
+		name: "Settings Menu Organisation",
+		aka: [
+			"options menu",
+			"settings layout",
+			"graphics settings",
+			"game options structure",
+			"settings descriptions"
+		],
+		origin: "Game interface practice combined with information architecture and accessibility guidance",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Grouping, ordering and explaining game options so players can find what they want, understand what each does and change it safely, without wading through hundreds of unlabelled toggles.",
+		useWhen: [
+			"players cannot find the subtitle option",
+			"the graphics tab is a hundred toggles nobody understands",
+			"people break their game with a setting and cannot undo it",
+			"the same option appears in two places with different values",
+			"accessibility features are buried at the bottom"
+		],
+		prompt: "Reorganise this game's settings. Inventory every option, then group by what players are trying to do: display, graphics, audio, controls, gameplay, interface, and accessibility. Surface the most commonly changed options, such as subtitles, brightness, volume, sensitivity and difficulty, near the top or in the first-launch flow. Give every option a one-line description of what it changes, what it costs in performance where relevant, and the recommended value. Offer presets for graphics with a custom state. Provide reset to default per section and a confirm or revert timer for display changes that could leave the screen unreadable. Say which changes apply immediately and which need a restart, and mark the latter. Make accessibility options visible as their own section and also findable within the relevant category. Add search for large menus. Finish with the five options players most often cannot find today and where they will now live.",
+		why: "Grouping by player goal, describing each option and adding revert timers address the three ways settings fail: they are hard to find, hard to understand and risky to change. Listing the hardest-to-find options keeps the redesign tied to real complaints.",
+		watchOut: "Grouping by goal can scatter related technical options that enthusiasts expect together. Settings that apply instantly may still need performance testing on low-end hardware.",
+		related: [
+			"live-settings-preview",
+			"progressive-disclosure-ui",
+			"game-accessibility-options",
+			"information-architecture",
+			"consistency-and-standards"
+		],
+		tags: [
+			"settings",
+			"options",
+			"menus",
+			"accessibility",
+			"ui"
+		]
+	},
+	{
+		id: "live-settings-preview",
+		name: "Live Settings Preview",
+		aka: [
+			"real-time settings preview",
+			"settings preview window",
+			"apply as you change",
+			"visual comparison preview"
+		],
+		origin: "Game interface practice, especially for graphics, brightness and accessibility options",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "Letting players see the effect of a setting as they change it, on the actual game or a representative sample, so they choose by sight instead of guessing from a label.",
+		useWhen: [
+			"players toggle a graphics option and cannot see any difference",
+			"people set brightness so the dark areas are pitch black",
+			"nobody knows what ambient occlusion does",
+			"every change means leaving the menu to check",
+			"subtitle size looks fine in the menu and tiny in game"
+		],
+		prompt: "Add live preview to this game's settings. For each option, decide the best preview: the running scene behind a translucent menu, a small sample image or split-screen before-and-after, or a dedicated test scene. Graphics options should preview on a frame that shows the feature clearly, such as shadows or foliage, and show the frame time cost. Brightness and gamma need a calibration image with marks that should be just visible. Subtitle, text size and colour options should preview on real subtitle text over a busy background. Audio sliders should play a sample of the relevant channel. Colour-vision filters should preview on gameplay colours. Make changes reversible until confirmed, with a timer revert for display mode and resolution. Say which options cannot be previewed live and why. Finish with a list ordered by how often players change each option and how its preview will look.",
+		why: "Choosing a preview type per option forces thought about what the player actually needs to see. Naming the calibration image, real subtitle sample and frame-time cost makes preview useful rather than decorative.",
+		watchOut: "Live preview of heavy graphics changes can hitch or reload shaders. A preview scene that differs from real gameplay can mislead players about performance.",
+		related: [
+			"settings-menu-organisation",
+			"game-accessibility-options",
+			"instant-feedback",
+			"text-scrims-and-backplates"
+		],
+		tags: [
+			"settings",
+			"preview",
+			"graphics",
+			"accessibility",
+			"ui"
+		]
+	},
+	{
+		id: "boot-to-gameplay",
+		name: "Boot to Gameplay",
+		aka: [
+			"time to play",
+			"title screen flow",
+			"splash screens",
+			"press start screen",
+			"time to first input"
+		],
+		origin: "Game production and certification practice; time from launch to play is a common quality concern across platforms",
+		domains: ["games", "design"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Measuring and cutting the time and presses between launching the game and actually playing, from splash screens through title screens to the continue button.",
+		useWhen: [
+			"it takes forever to get into the game after launching",
+			"there are four logos before the title screen",
+			"players have to press through three screens to continue their save",
+			"the press start screen seems pointless",
+			"returning players do not need the intro every time"
+		],
+		prompt: "Audit this game's boot flow from launch to first control of the character. Record every step with its duration and required input: platform splash, engine and publisher logos, legal or health notices, shader compilation, online sign-in, press start, main menu, save selection and loading. Mark each as required by platform rules, contractually required, technically necessary, or optional. For optional ones, make them skippable or remove them, and skip intros for returning players. Put Continue as the default focus on the main menu, resuming the most recent save. Move background work such as shader compilation, sign-in and content checks behind interactive screens rather than blocking ones, and show progress if they must block. Decide whether a press start screen is needed for the platform, such as for identifying the controller or user. Finish with a before and after timeline in seconds and presses for both a new and a returning player.",
+		why: "Classifying each step by why it exists separates the screens you must keep from those you can drop. Timing a returning player separately catches the most common annoyance, repeating intros on every launch.",
+		watchOut: "Some notices, logos and sign-in steps are required by platforms or contracts. Check certification requirements before removing anything.",
+		related: [
+			"save-system-ux",
+			"loading-masking",
+			"ftue",
+			"platform-certification-ui",
+			"perceived-performance"
+		],
+		tags: [
+			"boot",
+			"title screen",
+			"flow",
+			"loading",
+			"menus"
+		]
+	},
+	{
+		id: "save-system-ux",
+		name: "Save System UX",
+		aka: [
+			"save slots",
+			"autosave indicator",
+			"checkpoint saving",
+			"manual save",
+			"save confirmation"
+		],
+		origin: "Game design practice combined with platform guidance on saving and data safety",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Designing how and when progress is saved and how players see it, so they always know what is safe, can tell saves apart and never lose hours of play to a crash, a quit or an overwrite.",
+		useWhen: [
+			"players lost an hour because they did not know when it last saved",
+			"someone overwrote their only save by accident",
+			"people are afraid to turn the console off",
+			"save slots all look the same",
+			"a crash during saving corrupted the file"
+		],
+		prompt: "Specify the save system experience for this game. Decide the saving model: autosave, checkpoints, manual saves or a mix, and list every event that triggers an autosave. Show an autosave indicator while writing and state the rule to not power off while it shows. Give save slots enough identity to tell apart: location, play time, character, timestamp, and a screenshot. Confirm before overwriting and show what will be lost. Keep at least one rolling backup or a separate autosave slot so a bad manual save cannot trap the player. Write saves atomically so a crash or power loss leaves the old file intact. Show last-save time in the pause menu and quit confirmation. Handle cloud saves: conflicts between devices, which wins, and how the player chooses. Finish with the failure cases, such as full storage, corruption and sync conflicts, and the message for each.",
+		why: "Listing autosave triggers and requiring a rolling backup plus atomic writes target the real causes of lost progress. Asking for messages on full storage, corruption and sync conflict makes sure the rare cases get designed rather than discovered by players.",
+		watchOut: "Manual saving can be part of the design tension in some genres, and too-frequent autosaves can undermine it or cause hitches. Platforms have their own rules about save indicators and storage.",
+		related: [
+			"atomicity",
+			"pause-menu-design",
+			"boot-to-gameplay",
+			"unsaved-changes-guard",
+			"platform-certification-ui"
+		],
+		tags: [
+			"saving",
+			"progress",
+			"autosave",
+			"ui",
+			"reliability"
+		]
+	},
+	{
+		id: "skill-tree-ui",
+		name: "Skill Tree UI",
+		aka: [
+			"talent tree",
+			"perk tree",
+			"ability tree",
+			"passive tree",
+			"skill web"
+		],
+		origin: "Role-playing game interface practice, where trees, webs and grids of upgrades are a long-standing convention",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Presenting a network of unlockable abilities so players can see what each node does, what it leads to and what they can afford, and plan a path without reading every node.",
+		useWhen: [
+			"players do not know which skills to pick",
+			"the tree is huge and you cannot see where you are",
+			"navigating the skill web on a controller is painful",
+			"nobody understands the prerequisites",
+			"people regret spending points and cannot undo it"
+		],
+		prompt: "Design or audit the skill tree screen for this game. Show four states clearly: owned, available now, locked by prerequisites, and locked by cost, without relying on colour alone. Give each node a tooltip with what it does, its cost, what it requires and what it unlocks. Let players preview the effect on their stats before committing. Add path planning: mark a target node and show the route and total cost to reach it. For large trees, provide zoom, a mini overview, and a way to jump to owned or available nodes. Define controller navigation across a non-grid layout: how focus moves between connected nodes and how to jump between branches. Decide the respec policy and show its cost. Group nodes by playstyle with labels so new players can choose a direction. Finish with the three most common first-session questions about the tree and how the screen answers them.",
+		why: "Separating the four node states and adding route planning turn a decorative graph into a decision tool. Naming controller navigation for non-grid layouts targets the part that is most often broken on console.",
+		watchOut: "A tree that needs this much UI may be too complex for its audience. Previews and planning help but cannot fix nodes that are not meaningfully different.",
+		related: [
+			"nested-tooltips",
+			"controller-focus-navigation",
+			"player-expression",
+			"progressive-disclosure-ui",
+			"hicks-law"
+		],
+		tags: [
+			"skill tree",
+			"progression",
+			"ui",
+			"menus",
+			"rpg"
+		]
+	},
+	{
+		id: "crafting-ui",
+		name: "Crafting UI",
+		aka: [
+			"crafting menu",
+			"recipe screen",
+			"crafting interface",
+			"workbench UI"
+		],
+		origin: "Survival and role-playing game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "The screen where players turn materials into items, designed so they can see what they can make, what they are missing and where to get it, and craft in bulk without repetitive pressing.",
+		useWhen: [
+			"players do not know what they can craft right now",
+			"I have to remember recipes or look them up online",
+			"crafting twenty arrows takes twenty presses",
+			"players cannot see where to find the missing material",
+			"the recipe list is enormous and unsorted"
+		],
+		prompt: "Design the crafting screen for this game. Show recipes in three groups: craftable now, missing ingredients, and unknown or locked. For each recipe, list ingredients with owned and needed counts, mark what is missing, and say where missing materials can be found or which recipe makes them. Add a craft quantity control and a craft-maximum button, and hold-to-craft for repeated crafting. Let players pin a recipe so its missing materials show in the HUD or on the map. Decide whether crafting draws from storage chests as well as the bag. Show the result with a comparison against equipped gear when it is equipment. Filter recipes by category and by craftable now. On controller, keep focus on the recipe after crafting so repeating it is one press. Finish with the press count to craft a common consumable in bulk before and after.",
+		why: "Splitting recipes into craftable, missing and locked answers the first question players ask. Pinning, bulk crafting and pulling from storage remove the busywork that makes crafting feel like chores.",
+		watchOut: "Showing every recipe at once can spoil discovery in games where finding recipes is the fun. Crafting from storage can remove intended inventory pressure.",
+		related: [
+			"inventory-sorting-filtering",
+			"item-comparison-tooltips",
+			"shop-and-vendor-ui",
+			"hicks-law",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"crafting",
+			"inventory",
+			"ui",
+			"menus",
+			"survival"
+		]
+	},
+	{
+		id: "shop-and-vendor-ui",
+		name: "Shop and Vendor UI",
+		aka: [
+			"vendor screen",
+			"merchant menu",
+			"trading UI",
+			"buyback",
+			"buy and sell screen"
+		],
+		origin: "Role-playing and action game interface practice; also relevant to in-game stores",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The screen where players buy and sell with characters in the game, designed to make prices, affordability and comparisons clear and to make mistakes reversible.",
+		useWhen: [
+			"players accidentally sold their best item",
+			"the shop does not show if an item is better than mine",
+			"I cannot tell how much money I have while browsing",
+			"selling loot one item at a time is tedious",
+			"players cannot tell which items they can afford"
+		],
+		prompt: "Design the vendor screen for this game. Keep currency totals visible at all times and show after-purchase totals before confirming. Separate buy and sell clearly, with tabs or side-by-side panels. Mark items the player cannot afford, cannot use, or already owns. Include comparison with equipped gear for every equipment listing. Add a quantity selector for stackable goods and a sell-all-junk action. Offer buyback of recently sold items at the same price, so mistakes can be undone. Respect favourites or locks so protected items cannot be sold. Decide whether stock refreshes, and say when. Keep price formatting consistent and say whether prices change with reputation or other factors. If the game has real-money stores, keep them visually distinct from in-world vendors. Finish with the most common accidental-loss scenario and how this design prevents it.",
+		why: "Buyback, locks and visible after-purchase totals target the mistakes players complain about. Separating real-money stores from in-world vendors is a trust issue worth stating explicitly.",
+		watchOut: "Store-like presentation of in-world vendors can feel commercial and break immersion. Real-money storefronts carry legal and ethical considerations beyond interface design.",
+		related: [
+			"item-comparison-tooltips",
+			"inventory-sorting-filtering",
+			"rarity-colour-coding",
+			"crafting-ui",
+			"unsaved-changes-guard"
+		],
+		tags: [
+			"shop",
+			"vendor",
+			"economy",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "world-map-screen",
+		name: "World Map Screen",
+		aka: [
+			"full map",
+			"map screen",
+			"fog of war map",
+			"map legend",
+			"map filters"
+		],
+		origin: "Open-world and role-playing game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The full-screen map where players orient, plan routes and choose where to go next, designed for readable layers, filters, zoom and a clear sense of what is known and unknown.",
+		useWhen: [
+			"the map is covered in so many icons you cannot read it",
+			"players cannot tell what each map icon means",
+			"zooming and panning the map on a controller is clumsy",
+			"players cannot tell which areas they have explored",
+			"it is hard to set a waypoint on the map"
+		],
+		prompt: "Design the world map screen for this game. Define the layers: terrain, regions, points of interest, quests, collectables, player markers and fog of war, and decide which show at each zoom level so icons do not stack. Provide filters by category, and a legend reachable with one press. Show the player's position and facing, and centre on the player when opening. Give controller controls for pan, zoom, cursor snapping to points of interest, and placing custom markers, and keep cursor speed tuned for precision. Distinguish unexplored, discovered and completed areas clearly. Let the player set a waypoint that appears in the HUD compass or minimap. Add fast travel from the map if the game supports it, with confirmation and cost. Finish with a busy region screenshot, before and after filtering and zoom rules.",
+		why: "Defining layers by zoom level and a one-press legend address clutter directly. Cursor snapping and tuned speed are what make map navigation tolerable on a controller.",
+		watchOut: "Too much information on the map can turn exploration into a checklist. Fog of war and unknown markers can be deliberate design and should not always be removed.",
+		related: [
+			"minimap-and-compass",
+			"waypoint-markers",
+			"wayfinding",
+			"controller-focus-navigation",
+			"icon-language"
+		],
+		tags: [
+			"map",
+			"navigation",
+			"open world",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "quest-log",
+		name: "Quest Log",
+		aka: [
+			"journal",
+			"objectives screen",
+			"mission log",
+			"quest tracker",
+			"task list"
+		],
+		origin: "Role-playing and open-world game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "The screen that keeps track of what the player is doing and why, designed so returning players can remember the story, see the next step and choose which quest to follow.",
+		useWhen: [
+			"players come back after a week and have no idea what they were doing",
+			"the journal is a wall of text",
+			"players cannot tell main quests from side tasks",
+			"there is no way to choose which quest the marker follows",
+			"completed quests clutter the list"
+		],
+		prompt: "Design the quest log for this game. Group quests by type, such as main, side and repeatable, and sort within each by relevance, distance or recency. Show for each quest a one-line next step, its location, and a short recap of the story so far, written for someone returning after a break. Let players track one or more quests and show the tracked objective in the HUD. Separate active, completed and failed quests, and keep completed ones accessible but out of the way. Mark new and updated quests. Add recommended level or difficulty where it matters. Link each quest to the map. On controller, keep the next step and track action one press away. Finish with a returning-player test: describe what the log shows to a player who left mid-quest a month ago, and whether that is enough to continue.",
+		why: "Writing for a returning player is the single most useful test of a quest log. Splitting next step from story recap gives both a quick answer and context.",
+		watchOut: "Some games deliberately avoid explicit objectives to encourage exploration. Long recap text is rarely read; keep the next step short and visible.",
+		related: [
+			"world-map-screen",
+			"waypoint-markers",
+			"in-game-encyclopedia",
+			"visual-hierarchy",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"quests",
+			"journal",
+			"objectives",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "in-game-encyclopedia",
+		name: "In-Game Encyclopedia",
+		aka: [
+			"codex",
+			"bestiary",
+			"glossary",
+			"compendium",
+			"lore database"
+		],
+		origin: "Role-playing, strategy and science fiction game practice",
+		domains: ["games", "design"],
+		intents: ["structure", "explain"],
+		oneLiner: "A browsable in-game reference for lore, enemies, mechanics and terms, unlocked through play and linked from where those things appear, so players can look things up without leaving the game.",
+		useWhen: [
+			"players keep looking up enemy weaknesses on a wiki",
+			"nobody remembers what the status effects do",
+			"our lore is rich but nobody reads it",
+			"the tutorial explained a mechanic once and players forgot",
+			"the codex is a long alphabetical list nobody opens"
+		],
+		prompt: "Design the in-game encyclopedia for this game. Split entries into mechanics and terms, which players need to play, and lore, which they read for interest, and treat them differently. Mechanics entries should be short, precise and reachable from the place the term appears, through a tooltip link or a hold-to-inspect prompt. Lore entries can be longer and unlock through discovery. Define a bestiary entry: what it shows when first seen and what unlocks with further encounters, such as weaknesses and drops. Mark new entries and let players search and filter. Re-explain tutorial mechanics here, with short animations or images where words are not enough. Decide what is hidden to avoid spoilers. Finish with the five mechanics players most often look up outside the game and where each now lives.",
+		why: "Separating play-critical mechanics from optional lore keeps the reference useful under pressure. Linking from where the term appears means players actually reach it.",
+		watchOut: "An encyclopedia is not a fix for mechanics that need to be clearer in play. Long lore entries often go unread no matter how well presented.",
+		related: [
+			"nested-tooltips",
+			"quest-log",
+			"teach-by-doing",
+			"progressive-disclosure-ui",
+			"information-scent"
+		],
+		tags: [
+			"codex",
+			"lore",
+			"reference",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "loadout-screen",
+		name: "Loadout Screen",
+		aka: [
+			"loadout editor",
+			"class setup",
+			"gear presets",
+			"build presets",
+			"equipment screen"
+		],
+		origin: "Shooter, action and role-playing game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "The screen where players assemble and save combinations of gear, weapons and abilities, designed for fast editing, clear comparison and quick switching between saved setups.",
+		useWhen: [
+			"changing one attachment takes several screens",
+			"players want to save setups for different modes",
+			"the gear setup page hides stats that matter",
+			"switching loadouts between matches is too slow",
+			"players cannot tell what each slot does"
+		],
+		prompt: "Design the loadout screen for this game. Lay out all slots on one view with what is equipped, so the whole build is visible at once. Let players edit any slot in place, with comparison against the current item. Show the stats that change, using deltas, and a summary of the build's strengths. Support saved presets with names and icons, and a quick switch between them before or during matches where the rules allow. Define limits such as points or weight clearly with a running total. Let players copy, rename and reset presets, and share them where it makes sense. Keep unlock requirements visible on locked items. On controller, define how focus moves around the slots and back from the item picker to the slot just edited. Finish with the press count to change one attachment and to switch presets, before and after.",
+		why: "One-view layout and focus returning to the edited slot cut most loadout friction. Naming presets, running limits and press counts keeps the screen tied to what players do most.",
+		watchOut: "Large numbers of presets add management overhead. Competitive games may need to restrict switching mid-match for balance.",
+		related: [
+			"hotbar-quick-slots",
+			"item-comparison-tooltips",
+			"menu-depth-flattening",
+			"controller-focus-navigation",
+			"player-expression"
+		],
+		tags: [
+			"loadout",
+			"equipment",
+			"presets",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "character-creator-ui",
+		name: "Character Creator UI",
+		aka: [
+			"character customisation",
+			"avatar creator",
+			"character editor",
+			"appearance editor"
+		],
+		origin: "Role-playing and online game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The screen where players design their character, organised so they can get a good result quickly with presets and then refine as deeply as they like without getting lost in sliders.",
+		useWhen: [
+			"the character creator has two hundred sliders",
+			"players spend an hour and still hate their character",
+			"there is no way to see the character in game lighting",
+			"players lose their work when they back out by accident",
+			"people want to change their appearance later"
+		],
+		prompt: "Design the character creator for this game. Start with presets or a randomiser that produce good-looking results immediately, then let players refine. Group options from broad to detailed: body, face, hair, then fine features, using progressive disclosure. Show the character in representative lighting and poses, with a way to rotate, zoom and preview in-game outfits and expressions. Provide undo, redo and reset per section, and warn before backing out with unsaved changes. Let players save and load appearance presets. Keep slider ranges inclusive and avoid gendered defaults where they are not needed; offer pronoun and voice choices separately from body. Decide whether appearance can be changed later in the game and how. Make sure controller users can adjust sliders precisely and quickly. Finish with the time to a satisfying character for a player who wants five minutes and for one who wants an hour.",
+		why: "Starting from presets and layering detail serves both fast and thorough players. Testing representative lighting and the cost of backing out prevents the most common disappointments.",
+		watchOut: "Very deep creators are expensive to build and can delay starting play. Inclusive options need careful research and are not just a matter of adding sliders.",
+		related: [
+			"progressive-disclosure-ui",
+			"player-expression",
+			"unsaved-changes-guard",
+			"live-settings-preview",
+			"hicks-law"
+		],
+		tags: [
+			"character creator",
+			"customisation",
+			"avatar",
+			"ui",
+			"menus"
+		]
+	},
+	{
+		id: "dialogue-choice-ui",
+		name: "Dialogue Choice UI",
+		aka: [
+			"dialogue wheel",
+			"conversation choices",
+			"paraphrase problem",
+			"dialogue options"
+		],
+		origin: "Role-playing and narrative game interface practice; the gap between a short choice label and what the character actually says is widely discussed by players and developers",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Presenting conversation choices so players understand what their character will say and roughly what it will lead to, without spoiling the line or the consequence.",
+		useWhen: [
+			"my character said something totally different from the option I picked",
+			"players cannot tell which choice ends the conversation",
+			"the options are too long to read before the timer runs out",
+			"players reload saves because a choice surprised them",
+			"there is no way to tell which choices matter"
+		],
+		prompt: "Design the dialogue choice interface for this game. Decide between full lines, which avoid surprises but are slow, and short paraphrases, which are quick but can mislead. If paraphrasing, write each label so it captures tone and intent, and add icons or tags for tone, such as friendly, sarcastic or threatening, and for function, such as end conversation, investigate or commit. Mark choices that have lasting consequences and choices that end the conversation. Keep positions consistent if using a wheel, so the same type of answer appears in the same place. Show already-explored options differently. If choices are timed, say how long and offer an option to extend or remove the timer. Show the full line in subtitles once chosen. Test with players who pick a label and then describe what they expected, comparing with what the character said.",
+		why: "Naming the paraphrase problem and adding tone and function tags address the single most common complaint about dialogue interfaces. The expectation test gives direct evidence of mismatch.",
+		watchOut: "Over-signposting consequences can make choices feel mechanical. Full lines may slow fast-paced conversations.",
+		related: [
+			"radial-menu",
+			"player-expression",
+			"game-accessibility-options",
+			"consistency-and-standards",
+			"text-scrims-and-backplates"
+		],
+		tags: [
+			"dialogue",
+			"narrative",
+			"choices",
+			"ui",
+			"rpg"
+		]
+	},
+	{
+		id: "controller-text-entry",
+		name: "Controller Text Entry",
+		aka: [
+			"virtual keyboard",
+			"on-screen keyboard",
+			"gamepad typing",
+			"name entry screen"
+		],
+		origin: "Console interface practice; platforms provide system keyboards that games can call",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Letting players enter text with a gamepad, usually through the platform's on-screen keyboard, designed so names, searches and chat are quick and rarely needed.",
+		useWhen: [
+			"typing a character name with a controller is painful",
+			"our custom on-screen keyboard is slow and missing letters",
+			"players cannot search the store on console",
+			"the keyboard covers the field you are typing into",
+			"chat on console is basically unusable"
+		],
+		prompt: "Design text entry for controller players in this game. Use the platform's system keyboard where possible, since it supports languages, accessibility tools and connected keyboards, and only build a custom one if there is a strong reason. List every place text is needed and ask whether each could avoid typing: random name generators, suggestions, quick-chat presets, or search filters. Where typing is needed, keep the field visible above the keyboard, set character limits and allowed characters up front, and validate before submitting rather than after. Support physical keyboards plugged into consoles. Handle profanity filtering and name rules with clear messages. Finish with a list of each text field, whether typing can be avoided, and the expected press count for a typical entry.",
+		why: "Preferring the system keyboard and asking whether typing can be avoided altogether are the two highest-leverage decisions. Listing every field forces a check of each place controller players get stuck.",
+		watchOut: "System keyboards differ by platform and may not suit every context. Removing typing can limit expression in games where names or chat matter.",
+		related: [
+			"controller-focus-navigation",
+			"quick-chat-wheel",
+			"input-method-hot-swapping",
+			"platform-certification-ui",
+			"character-creator-ui"
+		],
+		tags: [
+			"controller",
+			"text entry",
+			"keyboard",
+			"console",
+			"ui"
+		]
+	},
+	{
+		id: "input-method-hot-swapping",
+		name: "Input Method Hot-Swapping",
+		aka: [
+			"dynamic input prompts",
+			"mouse and gamepad switching",
+			"input device detection",
+			"glyph switching"
+		],
+		origin: "PC game interface practice, where players often switch between mouse, keyboard and controller during a session",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Detecting which input device the player is using right now and switching button prompts, cursors and menu behaviour to match, instantly and without flicker.",
+		useWhen: [
+			"the prompts show keyboard keys when I am using a controller",
+			"the menu focus disappears when I pick up the gamepad",
+			"the mouse cursor stays on screen during controller play",
+			"prompts flicker between keyboard and controller icons",
+			"Steam Deck players see the wrong button glyphs"
+		],
+		prompt: "Specify input method switching for this game. Detect the last meaningful input, ignoring stick drift below a threshold and tiny mouse movements, and switch the active method on the next frame. When switching to controller, hide the mouse cursor and give a visible focus to the last hovered or default item; when switching to mouse, show the cursor and remove focus highlight unless keyboard navigation is used. Swap every button prompt, including tutorial text, to the active device and the right glyph set for the specific controller, such as different console layouts. Add a short delay or hysteresis so prompts do not flicker when inputs mix. Let players force a prompt style in settings. Test transitions mid-menu, mid-text-entry and mid-gameplay. Finish with a list of screens that currently show the wrong prompts or lose focus.",
+		why: "Defining thresholds, hysteresis and focus behaviour on switch targets the bugs players notice most. Asking for the right glyph set for each controller catches a common certification and polish issue.",
+		watchOut: "Some players intentionally use mixed input, such as a gamepad with mouse aiming, which needs care so prompts stay sensible. Detection libraries do not always identify every controller correctly.",
+		related: [
+			"contextual-prompts",
+			"controller-focus-navigation",
+			"consistency-and-standards",
+			"dead-zones-response-curves",
+			"platform-certification-ui"
+		],
+		tags: [
+			"input",
+			"controller",
+			"prompts",
+			"pc",
+			"ui"
+		]
+	},
+	{
+		id: "text-scrims-and-backplates",
+		name: "Text Scrims and Backplates",
+		aka: [
+			"subtitle background",
+			"text backing",
+			"readability overlay",
+			"drop shadow and outline",
+			"letterbox behind subtitles"
+		],
+		origin: "Broadcast and film captioning practice, applied to game subtitles and interface text",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Placing a translucent shape, gradient or outline behind text that sits over the game world, so it stays readable no matter how bright, busy or colourful the scene behind it becomes.",
+		useWhen: [
+			"subtitles disappear over snow and bright skies",
+			"white text over explosions cannot be read",
+			"the HUD text is unreadable in some levels",
+			"players turned subtitles off because they could not read them",
+			"the outline makes text look blurry at small sizes"
+		],
+		prompt: "Make all text over the game world readable in this game. List every place text sits over gameplay or cinematics: subtitles, HUD labels, prompts, damage numbers, names and notifications. For each, choose a treatment: an outline or drop shadow for short, small text; a translucent box or gradient scrim for subtitles and longer text; or a solid backplate where readability is critical. Give players control over subtitle background opacity, text size and colour, with a preview. Test each treatment over the brightest, darkest and busiest scenes in the game, and measure contrast between text and its immediate backing rather than the scene. Keep scrims tight to the text and consistent in placement. Make sure treatments scale with text size and resolution. Finish with a contact sheet of screenshots showing each text type over the worst backgrounds before and after.",
+		why: "Matching treatment to text type, and measuring contrast against the immediate backing, gives a reliable result. Testing over the worst backgrounds and giving players control address the readability complaints that lead players to turn subtitles off.",
+		watchOut: "Heavy backplates cover the scene and can clash with art direction. Outlines alone are often not enough for long text or busy scenes.",
+		related: [
+			"legibility-at-distance",
+			"game-accessibility-options",
+			"live-settings-preview",
+			"visual-hierarchy",
+			"safe-area"
+		],
+		tags: [
+			"text",
+			"subtitles",
+			"readability",
+			"accessibility",
+			"ui"
+		]
+	}
+];
+// src/data/concepts/gameflow.ts
+var gameFlow = [
+	{
+		id: "nested-tooltips",
+		name: "Nested Tooltips",
+		aka: [
+			"tooltips within tooltips",
+			"keyword glossary tooltips",
+			"locked tooltips",
+			"hyperlinked tooltips",
+			"tooltip pinning"
+		],
+		origin: "Strategy and role-playing game interface practice, where dense rules text led designers to let keywords open their own tooltips",
+		domains: ["games", "design"],
+		intents: ["structure", "explain"],
+		oneLiner: "Let keywords inside a tooltip open their own tooltip, which the player can pin and explore, so dense rules text stays short without leaving anyone to guess what a term means.",
+		useWhen: [
+			"the ability description uses words that are never explained anywhere",
+			"our tooltips have grown into paragraphs nobody reads",
+			"players have to alt-tab to the wiki to understand a status effect",
+			"the tooltip vanishes the moment I move the mouse towards it",
+			"there is no way to read the tooltip text on a controller"
+		],
+		prompt: "Design a layered tooltip system for this game. First, build a glossary of every rules term that appears in item, ability and status text, with one canonical definition each, and mark the terms that must be linked. Keep the top-level tooltip to the numbers and effects the player needs to decide, and push definitions down a level behind the highlighted keyword. Specify how a tooltip becomes stable enough to explore: a lock after a short hover delay, a timer ring that shows when it will lock, or a button press to pin it, and how a pinned tooltip is dismissed. Define the controller path, such as a button that enters the tooltip and lets the stick move between keywords. Cap the depth, show a breadcrumb or stacked layout so players know where they are, and keep stacked tooltips from covering the thing being inspected. Finish with a check that every keyword in the game text has a glossary entry and that terms are spelled and coloured the same everywhere.",
+		why: "Separating the decision layer from the definition layer keeps tooltips short for experts and complete for newcomers. Insisting on a lock mechanism and a controller path solves the two ways these systems usually fail: tooltips that run away from the cursor and tooltips a gamepad cannot reach.",
+		watchOut: "Deep nesting can hide that the underlying rules are too complicated. If players routinely need three levels to understand one card, simplify the mechanics or the wording rather than add more links.",
+		related: [
+			"item-comparison-tooltips",
+			"progressive-disclosure-ui",
+			"in-game-encyclopedia",
+			"recognition-over-recall",
+			"controller-focus-navigation"
+		],
+		tags: [
+			"tooltips",
+			"ui",
+			"game design",
+			"rules text",
+			"glossary"
+		]
+	},
+	{
+		id: "notification-queue",
+		name: "Notification Queue",
+		aka: [
+			"toast queue",
+			"notification priority",
+			"toast stacking",
+			"notification rate limiting",
+			"message batching"
+		],
+		origin: "Interface design practice for transient messages, adapted to games where many systems report events at once",
+		domains: ["games", "design"],
+		intents: ["structure", "prioritize"],
+		oneLiner: "Route every transient message through one queue with priorities, merging and rate limits, so important alerts are seen and trivial ones do not bury them.",
+		useWhen: [
+			"the screen fills with pop-ups whenever the player picks up a stack of items",
+			"an achievement toast covered the boss warning",
+			"players miss the quest update because ten other messages arrived at once",
+			"every system shows its own pop-ups in its own corner",
+			"messages pile up during a cutscene and all fire at the end"
+		],
+		prompt: "Design a single notification queue for this game. List every system that can show a transient message, such as pickups, quest updates, achievements, social invites, level-ups and system warnings, and give each a priority tier, a screen region, a display duration and whether it can be skipped or merged. Merge similar events, so ten gold pickups become one counter that updates rather than ten toasts. Set a maximum number visible at once, a minimum gap between new arrivals, and what happens to overflow: drop, condense into a summary, or send to a log the player can open later. Define when the queue pauses, such as during cutscenes, dialogue, boss intros and menus, and how held messages are released afterwards without a flood. Make high-priority alerts interrupt lower ones, and make sure no toast ever covers critical HUD elements. Finish with a stress test scenario, such as a full inventory dump plus an achievement plus a party invite at once, and describe exactly what the player sees.",
+		why: "Treating messages as a shared queue rather than a feature per system forces priority and merging decisions in one place. The stress test makes the model show what actually appears on screen at the worst moment, which is where these systems break.",
+		watchOut: "Over-aggressive merging can hide information players care about, such as which rare item dropped. Keep a readable history so nothing that was condensed is lost.",
+		related: [
+			"hud-information-hierarchy",
+			"ui-clutter-budget",
+			"visual-hierarchy",
+			"peripheral-glanceability",
+			"loot-reveal"
+		],
+		tags: [
+			"notifications",
+			"ui",
+			"hud",
+			"priority",
+			"game design"
+		]
+	},
+	{
+		id: "loot-reveal",
+		name: "Loot Reveal",
+		aka: [
+			"reward unboxing",
+			"chest opening sequence",
+			"rarity anticipation",
+			"drop reveal",
+			"pack opening"
+		],
+		origin: "Game reward presentation practice, especially in action role-playing games, collectible card games and gacha games",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Stage the moment a reward is revealed with anticipation, a rarity tell and a payoff scaled to its value, while keeping it quick to read and skip for repeated rewards.",
+		useWhen: [
+			"opening a chest feels flat even when the item is great",
+			"every drop gets the same fanfare so nothing feels special",
+			"players skip the chest animation every single time",
+			"the legendary drop looked exactly like a common one until I read the tooltip",
+			"opening twenty packs takes forever"
+		],
+		prompt: "Design the reveal sequence for rewards in this game. Map each reward tier to a reveal budget: how long the sequence lasts, which feedback layers it uses, such as light colour, beam, sound sting, camera move and haptics, and when the rarity is signalled. Decide where the rarity tell comes: early, as a coloured beam or glow that builds anticipation, or late, as a surprise. Make the common case fast, under a second, and save the long sequence for genuinely rare outcomes so it keeps its meaning. Specify skip and fast-forward behaviour, a bulk open option for many rewards, and a summary screen that lists everything gained afterwards. Make sure the item is readable at the end of the sequence: name, rarity, key stat and comparison with what is equipped. If the game sells randomised rewards, note where the presentation could exaggerate odds or pressure spending, and check it against platform and regional rules on disclosure.",
+		why: "Tying the reveal budget to rarity prevents the fanfare inflation that makes every drop feel the same. Asking for skip, bulk open and a summary covers the repeated case, which is how most players experience the sequence most of the time.",
+		watchOut: "Reveal theatre around paid random rewards raises ethical and legal concerns. A sequence engineered to heighten near misses or pressure purchases can be manipulative, whatever it does for engagement figures.",
+		related: [
+			"variable-reward",
+			"rarity-colour-coding",
+			"juice",
+			"feedback-layering",
+			"progress-celebration"
+		],
+		tags: [
+			"rewards",
+			"loot",
+			"presentation",
+			"game feel",
+			"game design"
+		]
+	},
+	{
+		id: "progress-celebration",
+		name: "Progress Celebration",
+		aka: [
+			"level-up screen",
+			"rank-up moment",
+			"milestone fanfare",
+			"skippable celebration",
+			"unlock announcement"
+		],
+		origin: "Game reward presentation practice for marking progression milestones",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Mark progression milestones with a moment sized to their importance that tells the player what changed and what to do next, without stopping play for longer than it earns.",
+		useWhen: [
+			"levelling up pops a full-screen panel in the middle of a fight",
+			"players do not notice they unlocked something new",
+			"the rank-up animation is fun the first time and annoying the tenth",
+			"after the fanfare nobody knows what the new level actually gave them",
+			"we have five different level-up screens in different styles"
+		],
+		prompt: "Design how this game celebrates progress. List every milestone, such as level-up, rank-up, new ability, area unlock and completion percentage, and give each a size: a small in-HUD flourish, a medium banner, or a full-screen moment. Never interrupt active combat or time-critical play for a full-screen celebration; hold it for the next safe moment and say how the game detects that. For each celebration, state exactly what the player gained and what action it opens up, with a direct shortcut to that action, such as spending skill points or equipping the new item. Specify skip behaviour: tap to finish instantly, hold to skip entirely, and automatic shortening after the player has seen a type several times. Make sure several milestones arriving together merge into one sequence rather than queueing three screens. Use a consistent visual and audio language across all of them, and finish with the milestones that should get no celebration at all.",
+		why: "Sizing celebrations to importance and deferring them to safe moments keeps them from becoming interruptions. Requiring each one to say what changed and link to the next action turns a fanfare into useful guidance.",
+		watchOut: "Celebrating trivial progress cheapens the important milestones and can feel patronising. Some players switch these off entirely, so never put information only in the celebration.",
+		related: [
+			"loot-reveal",
+			"notification-queue",
+			"meta-loop",
+			"juice",
+			"ui-motion-timing"
+		],
+		tags: [
+			"progression",
+			"rewards",
+			"ui",
+			"pacing",
+			"game design"
+		]
+	},
+	{
+		id: "post-match-summary",
+		name: "Post-Match Summary",
+		aka: [
+			"end-of-match screen",
+			"after action report",
+			"results screen",
+			"match debrief",
+			"end of round summary"
+		],
+		origin: "Competitive and session-based game interface practice",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "The screen after a match that answers, in order, who won, how the player did, what they earned and what to do next, without trapping them in a sequence of panels.",
+		useWhen: [
+			"the end screen is a wall of numbers nobody reads",
+			"players mash through five results panels to get back into a game",
+			"people do not know why their rank went down",
+			"we lose the party when the match ends because everyone is stuck on different screens",
+			"there is no way to see what I did well or badly in that match"
+		],
+		prompt: "Design the post-match flow for this game. Order it by what the player wants to know: the result first, then their own performance against a meaningful comparison, such as their average or their team, then progress and rewards, then the next action. Pick the three or four stats that explain why the match went the way it did rather than everything recorded, and put the full table one step away. Explain any rank or rating change in plain words and show the factors that moved it. Highlight one or two personal moments, such as a best play or a personal record, and one specific thing to improve if the design supports it. Keep the party together: show teammates, let the player queue again, invite, report or add friends from this screen, and make the play-again action reachable within a second or two. Specify what is skippable and what happens if the player leaves mid-sequence, so rewards are never lost.",
+		why: "Ordering by the player's questions rather than by system turns a stats dump into a story. Asking for a fast play-again path and a party-preserving flow addresses the retention problem that results screens quietly cause.",
+		watchOut: "Per-player blame stats can feed toxicity in team games. Be careful about ranking teammates against each other publicly, and test how players use the screen when they lose.",
+		related: [
+			"scoreboard-design",
+			"progress-celebration",
+			"lobby-and-party-ui",
+			"death-recap",
+			"kill-feed"
+		],
+		tags: [
+			"multiplayer",
+			"results",
+			"ui",
+			"competitive",
+			"game design"
+		]
+	},
+	{
+		id: "hint-escalation",
+		name: "Hint Escalation",
+		aka: [
+			"graduated hints",
+			"tiered hints",
+			"progressive hints",
+			"hint ladder",
+			"stuck detection"
+		],
+		origin: "Puzzle and adventure game design practice, and the tiered hint guides that predated in-game hint systems",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "Help stuck players in steps, from a gentle nudge to the full answer, so they get the smallest push that unsticks them and keep as much of the solving as possible.",
+		useWhen: [
+			"players get stuck on the puzzle and quit",
+			"our only hint gives away the whole solution",
+			"testers either breeze through or look it up online",
+			"we want to help without insulting players who like to figure things out",
+			"people keep walking past the thing they need to interact with"
+		],
+		prompt: "Design a graduated hint system for this game. For each puzzle or blocking moment, write three to four tiers: first a nudge towards where to look, then a hint about which element or mechanic matters, then a hint about the relationship to work out, and finally the explicit answer. Decide how hints are triggered: player request only, an offer after detected struggle, or environmental hints that appear without a menu, such as a character remark or a light on the important object. Define the struggle signals, such as time without progress, repeated failed attempts or wandering the same space, and set thresholds conservatively so solvers are not interrupted. Require a confirmation before revealing the full answer, and let players turn offers off. Track which tier players needed per puzzle, and use that to find puzzles that need redesign rather than better hints.",
+		why: "Writing the tiers explicitly forces the designer to know what insight each puzzle demands. Separating struggle detection from the hint content, and logging which tier was used, turns the system into a diagnostic tool for the puzzles themselves.",
+		watchOut: "Hints that fire too eagerly take away the satisfaction of solving. Stuck detection based only on time misreads players who are exploring or simply taking a break.",
+		related: [
+			"on-demand-help",
+			"teach-by-doing",
+			"difficulty-curve-pacing",
+			"flow-state",
+			"gameplay-telemetry"
+		],
+		tags: [
+			"puzzles",
+			"hints",
+			"onboarding",
+			"difficulty",
+			"game design"
+		]
+	},
+	{
+		id: "on-demand-help",
+		name: "On-Demand Help",
+		aka: [
+			"re-readable tutorials",
+			"tutorial archive",
+			"controls reference",
+			"help library",
+			"tips menu"
+		],
+		origin: "Game interface practice and general usability guidance on help and documentation",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "Keep every tutorial, control and mechanic explanation available to reread at any time, so a player who skipped, forgot or returned after a break can find it again without restarting.",
+		useWhen: [
+			"I came back to the game after a month and forgot how everything works",
+			"the tutorial pop-up appeared once and I dismissed it by accident",
+			"there is no way to see the controls without opening the remapping screen",
+			"players ask on forums how a mechanic the tutorial covered works",
+			"the tips only appear on loading screens"
+		],
+		prompt: "Design the help that players can reach at any time in this game. Make every tutorial message, once shown, saved to a library organised by topic and by when it was learned, with the same images or short clips it used originally. Provide a controls reference from the pause menu that shows the current bindings for the active input device, including remapped buttons, grouped by context such as movement, combat and menus. Decide which mechanics also deserve a short practice space or replayable tutorial. Add a returning player path: detect a long break and offer a brief recap of controls and current goals. Make help searchable or well indexed if there are more than a couple of dozen entries, and link to it from relevant places, such as a help button on complex screens. Keep wording consistent with the in-game names and glossary.",
+		why: "Treating tutorials as a library rather than a one-time event fixes the most common onboarding complaint after launch. Insisting that the controls reference reflects remapped bindings and the active device prevents help that is wrong for the player reading it.",
+		watchOut: "A help library does not rescue a confusing mechanic. If many players need to look something up, the teaching or the design needs work first.",
+		related: [
+			"hint-escalation",
+			"ftue",
+			"in-game-encyclopedia",
+			"pause-menu-design",
+			"input-method-hot-swapping"
+		],
+		tags: [
+			"tutorials",
+			"help",
+			"onboarding",
+			"menus",
+			"game design"
+		]
+	},
+	{
+		id: "destructive-confirmation",
+		name: "Destructive Confirmation",
+		aka: [
+			"confirm before delete",
+			"are you sure dialogue",
+			"irreversible action safeguard",
+			"sell confirmation",
+			"undo instead of confirm"
+		],
+		origin: "Interaction design practice on error prevention and recovery for irreversible actions",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Guard irreversible actions in proportion to what they destroy, preferring undo or recovery where possible and making genuine confirmations name exactly what will be lost.",
+		useWhen: [
+			"a player deleted their save by mashing through a dialogue",
+			"someone sold their best item by accident and support cannot restore it",
+			"we ask are you sure for everything so players click yes without reading",
+			"the delete button sits right next to the load button",
+			"players accidentally dismantled a rare item while sorting the inventory"
+		],
+		prompt: "Audit every destructive action in this game, such as deleting a save, overwriting a slot, selling or dismantling items, spending a rare currency, leaving a ranked match, resetting a skill tree and abandoning a quest. Rate each by how valuable and how recoverable the loss is. For low-stakes, frequent actions, remove the confirmation and offer undo or a buyback list instead. For high-stakes actions, use a confirmation that names the specific thing being lost, such as the save slot, playtime and character name, puts the cancel option in the default focus position, and uses a different button or a hold to confirm so muscle memory cannot fire it. For the rarest irreversible cases, consider a soft delete or recovery window. Protect bulk actions by excluding locked, favourited or rare items by default. Make sure destructive buttons are never adjacent to frequent safe ones and have a distinct colour and icon. List which actions get undo, which get a confirmation, and which get both.",
+		why: "Scaling protection to the cost of the loss avoids the confirmation fatigue that makes dialogues useless. Naming the specific loss, defaulting focus to cancel and preferring undo are the details that actually prevent accidents.",
+		watchOut: "Too many guards slow down experienced players doing routine cleanup. Undo needs real support in the save and economy systems, which can be harder to build than a dialogue.",
+		related: [
+			"hold-to-confirm",
+			"save-system-ux",
+			"command-pattern",
+			"soft-delete-tradeoffs",
+			"consistency-and-standards"
+		],
+		tags: [
+			"confirmation",
+			"undo",
+			"error prevention",
+			"ui",
+			"game design"
+		]
+	},
+	{
+		id: "unsaved-changes-guard",
+		name: "Unsaved Changes Guard",
+		aka: [
+			"apply and revert",
+			"keep these settings countdown",
+			"discard changes prompt",
+			"display settings revert timer",
+			"settings rollback"
+		],
+		origin: "Operating system and game settings practice, notably the timed revert after changing display modes",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Make settings changes either apply live or warn before they are lost, and automatically revert risky display changes after a countdown unless the player confirms they can still see the screen.",
+		useWhen: [
+			"I changed the resolution and now the screen is black and I cannot get back",
+			"leaving the settings menu threw away all my changes without asking",
+			"some settings apply instantly and others need an apply button and players cannot tell which",
+			"players set a refresh rate their monitor does not support and had to edit a config file",
+			"pressing back saves changes in one menu and discards them in another"
+		],
+		prompt: "Design the save and revert behaviour for this game's settings. Classify every setting as live-apply, which takes effect immediately and saves on exit, or deferred, which needs an explicit apply because it is slow or risky, such as resolution, display mode, refresh rate, monitor selection and graphics API. Mark the difference visibly. When the player leaves with unapplied changes, show a prompt with apply, discard and cancel, and make the back button behave the same in every settings screen. For risky display changes, show a confirmation after applying with a visible countdown, around ten to fifteen seconds, that reverts to the last working values if the player does nothing. Store the last known good configuration and provide a recovery route that works without seeing the screen, such as a launch option, a safe mode or holding a key at boot. Add a per-section reset to defaults with its own confirmation.",
+		why: "Splitting settings into live and deferred, and saying so on screen, removes the ambiguity that causes lost changes. The timed revert and a recovery path that needs no working display handle the worst case, a player locked out of their own game.",
+		watchOut: "Some changes only show problems later, such as instability after a few minutes, which a short countdown cannot catch. Keep the safe mode route even when the countdown exists.",
+		related: [
+			"live-settings-preview",
+			"settings-menu-organisation",
+			"destructive-confirmation",
+			"graceful-degradation",
+			"atomicity"
+		],
+		tags: [
+			"settings",
+			"menus",
+			"error prevention",
+			"ui",
+			"pc games"
+		]
+	},
+	{
+		id: "connection-error-ux",
+		name: "Connection Error UX",
+		aka: [
+			"disconnect handling",
+			"reconnect flow",
+			"offline state",
+			"network error messaging",
+			"rejoin match"
+		],
+		origin: "Online game interface practice, drawing on general error message and resilience design",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Design what players see and can do when the connection degrades, drops or fails, so they know what happened, what they kept and how to get back, instead of hitting an error code.",
+		useWhen: [
+			"players get kicked to the title screen with an error code and no explanation",
+			"when the server hiccups the game just freezes with no message",
+			"people lose their match rewards when their connection drops for a second",
+			"there is no way to rejoin a match after a crash",
+			"players blame the game when it is their own connection"
+		],
+		prompt: "Map every network failure this game can hit and design the experience for each: high latency or packet loss, a brief drop, a full disconnect mid-match, a server outage, a failed login, a platform service outage and maintenance. For each state, specify what the player sees in plain language, whose side the problem is likely on, whether play continues, and what they can do. Show degradation before failure, with a subtle connection indicator during play. On a drop, try to reconnect automatically with a visible status and a cancel option, rather than ejecting immediately, and keep the player's slot open for a set time so they can rejoin the same match. State what progress and rewards are kept when a session ends unexpectedly. Keep any single-player or offline features available when the service is down. Attach a short reference code for support, never as the only message. Finish with how the game tells players about planned maintenance in advance.",
+		why: "Enumerating failure states one by one stops the model from writing a single generic error screen. Asking whose side the problem is on, what is kept, and how to rejoin covers the questions players actually have when a connection fails.",
+		watchOut: "Messages that guess the cause wrongly, such as blaming the player's connection during a server outage, damage trust more than a vague message. Only say what the client can actually detect.",
+		related: [
+			"error-message-design",
+			"graceful-degradation",
+			"retry-with-backoff",
+			"offline-first-sync",
+			"matchmaking-wait-ux"
+		],
+		tags: [
+			"networking",
+			"errors",
+			"multiplayer",
+			"ui",
+			"resilience"
+		]
+	},
+	{
+		id: "matchmaking-wait-ux",
+		name: "Matchmaking Wait UX",
+		aka: [
+			"queue screen",
+			"matchmaking queue",
+			"estimated wait time",
+			"queue pop",
+			"searching for match"
+		],
+		origin: "Online game interface practice, drawing on research into how people perceive waiting",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Make the wait for a match feel shorter and more trustworthy with honest estimates, things to do while waiting and an unmissable alert when the match is found.",
+		useWhen: [
+			"players stare at a spinner while searching for a match",
+			"people alt-tab during the queue and miss the match when it pops",
+			"the estimated wait time is always wrong",
+			"players cancel and requeue because they think the search is stuck",
+			"nobody knows why the queue takes so long at night"
+		],
+		prompt: "Design the matchmaking wait for this game. Show elapsed time and an estimate based on recent real waits for the same mode, region and rank, and update or widen it honestly rather than showing a fixed guess. Explain long waits when the cause is known, such as a small population at this hour or strict ping limits, and offer a choice, such as widening the region or switching modes. Let players do something useful while queued: browse menus, change loadouts, practise in a training area or play a warm-up, without losing their place. When a match is found, alert with a distinct sound, a taskbar or window flash and a controller vibration, and give a clear accept window. Penalise or requeue players who fail to accept in a way that does not punish the others in the lobby. Make cancelling easy and say whether the place in line is lost. Finish with the telemetry to watch: wait time distribution, cancel rate by wait time and missed accepts.",
+		why: "Honest estimates, a useful activity during the wait and an alert that reaches players who looked away are the three levers that change how the wait feels. Asking for cancel rate by wait time ties the design to a measurable outcome.",
+		watchOut: "Hiding long waits with distractions does not fix a population or matchmaking problem. Estimates that are wildly optimistic train players to ignore them.",
+		related: [
+			"perceived-performance",
+			"lobby-and-party-ui",
+			"connection-error-ux",
+			"skeleton-vs-spinner",
+			"gameplay-telemetry"
+		],
+		tags: [
+			"multiplayer",
+			"matchmaking",
+			"waiting",
+			"ui",
+			"online games"
+		]
+	},
+	{
+		id: "lobby-and-party-ui",
+		name: "Lobby and Party UI",
+		aka: [
+			"party system",
+			"squad screen",
+			"pre-game lobby",
+			"friend invites",
+			"party leader controls"
+		],
+		origin: "Online game interface practice for grouping players before and between matches",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "The screens where players form groups, see who is ready and agree on what to play, designed so friends can get into a match together quickly and stay together between matches.",
+		useWhen: [
+			"it takes forever to get my friends into the same game",
+			"nobody can tell who in the group is ready",
+			"the party falls apart after every match",
+			"invites arrive while I am in a match and disappear",
+			"only the leader can change anything and nobody knows who the leader is"
+		],
+		prompt: "Design the party and lobby flow for this game. Cover forming a group through friend invites, platform invites, join codes and joining a friend in progress, and say what happens to invites received during a match. Show each member clearly: name, platform, input device if it matters for matchmaking, ready state, voice activity and connection quality. Define who controls what: the leader picks mode and starts the queue, everyone controls their own loadout and ready state, and leadership passes automatically if the leader leaves. Make readiness explicit with a ready toggle and a visible reason when the group cannot queue, such as a member who is too low level or on an incompatible version. Keep the party intact after a match and return everyone to the same lobby. Include cross-platform friend handling, privacy settings for who can join, and tools to mute, kick or report. Finish with the smallest number of steps from launching the game to being in a match with a friend.",
+		why: "Measuring the steps from launch to playing with a friend gives the model a concrete target. Spelling out roles, readiness and what blocks a queue removes the confusion that stalls groups, and keeping the party after a match addresses the biggest everyday frustration.",
+		watchOut: "Cross-platform parties depend on platform rules and certification requirements that vary. Check what each platform allows before promising a feature.",
+		related: [
+			"matchmaking-wait-ux",
+			"post-match-summary",
+			"social-presence",
+			"platform-certification-ui",
+			"connection-error-ux"
+		],
+		tags: [
+			"multiplayer",
+			"social",
+			"lobby",
+			"ui",
+			"online games"
+		]
+	},
+	{
+		id: "contextual-ping",
+		name: "Contextual Ping",
+		aka: [
+			"ping system",
+			"smart ping",
+			"context-sensitive marker",
+			"non-verbal communication",
+			"map ping"
+		],
+		origin: "Team-based online game design; popularised by battle royale and team shooters that built rich ping systems as an alternative to voice chat",
+		domains: ["games", "design"],
+		intents: ["structure", "ideate"],
+		oneLiner: "One button that marks whatever the player is aiming at and automatically says the right thing about it, such as an enemy here, loot there or go this way, so teams can communicate without voice.",
+		useWhen: [
+			"random teammates never talk and we cannot coordinate",
+			"players do not want to use voice chat with strangers",
+			"pointing out an enemy takes too long in the middle of a fight",
+			"our map markers say nothing about what is there",
+			"the team spams markers and the screen becomes unreadable"
+		],
+		prompt: "Design a context-sensitive ping system for this game. Define what a single press does depending on what is under the reticle or cursor: an enemy, an item, a location, a door, a vehicle, an objective. For each, specify the marker icon, colour, voice line and whether it tracks a moving target or stays fixed. Add a hold or double press for a small set of extra meanings, such as danger, I am going here and acknowledge, and decide how teammates reply with one press. Make pings readable in world, on the compass and on the map, with distance shown and with priority over decoration. Set limits: a cap on active pings per player, a short lifetime, and spam cooldowns. Make sure pings carry information without colour alone, use the voice line in the player's language for each teammate, and work with controllers. Finish with a muting option per player and a list of situations to playtest, such as a fight where four players ping at once.",
+		why: "Starting from what is under the reticle forces the design to infer meaning rather than ask the player to choose it. Including spam limits and a four-player stress case covers the failure that turns pings into noise.",
+		watchOut: "Pings can be used to harass or annoy teammates. Muting, cooldowns and reporting are needed from the start, and a ping system complements voice rather than replacing it for coordinated teams.",
+		related: [
+			"quick-chat-wheel",
+			"social-presence",
+			"minimap-and-compass",
+			"redundant-encoding",
+			"game-localisation"
+		],
+		tags: [
+			"multiplayer",
+			"communication",
+			"teamwork",
+			"ui",
+			"game design"
+		]
+	},
+	{
+		id: "quick-chat-wheel",
+		name: "Quick Chat Wheel",
+		aka: [
+			"quick chat",
+			"comms wheel",
+			"emote wheel",
+			"canned messages",
+			"radio commands"
+		],
+		origin: "Multiplayer game practice of preset radio commands and quick chat messages for team communication without typing",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "A small set of preset messages on a radial menu or shortcut keys, chosen so players can say the few things a team actually needs mid-match without typing or voice.",
+		useWhen: [
+			"controller players have no way to talk to the team",
+			"typing in chat gets you killed",
+			"our preset messages are never used because nobody needs them",
+			"the canned messages get used mostly to taunt",
+			"messages need to work across players who speak different languages"
+		],
+		prompt: "Design the preset communication set for this game. List the messages teams actually need, grouped by moment: strategy, such as attack or defend a point, status, such as low on health or need ammo, coordination, such as wait for me or on my way, and social, such as thanks, sorry and good game. Keep the default wheel to around eight entries so each has a stable direction players can learn, and allow customisation of which messages sit where. Decide which messages should attach context automatically, such as the player's location or health. Specify the input: a held button with a radial menu, a tap for the most common message, and keyboard shortcuts on PC. Localise every message so each player sees and hears it in their own language. Add rate limits, a mute per player, and restrict or remove messages that are mostly used to taunt after a loss.",
+		why: "Starting from the moments a team needs to communicate, and capping the wheel at a learnable size, produces a set that is actually used. Including localisation and anti-spam measures avoids the two common ways these systems fail.",
+		watchOut: "Preset messages that can be used sarcastically, such as a well played after a loss, will be. Watch how messages are used after launch and be willing to remove some.",
+		related: [
+			"contextual-ping",
+			"radial-menu",
+			"game-localisation",
+			"controller-focus-navigation",
+			"social-presence"
+		],
+		tags: [
+			"multiplayer",
+			"communication",
+			"radial menu",
+			"controller",
+			"ui"
+		]
+	},
+	{
+		id: "scoreboard-design",
+		name: "Scoreboard Design",
+		aka: [
+			"in-match scoreboard",
+			"tab screen",
+			"leaderboard overlay",
+			"team score display",
+			"match standings"
+		],
+		origin: "Multiplayer game interface practice, from arena shooters to modern team games",
+		domains: ["games", "design"],
+		intents: ["structure", "decide"],
+		oneLiner: "The overlay that shows who is winning and how each player is doing, designed around the decisions players make from it rather than every stat the game tracks.",
+		useWhen: [
+			"the tab screen is a grid of numbers nobody understands",
+			"players flame whoever has the fewest kills even when they played support",
+			"you cannot see the team score without opening a menu",
+			"the scoreboard covers the whole screen and players die checking it",
+			"new players have no idea what the columns mean"
+		],
+		prompt: "Design the scoreboard for this game. Start with the decisions players make from it: who to target, whether the team is winning, which role is missing, who needs help. Choose columns that serve those decisions and reflect what wins matches in this mode, not just kills, and label each with a clear header and a tooltip. Put the overall team state, score, time and objectives in an always-visible element, and keep the detailed overlay for a held button. Decide what is hidden from opponents to avoid giving away information. Sort teams in a stable order rather than reshuffling every second. Highlight the local player and their party, and show connection or disconnect state. Make it readable at a glance on a television from the couch and on a small handheld screen. Consider whether some stats should be visible only to the player themselves to reduce blame on teammates, and say how that changes behaviour.",
+		why: "Anchoring the columns to decisions and win conditions stops the board from becoming a stat dump that rewards the wrong play. Separating the always-visible state from the held overlay keeps players from dying while they read.",
+		watchOut: "Every public stat shapes behaviour. Kill counts encourage chasing kills over objectives, and showing performance numbers can increase harassment of weaker players.",
+		related: [
+			"post-match-summary",
+			"kill-feed",
+			"hud-information-hierarchy",
+			"spectator-ui",
+			"ten-foot-ui"
+		],
+		tags: [
+			"multiplayer",
+			"hud",
+			"competitive",
+			"ui",
+			"game design"
+		]
+	},
+	{
+		id: "spectator-ui",
+		name: "Spectator UI",
+		aka: [
+			"observer HUD",
+			"broadcast UI",
+			"esports overlay",
+			"spectator mode",
+			"caster tools"
+		],
+		origin: "Esports broadcast and in-game observer mode practice",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "A separate interface for people watching rather than playing, showing both sides, the state of the match and the action worth following, instead of reusing one player's HUD.",
+		useWhen: [
+			"watching a match shows a player's HUD and nothing about the other team",
+			"viewers cannot tell who is winning on stream",
+			"the observer keeps missing the important fight",
+			"tournament organisers want overlays but we have no way to hide our UI",
+			"dead players watching their teammates are bored and confused"
+		],
+		prompt: "Design the spectator interface for this game, covering three audiences: dead players watching teammates, casual viewers, and tournament broadcasts. For each, list what they need to understand: the score, both teams' resources and positions, who is alive, ability and ultimate readiness, and where the next fight is likely. Replace the first-person HUD with a balanced layout that shows both sides, uses team colours consistently and leaves the centre of the screen for action. Give observers tools: switching player views, a free camera, an overhead map, a highlight of current fights, picture-in-picture and replay of recent moments. For broadcasts, provide a clean feed option with no UI, data that external overlays can read, and safe areas for a broadcaster's graphics. Decide what information to delay or hide to prevent ghosting, where watchers pass information to players. Make everything readable at stream resolution.",
+		why: "Naming three distinct audiences prevents a single compromise that serves none of them. Asking for a clean feed, readable data and anti-ghosting measures covers the needs of tournaments, which a game team rarely thinks about until the first event.",
+		watchOut: "Spectator tools take real work and may not pay off if the game is not watched. Start with what dead players and streamers need before building full broadcast tooling.",
+		related: [
+			"scoreboard-design",
+			"kill-feed",
+			"minimap-and-compass",
+			"hud-information-hierarchy",
+			"ui-clutter-budget"
+		],
+		tags: [
+			"spectating",
+			"esports",
+			"broadcast",
+			"hud",
+			"multiplayer"
+		]
+	},
+	{
+		id: "death-recap",
+		name: "Death Recap",
+		aka: [
+			"killcam",
+			"damage breakdown",
+			"death screen",
+			"killed by summary",
+			"cause of death"
+		],
+		origin: "Competitive multiplayer and action game interface practice",
+		domains: ["games", "design"],
+		intents: ["explain", "structure"],
+		oneLiner: "Show the player what killed them, how and from where, quickly enough to learn from it and briefly enough not to delay the next attempt.",
+		useWhen: [
+			"I died and have no idea what hit me",
+			"players think the game cheated when they lose",
+			"people complain about one-shots that were actually several hits",
+			"nobody learns from dying, they just repeat the same mistake",
+			"the death screen takes so long players quit instead of retrying"
+		],
+		prompt: "Design the recap shown when the player dies in this game. Show the killer, the attack or ability that dealt the final blow, and a breakdown of damage taken over the last few seconds by source, type and amount, including damage over time and environmental damage. Consider a short replay from the killer's view or an overhead view, and say how much time it costs. Answer the questions players actually ask: where were they, why did I not see them, how much health did they have left. Flag unusual causes clearly, such as fall damage or a teammate. In competitive games, check that the replay does not reveal information the player should not have, and that it matches what the server decided rather than a client-side guess. Keep it skippable and make respawn or retry available immediately. In single-player games, use the recap to point to a counter, such as the attack that can be dodged.",
+		why: "Focusing on the questions players ask after dying turns frustration into learning. Requiring the replay to match the server and avoid leaking information addresses the specific ways recaps erode trust in online games.",
+		watchOut: "Recaps can expose netcode discrepancies, such as a killcam showing a different moment from what the victim saw, which can feed complaints. Explaining latency honestly is better than hiding it.",
+		related: [
+			"fast-retry",
+			"lag-compensation",
+			"damage-direction-indicators",
+			"post-match-summary",
+			"hit-markers"
+		],
+		tags: [
+			"death",
+			"feedback",
+			"learning",
+			"ui",
+			"combat"
+		]
+	},
+	{
+		id: "fast-retry",
+		name: "Fast Retry",
+		aka: [
+			"instant restart",
+			"death to retry time",
+			"quick respawn",
+			"retry loop",
+			"checkpoint restart"
+		],
+		origin: "Action and precision platformer design practice, where very short restart times make high difficulty tolerable",
+		domains: ["games", "design"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Cut the time from failing to trying again down to seconds, removing reloads, unskippable sequences and long walks back, so difficulty feels like practice rather than punishment.",
+		useWhen: [
+			"every death means a loading screen and a walk back to the boss",
+			"players quit after dying a few times even though the challenge is fair",
+			"the cutscene before the fight plays every time I retry",
+			"the restart menu takes four button presses",
+			"testers say the game is too hard but the failures are short"
+		],
+		prompt: "Measure and shorten the failure loop in this game. For each kind of failure, such as death, mission fail or puzzle reset, time every step from the moment of failure to the moment the player regains control: death animation, fade, menu, load, cutscene, walk back and setup. Set a target for each challenge type based on how often players are expected to fail, with very short targets for challenges meant to be retried many times. Then propose fixes in order of impact: skip or shorten death sequences after the first time, place checkpoints immediately before hard sections, skip pre-fight cutscenes on retry, keep the level in memory and reset its state instead of reloading, and offer a one-button restart. Say what state must be reset and what should persist, such as collected items or progress inside a long fight. Finish with a stopwatch table of each failure before and after.",
+		why: "Timing each step separately exposes the hidden costs that add up to long retries. Tying the target to how often failure is expected keeps fast retry focused on the places that need it.",
+		watchOut: "Some designs use the cost of failure deliberately to give weight to decisions, such as survival or roguelike games. Shorten waste, not stakes, and check that a faster loop does not encourage mindless repetition.",
+		related: [
+			"death-recap",
+			"difficulty-curve-pacing",
+			"flow-state",
+			"boot-to-gameplay",
+			"save-system-ux"
+		],
+		tags: [
+			"difficulty",
+			"pacing",
+			"checkpoints",
+			"loading",
+			"game design"
+		]
+	},
+	{
+		id: "photosensitivity-safety",
+		name: "Photosensitivity Safety",
+		aka: [
+			"flash limits",
+			"Harding test",
+			"seizure safety",
+			"photosensitive epilepsy guidelines",
+			"flash and pattern testing"
+		],
+		origin: "Broadcast guidelines on flashing and patterns for photosensitive epilepsy, and the Harding analyser used to test video; the WCAG three-flash rule applies the same idea to digital content",
+		domains: ["games", "design"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Find and fix flashing lights, rapid luminance changes, saturated red flashes and high-contrast moving patterns that can trigger seizures, and test the game against established flash limits.",
+		useWhen: [
+			"the explosion effects strobe white across the whole screen",
+			"we got a warning from a platform about flashing content",
+			"the lightning storm flickers very quickly",
+			"our UI flashes red rapidly at low health",
+			"a tester said a moving striped pattern made them feel unwell"
+		],
+		prompt: "Review this game for photosensitivity risk. List every source of flashing or rapid change: explosions, muzzle flashes, lightning, damage flashes, low-health pulses, screen shake with bright light, strobing UI, transitions, and high-contrast stripes or patterns that move, scroll or rotate. For each, estimate how often it flashes per second, how much of the screen it covers, and how large the luminance change is, and flag any that may exceed about three flashes in a second over a significant area, any saturated red flashes and any regular moving patterns. Propose fixes that preserve intent: lower the intensity, reduce the area, slow or smooth the change, or replace a flash with a non-flashing cue. Add a setting that reduces flashes and screen effects, and avoid relying on it as the only fix. Recommend testing captured gameplay with a recognised flash analyser, especially combat-heavy scenes and cinematics, and note that a seizure warning screen does not replace fixing the content.",
+		why: "Breaking risk into frequency, area, luminance change, red and patterns mirrors how the established guidelines work. Asking for fixes that preserve intent, and for testing with an analyser on real captures, makes the result actionable rather than a vague warning.",
+		watchOut: "This is a starting point, not a certification. Estimates from descriptions are unreliable; only measured analysis of real footage shows whether content passes. Some markets and platforms have specific requirements.",
+		related: [
+			"game-accessibility-options",
+			"accessibility-audit",
+			"meta-ui-screen-effects",
+			"low-health-warning",
+			"ui-motion-timing"
+		],
+		tags: [
+			"accessibility",
+			"safety",
+			"epilepsy",
+			"vfx",
+			"testing"
+		]
+	},
+	{
+		id: "redundant-encoding",
+		name: "Redundant Encoding",
+		aka: [
+			"never colour alone",
+			"dual coding",
+			"shape and colour coding",
+			"colour-independent design",
+			"colour plus icon"
+		],
+		origin: "Information design and accessibility guidance, including the WCAG criterion on use of colour",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Carry every important distinction in at least two channels, such as colour plus shape, icon, pattern, position or text, so it survives colour blindness, poor screens, bright rooms and quick glances.",
+		useWhen: [
+			"colour-blind players cannot tell the enemy team from their own",
+			"item rarity is only shown by the colour of the border",
+			"the red and green status lights look the same on some monitors",
+			"our colour-blind filter breaks the art and still does not help much",
+			"players misread the map because objectives differ only in colour"
+		],
+		prompt: "Audit this game for information that depends on colour alone. List every place colour carries meaning: teams, friend or foe, rarity, status effects, health states, map markers, puzzle elements, damage types, and buttons or traffic-light indicators. For each, propose a second channel that works without colour: a distinct shape, an icon, a pattern or texture, a position, an outline style, a label or a sound. Make the shapes distinguishable at the smallest size they appear and in motion. Then check the colours themselves: simulate common colour vision deficiencies, view in greyscale, and check contrast against the busiest backgrounds. Prefer fixing the core design over adding a filter, and where a colour-blind setting still helps, offer custom colours for key categories, such as enemy and ally outlines, instead of a whole-screen filter. Finish with a list of the distinctions ranked by how critical they are to play.",
+		why: "Asking for a second channel per distinction makes the fix concrete rather than a palette tweak. The greyscale check and the preference for design fixes over filters reflect what works in practice, since full-screen filters often distort the art without fixing the problem.",
+		watchOut: "Adding shapes and icons everywhere adds clutter. Prioritise the distinctions that matter in fast play, and let others rely on context or text.",
+		related: [
+			"game-accessibility-options",
+			"rarity-colour-coding",
+			"high-contrast-mode",
+			"icon-language",
+			"gestalt-principles"
+		],
+		tags: [
+			"accessibility",
+			"colour",
+			"colour blindness",
+			"ui",
+			"readability"
+		]
+	},
+	{
+		id: "high-contrast-mode",
+		name: "High-Contrast Mode",
+		aka: [
+			"high contrast option",
+			"contrast mode",
+			"low vision mode",
+			"character outline mode",
+			"flat colour highlighting"
+		],
+		origin: "Operating system accessibility features and game accessibility practice for low-vision players",
+		domains: ["games", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "An option that strips the scene down to clear, contrasting categories, such as player, enemies, interactables and terrain, each rendered in bold, solid colour against a muted background, for players who cannot pick out detail.",
+		useWhen: [
+			"low-vision players cannot find enemies in the dark levels",
+			"players with poor eyesight cannot tell what they can interact with",
+			"the art is beautiful but everything blends into the background",
+			"we only have a brightness slider for visibility issues",
+			"text in the menus is grey on dark grey"
+		],
+		prompt: "Design a contrast option for this game aimed at low-vision players. Define the categories that matter for play, such as the player character, allies, enemies, hazards, interactables, collectibles and walkable ground, and render each in a solid, bold colour or outline against a desaturated or dimmed world. Let players choose the colour for each category and the strength of the background dimming. Extend it to the UI: raise text contrast, add solid backplates behind text, thicken outlines and make focus states unmistakable. Specify the technical approach, such as a material override, a post-process using object IDs or stencil, or outline shaders, and which objects need tagging. Check that hazards and enemies remain distinct from each other and visible in every lighting condition. Make the mode toggle easily, preview it live and save it with the profile. Finish with testing by players with low vision, not just simulations.",
+		why: "Categorising what matters for play gives the mode a purpose beyond raising contrast. Asking for custom colours, a UI pass and a technical plan for tagging objects makes it buildable rather than a single slider.",
+		watchOut: "The mode changes how the game looks dramatically, so art teams may resist it. It does not replace good default contrast, and it needs maintenance as new content is added.",
+		related: [
+			"redundant-encoding",
+			"game-accessibility-options",
+			"text-scrims-and-backplates",
+			"interactable-highlighting",
+			"live-settings-preview"
+		],
+		tags: [
+			"accessibility",
+			"low vision",
+			"contrast",
+			"rendering",
+			"settings"
+		]
+	},
+	{
+		id: "hold-toggle-alternatives",
+		name: "Hold and Toggle Alternatives",
+		aka: [
+			"hold versus toggle",
+			"toggle aim",
+			"toggle sprint",
+			"hold to press alternatives",
+			"button mashing alternatives"
+		],
+		origin: "Game accessibility guidance on reducing sustained and repetitive input",
+		domains: ["games", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Offer toggles in place of holds and single presses or holds in place of rapid mashing, so actions that demand sustained or repetitive input do not exclude players with limited strength, endurance or dexterity.",
+		useWhen: [
+			"my hand hurts after holding the sprint button for an hour",
+			"players with motor impairments cannot get through the quick-time events",
+			"the escape sequence requires mashing a button as fast as possible",
+			"aiming needs a trigger held down for the whole fight",
+			"some players asked for toggle crouch and we have no setting for it"
+		],
+		prompt: "Audit this game for inputs that demand sustained or repeated effort. List every hold, such as aim, sprint, crouch, block, charge and interact, and every mashing or rapid input, such as quick-time events, struggle sequences and rapid fire. For each, decide whether a toggle, a single press, an automatic option or an adjustable timing works, and what has to change in the design to support it, such as how a toggle ends when the context changes. Define edge cases: what happens to toggled aim when reloading, to toggled sprint when stopping, or to toggles during cutscenes and menus. Keep the default for players who prefer holding, and offer per-action settings rather than one global switch. Separately, check hold-to-confirm actions and long holds in menus for an adjustable duration. Finish with a table of each action, its current input, the alternative and any design implications.",
+		why: "Working action by action, with the edge cases for each toggle, avoids alternatives that break in ordinary play. Per-action settings fit the reality that players need different help for different inputs.",
+		watchOut: "Some designs depend on holding as a cost, such as stamina or tension. Decide whether the alternative changes difficulty and whether that matters, rather than refusing the option outright.",
+		related: [
+			"game-accessibility-options",
+			"hold-to-confirm",
+			"input-buffering",
+			"controller-focus-navigation",
+			"settings-menu-organisation"
+		],
+		tags: [
+			"accessibility",
+			"controls",
+			"motor",
+			"input",
+			"settings"
+		]
+	},
+	{
+		id: "ui-sound-design",
+		name: "UI Sound Design",
+		aka: [
+			"menu sounds",
+			"earcons",
+			"interface audio",
+			"UI audio feedback",
+			"navigation sounds"
+		],
+		origin: "Interface sound design practice; earcons are a term from auditory display research for abstract, structured interface sounds",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "A consistent family of short interface sounds for move, select, back, error, success and notifications, mixed to support the game rather than tire the player.",
+		useWhen: [
+			"the menu sounds are irritating after a few minutes",
+			"every button makes the same click",
+			"players cannot tell from the sound whether an action worked",
+			"the menus feel dead and quiet",
+			"the notification sound is louder than the dialogue"
+		],
+		prompt: "Design the interface sound set for this game. List the events that need sounds: focus move, select, back, tab switch, slider change, error or refusal, purchase, equip, notifications by priority, and achievements. Build them as a family with a shared character drawn from the game's world, and use pitch, length and direction to encode meaning, such as rising for confirm, falling for back and a distinct timbre for errors. Keep frequent sounds very short and quiet so they do not fatigue, and use small random variation on repeated sounds. Define how the menu mix sits under music and voice, how sounds behave during pause, and how they duck or are ducked by other audio. Include a separate UI volume setting. Check that critical cues are paired with visual feedback for deaf and hard-of-hearing players, and that sounds are distinguishable on small speakers.",
+		why: "Treating sounds as a family that encodes meaning, rather than one file per button, produces audio that teaches as well as decorates. Calling out frequency and fatigue directs effort to the sounds players hear thousands of times.",
+		watchOut: "Stylised UI sounds can clash with the world or feel dated quickly. Test the full set over long sessions, since fatigue only shows up over time.",
+		related: [
+			"feedback-layering",
+			"instant-feedback",
+			"randomised-sound-variation",
+			"adaptive-music",
+			"ui-motion-timing"
+		],
+		tags: [
+			"audio",
+			"ui",
+			"feedback",
+			"menus",
+			"sound design"
+		]
+	},
+	{
+		id: "ui-motion-timing",
+		name: "UI Motion Timing",
+		aka: [
+			"animation durations",
+			"skippable UI animation",
+			"stagger timing",
+			"menu transition speed",
+			"interface motion"
+		],
+		origin: "Interface motion design practice and animation principles applied to menus and HUDs",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Choose durations, easing and stagger for interface animation so it explains change and feels responsive, and never makes the player wait to act.",
+		useWhen: [
+			"the menus look nice but feel slow",
+			"I cannot press anything until the panel finishes sliding in",
+			"the list items fade in one by one and it takes ages",
+			"some screens animate quickly and others slowly",
+			"players with motion sensitivity find the menus uncomfortable"
+		],
+		prompt: "Set motion timing rules for this game's interface. Define a small scale of durations, such as very short for focus changes, short for panels and medium for full-screen transitions, and a small set of easing curves, and apply them consistently. Make every animation interruptible: the player can act on the destination as soon as input arrives, and a second press skips to the end rather than queueing. Use stagger for lists sparingly with a total cap, so long lists do not take longer than short ones. Check every animation that blocks input and remove the block or shorten it. Make motion explain spatial relationships, such as panels sliding from where they came from. Add a reduced motion option that replaces large movements with fades or cuts, and respect platform settings where available. Finish with a list of every blocking animation and its new duration.",
+		why: "A shared duration scale and interruptibility rule fix the inconsistency and sluggishness that make menus feel slow. Asking for a list of blocking animations finds the specific places that waste the player's time.",
+		watchOut: "Too little motion can make changes hard to follow. The goal is purposeful motion, not none, and timing that feels right varies with hardware and frame rate.",
+		related: [
+			"easing-curves",
+			"screen-transitions",
+			"animation-principles",
+			"perceived-performance",
+			"ui-sound-design"
+		],
+		tags: [
+			"animation",
+			"ui",
+			"motion",
+			"menus",
+			"responsiveness"
+		]
+	},
+	{
+		id: "screen-transitions",
+		name: "Screen Transitions",
+		aka: [
+			"menu transitions",
+			"spatial navigation model",
+			"shared element transitions",
+			"menu flow continuity",
+			"navigation animation"
+		],
+		origin: "Interface motion design practice on spatial continuity between screens",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Make moving between menus and screens reflect a consistent spatial model, so players always know where they came from, where they are and how to get back.",
+		useWhen: [
+			"players get lost in the menus",
+			"every screen just cuts to the next and it feels disjointed",
+			"going back takes you somewhere unexpected",
+			"tabs slide left in one menu and right in another",
+			"the menu structure feels like a maze"
+		],
+		prompt: "Define the spatial model of this game's menus and the transitions that express it. Map every screen and how players reach it, and decide the model: tabs side by side that slide horizontally, depth that pushes forward and pops back, overlays that rise over the current screen. Make the direction of each transition match the model, so going deeper always moves one way and back always reverses it. Use shared elements to connect related screens, such as an item icon that grows into the detail view. Keep the back button behaviour consistent and predictable, returning to the previous screen with focus on the element the player left. Make transitions short and interruptible. Check edge cases: deep links from notifications, returning from gameplay, and controller and mouse paths. Finish with a diagram of the navigation and the transition for each edge.",
+		why: "Starting from a spatial model gives each transition a reason, which keeps them consistent. Requiring focus restoration on back and handling deep links prevents the disorientation that makes menus feel like a maze.",
+		watchOut: "Elaborate transitions add implementation cost and can slow things down. Consistency matters more than spectacle, and a simple cut is better than a misleading slide.",
+		related: [
+			"ui-motion-timing",
+			"screen-stack",
+			"controller-focus-navigation",
+			"menu-depth-flattening",
+			"focus-management"
+		],
+		tags: [
+			"navigation",
+			"menus",
+			"motion",
+			"ui",
+			"information architecture"
+		]
+	}
+];
+// src/data/concepts/gameuitech.ts
+var gameUiTech = [
+	{
+		id: "game-ui-style-guide",
+		name: "Game UI Style Guide",
+		aka: [
+			"UI art bible",
+			"UI style sheet",
+			"HUD style guide",
+			"UI visual language document"
+		],
+		origin: "Game art direction practice, where an art bible fixes the visual rules for a project; applied to interface art and kept alongside design system practice from software",
+		domains: ["games", "design"],
+		intents: ["structure", "plan"],
+		oneLiner: "A living document that fixes the visual rules of a game's interface, from type scale and colour roles to panel shapes, states and motion, so every screen looks like it came from the same hand.",
+		useWhen: [
+			"every menu looks like a different artist made it",
+			"new screens keep inventing their own button styles",
+			"we argue about the same shade of red on every screen",
+			"outsourced UI comes back looking nothing like ours",
+			"the HUD and the menus feel like two different games"
+		],
+		prompt: "Write a UI style guide for this game that another artist could follow without asking me questions. Start with the intent: three to five words for how the interface should feel and how it relates to the world, such as in-fiction device, clean overlay or hand-made paper. Then fix the rules in this order: colour roles (not just swatches, but which colour means interactive, selected, disabled, danger, rarity and so on, with contrast checked against busy backgrounds), the type scale with a minimum size per platform, spacing on a grid, panel and frame construction, iconography rules, every button and list item state (default, focused, pressed, disabled, selected), and motion timings. For each rule give a do and a don't example drawn from our existing screens. Mark which rules are fixed and which are open to a screen's needs. Finish with the three most inconsistent existing screens and what they would change to comply.",
+		why: "Asking for colour roles and component states rather than a mood board forces the rules that actually drift between screens. Do and don't examples from real screens make the guide enforceable instead of aspirational.",
+		watchOut: "A guide written before the core screens exist tends to be wrong. Draft it from two or three finished screens, then revise; a guide nobody updates becomes a museum piece that artists quietly ignore.",
+		related: [
+			"icon-language",
+			"game-typography",
+			"design-system-governance",
+			"theming-and-dark-mode",
+			"visual-hierarchy"
+		],
+		tags: [
+			"ui",
+			"art direction",
+			"style guide",
+			"consistency",
+			"visual design"
+		]
+	},
+	{
+		id: "nine-slice-scaling",
+		name: "Nine-Slice Scaling",
+		aka: [
+			"9-slice",
+			"nine-patch",
+			"9-patch",
+			"sliced sprites",
+			"border scaling"
+		],
+		origin: "Long-standing sprite and interface technique, known as nine-patch on Android and sliced sprites in game engines",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Split a panel or button image into a three by three grid so the corners stay fixed, the edges stretch or tile in one direction and only the centre fills, letting one small texture draw boxes of any size without distortion.",
+		useWhen: [
+			"the button corners get blurry and stretched when the text is longer",
+			"we export a separate panel image for every size of dialogue box",
+			"the frame border looks thicker on wide panels than on narrow ones",
+			"our UI textures are using far too much memory for simple boxes",
+			"the ornate border warps when the window resizes"
+		],
+		prompt: "Review the panels, buttons and frames in this game's UI and specify how each should be built as a sliced sprite. For each asset give the border insets in pixels, whether edges and centre should stretch or tile (tile anything with a repeating pattern, stretch flat gradients), the minimum size below which the corners would overlap, and whether the centre should be drawn at all or left hollow to save fill. Flag art that cannot be sliced cleanly, such as diagonal gradients, ornaments in the middle of an edge or drop shadows that differ per side, and suggest how to redraw it so it can. Check the pixels-per-unit or reference resolution so borders stay the same physical thickness at every screen scale and on high-density displays. List which existing per-size images can be deleted once slicing is in place.",
+		why: "Naming the stretch versus tile choice and the minimum size catches the two usual artefacts, smeared patterns and overlapping corners. Asking which art cannot be sliced pushes the fix back to the artist instead of hiding it in code.",
+		watchOut: "Slicing suits frames and flat fills; richly painted panels with unique detail across the whole surface still need bespoke art or layered pieces.",
+		related: [
+			"ui-atlasing-and-batching",
+			"anchors-and-aspect-ratios",
+			"game-ui-style-guide",
+			"overdraw"
+		],
+		tags: [
+			"ui",
+			"sprites",
+			"textures",
+			"layout",
+			"technical art"
+		]
+	},
+	{
+		id: "ui-atlasing-and-batching",
+		name: "UI Atlasing and Batching",
+		aka: [
+			"sprite atlas",
+			"texture atlas for UI",
+			"UI draw call batching",
+			"canvas rebuild cost"
+		],
+		origin: "Real-time rendering practice applied to interface rendering; engines batch UI geometry that shares a material and texture",
+		domains: ["games", "engineering"],
+		intents: ["diagnose", "structure"],
+		oneLiner: "Pack UI sprites that appear together into shared texture atlases and arrange the hierarchy so neighbouring elements share a material, letting the renderer draw a whole screen in a few batches instead of hundreds.",
+		useWhen: [
+			"opening the inventory drops the frame rate on console",
+			"the profiler shows hundreds of draw calls just for the HUD",
+			"one number ticking up makes the whole UI rebuild every frame",
+			"the menu stutters when the list scrolls",
+			"mobile builds run hot while the player is sitting in menus"
+		],
+		prompt: "Profile this game's UI rendering and produce a plan to cut its draw calls and rebuild cost. First measure: draw calls and batches per screen, which elements break batches (a different texture, material, mask or a text element sandwiched between sprites), and which canvases or layers rebuild every frame and why. Then plan the atlases by usage, not by folder: group sprites that are on screen together, keep always-visible HUD sprites in a small atlas of their own, and keep rarely seen screens out of the resident atlas so memory stays low. Reorder sibling elements so draws with the same texture are contiguous. Split frequently changing elements, such as timers, health and ammo, onto their own canvas or layer so they do not dirty static ones. Check masks, effects and fonts, which commonly break batching. Give expected draw counts before and after for the three heaviest screens.",
+		why: "Separating draw calls from rebuild cost targets both common causes of UI slowdown. Planning atlases by what appears together, rather than by asset folder, is the distinction that actually reduces batch breaks.",
+		watchOut: "Huge atlases waste memory and can bloat downloads when one sprite changes. Measure on target hardware; on some platforms the CPU cost of layout and rebuilds matters far more than the draw count.",
+		related: [
+			"draw-calls-and-state-changes",
+			"instancing-and-batching",
+			"nine-slice-scaling",
+			"retained-vs-immediate-mode-ui",
+			"ui-layering-and-draw-order"
+		],
+		tags: [
+			"ui",
+			"performance",
+			"rendering",
+			"textures",
+			"optimisation"
+		]
+	},
+	{
+		id: "retained-vs-immediate-mode-ui",
+		name: "Retained vs Immediate Mode UI",
+		aka: [
+			"IMGUI",
+			"immediate mode GUI",
+			"retained mode GUI",
+			"scene graph UI"
+		],
+		origin: "Graphics and tools programming; immediate mode interfaces were popularised in game tooling by programmers looking for simpler debug and editor UI",
+		domains: ["games", "engineering"],
+		intents: ["decide", "explain"],
+		oneLiner: "Choose between a UI that keeps a persistent tree of widgets and updates it on change (retained) and one that rebuilds the interface from game state every frame in code (immediate), knowing each suits different jobs.",
+		useWhen: [
+			"our debug menus take forever to build in the editor",
+			"the UI and the game state keep falling out of sync",
+			"artists cannot touch the menus because they are all code",
+			"we are picking a UI framework for the new engine",
+			"animating menu transitions is painful in our tools UI"
+		],
+		prompt: "Recommend retained or immediate mode UI for each part of this project, and explain the trade. Retained mode keeps a widget tree that persists between frames: it suits player-facing screens where artists lay things out visually, where animation, styling, accessibility and localisation matter, and where only changes should cost time. Immediate mode describes the UI in code each frame directly from state: it suits debug overlays, cheat menus, editor tools and profilers, where programmers want zero synchronisation bugs and fast iteration. For each area of our UI, give the choice and the reasons, the cost of state synchronisation in retained mode and how we would bind data to avoid stale displays, and the per-frame cost and lack of artist control in immediate mode. Note where a hybrid works, such as immediate style code on top of a retained renderer. Finish with how the choice affects controller navigation and screen readers.",
+		why: "Framing the choice per area of the project, rather than once for the whole game, reflects how most studios actually work. Naming synchronisation and artist control as the real costs keeps the answer away from a performance-only debate.",
+		watchOut: "The labels describe the programming model, not the renderer; many immediate mode libraries cache heavily underneath, and many retained systems are driven from code. Judge the actual library.",
+		related: [
+			"ui-data-binding",
+			"ui-atlasing-and-batching",
+			"screen-stack",
+			"controller-focus-navigation"
+		],
+		tags: [
+			"ui",
+			"architecture",
+			"tools",
+			"game programming",
+			"frameworks"
+		]
+	},
+	{
+		id: "ui-data-binding",
+		name: "UI Data Binding",
+		aka: [
+			"view models for game UI",
+			"MVVM for games",
+			"reactive UI binding",
+			"UI observers"
+		],
+		origin: "Software interface architecture such as Model-View-ViewModel, adapted to game engines and their UI frameworks",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Connect UI widgets to a view model that exposes display-ready values and change notifications, so screens update when game state changes without the UI reaching into gameplay objects every frame.",
+		useWhen: [
+			"the health bar sometimes shows the old value after respawning",
+			"every UI script polls the player object in its update loop",
+			"changing the inventory code breaks three menus",
+			"the UI crashes when the object it was looking at is destroyed",
+			"we cannot test the menus without running the whole game"
+		],
+		prompt: "Design a data binding layer for this game's UI. For each screen, define a view model that exposes exactly what the screen shows, already formatted for display: localised strings, percentages, colour states, can-afford flags. Specify which game systems feed each view model and how: events or observable properties for values that change occasionally, a single per-frame read only for truly continuous values such as a moving reticle. Cover lifetime: subscribe when a screen opens, unsubscribe when it closes, and handle the source object being destroyed or swapped, such as on respawn or character change. Say how lists are bound so adding one item does not rebuild the whole list. Keep logic and formatting out of the widgets and out of gameplay code. Finish with how to drive each screen from fake view model data, so UI can be built and tested without gameplay running.",
+		why: "Insisting on display-ready values and explicit lifetimes targets the stale values and dangling references that cause most UI bugs. Driving screens from fake data gives UI artists independence, which is the payoff studios notice.",
+		watchOut: "A heavy binding framework adds indirection and garbage collection cost; for a small game, a few clear events may be enough. Binding everything per frame recreates polling with extra steps.",
+		related: [
+			"mvvm-architecture",
+			"observer-pattern",
+			"retained-vs-immediate-mode-ui",
+			"screen-stack",
+			"client-state-management"
+		],
+		tags: [
+			"ui",
+			"architecture",
+			"data binding",
+			"game programming",
+			"mvvm"
+		]
+	},
+	{
+		id: "screen-stack",
+		name: "Screen Stack",
+		aka: [
+			"UI navigation stack",
+			"menu stack",
+			"modal management",
+			"UI layer stack",
+			"pushdown UI state"
+		],
+		origin: "Common game UI architecture, related to pushdown automata and navigation stacks in mobile frameworks",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Manage screens as a stack where opening pushes, back pops, and the top screen owns input and focus, with explicit rules for which layers sit above the stack, such as notifications and system dialogues.",
+		useWhen: [
+			"pressing back from the shop takes the player to the wrong menu",
+			"two popups open at once and both take input",
+			"the pause menu opens on top of the inventory and the game unpauses when you close it",
+			"the controller loses focus after a dialogue box closes",
+			"a disconnect message appears behind the settings screen"
+		],
+		prompt: "Design the screen management for this game's UI. Model screens as a stack: opening a screen pushes it, back pops it, and only the top screen receives input and holds focus. Define layers that sit outside the main stack, such as the HUD beneath it, and toasts, system dialogues and connection errors above it, with a priority for which one wins input. For each screen specify: whether it is full screen or a modal over the one below, whether the screen below keeps rendering or updating, whether it pauses gameplay, what back does, and where focus goes when it is revealed again (restore the last focused element, never reset to the top). Cover replace operations, such as going from title to gameplay, clearing the stack on load, and what happens when a system event interrupts mid-transition. List current bugs in our menus that this model would fix.",
+		why: "Most menu bugs are ownership bugs: who has input, who has focus, who decides pause. Making each screen declare those properties turns scattered edge cases into a table that can be checked.",
+		watchOut: "Some flows are not stacks, such as tabbed hubs and branching wizards; model those as a single screen with internal state rather than forcing pushes and pops.",
+		related: [
+			"controller-focus-navigation",
+			"focus-management",
+			"ui-data-binding",
+			"pause-menu-design",
+			"notification-queue"
+		],
+		tags: [
+			"ui",
+			"architecture",
+			"navigation",
+			"menus",
+			"input"
+		]
+	},
+	{
+		id: "anchors-and-aspect-ratios",
+		name: "Anchors and Aspect Ratios",
+		aka: [
+			"resolution-independent layout",
+			"UI anchoring",
+			"UI scaling modes",
+			"reference resolution"
+		],
+		origin: "Game engine UI layout systems, which anchor elements to screen edges and scale from a reference resolution",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Lay out the interface by anchoring each element to the edge or centre it belongs to and scaling from a reference resolution, so it holds together on every screen shape and size instead of only the one it was designed on.",
+		useWhen: [
+			"the HUD looks fine on my monitor but overlaps on a laptop",
+			"on tablets the buttons drift into the middle of the screen",
+			"the minimap gets cut off on some phones",
+			"everything is tiny on a 4K screen and huge on the Steam Deck",
+			"we only ever test at 1920 by 1080"
+		],
+		prompt: "Audit this game's UI layout for resolution and aspect ratio independence. For each HUD element and screen, state what it should be anchored to (a corner, an edge, the centre, or another element), its pivot, and whether it should scale with screen height, width or the smaller dimension. Choose a reference resolution and scaling mode and justify it. Test at a matrix of shapes: 16:9, 16:10, 4:3, 21:9, tall phone portrait and landscape, and handheld. Also test at several pixel densities. For each failure, say whether the fix is the anchor, the scaling mode, a layout group that reflows, or a separate layout variant for that shape. Respect the platform safe area on top of the anchors. Finish with a list of screenshots to capture in automated tests so regressions are caught.",
+		why: "Asking what each element is anchored to, not just where it sits, gets at the cause of drifting and overlapping UI. A fixed test matrix of shapes prevents the habit of only checking one monitor.",
+		watchOut: "Pure scaling keeps proportions but can make text unreadably small on small screens; some layouts need genuinely different arrangements per device, not one stretched design.",
+		related: [
+			"safe-area",
+			"ultrawide-support",
+			"responsive-breakpoints",
+			"nine-slice-scaling",
+			"legibility-at-distance"
+		],
+		tags: [
+			"ui",
+			"layout",
+			"resolution",
+			"multiplatform",
+			"hud"
+		]
+	},
+	{
+		id: "ultrawide-support",
+		name: "Ultrawide Support",
+		aka: [
+			"21:9 support",
+			"32:9 support",
+			"ultrawide HUD",
+			"Hor+ field of view"
+		],
+		origin: "PC game development practice as 21:9 and wider monitors became common among players",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Make the game work on very wide monitors by widening the view without cropping it, keeping the HUD within comfortable eye travel, and handling cutscenes, menus and 2D art that were authored for 16:9.",
+		useWhen: [
+			"players with wide monitors get black bars on the sides",
+			"the health bar is so far left on a 21:9 screen nobody sees it",
+			"the image looks zoomed in and cropped on wide screens",
+			"cutscenes stretch or show the edge of the set",
+			"reviews complain the PC port does not support wide monitors"
+		],
+		prompt: "Write an ultrawide plan for this game covering 21:9 and 32:9. For the camera, use horizontal-plus field of view so wider screens see more at the sides rather than cropping the top and bottom; check that gameplay balance, fog of war and level boundaries still hold with the extra view. For the HUD, offer a setting that constrains HUD elements to a 16:9 or user-chosen box in the centre, because anchoring to the far edges forces large eye and head movement. For menus, keep content centred and extend backgrounds rather than stretching layouts. For cutscenes, decide per scene between pillarboxing, extending the frame, or reframing, and check for exposed set edges or pop-in at the sides. For 2D art and full-screen effects such as vignettes, check they extend or tile. List what must be tested and at which resolutions.",
+		why: "Separating camera, HUD, menus, cutscenes and full-screen art covers the five places ultrawide breaks. The HUD constraint setting answers the real complaint, eye travel, rather than just making it fit.",
+		watchOut: "A wider view can be a competitive advantage in multiplayer; some games cap the field of view for fairness, and that choice should be explicit rather than accidental.",
+		related: [
+			"anchors-and-aspect-ratios",
+			"peripheral-glanceability",
+			"hud-customisation",
+			"safe-area"
+		],
+		tags: [
+			"ui",
+			"pc",
+			"resolution",
+			"hud",
+			"camera"
+		]
+	},
+	{
+		id: "split-screen-ui",
+		name: "Split-Screen UI",
+		aka: [
+			"local co-op UI",
+			"couch co-op HUD",
+			"per-viewport HUD",
+			"shared screen UI"
+		],
+		origin: "Console local multiplayer tradition, where each player gets a viewport on one shared screen",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Design the interface so it works when the screen is divided between two to four players, with each viewport readable, each player's menus and prompts clearly theirs, and shared screens handled without one player blocking the others.",
+		useWhen: [
+			"in two-player mode the HUD text is unreadable",
+			"player two cannot tell which prompt is for them",
+			"opening the inventory pauses the game for everyone",
+			"the HUD was designed for one full screen and we bolted on co-op",
+			"subtitles cover both players' views in local co-op"
+		],
+		prompt: "Specify how this game's UI should work in split-screen for two, three and four players. For each HUD element decide whether it is per player inside the viewport, shared and placed across the split, or dropped in split mode; scale per-viewport text so it still meets minimum legibility at the smaller size rather than shrinking with the viewport. Give each player a consistent colour or icon used on their viewport border, prompts and cursor. Define which screens open inside a player's viewport without pausing, which take over the whole screen and pause everyone, and who can dismiss them. Decide how shared information is shown once, such as subtitles, timers and objectives. Cover controller assignment, a player joining or dropping mid-session, and vertical versus horizontal splits for two players. List which screens need redesign rather than scaling.",
+		why: "Asking per element whether it is per player, shared or dropped forces the triage that bolted-on co-op skips. Pause and ownership rules address the friction players actually argue about on the sofa.",
+		watchOut: "Some full-screen interfaces, such as large maps or skill trees, cannot fit a quarter screen; accept a pausing full-screen view for those rather than an unreadable miniature.",
+		related: [
+			"legibility-at-distance",
+			"screen-stack",
+			"anchors-and-aspect-ratios",
+			"ten-foot-ui",
+			"controller-focus-navigation"
+		],
+		tags: [
+			"ui",
+			"multiplayer",
+			"co-op",
+			"hud",
+			"console"
+		]
+	},
+	{
+		id: "vr-ui-placement",
+		name: "VR UI Placement",
+		aka: [
+			"VR comfort zones",
+			"wrist UI",
+			"world-locked UI",
+			"head-locked UI",
+			"XR interface placement"
+		],
+		origin: "Virtual reality design guidance from headset makers and developers, built on human field of view and comfortable viewing distances",
+		domains: ["games", "design"],
+		intents: ["plan", "decide"],
+		oneLiner: "Place interface in virtual reality at comfortable depths and angles, choosing for each element whether it is fixed to the world, the body, the hand or the head, because a flat overlay glued to the face causes strain and discomfort.",
+		useWhen: [
+			"players say the menu in our headset game makes their eyes hurt",
+			"the health number is stuck to the face and feels wrong",
+			"menus appear behind walls or inside objects",
+			"players have to crane their neck to read the quest text",
+			"we ported our flat HUD into the headset and it does not work"
+		],
+		prompt: "Plan the placement of every UI element in this VR game. For each, choose a reference frame: world-locked (fixed in the scene), body-locked (follows the player's position and lazily follows heading), hand or wrist attached, or head-locked; reserve head-locked for very brief, minimal feedback because it causes strain and feels unnatural. Place readable panels at a comfortable distance, roughly arm's length or further, slightly below eye level and within a comfortable horizontal arc so reading does not need large head turns. Size text by angular size, not pixels. Handle depth conflicts so menus never clip into walls or sit behind geometry, and decide whether they render on top. Specify how menus are summoned and dismissed, and how they behave when the player turns or moves. Cover seated, standing and room-scale play and left-handed players for wrist UI.",
+		why: "Choosing a reference frame per element is the core VR UI decision and the one flat-screen habits skip. Asking for angular size and depth conflicts turns vague comfort into measurable rules.",
+		watchOut: "Comfortable ranges vary by headset optics and by person; treat guideline numbers as starting points and test with real players for strain and nausea.",
+		related: [
+			"diegetic-ui",
+			"world-space-ui-scaling",
+			"in-fiction-device-framing",
+			"game-accessibility-options"
+		],
+		tags: [
+			"vr",
+			"xr",
+			"ui",
+			"comfort",
+			"spatial ui"
+		]
+	},
+	{
+		id: "ten-foot-ui",
+		name: "Ten-Foot UI",
+		aka: [
+			"TV interface design",
+			"couch UI",
+			"living room UI",
+			"big screen mode"
+		],
+		origin: "Interface design for televisions and media centres, named for the typical distance between sofa and screen",
+		domains: ["games", "design"],
+		intents: ["plan", "critique"],
+		oneLiner: "Design the whole interface for a viewer sitting across the room with a controller: large type, few choices per screen, simple directional navigation and clear focus, rather than a desk interface scaled up.",
+		useWhen: [
+			"our PC menus feel awful on the television",
+			"there are too many small options on one screen for a gamepad",
+			"players on the sofa cannot tell what is selected",
+			"the console version feels like a port of the PC version",
+			"we are bringing a desktop game to a TV and handheld"
+		],
+		prompt: "Review this game's menus as if played on a television from a sofa with a controller, and produce a redesign plan. Check text size against viewing distance on a typical TV, and contrast on a living room screen that may have aggressive picture settings. Reduce choices per screen and group options so each screen has one clear purpose. Make every element reachable by directional navigation in a predictable grid, with a focus state visible from across the room, not a subtle hover tint. Replace interactions that assume a mouse, such as small checkboxes, drag sliders, right-click menus and hover tooltips, with controller-friendly equivalents. Map consistent buttons to confirm, back and contextual actions, and show the glyphs on screen. Respect safe areas for TVs that overscan. For each screen, list what to remove, merge or enlarge, and what stays the same as on PC.",
+		why: "Treating TV play as a different context rather than a text-size issue catches navigation and density problems as well as legibility. Listing mouse assumptions to replace gives concrete fixes.",
+		watchOut: "Over-simplifying for TV can frustrate PC players if both share one interface; many games keep separate layouts or density settings per input method.",
+		related: [
+			"legibility-at-distance",
+			"controller-focus-navigation",
+			"safe-area",
+			"input-method-hot-swapping",
+			"virtual-cursor"
+		],
+		tags: [
+			"ui",
+			"console",
+			"tv",
+			"controller",
+			"menus"
+		]
+	},
+	{
+		id: "virtual-joystick",
+		name: "Virtual Joystick",
+		aka: [
+			"on-screen joystick",
+			"virtual thumbstick",
+			"touch joystick",
+			"floating joystick"
+		],
+		origin: "Mobile game control design, developed as touchscreen games tried to replicate analogue sticks",
+		domains: ["games", "design"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "An on-screen stick for touch devices whose behaviour, fixed or floating, dead zone, radius and recentring, decides whether movement feels precise or slippery without physical feedback.",
+		useWhen: [
+			"players keep losing the movement stick on the phone screen",
+			"our touch movement feels slippery and imprecise",
+			"thumbs drift off the control during long fights",
+			"the movement circle covers the action in the bottom left",
+			"mobile reviews say the controls are clunky"
+		],
+		prompt: "Specify the on-screen stick for this mobile game. Choose fixed (always in one place, good for learnability), floating (appears where the thumb lands inside a zone, forgiving), or dynamic (follows the thumb when it drags past the edge), and justify it for this game's genre. Define the activation zone, the visual radius, the dead zone, the travel at which input reaches full magnitude, whether input is analogue or snapped to eight or four directions, and what happens when the thumb drifts outside the radius. Decide its visibility: full, faint, or shown only while touched, so it does not hide gameplay. Consider whether a stick is right at all versus tap-to-move, swipe or auto-move. Cover left-handed layouts, tablet sizes and simultaneous touches with action buttons. Give a playtest checklist to tune it.",
+		why: "Naming fixed versus floating versus dynamic and the numeric parameters moves the conversation from feels bad to adjustable values. Asking whether a stick is right at all prevents copying console controls by default.",
+		watchOut: "Touch sticks will never match physical precision; genres that need fine aiming often benefit more from aim assist or gyro aiming than from stick tuning.",
+		related: [
+			"touch-target-layout",
+			"fitts-law",
+			"game-accessibility-options",
+			"instant-feedback"
+		],
+		tags: [
+			"mobile",
+			"touch",
+			"controls",
+			"input",
+			"ui"
+		]
+	},
+	{
+		id: "touch-target-layout",
+		name: "Touch Target Layout",
+		aka: [
+			"thumb zones",
+			"mobile game HUD layout",
+			"touch button placement",
+			"mobile control layout"
+		],
+		origin: "Mobile interface design research on thumb reach and touch target sizes, applied to games",
+		domains: ["games", "design"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Place and size every tappable control in a mobile game around where thumbs naturally rest and reach in the way the device is held, keeping frequent actions in easy zones and dangerous ones away from accidents.",
+		useWhen: [
+			"players keep hitting the wrong ability button on phones",
+			"the pause button is easy to tap by accident in a fight",
+			"reaching the top corner means letting go of movement",
+			"the buttons are fine on a tablet but cramped on small phones",
+			"thumbs cover the important part of the screen"
+		],
+		prompt: "Audit the touch layout of this mobile game for the way it is held, landscape two-thumb or portrait one-hand. Map the screen into easy, stretch and hard reach zones for that grip and place each control by frequency: the most frequent actions in the easiest zone, rare actions in stretch zones, and destructive or session-ending actions such as quit or spend away from frequent ones. Check each target's size and spacing against platform guidelines in physical size, not pixels, and enlarge hit areas beyond the visual where neighbours allow. Check that thumbs resting on controls do not hide enemies, prompts or text. Test on the smallest and largest supported devices and with notches. Offer a layout editor or presets and a left-handed mirror. List the five worst misplacements and their fixes.",
+		why: "Placing controls by frequency and danger gives a ranking rule rather than a vague ergonomics check. Physical size and occlusion by thumbs are the two issues desktop-trained designers forget.",
+		watchOut: "Reach maps vary with hand size and grip; validate with playtests across hand sizes rather than relying on a single heat zone diagram.",
+		related: [
+			"fitts-law",
+			"virtual-joystick",
+			"safe-area",
+			"hud-customisation",
+			"destructive-confirmation"
+		],
+		tags: [
+			"mobile",
+			"touch",
+			"layout",
+			"hud",
+			"ergonomics"
+		]
+	},
+	{
+		id: "virtual-cursor",
+		name: "Virtual Cursor",
+		aka: [
+			"gamepad cursor",
+			"controller-driven cursor",
+			"software cursor",
+			"free cursor on console"
+		],
+		origin: "Console game interface practice, used for map screens, strategy games and ports of mouse-driven interfaces",
+		domains: ["games", "design"],
+		intents: ["decide", "diagnose"],
+		oneLiner: "A pointer moved with a thumbstick in place of a mouse, which needs acceleration, friction, magnetism and snapping tuned so it does not feel like steering a shopping trolley.",
+		useWhen: [
+			"moving the pointer with the stick on console is painfully slow",
+			"the pointer overshoots small buttons on the map",
+			"our PC strategy game needs to work with a controller",
+			"players hate the mouse-style menus on Steam Deck",
+			"it is hard to select tiny items in the inventory grid with a gamepad"
+		],
+		prompt: "Decide whether this game's controller interface should use a stick-driven pointer or directional focus navigation, screen by screen. Use a pointer only where targets are irregular or spatial, such as world maps, strategy views and painting; use focus navigation for lists, grids and menus. For each pointer screen, specify the speed curve with acceleration and a precision zone near the centre of the stick, friction that slows the pointer over interactive elements, magnetism or snapping toward the nearest target, and whether the right stick or a trigger offers a slow mode. Size targets for pointer use and show clearly what is under the cursor. Define how the pointer hides when the player switches to directional input and returns on stick movement. List screens where the pointer currently replaces navigation that should be focus based.",
+		why: "Forcing the pointer versus focus decision per screen stops lazy ports. Naming friction, magnetism and precision zones gives the tuning vocabulary that separates usable cursors from frustrating ones.",
+		watchOut: "Strong magnetism can trap the pointer or make precise placement impossible; tune it off for free placement tasks and test with players who were not on the team.",
+		related: [
+			"controller-focus-navigation",
+			"ten-foot-ui",
+			"fitts-law",
+			"input-method-hot-swapping"
+		],
+		tags: [
+			"controller",
+			"console",
+			"input",
+			"ui",
+			"cursor"
+		]
+	},
+	{
+		id: "ui-wireframing",
+		name: "UI Wireframing",
+		aka: [
+			"greybox UI",
+			"paper prototyping game menus",
+			"menu flow mock-ups",
+			"lo-fi UI prototype"
+		],
+		origin: "Interaction design practice of low-fidelity wireframes and paper prototypes, applied to game menus and HUD",
+		domains: ["games", "design"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Sketch screens and flows in plain boxes and placeholder text before any art, then click or tap through them with real players, so structure and navigation get fixed while change is still cheap.",
+		useWhen: [
+			"we spent weeks on menu art and then redesigned the flow",
+			"nobody can agree what the inventory screen should contain",
+			"the UI artist is waiting on designers to decide the screens",
+			"our menus look polished but players get lost in them",
+			"we want to test the shop flow before building it"
+		],
+		prompt: "Produce greybox wireframes and a flow for this part of the game's UI. First list the player's tasks on these screens in order of frequency. Draw each screen with grey boxes and real or realistic data, including the longest localised string and the most items a list will hold, not ideal sample content. Show every state: empty, loading, error, full, and with and without a controller. Map the flow between screens, including back and cancel, and count the presses for the three most common tasks. Then write a five-player test script: tasks to attempt without help, what to watch for, and what counts as failure. Keep visual style out entirely; flag any decision that depends on art. End with the open questions the test must answer before art starts.",
+		why: "Requiring worst-case data, all states and press counts makes the wireframe test what breaks in production. Banning visual style keeps feedback on structure.",
+		watchOut: "Greyboxes do not test feel, motion or readability over gameplay; a HUD in particular must be tested in context before it is signed off.",
+		related: [
+			"information-architecture",
+			"proof-of-concept-vs-prototype",
+			"menu-depth-flattening",
+			"menu-funnel-analytics"
+		],
+		tags: [
+			"ui",
+			"prototyping",
+			"wireframes",
+			"ux research",
+			"menus"
+		]
+	},
+	{
+		id: "menu-funnel-analytics",
+		name: "Menu Funnel Analytics",
+		aka: [
+			"UI telemetry",
+			"menu drop-off analysis",
+			"screen flow analytics",
+			"store conversion funnel"
+		],
+		origin: "Product analytics funnel analysis applied to game menus and front-end flows",
+		domains: [
+			"games",
+			"design",
+			"data"
+		],
+		intents: ["diagnose", "prioritize"],
+		oneLiner: "Instrument the steps of menu flows, from boot to gameplay, store to purchase or setup to match, so you can see where players drop out, hesitate or back up, instead of guessing which screen is the problem.",
+		useWhen: [
+			"lots of players install the game but never reach the first match",
+			"we do not know whether anyone uses the crafting screen",
+			"players open the store and leave without buying",
+			"we cannot tell where in the setup flow people quit",
+			"designers argue about which menu is confusing"
+		],
+		prompt: "Design analytics for this game's key menu flows. Pick three to five flows that matter, such as first boot to gameplay, matchmaking, store to purchase, or loadout to match start. For each, list the steps as events with consistent names and properties: screen opened, primary action taken, back or cancel pressed, time on screen, input device and whether it is a first visit. Define the funnel metrics: completion rate per step, median and slowest times, backtracks and loops between the same two screens. Say how to segment by platform, new versus returning players and region, and how to tell a deliberate exit from a crash or disconnect. Note privacy and consent requirements for each platform. Finish with the decisions each funnel should inform, and the qualitative follow-up, such as playtest sessions, to find out why a step loses players.",
+		why: "Naming flows and steps up front avoids logging everything and learning nothing. Backtracks and time on screen reveal confusion that completion rates alone hide, and pairing with playtests answers the why.",
+		watchOut: "Funnels show where, not why, and small samples mislead; a drop at one step can be caused by an earlier screen or by a technical fault rather than the design.",
+		related: [
+			"gameplay-telemetry",
+			"cohort-analysis",
+			"ftue",
+			"boot-to-gameplay",
+			"ui-wireframing"
+		],
+		tags: [
+			"analytics",
+			"telemetry",
+			"ui",
+			"funnels",
+			"menus"
+		]
+	},
+	{
+		id: "sdf-text-rendering",
+		name: "SDF Text Rendering",
+		aka: [
+			"signed distance field fonts",
+			"distance field text",
+			"MSDF fonts",
+			"TextMeshPro-style text"
+		],
+		origin: "Real-time graphics technique for rendering crisp vector-like glyphs from small textures, popularised in game engines in the late 2000s and extended with multi-channel distance fields",
+		domains: [
+			"games",
+			"engineering",
+			"design"
+		],
+		intents: ["decide", "diagnose"],
+		oneLiner: "Store each glyph as a distance-to-edge field rather than a bitmap, so text stays sharp at any size or zoom and outlines, glows and shadows can be drawn in the shader cheaply.",
+		useWhen: [
+			"text looks blurry when we scale it up",
+			"we bake a separate font texture for every size",
+			"damage numbers in world space look fuzzy up close",
+			"outlined text costs us extra draw calls",
+			"the sharp corners on our display font look rounded"
+		],
+		prompt: "Review this game's text rendering and recommend where to use distance field fonts. Explain the trade: single-channel distance fields scale well and give cheap outlines and glows but round off sharp corners; multi-channel variants keep corners; bitmap fonts remain best for tiny pixel-perfect text and pixel-art styles. For each font and use (body text, headings, world-space labels, damage numbers), choose a method and specify atlas size, sampling point size and padding or spread, which limits how thick outlines and shadows can be. Cover the character set and how dynamic atlases handle languages with large character sets, such as Chinese, Japanese and Korean, and fallback fonts. Check for artefacts at small sizes and set a minimum size or hinting strategy. Finish with memory and draw cost before and after.",
+		why: "Spelling out single versus multi-channel versus bitmap avoids the assumption that one technique fits all text. Linking spread to outline thickness and character sets to atlas strategy catches the usual shipping problems.",
+		watchOut: "Distance fields can look soft at very small sizes and need care with hinting; large character sets make atlas management the real engineering cost.",
+		related: [
+			"game-typography",
+			"game-localisation",
+			"world-space-ui-scaling",
+			"ui-atlasing-and-batching"
+		],
+		tags: [
+			"text",
+			"fonts",
+			"rendering",
+			"ui",
+			"shaders"
+		]
+	},
+	{
+		id: "icon-language",
+		name: "Icon Language",
+		aka: [
+			"iconography system",
+			"consistent icons",
+			"icon set rules",
+			"symbol vocabulary"
+		],
+		origin: "Graphic and interface design practice of designing icons as a system with shared grid, stroke and meaning, applied to games",
+		domains: ["games", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Design icons as one vocabulary where shape, colour and framing carry consistent meaning across the game, so players learn the rules once and can read new icons on sight.",
+		useWhen: [
+			"players cannot tell the fire buff from the fire damage icon",
+			"every system invented its own icons and they clash",
+			"the same symbol means two different things in different menus",
+			"icons become unreadable blobs at small sizes",
+			"new players keep hovering over icons to find out what they mean"
+		],
+		prompt: "Audit and define the icon language for this game. Inventory every icon and group them by meaning. Set the grammar: which property carries which meaning, for example frame shape for category (buff, debuff, ability, item), colour for element or rarity, and a corner badge for modifiers; one property, one meaning, everywhere. Set construction rules: grid, stroke weight, level of detail, light direction and the smallest size each icon must read at. Flag collisions where one symbol means two things, or one meaning has several symbols. Check each icon in silhouette and in greyscale so meaning does not depend on colour alone. Mark which icons need text labels because no symbol is universal. Finish with a list of icons to redraw, merge or retire.",
+		why: "Treating icons as a grammar, one property per meaning, produces learnable systems instead of a pile of pictures. Silhouette and greyscale checks catch legibility and colour-blind failures early.",
+		watchOut: "Icons are not self-explanatory, and cultural readings differ; important or abstract actions still need labels or tooltips, especially on first encounter.",
+		related: [
+			"game-ui-style-guide",
+			"redundant-encoding",
+			"rarity-colour-coding",
+			"silhouette-detail",
+			"signifiers"
+		],
+		tags: [
+			"icons",
+			"ui",
+			"visual design",
+			"consistency",
+			"readability"
+		]
+	},
+	{
+		id: "ui-clutter-budget",
+		name: "UI Clutter Budget",
+		aka: [
+			"visual noise budget",
+			"HUD budget",
+			"screen real estate budget",
+			"information density limit"
+		],
+		origin: "Game UI and HUD design practice, borrowing the idea of budgets from performance and memory planning",
+		domains: ["games", "design"],
+		intents: ["prioritize", "critique"],
+		oneLiner: "Set an explicit limit on how much screen area and how many simultaneous elements and animations the interface may use in each context, so every new feature must earn its space or displace something.",
+		useWhen: [
+			"every feature team adds something to the HUD and nobody removes anything",
+			"in big fights the screen is buried under numbers and icons",
+			"players say they cannot see the game behind the interface",
+			"new notifications keep stacking on top of each other",
+			"screenshots of our game look messy"
+		],
+		prompt: "Set a clutter budget for this game's interface. For each context, such as exploration, combat, boss fight, menus and cutscene, measure the current screen coverage of UI, the number of simultaneous elements, and how many are animating or flashing at once, using screenshots and captures from the busiest moments, not calm ones. Propose a budget for each, with the central play area kept mostly clear. Rank every element by how often the player acts on it and what happens if they miss it; the bottom of the list is what fades out, collapses, moves to a menu or is cut when the budget is exceeded. Define rules for peaks: what gets suppressed when many events fire at once, such as merging damage numbers or queueing notifications. Make the budget a review gate: any new element must say what it displaces.",
+		why: "Measuring at peak moments and ranking by consequence of missing turns clutter from taste into a trade-off. Making new elements name what they displace stops the slow creep that causes clutter.",
+		watchOut: "A low budget can hide information some players rely on; pair it with customisation and accessibility options rather than forcing a minimal HUD on everyone.",
+		related: [
+			"hud-information-hierarchy",
+			"dynamic-hud",
+			"visual-hierarchy",
+			"notification-queue",
+			"hud-customisation"
+		],
+		tags: [
+			"hud",
+			"ui",
+			"clutter",
+			"prioritisation",
+			"readability"
+		]
+	},
+	{
+		id: "skeuomorphic-game-ui",
+		name: "Skeuomorphic Game UI",
+		aka: [
+			"material UI",
+			"in-world material treatment",
+			"textured UI",
+			"parchment and leather UI"
+		],
+		origin: "Skeuomorphism in interface design, imitating physical materials; long used in games for fantasy, historical and survival settings",
+		domains: ["games", "design"],
+		intents: ["decide", "critique"],
+		oneLiner: "Style the interface as physical materials from the world, such as parchment, brass, leather or stamped metal, to reinforce setting, while keeping the information as readable as a flat design.",
+		useWhen: [
+			"our flat menus feel out of place in a medieval game",
+			"the textured parchment menus are hard to read",
+			"the UI looks like a mobile app on top of a gritty world",
+			"every panel is so ornate the actual information gets lost",
+			"the art team wants the menus to feel handmade"
+		],
+		prompt: "Review this game's UI material treatment and propose a design that supports the setting without hurting readability. For each screen type, choose the material and justify it from the world: what object would this information live on, and who made it. Keep texture and ornament on frames, headers and backgrounds, and keep content areas calm with consistent contrast behind text. Check that interactive states, such as focus, selected and disabled, remain clear when everything is textured; materials often hide them. Limit the number of materials so the system stays coherent. Test the treatment at small screen sizes, on TVs, and with high-contrast mode. Note the production cost: unique painted panels, slicing, localisation of text baked into art. Finish with which screens should lean in and which should stay plain.",
+		why: "Asking what object the information would live on ties style to the world instead of decoration. Separating ornament on frames from calm content areas preserves readability, the usual casualty.",
+		watchOut: "Heavy material treatments age quickly and slow iteration; text baked into textures blocks localisation and resizing.",
+		related: [
+			"diegetic-ui",
+			"in-fiction-device-framing",
+			"game-ui-style-guide",
+			"high-contrast-mode",
+			"text-scrims-and-backplates"
+		],
+		tags: [
+			"ui",
+			"art direction",
+			"visual design",
+			"immersion",
+			"style"
+		]
+	},
+	{
+		id: "holographic-ui",
+		name: "Holographic UI",
+		aka: [
+			"sci-fi hologram UI",
+			"hologram interface",
+			"futuristic HUD",
+			"scanline UI"
+		],
+		origin: "Science fiction film and game interface design conventions, such as translucent projections, scanlines and glitches",
+		domains: ["games", "design"],
+		intents: ["critique", "decide"],
+		oneLiner: "The sci-fi treatment of interfaces as translucent projected light, with glow, scanlines and flicker, which sells the setting but needs strict rules to stay legible against bright and busy scenes.",
+		useWhen: [
+			"our sci-fi HUD is unreadable over bright backgrounds",
+			"the glowing translucent menus look cool in screenshots but nobody can read them",
+			"the flicker effect on the UI gives some players headaches",
+			"scanlines make the small text shimmer",
+			"blue on blue panels disappear in the space levels"
+		],
+		prompt: "Review this game's hologram-style UI and set rules that keep the look but guarantee legibility. Test every panel against the brightest, busiest and most similar-coloured backgrounds in the game. Specify a backing: a dark translucent scrim, a blur behind the panel or an outer glow, with a minimum contrast for text. Restrict scanlines, noise and chromatic fringing to frames and decorative elements, never over body text or numbers, and keep them out of small sizes where they shimmer. Limit flicker, glitch and pulse effects in frequency and amplitude, and provide an option to disable them for photosensitive players. Use more than hue to separate states, since monochrome palettes are common in this style. Define how the effect scales in world space versus screen space. List the screens that break these rules.",
+		why: "Testing against the worst backgrounds and confining effects to frames preserves the look while protecting text. Explicitly limiting flicker connects style to photosensitivity risk.",
+		watchOut: "Transparent UI will always compete with the scene behind it; some information, such as long text, is better shown on an opaque panel even in a hologram aesthetic.",
+		related: [
+			"text-scrims-and-backplates",
+			"photosensitivity-safety",
+			"meta-ui-screen-effects",
+			"redundant-encoding",
+			"diegetic-ui"
+		],
+		tags: [
+			"ui",
+			"sci-fi",
+			"visual design",
+			"readability",
+			"effects"
+		]
+	},
+	{
+		id: "fourth-wall-ui",
+		name: "Fourth-Wall UI",
+		aka: [
+			"meta-fictional UI",
+			"self-aware interface",
+			"UI that addresses the player",
+			"meta UI tricks"
+		],
+		origin: "Theatre term for the imaginary wall between actors and audience; games have long used interfaces that acknowledge or subvert the player and the machine",
+		domains: ["games", "design"],
+		intents: ["ideate", "critique"],
+		oneLiner: "Interface that knows it is an interface, such as fake crashes, menus that change because of the story, or a character who reads the save file, used deliberately to surprise or unsettle the player.",
+		useWhen: [
+			"we want the menu to change as the story goes wrong",
+			"we want a moment that makes the player feel watched",
+			"the writers want a character to talk to the player directly",
+			"we are planning a fake crash or glitch as a scare",
+			"the twist only works if it breaks the normal interface"
+		],
+		prompt: "Help me design a meta-fictional interface moment for this game. Start from the story beat it serves and the feeling wanted: unease, humour, complicity or revelation. Propose several options at different levels of intensity, from subtle (a menu label changing, the title screen evolving) to strong (a fake crash, a character addressing the player's save data or settings). For each, check the risks: players believing the game or console is actually broken and quitting or refunding, conflict with platform rules about system messages and fake errors, accessibility (screen readers, players who need predictable menus), streaming and recording, and what happens on replay. Specify how the player is reassured afterwards and how the effect is skippable on later playthroughs. Recommend the one with the best payoff to risk.",
+		why: "Anchoring the trick to a story beat and an emotion prevents gimmickry. Listing the specific risks, including platform rules and players thinking the game is broken, keeps the idea shippable.",
+		watchOut: "Imitating system dialogues or crashes can fail certification or confuse players for real; land the effect once and do not let it block saving, settings or quitting.",
+		related: [
+			"diegetic-ui",
+			"platform-certification-ui",
+			"in-fiction-device-framing",
+			"ftue"
+		],
+		tags: [
+			"ui",
+			"narrative",
+			"meta",
+			"immersion",
+			"game design"
+		]
+	},
+	{
+		id: "in-fiction-device-framing",
+		name: "In-Fiction Device Framing",
+		aka: [
+			"menu as device",
+			"PDA menu",
+			"wrist computer UI",
+			"in-world menu framing",
+			"diegetic menus"
+		],
+		origin: "Game interface tradition of presenting menus, maps and logs as devices the character owns, such as a PDA, journal or wrist computer",
+		domains: ["games", "design"],
+		intents: ["decide", "structure"],
+		oneLiner: "Present menus and screens as an object the character uses, such as a phone, journal or wrist device, so navigating the interface is also an act inside the fiction.",
+		useWhen: [
+			"the pause menu breaks the mood of the game",
+			"we want the map to feel like something the character carries",
+			"the inventory should feel like part of the survival fiction",
+			"the menu does not match the era of the setting",
+			"we want opening the menu not to pause the world"
+		],
+		prompt: "Decide which of this game's screens should be framed as an in-world device and specify how. For each candidate, such as map, inventory, quests, codex and messages, name the device and why the character would have it, and decide whether opening it pauses the world (safe, standard) or keeps time running (tense, immersive). Define the transition into and out of the device, how long it takes, and how it can be skipped or sped up for frequent use. Keep the device's screen content as readable as a flat menu: fill the screen enough, avoid viewing angles that distort text, and provide a full-screen fallback. Keep system functions, such as settings, save, quit and accessibility, outside the fiction in a standard menu. Cover how the device behaves with controller navigation and in different aspect ratios.",
+		why: "Separating world-time decisions and system functions from the framing settles the two issues that make device menus annoying: unwanted danger and buried settings.",
+		watchOut: "Device menus slow down frequent tasks; animation that charms the first time grates on the hundredth. Always offer fast paths.",
+		related: [
+			"diegetic-ui",
+			"skeuomorphic-game-ui",
+			"pause-menu-design",
+			"vr-ui-placement",
+			"fourth-wall-ui"
+		],
+		tags: [
+			"ui",
+			"immersion",
+			"menus",
+			"narrative",
+			"diegetic"
+		]
+	},
+	{
+		id: "ui-layering-and-draw-order",
+		name: "UI Layering and Draw Order",
+		aka: [
+			"UI z-order",
+			"sorting layers",
+			"UI versus VFX ordering",
+			"render order for UI"
+		],
+		origin: "Real-time rendering and game engine practice for ordering screen-space UI, world-space UI and effects",
+		domains: ["games", "engineering"],
+		intents: ["structure", "diagnose"],
+		oneLiner: "Define a fixed order of layers for world, world-space UI, screen effects, HUD, menus and system popups, so each kind of element reliably draws above or below the others and post-processing hits only what it should.",
+		useWhen: [
+			"explosion particles draw over the HUD",
+			"the bloom and blur make the menu text glow",
+			"nameplates show through walls when they should not",
+			"a tooltip appears behind the panel it belongs to",
+			"the depth of field blurs the health bar"
+		],
+		prompt: "Define the layering and draw order for this game's UI and effects. Write the stack from bottom to top: world, world-space UI such as nameplates and markers, world effects, screen effects such as damage vignettes, the HUD, full-screen menus, tooltips and popups, system dialogues, and the debug overlay. For each layer, state whether it is depth tested against the world, whether post-processing (bloom, depth of field, motion blur, colour grading, tone mapping) applies to it, and which camera or canvas renders it. Specify sorting within a layer, such as tooltips always above their parent. Decide how world-space UI handles occlusion: hidden, shown through walls with an outline, or always on top. List current bugs this ordering would fix and how to enforce it in the engine, such as named sorting layers rather than ad hoc order numbers.",
+		why: "A written bottom-to-top stack, with depth and post-processing per layer, gives one source of truth for bugs that are otherwise fixed by bumping magic numbers.",
+		watchOut: "Some effects should deliberately cross layers, such as a hit flash over the HUD; make those explicit exceptions rather than letting them erode the order.",
+		related: [
+			"ui-atlasing-and-batching",
+			"world-space-ui-scaling",
+			"order-independent-transparency",
+			"screen-stack",
+			"nameplates"
+		],
+		tags: [
+			"ui",
+			"rendering",
+			"vfx",
+			"post-processing",
+			"architecture"
+		]
+	},
+	{
+		id: "platform-certification-ui",
+		name: "Platform Certification UI Requirements",
+		aka: [
+			"TRC",
+			"XR requirements",
+			"Lotcheck",
+			"console cert UI",
+			"first-party certification"
+		],
+		origin: "Console and storefront submission processes, where platform holders check games against their own technical requirements before release; the detailed lists are confidential to licensed developers",
+		domains: [
+			"games",
+			"design",
+			"engineering"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "The platform holder's rules for how a game's interface must handle system events, terminology, button glyphs, user accounts, saving and errors, which must be designed in early because failures block release.",
+		useWhen: [
+			"our console submission failed on menu issues",
+			"we use the wrong name for the controller buttons on one platform",
+			"unplugging the controller during gameplay does nothing",
+			"we do not know what the game must do when the user signs out",
+			"the save icon and save warnings were added at the last minute"
+		],
+		prompt: "Build a certification-readiness checklist for this game's UI, organised by the categories that platform holders commonly check, and mark where I must confirm details in each platform's confidential documentation. Cover: correct platform terminology and button glyphs per platform and region, including swapped confirm and cancel buttons where applicable; controller disconnect and reconnect, and pausing when it happens; user sign-in, sign-out and account switching at any point; save indicators and what happens if the player quits mid-save; network loss and error messages in approved wording; system overlays, suspend and resume; parental controls, age ratings and purchase flows; safe area and text legibility; and accessibility features required by some platforms. For each item, say which screen handles it, how to test it, and whether it is common to all platforms or platform specific. Do not invent requirement numbers.",
+		why: "Organising by common categories, while sending the model back to the confidential documents for specifics, produces a useful checklist without fabricated rules. Linking each item to a screen and a test makes it actionable.",
+		watchOut: "Requirements change between console generations and updates, and the authoritative lists are only available to licensed developers; treat any generic checklist as a starting point, not a pass guarantee.",
+		related: [
+			"safe-area",
+			"input-method-hot-swapping",
+			"save-system-ux",
+			"connection-error-ux",
+			"legibility-at-distance"
+		],
+		tags: [
+			"certification",
+			"console",
+			"ui",
+			"compliance",
+			"release"
+		]
+	},
+	{
+		id: "game-typography",
+		name: "Game Typography",
+		aka: [
+			"game font choice",
+			"type in games",
+			"HUD fonts",
+			"typeface selection for games"
+		],
+		origin: "Typography and graphic design applied to the constraints of games: distance, motion, busy backgrounds, many languages and many screen sizes",
+		domains: ["games", "design"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose and set type for a game so it fits the world yet stays readable at small sizes, at a distance, in motion and over gameplay, across every language the game ships in.",
+		useWhen: [
+			"our fantasy font looks great in the logo but is unreadable in menus",
+			"the numbers in the HUD are hard to read in the middle of a fight",
+			"the font does not have Cyrillic or Asian characters",
+			"players complain the subtitles are too small and thin",
+			"menu text looks different sizes on every screen"
+		],
+		prompt: "Review the typefaces in this game and recommend a type system. Separate display type, used for titles and logos where character matters, from text type, used for menus, HUD, subtitles and tooltips, where legibility wins. For text type, check large x-height, open shapes, distinct characters (1, l, I and 0, O), tabular figures for changing numbers so they do not jitter, and enough weight to survive on busy backgrounds. Confirm language coverage for every shipping language, or pair fonts with matching fallbacks. Define a type scale with a minimum size per platform, line spacing and line length for long text, and whether text uses outlines or backplates. Check licensing for embedding in a game and for every platform. Show the worst current examples and the fix for each.",
+		why: "Splitting display from text type resolves the most common mistake, using a characterful font for everything. Tabular figures, language coverage and licensing are expert details that otherwise surface late.",
+		watchOut: "Legibility guidance has limits: what reads well depends on rendering, size and screen, so test the shortlist in the game on target hardware rather than in a design tool.",
+		related: [
+			"legibility-at-distance",
+			"sdf-text-rendering",
+			"game-localisation",
+			"game-ui-style-guide",
+			"text-scrims-and-backplates"
+		],
+		tags: [
+			"typography",
+			"fonts",
+			"ui",
+			"readability",
+			"localisation"
+		]
+	}
+];
 // src/data/concepts/netcode.ts
 var netcode = [
 	{
@@ -60511,6 +68366,10 @@ var CONCEPTS = [
 	...research,
 	...strategy,
 	...design,
+	...interactionDesign,
+	...spatialUi,
+	...humanFactors,
+	...narrativeCraft,
 	...steering,
 	...agentCraft,
 	...testing,
@@ -60530,6 +68389,10 @@ var CONCEPTS = [
 	...gameFeel,
 	...gameDesign,
 	...gameUx,
+	...gameHud,
+	...gameMenus,
+	...gameFlow,
+	...gameUiTech,
 	...netcode,
 	...gamePerf,
 	...lighting,
@@ -62207,7 +70070,7 @@ var EXPANSION_WEIGHT = .4;
 var PHRASE_BONUS = 3.5;
 var ALIAS_PHRASE_BONUS = 2.5;
 var DEFAULT_TUNING = {
-	semanticDims: 96,
+	semanticDims: 110,
 	lexicalWeight: 1,
 	semanticWeight: 2.5,
 	semanticFloor: .1,
