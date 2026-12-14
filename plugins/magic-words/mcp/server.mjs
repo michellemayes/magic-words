@@ -58215,6 +58215,7 @@ function filterConcepts(filter = "") {
 * a pick here and a pick from the plugin are identical by construction. Every
 * tool is read-only and local; nothing in this file touches the network.
 */
+var SITE = "https://magic-words-xi.vercel.app";
 var DOMAINS = Object.keys(DOMAIN_LABELS);
 var INSTRUCTIONS = `Magic Words is an index of ${CONCEPTS.length} named techniques (pre-mortem, least privilege, Chesterton's fence, cost of delay, ...) with the exact phrasing that steers a model into applying each one.
 
@@ -58307,7 +58308,25 @@ function createServer() {
 	const server = new McpServer({
 		name: "magic-words",
 		title: "Magic Words",
-		version: "0.1.0"
+		version: "0.1.0",
+		websiteUrl: SITE,
+		icons: [
+			{
+				src: `${SITE}/icon.svg`,
+				mimeType: "image/svg+xml",
+				sizes: ["any"]
+			},
+			{
+				src: `${SITE}/icon-512.png`,
+				mimeType: "image/png",
+				sizes: ["512x512"]
+			},
+			{
+				src: `${SITE}/icon-192.png`,
+				mimeType: "image/png",
+				sizes: ["192x192"]
+			}
+		]
 	}, { instructions: INSTRUCTIONS });
 	server.registerTool("find_magic_words", {
 		title: "Find magic words",

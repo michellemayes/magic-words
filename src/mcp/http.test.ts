@@ -19,6 +19,7 @@ describe('the MCP server over streamable HTTP', () => {
     expect(res.headers.get('access-control-allow-origin')).toBe('*')
     const body = (await res.json()) as { result: Record<string, any> }
     expect(body.result.serverInfo.name).toBe('magic-words')
+    expect(body.result.serverInfo.icons[0]).toMatchObject({ src: 'https://magic-words-xi.vercel.app/icon.svg', mimeType: 'image/svg+xml' })
   })
 
   it('answers a tool call on its own request', async () => {

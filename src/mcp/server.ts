@@ -15,6 +15,7 @@ import { composePrompt } from '../lib/compose'
 import { triage } from '../lib/triage'
 import { filterConcepts, renderConcept, renderPick } from '../skill/render'
 
+const SITE = 'https://magic-words-xi.vercel.app'
 const DOMAINS = Object.keys(DOMAIN_LABELS) as [Domain, ...Domain[]]
 
 const INSTRUCTIONS = `Magic Words is an index of ${CONCEPTS.length} named techniques (pre-mortem, least privilege, Chesterton's fence, cost of delay, ...) with the exact phrasing that steers a model into applying each one.
@@ -110,7 +111,17 @@ function nearMatches(id: string): string[] {
 
 export function createServer(): McpServer {
   const server = new McpServer(
-    { name: 'magic-words', title: 'Magic Words', version: '0.1.0' },
+    {
+      name: 'magic-words',
+      title: 'Magic Words',
+      version: '0.1.0',
+      websiteUrl: SITE,
+      icons: [
+        { src: `${SITE}/icon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] },
+        { src: `${SITE}/icon-512.png`, mimeType: 'image/png', sizes: ['512x512'] },
+        { src: `${SITE}/icon-192.png`, mimeType: 'image/png', sizes: ['192x192'] },
+      ],
+    },
     { instructions: INSTRUCTIONS },
   )
 
