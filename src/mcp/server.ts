@@ -7,7 +7,7 @@
  * tool is read-only and local; nothing in this file touches the network.
  */
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { CONCEPTS, getConcept } from '../data/concepts'
 import { DOMAIN_LABELS, type Concept, type Domain } from '../data/types'
@@ -15,6 +15,7 @@ import { composePrompt } from '../lib/compose'
 import { triage } from '../lib/triage'
 import { filterConcepts, renderConcept, renderPick } from '../skill/render'
 
+const SITE = 'https://magic-words-xi.vercel.app'
 const DOMAINS = Object.keys(DOMAIN_LABELS) as [Domain, ...Domain[]]
 
 const INSTRUCTIONS = `Magic Words is an index of ${CONCEPTS.length} named techniques (pre-mortem, least privilege, Chesterton's fence, cost of delay, ...) with the exact phrasing that steers a model into applying each one.
@@ -110,7 +111,18 @@ function nearMatches(id: string): string[] {
 
 export function createServer(): McpServer {
   const server = new McpServer(
-    { name: 'magic-words', title: 'Magic Words', version: '0.1.0' },
+    {
+      name: 'magic-words',
+      title: 'Magic Words',
+      version: '0.1.0',
+      description: 'Finds the named technique behind a problem and the exact phrasing that steers Claude into applying it.',
+      websiteUrl: SITE,
+      icons: [
+        { src: `${SITE}/icon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] },
+        { src: `${SITE}/icon-512.png`, mimeType: 'image/png', sizes: ['512x512'] },
+        { src: `${SITE}/icon-192.png`, mimeType: 'image/png', sizes: ['192x192'] },
+      ],
+    },
     { instructions: INSTRUCTIONS },
   )
 
@@ -120,16 +132,16 @@ export function createServer(): McpServer {
       title: 'Find magic words',
       description:
         'Find the named techniques that answer what the user is actually stuck on, and return their request with the steering phrases folded in. Pass the message verbatim, rambles included: it is split into separate problems and each gets its own pick.',
-      inputSchema: {
+      inputSchema: z.object({
         text: z.string().min(1).describe("The user's message, verbatim"),
         limit: z.number().int().min(1).max(10).default(3).describe('How many picks to return'),
         domains: z.array(z.enum(DOMAINS)).optional().describe('Boost these domains; does not exclude others'),
-      },
-      outputSchema: {
+      }),
+      outputSchema: z.object({
         threads: z.array(z.string()).describe('The separate problems found in the input'),
         picks: z.array(pickShape),
         composed: z.string().describe('The input with strong picks folded in, ready to use as the brief'),
-      },
+      }),
       annotations: READ_ONLY,
     },
     async ({ text, limit, domains }) => {
@@ -143,8 +155,8 @@ export function createServer(): McpServer {
     {
       title: 'Get concept',
       description: 'One technique in full: its prompt, variants, why it works, where it misfires, and related ids.',
-      inputSchema: { id: z.string().min(1).describe('Concept id, e.g. pre-mortem') },
-      outputSchema: { concept: conceptShape },
+      inputSchema: z.object({ id: z.string().min(1).describe('Concept id, e.g. pre-mortem') }),
+      outputSchema: z.object({ concept: conceptShape }),
       annotations: READ_ONLY,
     },
     async ({ id }) => {
@@ -174,16 +186,16 @@ export function createServer(): McpServer {
       title: 'List concepts',
       description:
         'Browse the index alphabetically, optionally filtered by a substring of the name, aliases, one-liner or tags, and by domain.',
-      inputSchema: {
+      inputSchema: z.object({
         filter: z.string().optional().describe('Substring to match, e.g. "security"'),
         domain: z.enum(DOMAINS).optional(),
         limit: z.number().int().min(1).max(CONCEPTS.length).default(50),
         offset: z.number().int().min(0).default(0),
-      },
-      outputSchema: {
+      }),
+      outputSchema: z.object({
         total: z.number().describe('Matches before limit and offset'),
         concepts: z.array(z.object({ id: z.string(), name: z.string(), oneLiner: z.string() })),
-      },
+      }),
       annotations: READ_ONLY,
     },
     async ({ filter, domain, limit, offset }) => {
@@ -207,7 +219,7 @@ export function createServer(): McpServer {
     {
       title: 'Magic Words',
       description: 'Fold the named techniques your problem needs into the request, then do the work.',
-      argsSchema: { request: z.string().describe('What you are trying to do, however it comes out') },
+      argsSchema: z.object({ request: z.string().describe('What you are trying to do, however it comes out') }),
     },
     ({ request }) => {
       const { picks, composed } = find(request)

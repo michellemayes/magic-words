@@ -39,6 +39,9 @@ for (const { entry, outDir, fileName } of BUNDLES) {
     // pull a browser assumption into a file that runs under node.
     configFile: false,
     logLevel: 'warn',
+    // Vite resolves browser exports by default; the MCP SDK ships a browser
+    // shim that has no stdio, so ask for the node builds.
+    resolve: { conditions: ['node', 'import', 'module', 'default'] },
     build: {
       outDir,
       emptyOutDir: false,
