@@ -32263,6 +32263,3931 @@ var design = [
 		]
 	}
 ];
+// src/data/concepts/interaction.ts
+var interactionDesign = [
+	{
+		id: "direct-manipulation",
+		name: "Direct Manipulation",
+		aka: [
+			"manipulate the object itself",
+			"drag and drop interaction",
+			"WYSIWYG interaction",
+			"object-oriented interaction"
+		],
+		origin: "Ben Shneiderman, early 1980s; later analysed by Hutchins, Hollan and Norman",
+		domains: ["design", "product"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Let people act on visible objects with continuous, reversible, immediately reflected actions instead of describing what they want through forms and commands.",
+		useWhen: [
+			"users have to fill in a form to change something they can already see on screen",
+			"editing feels indirect, like filling in a request and waiting",
+			"people cannot tell what changed until they press save",
+			"resizing or reordering things takes several dialogs",
+			"the tool feels like configuring rather than making"
+		],
+		prompt: "Review this interface through the lens of direct manipulation as Shneiderman defined it: continuous representation of the objects of interest, physical actions or labelled buttons instead of typed syntax, and rapid, incremental, reversible operations whose effect is visible at once. List every place where the user edits an object indirectly (a settings form, a modal, a numeric field standing in for a drag, a save-then-see loop). For each, propose the direct version: what the user grabs, what handle or affordance shows it can be grabbed, what live preview appears during the action, and how they undo it. Then be honest about where direct manipulation is the wrong choice: bulk operations across many objects, precise numeric values, actions on things that are not visible, accessibility for keyboard and screen reader users. For those, specify the parallel command or field that must coexist with the direct path. Finish with the three conversions that would most change how the product feels.",
+		why: "Naming the three properties (continuous representation, physical action, rapid reversible feedback) gives the model a test to apply to each screen, and the mandated counter-cases stop it from recommending drag and drop for everything.",
+		watchOut: "Direct manipulation scales badly to bulk, abstract or precise operations, and drag interactions are often inaccessible unless a keyboard alternative is designed alongside.",
+		related: [
+			"affordance",
+			"gulfs-of-execution-and-evaluation",
+			"feedforward",
+			"keyboard-navigation",
+			"mental-model"
+		],
+		tags: [
+			"interaction design",
+			"drag and drop",
+			"editing",
+			"feedback",
+			"shneiderman"
+		]
+	},
+	{
+		id: "gulfs-of-execution-and-evaluation",
+		name: "Gulfs of Execution and Evaluation",
+		aka: [
+			"gulf of execution",
+			"gulf of evaluation",
+			"seven stages of action",
+			"Norman action cycle"
+		],
+		origin: "Don Norman, The Design of Everyday Things, building on work with Hutchins and Hollan",
+		domains: ["design", "research"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Split usability failures into two gaps: not knowing how to do what you want, and not being able to tell whether it worked.",
+		useWhen: [
+			"users say they did not know how to do it even though the button is there",
+			"people repeat an action because they could not tell it happened",
+			"usability test notes are a pile of complaints with no pattern",
+			"users get the outcome wrong and do not notice",
+			"I want to know whether the problem is the controls or the feedback"
+		],
+		prompt: "Analyse this flow using Norman's gulfs of execution and evaluation. Walk the seven stages of action for the main task: form the goal, plan, specify the action, perform it, perceive the state, interpret it, compare with the goal. For each step in the flow, mark whether the user is stuck crossing the gulf of execution (cannot work out what to do, which control maps to their intent, or how to phrase it) or the gulf of evaluation (cannot perceive what happened, cannot interpret the state, or cannot tell whether the goal is met). Cite the specific element causing each gap. Then propose fixes appropriate to the gulf: execution gaps need signifiers, constraints, mappings and better labels; evaluation gaps need visible state, feedback, confirmation and comparison with the intended outcome. Do not fix an evaluation gap with a tooltip on the button. End with a table: step, gulf, cause, fix, and which gulf dominates overall.",
+		why: "Forcing every finding into one of two gulfs turns a list of complaints into a diagnosis with a matching class of fix, and the warning against tooltips blocks the most common lazy answer.",
+		watchOut: "The model describes a single user task; it does not capture motivation, social context or whether the goal itself is worth pursuing.",
+		related: [
+			"mental-model",
+			"signifiers",
+			"heuristic-evaluation",
+			"think-aloud-usability-test",
+			"feedforward"
+		],
+		tags: [
+			"usability",
+			"norman",
+			"feedback",
+			"diagnosis",
+			"action cycle"
+		]
+	},
+	{
+		id: "feedforward",
+		name: "Feedforward",
+		aka: [
+			"preview before commit",
+			"action preview",
+			"what will happen if I click"
+		],
+		origin: "Djajadiningrat, Overbeeke and Wensveen, early 2000s; popularised by Tom Djajadiningrat and Jo Vermeulen",
+		domains: ["design", "product"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Tell people what an action will do before they take it, as distinct from feedback, which tells them what it did afterwards.",
+		useWhen: [
+			"users are scared to click because they do not know what it will do",
+			"the button label says Apply and nobody knows to what",
+			"people only find out the consequence after it is too late",
+			"hover states exist but say nothing useful",
+			"users undo things constantly because the result surprised them"
+		],
+		prompt: "Audit this interface for feedforward: information available before an action that predicts its outcome. For each consequential control, check what the user can know in advance about scope (what it affects, how many items), effect (what will change and how it will look), reversibility, and cost (time, money, notifications sent to others). Distinguish feedforward from affordance (that something can be acted on) and from feedback (what happened after). Flag controls with generic verbs like Apply, Submit, Continue or OK and rewrite them with outcome-specific labels. Propose concrete mechanisms where a label is not enough: hover or press previews, ghosted results, counts in the button (Delete 14 files), before-and-after thumbnails, dry-run summaries. Prioritise by how costly a surprise would be. List the five changes with the biggest reduction in unexpected outcomes.",
+		why: "Separating feedforward from affordance and feedback stops the model from collapsing all three into \"add better feedback\", and the scope, effect, reversibility and cost checklist gives each control a concrete test.",
+		watchOut: "Previews have a cost in latency and visual noise; reserve rich feedforward for consequential or unfamiliar actions rather than every button.",
+		related: [
+			"signifiers",
+			"affordance",
+			"destructive-confirmation",
+			"gulfs-of-execution-and-evaluation",
+			"microinteractions"
+		],
+		tags: [
+			"feedback",
+			"previews",
+			"labels",
+			"interaction design",
+			"predictability"
+		]
+	},
+	{
+		id: "natural-mapping",
+		name: "Natural Mapping",
+		aka: [
+			"control mapping",
+			"spatial correspondence",
+			"stove-top problem",
+			"control-display compatibility"
+		],
+		origin: "Don Norman, The Design of Everyday Things; stimulus-response compatibility research in human factors",
+		domains: ["design", "engineering"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Arrange controls so their layout, direction and grouping correspond to the things they affect, making the relationship obvious without labels.",
+		useWhen: [
+			"people keep pressing the wrong switch or button for the thing they want",
+			"the settings panel is laid out differently from the thing it controls",
+			"users need a label to know which control does what",
+			"slider direction or scroll direction confuses people",
+			"a row of identical controls for different targets"
+		],
+		prompt: "Evaluate the mapping between controls and their effects in this design. For each control or group, identify what it affects and test four kinds of correspondence: spatial (does the control sit in a layout that mirrors the target, like the classic stove-top arrangement), directional (up or right means more, clockwise means increase, drag follows the object), grouping (controls for the same object are together and separate from others), and cultural or platform convention (where reading direction, locale or platform overrides intuition). Flag every case where the user must read a label to work out which control drives which target, and every case where direction is ambiguous or inconsistent. Propose re-layouts that make the label redundant, not ones that add more labels. Note where no natural mapping exists and a clear, consistent arbitrary one is the honest answer.",
+		why: "Breaking mapping into spatial, directional, grouping and convention gives the model four concrete checks, and banning \"add a label\" as the fix forces genuine layout changes.",
+		watchOut: "Directional conventions differ by culture, platform and domain (for example scroll direction), so a mapping natural to the designer may not be natural to the user.",
+		related: [
+			"affordance",
+			"consistency-and-standards",
+			"gestalt-principles",
+			"mental-model"
+		],
+		tags: [
+			"controls",
+			"layout",
+			"human factors",
+			"norman",
+			"mapping"
+		]
+	},
+	{
+		id: "forcing-functions",
+		name: "Forcing Functions",
+		aka: [
+			"poka-yoke",
+			"interlocks",
+			"lock-ins and lockouts",
+			"mistake-proofing"
+		],
+		origin: "Shigeo Shingo's poka-yoke in manufacturing; interlocks, lock-ins and lockouts described by Don Norman",
+		domains: [
+			"design",
+			"engineering",
+			"product"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Design the system so the wrong action cannot be taken, or the next step cannot happen until a required one is done, instead of warning about it.",
+		useWhen: [
+			"we keep adding warnings and people still make the same mistake",
+			"users forget a required step and only find out later",
+			"people can leave without saving and lose work",
+			"a dangerous action can be triggered in the wrong state",
+			"support tickets are all the same preventable error"
+		],
+		prompt: "Identify where this product should use forcing functions instead of warnings. List the errors users actually make (from the flows or support issues given), and for each choose the right mechanism: an interlock (an action cannot proceed until a condition holds, such as payment details before submit), a lock-in (the user cannot leave a state until something is done, such as unsaved work prompts), a lockout (an unsafe action is blocked or delayed, such as disabling delete while syncing), or a constraint built into the input so the wrong value cannot be entered at all. For each, state what failure it prevents, how the user learns why they are blocked, and the legitimate override path for experts or emergencies. Flag any existing warnings that should be replaced by a forcing function, and any forcing functions that are too strict and will get worked around. Rank by severity of the error prevented.",
+		why: "The interlock, lock-in, lockout taxonomy gives the model specific mechanisms rather than a vague \"prevent errors\", and demanding an override path keeps it from designing something people bypass.",
+		watchOut: "Over-constrained flows provoke workarounds and frustration; forcing functions that block legitimate edge cases get disabled, and then protect nothing.",
+		related: [
+			"slips-vs-mistakes",
+			"destructive-confirmation",
+			"illegal-states-unrepresentable",
+			"intentional-friction",
+			"form-ux-validation"
+		],
+		tags: [
+			"error prevention",
+			"poka-yoke",
+			"safety",
+			"constraints",
+			"human factors"
+		]
+	},
+	{
+		id: "slips-vs-mistakes",
+		name: "Slips vs Mistakes",
+		aka: [
+			"human error taxonomy",
+			"slips lapses and mistakes",
+			"Reason error types",
+			"execution versus intention errors"
+		],
+		origin: "James Reason, Human Error; Don Norman's analysis of slips and mistakes",
+		domains: [
+			"design",
+			"research",
+			"engineering"
+		],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Classify user errors as slips (right intention, wrong execution) or mistakes (wrong intention or plan), because each needs a different design fix.",
+		useWhen: [
+			"people keep doing the wrong thing and we just blame them",
+			"we added training and the errors did not go down",
+			"some users click the wrong item and others misunderstand the whole task",
+			"we need to understand why errors happen, not just count them",
+			"an incident review says user error and stops there"
+		],
+		prompt: "Classify the errors in this product or incident using Reason and Norman's taxonomy. For each error, decide whether it is a slip (correct goal, wrong action: capture slips, description-similarity slips, mode errors, memory-lapse slips such as forgetting a step) or a mistake (wrong goal or plan: rule-based mistakes where a usually-correct rule was misapplied, knowledge-based mistakes where the user's mental model was wrong). Show the evidence for each classification. Then match fixes to class: slips need better layout, distinct controls, forcing functions, undo and confirmation of the right object; mistakes need clearer conceptual models, better feedback about system state, and explanations at the point of decision. Explicitly reject fixes that blame or retrain the user where the design caused the error. Summarise which class dominates and what that says about the design.",
+		why: "The sub-types give the model precise categories with known remedies, so it stops recommending more training for errors that are really caused by similar-looking buttons.",
+		watchOut: "Classification from logs alone is guesswork; distinguishing a slip from a mistake usually needs observation or asking what the person intended.",
+		related: [
+			"mode-errors",
+			"forcing-functions",
+			"mental-model",
+			"blameless-postmortem",
+			"error-message-design"
+		],
+		tags: [
+			"human error",
+			"error prevention",
+			"diagnosis",
+			"human factors",
+			"incidents"
+		]
+	},
+	{
+		id: "mode-errors",
+		name: "Mode Errors",
+		aka: [
+			"modal errors",
+			"mode confusion",
+			"wrong mode",
+			"caps lock problem"
+		],
+		origin: "Larry Tesler's campaign against modes; Don Norman and Jef Raskin on mode errors",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Errors where the same action does different things depending on a state the user has not noticed, so they do the right thing in the wrong mode.",
+		useWhen: [
+			"users typed into the wrong place because it was in a different state",
+			"the same button does different things depending on some setting",
+			"people did not realise they were editing the live version",
+			"something got deleted because the app was in a selection state",
+			"users keep getting confused about which state the tool is in"
+		],
+		prompt: "Find the mode errors in this interface. List every mode: any state in which the same user action produces a different result (edit versus view, draft versus live, selection mode, tool modes, toggles like caps lock, test versus production environments, filtered versus unfiltered views). For each mode, assess how visible it is at the user's locus of attention (not just somewhere on screen), how long it persists, how the user entered it, and what the worst action in the wrong mode could do. Flag high-risk combinations: persistent, poorly signalled modes where a habitual action is destructive. Propose fixes in order of preference: remove the mode, make it quasi-modal (held, like a key held down, so it ends when released), make it visible where the user is looking, or make actions in that mode reversible. Finish with the single mode most likely to cause a serious error.",
+		why: "Asking for visibility at the point of attention, persistence and worst-case action gives a real risk ranking, and the ordered fix list pushes toward removing modes rather than adding indicators.",
+		watchOut: "Some modes are worth their cost because they make an expert workflow fast; the aim is to make them visible and safe, not to eliminate every mode.",
+		related: [
+			"modeless-design",
+			"slips-vs-mistakes",
+			"locus-of-attention",
+			"state-transition-testing"
+		],
+		tags: [
+			"modes",
+			"human error",
+			"state",
+			"usability",
+			"raskin"
+		]
+	},
+	{
+		id: "modeless-design",
+		name: "Modeless Design",
+		aka: [
+			"no modes",
+			"quasi-modes",
+			"spring-loaded modes",
+			"non-modal interaction"
+		],
+		origin: "Larry Tesler at Xerox PARC and Apple; Jef Raskin, The Humane Interface",
+		domains: ["design", "product"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Design interfaces where actions mean the same thing everywhere, using quasi-modes and inline editing instead of persistent states that change behaviour.",
+		useWhen: [
+			"there is an edit button you must press before you can change anything",
+			"popups block the rest of the screen for minor choices",
+			"users must remember which state the tool is in",
+			"we want the tool to feel faster and less fiddly",
+			"too many dialogs interrupt the main flow"
+		],
+		prompt: "Redesign this flow to be as modeless as is practical. Inventory every modal state: blocking dialogs, separate edit modes, tool selections that persist, wizards that lock the rest of the interface. For each, decide whether to eliminate it (inline editing, autosave, actions that are always available), convert it to a quasi-mode (active only while a key or gesture is held, ending automatically), convert a blocking modal to a non-blocking panel or popover, or keep it with justification (genuinely needing focused attention, such as authentication or irreversible confirmation). Spell out the replacement interaction for each, including how undo works once explicit save and cancel disappear. Note any risk the change introduces, such as accidental edits without an edit mode, and how the design catches them. End with a before and after count of modes and the user-facing benefit.",
+		why: "The four outcomes for each mode (remove, quasi-mode, non-blocking, justify) give a structured redesign rather than a slogan, and requiring an undo story addresses the main risk of going modeless.",
+		watchOut: "Removing an edit mode can increase accidental changes in content people mostly read; modeless works best when undo is robust.",
+		related: [
+			"mode-errors",
+			"direct-manipulation",
+			"locus-of-attention",
+			"command-pattern"
+		],
+		tags: [
+			"modes",
+			"dialogs",
+			"interaction design",
+			"undo",
+			"tesler"
+		]
+	},
+	{
+		id: "locus-of-attention",
+		name: "Locus of Attention",
+		aka: [
+			"point of attention",
+			"focus of attention",
+			"single locus of attention",
+			"where the user is looking"
+		],
+		origin: "Jef Raskin, The Humane Interface",
+		domains: ["design", "product"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "People attend to one thing at a time, so status, warnings and feedback only work if they appear where the user is already looking.",
+		useWhen: [
+			"the error message is on screen but nobody sees it",
+			"status is shown in a corner that people ignore",
+			"users miss that something saved or failed",
+			"warnings appear far from the thing being edited",
+			"people say I never noticed that"
+		],
+		prompt: "Audit this interface against Raskin's locus of attention. For each key task, trace where the user's attention is at each moment (the field they are typing in, the item they are dragging, the cursor, the thing they just clicked). Then list every piece of status, feedback, warning or error the system produces and record where it appears relative to that locus, how long it lasts and whether it changes anything the user is currently looking at. Flag information that appears outside the locus at the moment it matters: toasts in a far corner, banners at the top of a long page, status bars, icons that change silently. For each, propose moving the signal to the locus (inline next to the field, on the dragged object, in the button that was pressed) or making it persist until the user's attention naturally returns. Distinguish signals that must be noticed now from ones that can wait.",
+		why: "Tracing the user's attention step by step gives the model a concrete position to compare each message against, which is far more actionable than \"make errors more visible\".",
+		watchOut: "Attention is inferred, not observed; eye tracking or session recordings will reveal places where the assumed locus is wrong.",
+		related: [
+			"change-blindness",
+			"banner-blindness",
+			"mode-errors",
+			"visual-hierarchy",
+			"form-ux-validation"
+		],
+		tags: [
+			"attention",
+			"feedback",
+			"status",
+			"raskin",
+			"errors"
+		]
+	},
+	{
+		id: "microinteractions",
+		name: "Microinteractions",
+		aka: [
+			"micro-interactions",
+			"trigger rules feedback loops",
+			"small interaction details",
+			"interaction moments"
+		],
+		origin: "Dan Saffer, Microinteractions: Designing with Details",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["structure", "plan"],
+		oneLiner: "Design each single-purpose moment, like a toggle, a like or a password field, as a small system of trigger, rules, feedback, and loops and modes.",
+		useWhen: [
+			"the big flows are fine but the small details feel cheap",
+			"a toggle or like button behaves oddly in edge cases",
+			"nobody specified what happens on the second click",
+			"engineers are guessing at the details of a small interaction",
+			"the product works but has no polish"
+		],
+		prompt: "Specify this interaction using Saffer's microinteraction structure. Trigger: what starts it (user-initiated control or system condition), how it is discovered, and what it looks like at rest. Rules: exactly what happens, in what order, with what constraints, including the edge cases (pressed twice, pressed while loading, offline, no permission, empty input). Feedback: what the user sees, hears or feels at each rule step, using the least amount needed and reusing what is already on screen before adding new elements. Loops and modes: what changes on repeat use, over time or for returning users, and any mode the interaction introduces. Write it as a spec an engineer could build without guessing. Then identify one place the existing version could be made more humane: smart defaults, remembering the last choice, or bringing data the system already has into the interaction.",
+		why: "Saffer's four parts turn a vague request for polish into a complete specification, and the explicit edge cases (double press, loading, offline) are exactly what models skip when asked to describe a button.",
+		watchOut: "Polishing microinteractions cannot rescue a flow that is wrong at the macro level; check the journey first.",
+		related: [
+			"functional-motion",
+			"feedforward",
+			"instant-feedback",
+			"empty-state-design",
+			"user-journey-mapping"
+		],
+		tags: [
+			"interaction design",
+			"details",
+			"polish",
+			"specification",
+			"saffer"
+		]
+	},
+	{
+		id: "functional-motion",
+		name: "Functional Motion",
+		aka: [
+			"meaningful motion",
+			"motion design for UI",
+			"transition design",
+			"purposeful animation"
+		],
+		origin: "Interface motion guidance in Material Design and Apple Human Interface Guidelines; Val Head and Rachel Nabors on UI animation",
+		domains: ["design", "engineering"],
+		intents: ["critique", "plan"],
+		oneLiner: "Use animation to explain what changed, where things came from and went, and how elements relate, rather than as decoration.",
+		useWhen: [
+			"content jumps around and users lose their place",
+			"animations feel slow and decorative",
+			"people do not notice that a list changed",
+			"opening a panel feels disorienting",
+			"we added animation and it made the product feel worse"
+		],
+		prompt: "Audit the motion in this interface and propose a functional motion spec. For each state change (item added or removed, panel opened, view navigated, list reordered, content loaded), state what the user needs to understand: where it came from, where it went, what caused it, or what is related to what. Assign motion only where it serves that: spatial continuity (the element travels from source to destination), causality (the change originates from the control that triggered it), relationship (parent and child expand from each other), or attention (a single, brief cue to a change outside the locus of attention). Remove or shorten motion that serves none of these. Give durations (most interface transitions in roughly the 150 to 300 ms range, longer for larger distances), easing (decelerate into view, accelerate out), and interruptibility. Require a reduced-motion alternative that preserves meaning with cross-fades or instant changes.",
+		why: "Tying every animation to a job (continuity, causality, relationship, attention) gives the model a reason to delete as well as add, and the reduced-motion requirement keeps accessibility in the spec.",
+		watchOut: "Durations are rules of thumb, not laws; test on real devices, and remember vestibular disorders make some motion actively harmful.",
+		related: [
+			"easing-curves",
+			"change-blindness",
+			"microinteractions",
+			"perceived-performance",
+			"accessibility-audit"
+		],
+		tags: [
+			"motion",
+			"animation",
+			"transitions",
+			"interface",
+			"reduced motion"
+		]
+	},
+	{
+		id: "forgiving-input-formats",
+		name: "Forgiving Input Formats",
+		aka: [
+			"liberal input parsing",
+			"robustness principle for forms",
+			"accept any reasonable format",
+			"Postel's law for UX"
+		],
+		origin: "Jon Postel's robustness principle applied to forms; Luke Wroblewski, Web Form Design; Patrick McKenzie, Falsehoods Programmers Believe About Names",
+		domains: ["design", "engineering"],
+		intents: ["critique", "plan"],
+		oneLiner: "Accept dates, phone numbers, names, card numbers and addresses the way people naturally type them, and normalise on your side instead of rejecting them.",
+		useWhen: [
+			"the form rejects the phone number because of a space or bracket",
+			"people get errors for typing a date the way they normally write it",
+			"our name field rejects real names with apostrophes or accents",
+			"users paste a card number and it fails",
+			"validation errors are mostly formatting complaints"
+		],
+		prompt: "Review every input in this form and make it forgiving. For each field, list the formats real people will type or paste (spaces, dashes, brackets, leading zeros, country codes, different date orders, full-width digits, trailing whitespace, autofill output) and specify how the system will normalise them silently. Separate formatting from validity: strip and reformat what is unambiguous, ask only when the input is genuinely ambiguous (03/04 could be two dates) or genuinely invalid. Challenge assumptions about names (single names, apostrophes, hyphens, non-Latin scripts, very long or very short), addresses (no postcode, multiple lines) and phone numbers (international, extensions). Recommend input masks only where they do not block paste or editing. Give the user-visible format hint for each field and the error message for the residual invalid cases. List the current rejections that should become silent normalisation.",
+		why: "Distinguishing formatting from validity is the key expert move; without it a model writes stricter regexes. The prompts about names and pasting bring in the well-known real-world failure cases.",
+		watchOut: "Being liberal in what you accept can hide genuinely ambiguous input; normalising 03/04 silently to the wrong date is worse than asking.",
+		related: [
+			"form-ux-validation",
+			"internationalization",
+			"error-message-design",
+			"character-encoding-issues"
+		],
+		tags: [
+			"forms",
+			"input",
+			"validation",
+			"robustness",
+			"usability"
+		]
+	},
+	{
+		id: "intentional-friction",
+		name: "Intentional Friction",
+		aka: [
+			"positive friction",
+			"deliberate friction",
+			"speed bumps in UX",
+			"good friction"
+		],
+		origin: "Design practice discussed by researchers and practitioners in responsible and behavioural design",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Add deliberate effort at specific moments, like typing a name to delete or a pause before posting, where speed would cause harm or regret.",
+		useWhen: [
+			"everything is one click and people do irreversible things by accident",
+			"users regret sending or posting things too fast",
+			"we optimised the flow and now mistakes are more costly",
+			"deleting the whole account is as easy as liking a post",
+			"how do we slow people down only where it matters"
+		],
+		prompt: "Decide where this product should add friction on purpose and where it should remove it. List the actions in the flow and score each on irreversibility, impact on others, financial or privacy cost, and likelihood of regret. For the high-scoring ones, choose the lightest friction that works: a confirmation naming the specific consequence, typing the resource name, a short delay or cooling-off period, an undo window instead of a prompt, a review step, a second person approving. Match the strength of friction to the stakes, and prefer reversibility over prompts where possible, because habitual confirmations get clicked through. For every friction point, say what behaviour it is meant to change and how we would measure whether it works. Separately list friction that exists today and serves no one, to remove. Be explicit about friction that would only serve the business at the user's expense, and reject it.",
+		why: "Scoring actions on stakes and matching friction strength forces calibrated choices, and the rule to prefer undo over prompts reflects the expert finding that confirmations become habitual.",
+		watchOut: "Friction is easy to justify and hard to remove; it can slide into obstruction or a retention trick if the user benefit is not explicit.",
+		related: [
+			"destructive-confirmation",
+			"forcing-functions",
+			"dark-patterns",
+			"hold-to-confirm"
+		],
+		tags: [
+			"friction",
+			"confirmation",
+			"safety",
+			"behaviour",
+			"ethics"
+		]
+	},
+	{
+		id: "dark-patterns",
+		name: "Dark Patterns",
+		aka: [
+			"deceptive design",
+			"deceptive patterns",
+			"manipulative UX",
+			"anti-patterns in consent"
+		],
+		origin: "Harry Brignull, 2010; later academic taxonomies and regulator guidance on deceptive design",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Interface tricks that steer people into choices against their interests, such as hidden costs, confirmshaming, roach motels and pre-ticked boxes.",
+		useWhen: [
+			"cancelling is much harder than signing up",
+			"the decline button says no thanks I do not want to save money",
+			"extra items or charges appear at checkout",
+			"the cookie banner makes accepting easy and refusing hard",
+			"growth wants us to make unsubscribing harder"
+		],
+		prompt: "Audit this flow for deceptive design. Check against the established patterns: sneaking (hidden costs, items added to basket, drip pricing), obstruction (roach motel cancellation, hard-to-find opt-outs), interface interference (visual hierarchy favouring the business choice, disguised ads, trick questions, double negatives, pre-ticked boxes), confirmshaming, forced action (account required, bundled consent), nagging, false urgency and scarcity, and asymmetric consent (accept in one click, reject in five). For each finding, quote the element, name the pattern, explain who it harms and how, and note regulatory exposure in general terms (consumer protection, data protection consent rules) without giving legal advice. Propose a fair alternative that still meets the legitimate business goal. Include a symmetry check: compare the effort to opt in with the effort to opt out, in clicks and screens.",
+		why: "A named taxonomy makes the model check systematically instead of spotting only obvious tricks, and the symmetry check is a concrete, quantifiable test that is hard to argue with.",
+		watchOut: "Not every persuasive design is deceptive; the line is whether the user would agree with the choice if they fully understood it. Legal standards vary by jurisdiction.",
+		related: [
+			"intentional-friction",
+			"visual-hierarchy",
+			"banner-blindness",
+			"consistency-and-standards"
+		],
+		tags: [
+			"ethics",
+			"deceptive design",
+			"consent",
+			"conversion",
+			"trust"
+		]
+	},
+	{
+		id: "command-palette",
+		name: "Command Palette",
+		aka: [
+			"command bar",
+			"command K menu",
+			"quick actions launcher",
+			"go to anything"
+		],
+		origin: "Keyboard launchers and editor palettes such as Sublime Text and VS Code; later web apps adopting Cmd or Ctrl plus K",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["plan", "structure"],
+		oneLiner: "A searchable, keyboard-invoked list of every action and destination, giving power users speed without cluttering the interface.",
+		useWhen: [
+			"power users dig through nested menus for actions they use daily",
+			"power users want to do everything from the keyboard",
+			"we keep adding toolbar buttons for rarely used actions",
+			"people cannot remember where a setting lives",
+			"we want a fast way to jump between records"
+		],
+		prompt: "Design a command palette for this product. Specify: how it is invoked (shortcut and a visible entry point so it is discoverable), what it indexes (actions, navigation destinations, records, settings, recent items) and how results are grouped and ranked (fuzzy matching, synonyms and aliases for actions, recency and frequency, context of the current screen). Define how actions with parameters work (nested steps, inline arguments), how keyboard shortcuts are displayed beside each command so the palette teaches them, and what happens on empty query (recent and suggested actions). Cover permissions (do not list what the user cannot do), destructive commands (confirmation or undo), screen reader and focus behaviour, and performance with large datasets. Be explicit that the palette complements, not replaces, visible navigation for new users. End with a starting list of commands and aliases.",
+		why: "Requiring discoverability, aliases and shortcut hints steers away from a bare search box toward a palette that actually teaches the product, which is the expert pattern.",
+		watchOut: "A palette helps people who know what they want; it does nothing for those who do not know a capability exists, so visible navigation still matters.",
+		related: [
+			"keyboard-navigation",
+			"recognition-over-recall",
+			"information-architecture",
+			"hicks-law",
+			"spatial-memory"
+		],
+		tags: [
+			"keyboard",
+			"search",
+			"power users",
+			"navigation",
+			"shortcuts"
+		]
+	},
+	{
+		id: "spatial-memory",
+		name: "Spatial Memory",
+		aka: [
+			"stable layout",
+			"muscle memory",
+			"positional consistency",
+			"stable placement"
+		],
+		origin: "HCI research on spatial memory and adaptive menus; widely cited in Raskin and in usability guidance on stable layouts",
+		domains: ["design", "product"],
+		intents: ["critique", "decide"],
+		oneLiner: "People learn where things are, so keeping controls and content in stable positions lets them act from memory without reading.",
+		useWhen: [
+			"users hate that the menu reorders itself",
+			"after the redesign experienced users are suddenly slow",
+			"buttons move depending on what is selected",
+			"the most-used items list keeps shuffling",
+			"people miss-click because something moved under their cursor"
+		],
+		prompt: "Assess this interface for spatial stability. Identify every element whose position changes: menus that reorder by recency or frequency, toolbars that change with selection, lists that re-sort when data updates, buttons that shift when content loads, responsive layouts that rearrange at common sizes, and items that move during a redesign. For each, judge how often users access it from memory and the cost when it moves (slower lookups, wrong clicks, lost trust). Recommend fixes: fixed positions with disabled rather than hidden states, separate stable areas from adaptive suggestion areas, reserve space for content that loads late to prevent layout shift, and only re-sort on explicit user action. For a redesign, propose how to preserve the positions of the most-used controls or offer a transition path. Note where motion can help users track an element that must move.",
+		why: "Listing the specific sources of instability (recency menus, selection toolbars, late loading) gives the model a checklist, and the \"disabled rather than hidden\" rule is a precise, testable recommendation.",
+		watchOut: "Stability can conflict with relevance and with small screens; some adaptation is worthwhile if it happens in a clearly separate area.",
+		related: [
+			"adaptive-vs-adaptable-ui",
+			"consistency-and-standards",
+			"core-web-vitals",
+			"recognition-over-recall"
+		],
+		tags: [
+			"layout",
+			"memory",
+			"consistency",
+			"expert users",
+			"stability"
+		]
+	},
+	{
+		id: "information-density",
+		name: "Information Density",
+		aka: [
+			"data density",
+			"compact versus comfortable",
+			"density modes",
+			"whitespace trade-off"
+		],
+		origin: "Edward Tufte on data density; long-running practice in professional tools, trading terminals and dense dashboards",
+		domains: [
+			"design",
+			"product",
+			"data"
+		],
+		intents: ["decide", "critique"],
+		oneLiner: "Decide how much information belongs on a screen based on the user's expertise, task and need to compare, rather than defaulting to airy or cramped.",
+		useWhen: [
+			"expert users say they have to scroll forever to see anything",
+			"the new design looks clean but shows half as much",
+			"the dashboard is a wall of numbers nobody can read",
+			"should this table be compact or spacious",
+			"we cannot compare things because they are on different screens"
+		],
+		prompt: "Decide the right density for this screen. First describe the users and tasks: frequency of use, expertise, whether the task is scanning, comparing, monitoring or editing, and screen sizes. Then assess the current design: how many meaningful data points are visible at once, how much space is decorative padding, and whether comparisons the user needs are visible together or split across pages. Recommend a target density and how to achieve it legibly: tighter row heights with strong alignment, typographic hierarchy instead of boxes, grouping with whitespace rather than borders, tabular numerals, removing redundant labels and chrome. Where users vary, propose density settings (compact and comfortable) and which should be default. Identify the point beyond which more density hurts: touch target size, accessibility, unfamiliar users. Give specific measurements, not adjectives.",
+		why: "Anchoring density to task and expertise stops the model defaulting to the fashionable spacious look, and demanding measurements forces a concrete answer.",
+		watchOut: "Dense layouts can fail accessibility and touch-target requirements; density is a property of the task and user, not a universal good.",
+		related: [
+			"visual-hierarchy",
+			"data-ink-ratio",
+			"fitts-law",
+			"progressive-disclosure-ui",
+			"cognitive-load-types"
+		],
+		tags: [
+			"layout",
+			"dashboards",
+			"tables",
+			"whitespace",
+			"expert users"
+		]
+	},
+	{
+		id: "progressive-reduction",
+		name: "Progressive Reduction",
+		aka: [
+			"fading guidance",
+			"interface that simplifies as you learn",
+			"scaffolding removal",
+			"experience-based UI"
+		],
+		origin: "Coined by Allan Grinshtein at LayerVault, around 2013",
+		domains: ["design", "product"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Gradually remove labels, hints and hand-holding as a person becomes proficient, so the interface gets lighter for experts without abandoning beginners.",
+		useWhen: [
+			"the tooltips and labels that help new users annoy experienced ones",
+			"long-term users want a cleaner screen",
+			"our onboarding hints never go away",
+			"icons need labels for newcomers but take too much space",
+			"we design for first use and forget the hundredth"
+		],
+		prompt: "Design a progressive reduction plan for this interface. Identify the scaffolding that helps new users (text labels beside icons, coach marks, explanatory copy, confirmation steps, empty-state guidance). For each, define the proficiency signal that justifies reducing it (number of successful uses of that specific feature, not just account age), what the reduced state looks like (icon only, shorter label, hint on hover), and how it comes back after a long absence or when the user seems stuck. Keep reductions per feature rather than global, make them reversible in settings, and never remove information needed for accessibility, such as accessible names. Specify the instrumentation needed to measure proficiency and to check that reduction does not increase errors. Point out any scaffolding that should never be reduced because it carries safety or consent information.",
+		why: "Requiring per-feature proficiency signals and a regression path stops the naive version where the interface strips itself after a fixed time and strands returning users.",
+		watchOut: "Shifting interfaces can undermine spatial memory and confuse people who share accounts or return after a break; keep layout stable while reducing labels.",
+		related: [
+			"progressive-disclosure-ui",
+			"adaptive-vs-adaptable-ui",
+			"spatial-memory",
+			"empty-state-design"
+		],
+		tags: [
+			"onboarding",
+			"expert users",
+			"labels",
+			"learnability",
+			"personalisation"
+		]
+	},
+	{
+		id: "adaptive-vs-adaptable-ui",
+		name: "Adaptive vs Adaptable Interfaces",
+		aka: [
+			"adaptive interfaces",
+			"adaptable interfaces",
+			"automatic versus user customisation",
+			"personalisation control"
+		],
+		origin: "HCI research on adaptive user interfaces and user-controlled customisation, including work by Findlater and McGrenere",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose between the system changing itself for the user (adaptive) and giving users control to change it (adaptable), with predictability as the deciding factor.",
+		useWhen: [
+			"should the app personalise itself or let people customise it",
+			"users complain the menus change on their own",
+			"nobody uses our customisation settings",
+			"the recommendations rearrange the screen unpredictably",
+			"we want personalisation without confusing people"
+		],
+		prompt: "Decide how this product should handle personalisation, distinguishing adaptive (system changes the interface automatically) from adaptable (user changes it explicitly). For each candidate area (navigation, toolbars, home screen, defaults, content ordering), assess predictability, the cost of a wrong adaptation, how much users would actually customise if given the option, and whether the signal for adaptation is reliable. Recommend one of: fixed, adaptable, adaptive in a separate clearly labelled area (such as a recent or suggested section beside a stable one), or mixed-initiative (the system suggests a change and the user accepts it). For every adaptive behaviour, specify how the user sees why it happened, how they undo or turn it off, and how it avoids moving things people rely on. Note that defaults chosen well are often worth more than any customisation feature.",
+		why: "Forcing the choice per area with mixed-initiative as an option stops the model from treating personalisation as a single on-off decision, and the explain-and-undo requirement addresses the main failure of adaptive UIs.",
+		watchOut: "Adaptivity depends on good data; with sparse or noisy signals it mostly produces unpredictability. Customisation features are often used by only a small minority.",
+		related: [
+			"spatial-memory",
+			"progressive-reduction",
+			"context-aware-interfaces",
+			"trust-calibration"
+		],
+		tags: [
+			"personalisation",
+			"customisation",
+			"predictability",
+			"settings",
+			"adaptive ui"
+		]
+	},
+	{
+		id: "context-aware-interfaces",
+		name: "Context-Aware Interfaces",
+		aka: [
+			"context-aware computing",
+			"situational awareness in apps",
+			"contextual UI",
+			"context sensing"
+		],
+		origin: "Ubiquitous computing research, including Schilit, Adams and Want, and Anind Dey's definition of context",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["ideate", "critique"],
+		oneLiner: "Interfaces that use location, time, activity, device and history to adjust what they show, while staying predictable and respecting privacy.",
+		useWhen: [
+			"the app shows the same thing whether I am at home or travelling",
+			"we have location and calendar data but do nothing useful with it",
+			"the phone version should behave differently in the car",
+			"notifications arrive at the wrong moment",
+			"personalisation feels creepy rather than helpful"
+		],
+		prompt: "Design context-aware behaviour for this product. List the context signals available (location, time, motion and activity, device and screen, connectivity, calendar, recent actions, ambient conditions) and for each, the inference it supports, how reliable that inference is, and what the user would expect. Propose specific adaptations, ranked by benefit and risk. For each, specify: the trigger, what changes, how the user can see why (a visible reason, not silent magic), how they override it, and what happens when the inference is wrong. Classify each signal by sensitivity and state the consent, retention and on-device processing approach. Flag adaptations that would feel intrusive or reveal information to people nearby. Prefer suggestions the user confirms over automatic changes where confidence is low.",
+		why: "Separating signal, inference and reliability makes the model reason about wrong guesses, and the explicit privacy and visibility requirements stop it proposing creepy, opaque automation.",
+		watchOut: "Context inference is often wrong, and the cost of a wrong guess (hiding something the user needs) usually outweighs the convenience of a right one.",
+		related: [
+			"adaptive-vs-adaptable-ui",
+			"interruption-timing",
+			"calm-technology",
+			"trust-calibration",
+			"data-minimization"
+		],
+		tags: [
+			"context",
+			"personalisation",
+			"privacy",
+			"mobile",
+			"ubiquitous computing"
+		]
+	},
+	{
+		id: "interface-metaphor",
+		name: "Interface Metaphor",
+		aka: [
+			"desktop metaphor",
+			"UI metaphor",
+			"conceptual metaphor in design",
+			"metaphor mismatch"
+		],
+		origin: "Xerox PARC desktop metaphor; critiques and analysis by Alan Cooper, Don Norman and others",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["reframe", "critique"],
+		oneLiner: "Borrow a familiar real-world concept to explain a new system, knowing that the metaphor sets expectations the software must then honour or break deliberately.",
+		useWhen: [
+			"people do not understand what our product is",
+			"we call it a folder but it behaves like a tag",
+			"users expect it to work like the physical thing it resembles",
+			"the naming of core objects confuses newcomers",
+			"we need a way to explain a new kind of tool"
+		],
+		prompt: "Analyse the metaphors in this product. Identify the governing metaphor (explicit or implied by names and visuals: desktop, inbox, folder, cart, canvas, feed, workspace) and the local metaphors for key objects and actions. For each, list the expectations it imports from the real-world source, then check which ones the software honours, which it breaks and which it extends beyond the source (the power the metaphor cannot explain). Flag breaks that cause errors or confusion (a folder that is really a tag, a trash that deletes immediately, a cart that does not keep items). For each break, recommend: change the behaviour to match, change the name and visual to a better-fitting metaphor, or drop the metaphor for a plain idiom the product teaches. Propose alternative metaphors if the governing one is wrong, with what each would make easier and harder to understand.",
+		why: "Mapping imported expectations against actual behaviour turns metaphor from a branding choice into a testable model, and the three repair options give concrete next steps.",
+		watchOut: "Metaphors help early learning but can cap capability; Cooper argued many good interfaces rely on learned idioms rather than literal metaphor.",
+		related: [
+			"mental-model",
+			"skeuomorphism",
+			"naming-as-design",
+			"consistency-and-standards"
+		],
+		tags: [
+			"metaphor",
+			"naming",
+			"mental models",
+			"onboarding",
+			"concepts"
+		]
+	},
+	{
+		id: "skeuomorphism",
+		name: "Skeuomorphism",
+		aka: [
+			"skeuomorphic design",
+			"realistic UI",
+			"flat versus skeuomorphic",
+			"neumorphism and flat design"
+		],
+		origin: "Term from material culture studies; associated with early Apple iOS design and the shift to flat design around iOS 7 and Windows Metro",
+		domains: ["design", "product"],
+		intents: ["decide", "critique"],
+		oneLiner: "Making digital elements imitate the look and behaviour of physical objects, a trade between instant familiarity and visual weight, constraint and dated imitation.",
+		useWhen: [
+			"should our controls look like real buttons or flat shapes",
+			"people cannot tell what is clickable in the flat design",
+			"the realistic textures feel dated",
+			"older or less technical users struggle with the minimal style",
+			"we are debating realism for a music or note-taking tool"
+		],
+		prompt: "Help me decide how realistic or flat this interface should be. Separate three layers that are often conflated: visual realism (texture, lighting, materials), behavioural realism (controls that behave like physical ones, such as knobs, page turns, pull handles), and signifier clarity (whether interactive elements look interactive). For each key element, judge whether familiarity from a physical counterpart helps the target users, whether the physical behaviour is actually efficient on this input device (a rotary knob is poor for a mouse), and whether flatness has removed signifiers. Recommend a position on the spectrum per element, typically keeping signifiers clear and behaviour efficient while letting visual realism follow brand. Flag any imitation that brings physical constraints without benefit. Consider accessibility (contrast, legibility on textured backgrounds) and how the choice will age.",
+		why: "Splitting visual realism, behavioural realism and signifier clarity is the expert distinction; without it, the debate collapses into taste and misses that flat design's real failure was lost clickability.",
+		watchOut: "Visual trends swing; ground the decision in user familiarity and signifier clarity rather than what currently looks modern.",
+		related: [
+			"interface-metaphor",
+			"signifiers",
+			"affordance",
+			"depth-and-elevation",
+			"skeuomorphic-game-ui"
+		],
+		tags: [
+			"visual design",
+			"realism",
+			"flat design",
+			"signifiers",
+			"ui style"
+		]
+	},
+	{
+		id: "depth-and-elevation",
+		name: "Depth and Elevation",
+		aka: [
+			"elevation system",
+			"shadows and z-index",
+			"material metaphor",
+			"layering in UI"
+		],
+		origin: "Google Material Design elevation and material metaphor; Apple Human Interface Guidelines on layering and materials",
+		domains: ["design", "engineering"],
+		intents: ["structure", "critique"],
+		oneLiner: "Use a consistent system of shadow, layering and z-order to show what sits above what, what is interactive, and what is temporary.",
+		useWhen: [
+			"dropdowns and dialogs overlap in weird ways",
+			"everything has a drop shadow and nothing stands out",
+			"z-index values are random numbers in the code",
+			"people cannot tell a modal from the page beneath it",
+			"shadows do not work in dark theme"
+		],
+		prompt: "Define an elevation system for this interface. Establish a small, ordered set of layers (for example base surface, raised cards, sticky headers, dropdowns and popovers, dialogs, toasts, overlays and tooltips) and for each give its meaning, its visual treatment (shadow, border, tint, blur or backdrop) and its z-index token. Explain what elevation communicates: interactivity, temporariness, focus and stacking order, and audit where the current design uses shadow decoratively without that meaning. Specify how elevation renders in dark theme, where shadows are weak and surface lightness or borders must carry it, and in high-contrast modes. Cover stacking conflicts: what happens when a dropdown opens inside a dialog, scrim behaviour, focus trapping for modal layers. Give tokens an engineer can use, replacing arbitrary z-index values.",
+		why: "Tying each layer to a meaning gives the model a reason to remove decorative shadows, and requiring dark-theme and stacking-conflict rules covers where elevation systems usually break.",
+		watchOut: "Elevation is a signal, not a style; too many levels dilute it, and shadow alone fails in dark and high-contrast themes.",
+		related: [
+			"visual-hierarchy",
+			"theming-and-dark-mode",
+			"design-system-governance",
+			"skeuomorphism",
+			"screen-stack"
+		],
+		tags: [
+			"visual design",
+			"design system",
+			"layering",
+			"shadows",
+			"tokens"
+		]
+	},
+	{
+		id: "change-blindness",
+		name: "Change Blindness",
+		aka: [
+			"inattentional blindness",
+			"missed updates",
+			"unnoticed changes",
+			"invisible gorilla effect"
+		],
+		origin: "Perception research by Rensink, Simons and Levin; inattentional blindness by Mack and Rock and by Simons and Chabris",
+		domains: ["design", "research"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "People routinely fail to notice changes on a screen, especially during a page reload, scroll or other visual disruption, or when attending to something else.",
+		useWhen: [
+			"users did not notice the total changed after they edited the basket",
+			"the page reloads and people miss what is different",
+			"a new item appeared in the list and nobody saw it",
+			"the error appeared but people swear it was not there",
+			"live data updates silently and users act on stale assumptions"
+		],
+		prompt: "Find where users are likely to miss changes in this interface. List every change the system makes while the user is working: recalculated totals, inserted or removed items, validation states, live data refreshes, content replaced after navigation or reload, status changes. For each, ask whether it happens during a visual disruption (full reload, scroll, modal close, layout shift), outside the user's focus of attention, or gradually. Classify the risk: change blindness (the change occurs during a disruption and is not compared) or inattentional blindness (it is visible but the user is busy with something else). Propose specific fixes: avoid full reloads for small changes, use a brief functional animation to draw attention to the changed element, highlight the delta temporarily, show before and after values, keep a persistent marker for unseen updates, and move critical changes into the locus of attention. Rank by consequence of missing the change.",
+		why: "Distinguishing disruption-driven change blindness from attention-driven inattentional blindness gives two different remedy sets, which steers the model past the generic \"make it more prominent\".",
+		watchOut: "Highlighting every change creates noise and trains users to ignore highlights; reserve it for changes that matter to the task.",
+		related: [
+			"locus-of-attention",
+			"functional-motion",
+			"banner-blindness",
+			"preattentive-attributes"
+		],
+		tags: [
+			"attention",
+			"perception",
+			"feedback",
+			"live data",
+			"psychology"
+		]
+	},
+	{
+		id: "banner-blindness",
+		name: "Banner Blindness",
+		aka: [
+			"ad blindness",
+			"ignored banners",
+			"alert blindness",
+			"notification blindness"
+		],
+		origin: "Benway and Lane, 1998; extended by Nielsen Norman Group eye-tracking research",
+		domains: [
+			"design",
+			"product",
+			"writing"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "People learn to ignore anything that looks like an advert or a generic announcement, including important messages styled that way.",
+		useWhen: [
+			"we put the announcement in a big coloured box and nobody read it",
+			"users miss the important notice at the top of the page",
+			"the alert bar is always there so people stopped noticing it",
+			"our promo looks like an ad and gets zero clicks",
+			"critical warnings are ignored because there are so many banners"
+		],
+		prompt: "Audit this page for messages users will filter out. List every banner, alert, promo, callout and notice: its position, styling, persistence and how many others compete with it. Flag those that sit in ad-like positions (top strip, right rail, between content blocks), use ad-like styling (boxed, saturated, with stock imagery), are permanent, or are one of several. For each important message, propose how to make it read as content rather than advertising: place it inline at the point it is relevant to the task, use the product's own type and components, make it specific to this user and moment, make it dismissible and actually go away, and limit the number of simultaneous notices. Recommend a policy for severity levels so critical warnings never share styling with marketing. Remove or consolidate messages that are not earning attention.",
+		why: "Separating position, styling and persistence explains why a message is ignored, and the policy on severity styling prevents the common cause: marketing and critical alerts looking the same.",
+		watchOut: "Making messages look like content can slide into disguised advertising, which is itself a deceptive pattern.",
+		related: [
+			"locus-of-attention",
+			"change-blindness",
+			"dark-patterns",
+			"notification-queue",
+			"scanning-patterns"
+		],
+		tags: [
+			"attention",
+			"alerts",
+			"messaging",
+			"eye tracking",
+			"content design"
+		]
+	}
+];
+// src/data/concepts/spatialui.ts
+var spatialUi = [
+	{
+		id: "calm-technology",
+		name: "Calm Technology",
+		aka: [
+			"calm computing",
+			"calm design",
+			"technology that informs without demanding attention",
+			"periphery and centre"
+		],
+		origin: "Mark Weiser and John Seely Brown, Xerox PARC, mid-1990s; later extended by Amber Case",
+		domains: ["design", "product"],
+		intents: ["critique", "reframe"],
+		oneLiner: "Design technology to live mostly in the periphery of attention and move to the centre only when it genuinely needs the person.",
+		useWhen: [
+			"our device keeps demanding attention for things that do not matter",
+			"people turn the notifications off within a week",
+			"the smart home gadget feels needy and annoying",
+			"everything lights up, beeps or buzzes at the same volume",
+			"we want the product to feel quiet and trustworthy rather than busy"
+		],
+		prompt: "Apply Calm Technology to this product. List every signal it emits (light, sound, vibration, notification, screen change) and for each one decide where it should live: in the periphery, where it can be ignored and picked up without effort, or at the centre, where it interrupts. Justify every centre-of-attention signal with what goes wrong if the person misses it for an hour. For peripheral signals, specify the encoding (a slow colour shift, a glow, a quiet tone, an object position) and how the person moves it to the centre when they want detail. Check the core principles: require the smallest possible amount of attention, inform and create calm, use the periphery, amplify the best of technology and of people, communicate without speaking where possible, work when it fails, and use the minimum technology needed. Flag any place the product talks when silence would do, and any failure state that is noisy rather than graceful. Finish with a redesigned signal inventory and the two changes that would most reduce how often it grabs attention.",
+		why: "Forcing a periphery-or-centre decision per signal and a cost-of-missing justification turns a vibe (\"make it calmer\") into a concrete inventory that can be cut.",
+		watchOut: "Calm can slide into invisible: safety-critical or time-sensitive events still need to interrupt, and some users rely on explicit alerts for accessibility reasons.",
+		related: [
+			"ambient-displays",
+			"zero-ui",
+			"alert-fatigue",
+			"interruption-timing",
+			"notification-queue"
+		],
+		tags: [
+			"ubiquitous computing",
+			"attention",
+			"notifications",
+			"smart home",
+			"ambient"
+		]
+	},
+	{
+		id: "ambient-displays",
+		name: "Ambient Displays",
+		aka: [
+			"peripheral display",
+			"ambient information display",
+			"ambient media",
+			"ambient orb"
+		],
+		origin: "Hiroshi Ishii and colleagues at the MIT Media Lab (ambientROOM); Jennifer Mankoff and colleagues proposed heuristics for evaluating them",
+		domains: ["design", "product"],
+		intents: ["ideate", "critique"],
+		oneLiner: "Show low-urgency, continuously changing information through light, motion, sound or objects in the environment so it can be absorbed at a glance without reading.",
+		useWhen: [
+			"people want to know the status without opening an app",
+			"a dashboard on the wall nobody actually reads",
+			"how do we show energy use or air quality in the home",
+			"a status light that nobody understands",
+			"we want awareness of something without constant alerts"
+		],
+		prompt: "Design or critique this as an ambient display. First state exactly which piece of information it carries, how often it changes, and what decision a person makes from it; if there is no decision, question whether it should exist. Choose an encoding (colour, brightness, motion speed, position, sound texture, physical form) and write the mapping explicitly: which values map to which states, how many states a person can reliably tell apart from across a room, and how a change is noticed without being startling. Specify the transition rate so updates are perceived in the periphery rather than as alerts. Then evaluate it against the ambient display heuristics: useful and relevant information, peripherality, a match between design and the information, sufficient information without overload, consistent and intuitive mapping, easy transition to more in-depth information, visibility of state, and aesthetic fit with the space. Say how someone learns the mapping, what it looks like when the data source fails, and whether it is still legible to someone with colour vision deficiency.",
+		why: "Naming the decision it supports and writing the value-to-state mapping exposes the commonest failure: a pretty light nobody can decode.",
+		watchOut: "Ambient encodings have a learning cost and low precision; anything needing exact values or urgent action belongs on a focal display or an alert.",
+		related: [
+			"calm-technology",
+			"glanceable-interfaces",
+			"preattentive-attributes",
+			"redundant-encoding",
+			"sonification"
+		],
+		tags: [
+			"peripheral",
+			"smart home",
+			"status",
+			"awareness",
+			"iot"
+		]
+	},
+	{
+		id: "glanceable-interfaces",
+		name: "Glanceable Interfaces",
+		aka: [
+			"glanceability",
+			"at-a-glance design",
+			"watch complications",
+			"lock screen widgets"
+		],
+		origin: "Smartwatch and mobile widget design practice, building on peripheral display research",
+		domains: ["design", "product"],
+		intents: ["critique", "prioritize"],
+		oneLiner: "Design a surface so the one thing that matters can be read in a couple of seconds, with no interaction and no scrolling.",
+		useWhen: [
+			"the watch screen is a shrunk-down phone app",
+			"users have to tap in to find out anything useful",
+			"our widget has too much on it to read quickly",
+			"designing a complication or lock screen card",
+			"people check it while walking and cannot take it in"
+		],
+		prompt: "Make this surface glanceable. Identify the single question a person is answering when they raise their wrist or look at the widget, and the one value or state that answers it. Rank every other element by whether it changes what they do next, and remove or demote anything that does not. Specify the hierarchy: the primary value at the largest size and highest contrast, at most one supporting line, and an icon or colour that encodes state redundantly. Check legibility at arm's length, in bright sunlight and in always-on dimmed mode, with the largest system text setting. Write how stale data is shown so a glance never presents an old number as current. Then list what moves to the tap-through view and what never belongs on the device at all. Give a before-and-after layout description and the number of seconds a person would need to extract the answer in each.",
+		why: "Anchoring on one question per glance stops the default behaviour of porting a phone layout to a smaller screen, and the staleness rule catches a subtle trust-breaker.",
+		watchOut: "Over-reducing can hide context people need to trust the number; test with real tasks, not just aesthetics.",
+		related: [
+			"ambient-displays",
+			"peripheral-glanceability",
+			"visual-hierarchy",
+			"five-second-test",
+			"calm-technology"
+		],
+		tags: [
+			"wearables",
+			"smartwatch",
+			"widgets",
+			"mobile",
+			"legibility"
+		]
+	},
+	{
+		id: "zero-ui",
+		name: "Zero UI",
+		aka: [
+			"screenless interface",
+			"invisible interface",
+			"no interface",
+			"the best interface is no interface"
+		],
+		origin: "Term popularised by Andy Goodman at Fjord in the mid-2010s; related argument in Golden Krishna's The Best Interface Is No Interface",
+		domains: ["design", "product"],
+		intents: ["reframe", "ideate"],
+		oneLiner: "Remove the screen from an interaction by relying on voice, sensors, context, automation or physical objects, so the task happens without a visible interface.",
+		useWhen: [
+			"we keep adding a screen to every device",
+			"could this work without an app at all",
+			"the setup flow is more effort than the task itself",
+			"people forget to open the app so the feature goes unused",
+			"designing for a product with no display"
+		],
+		prompt: "Rethink this with a Zero UI lens. Describe the task as the person's goal, not as screens. For each step, ask whether it could be removed entirely by sensing context (location, time, presence, motion, device state), inferring intent from past behaviour, automating with a sensible default, or replacing with voice, a gesture or a physical control. For every screen you remove, specify what replaces three things the screen used to provide: feedback that the action happened, a way to see current state, and a way to undo or override. Identify where an invisible system would surprise or overstep, and where the person needs a fallback visual surface (a companion app, a status light, a summary). Cover privacy implications of the sensing you propose. End with a flow in which the common case needs no screen and the exceptions are handled explicitly.",
+		why: "Requiring a replacement for feedback, state and undo for every removed screen stops \"no UI\" from turning into \"no control\", which is the usual failure.",
+		watchOut: "Invisible interfaces are hard to discover, debug and trust, and sensing raises privacy concerns; many people prefer a visible control for anything consequential.",
+		related: [
+			"calm-technology",
+			"voice-user-interface",
+			"context-aware-interfaces",
+			"automation-surprise",
+			"tangible-user-interfaces"
+		],
+		tags: [
+			"screenless",
+			"automation",
+			"voice",
+			"iot",
+			"reframe"
+		]
+	},
+	{
+		id: "tangible-user-interfaces",
+		name: "Tangible User Interfaces",
+		aka: [
+			"TUI",
+			"tangible bits",
+			"tangible interaction",
+			"physical controls for digital information"
+		],
+		origin: "Hiroshi Ishii and Brygg Ullmer, Tangible Bits, MIT Media Lab, 1997",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["ideate", "critique"],
+		oneLiner: "Give digital information a physical form that people can grasp and manipulate, so the object is both the control and the display.",
+		useWhen: [
+			"everything is a touchscreen and it feels lifeless",
+			"should this have a physical knob or button",
+			"designing a device for children or older people",
+			"people want to adjust it without looking",
+			"collaborative tools where several people work around a table"
+		],
+		prompt: "Design this as a tangible interface. Identify which digital state or parameter deserves a physical embodiment, and why touch, weight, position or resistance would help more than a screen. For each physical element, specify: what it represents, how manipulating it changes the digital state, how the digital state is reflected back (and whether the object can show it, for example a motorised slider, or whether it can drift out of sync), and what it feels like at limits and detents. Address the coupling problem: what happens when state changes from elsewhere (an app, another person, automation) and the physical object is now wrong. Consider eyes-free use, multi-person use, durability, cost and what is lost compared with a screen (undo, search, precision, remote access). Finish with a recommendation on which controls should be physical and which should stay digital.",
+		why: "Focusing on the physical-digital coupling and what happens when state changes elsewhere surfaces the main engineering and UX risk that concept sketches skip.",
+		watchOut: "Physical controls cost money, wear out and are hard to update after shipping; they suit a few high-frequency or high-feel parameters, not a whole feature set.",
+		related: [
+			"natural-mapping",
+			"direct-manipulation",
+			"embodied-interaction",
+			"affordance",
+			"haptic-patterns"
+		],
+		tags: [
+			"physical",
+			"hardware",
+			"controls",
+			"industrial design",
+			"iot"
+		]
+	},
+	{
+		id: "natural-user-interfaces",
+		name: "Natural User Interfaces",
+		aka: [
+			"NUI",
+			"natural interaction",
+			"intuitive input",
+			"post-WIMP interfaces"
+		],
+		origin: "Popularised by Bill Buxton and Microsoft researchers, and Daniel Wigdor and Dennis Wixon's Brave NUI World; critiqued by Don Norman's essay that natural user interfaces are not natural",
+		domains: ["design", "research"],
+		intents: ["critique", "reframe"],
+		oneLiner: "Build on skills people already have (touch, speech, gesture, gaze) while recognising that every such interface still has to be learned and needs clear feedback.",
+		useWhen: [
+			"we assumed gestures would be intuitive and nobody gets them",
+			"people do not know what they can say to it",
+			"the touch or motion input feels magical in demos and confusing in use",
+			"moving from mouse and keyboard to touch, voice or hands",
+			"stakeholders keep saying it should just feel intuitive"
+		],
+		prompt: "Critique this as a natural user interface, taking Norman's warning seriously. For each input (touch, gesture, speech, gaze, body movement), state which existing human skill it borrows and where the borrowed skill breaks down: commands with no real-world equivalent, actions that are natural to perform but ambiguous to recognise, and actions that are easy to trigger by accident. Check for missing guidance: how does a first-time person discover what is possible, what feedback confirms the system understood, and how do they recover from a misrecognition? Separate the claims that depend on a mature recogniser from the ones that hold even with errors. Propose concrete fixes: visible signifiers, coaching overlays, constrained vocabularies, confirmation for destructive actions, and fallbacks to conventional controls. End with which interactions are genuinely easier this way and which should go back to buttons.",
+		why: "Invoking the natural-is-not-natural critique stops a model from repeating marketing claims and makes it look for discoverability, recognition errors and accidental activation.",
+		watchOut: "The term is fuzzy and used loosely in marketing; anchor any critique in specific tasks and measured error rates rather than the label.",
+		related: [
+			"gesture-vocabulary",
+			"affordance",
+			"signifiers",
+			"embodied-interaction",
+			"multimodal-interaction"
+		],
+		tags: [
+			"touch",
+			"gesture",
+			"voice",
+			"discoverability",
+			"input"
+		]
+	},
+	{
+		id: "embodied-interaction",
+		name: "Embodied Interaction",
+		aka: [
+			"embodiment in HCI",
+			"Where the Action Is",
+			"situated and social computing",
+			"phenomenology of interaction"
+		],
+		origin: "Paul Dourish, Where the Action Is: The Foundations of Embodied Interaction, 2001",
+		domains: ["design", "research"],
+		intents: ["reframe", "explain"],
+		oneLiner: "Treat interaction as something people do with their bodies, in physical and social settings, where meaning arises from use rather than from the interface alone.",
+		useWhen: [
+			"the product works in the lab but not in real homes or offices",
+			"we designed for a person at a desk and they are moving around",
+			"people use the device in ways we never planned for",
+			"the social setting changes how people use it",
+			"designing for shared spaces rather than one user"
+		],
+		prompt: "Analyse this through embodied interaction. Describe the physical setting the product is used in, the posture and movement of the body, who else is present, and what they can see and hear. Identify where meaning is made in use: how people appropriate the device, coordinate with others around it, and signal to bystanders what they are doing. List the assumptions in the current design that only hold for a single, stationary, focused user, and show where they fail. Consider both tangible coupling (how actions on things map to effects) and social coupling (how use is visible and accountable to others). Propose design changes that let people adapt the system to their setting rather than forcing one way of use, and suggest a short contextual study (where to observe, what to watch for) to test your claims.",
+		why: "Pointing the model at setting, body and bystanders breaks the default screen-centred analysis and surfaces failures that only appear in real environments.",
+		watchOut: "It is a theoretical lens, not a checklist; without fieldwork its conclusions are informed guesses.",
+		related: [
+			"tangible-user-interfaces",
+			"proxemic-interaction",
+			"natural-user-interfaces",
+			"context-aware-interfaces",
+			"think-aloud-usability-test"
+		],
+		tags: [
+			"hci theory",
+			"context",
+			"physical",
+			"social",
+			"fieldwork"
+		]
+	},
+	{
+		id: "spatial-interface-design",
+		name: "Spatial Interface Design",
+		aka: [
+			"spatial computing UX",
+			"mixed reality interface design",
+			"XR app design",
+			"headset app UX",
+			"AR interface design"
+		],
+		origin: "Mixed reality and headset platform design guidance and HCI research on 3D user interfaces",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Design apps for headsets and AR glasses around depth, comfort, the person's real surroundings and body-based input rather than flat screens floating in space.",
+		useWhen: [
+			"we ported our tablet app to a headset and it feels wrong",
+			"people get neck strain or tired arms using our app",
+			"where should windows and panels go around the user",
+			"designing a productivity app for a mixed reality headset",
+			"text and buttons are hard to hit or read in the headset"
+		],
+		prompt: "Review this headset or AR app using spatial interface design principles, for a general productivity or utility context. Cover: placement (content at a comfortable distance and slightly below eye level, a primary zone that needs no head turning, nothing pinned to the head unless it is brief), scale (angular size rather than pixels, so text and targets stay legible and hittable), depth (use it to separate layers and show focus, not for decoration; avoid conflicting depth cues), input (gaze, hand rays, direct touch, voice, controllers: which suits each task and how each gives hover and press feedback), ergonomics (arm fatigue for raised hands, seated versus standing, session length), and the real environment (lighting, furniture, other people, safe space). For each issue give the element, the problem, the person it affects and a fix. Finish with what should stay a familiar 2D window and what genuinely benefits from being spatial.",
+		why: "Listing placement, angular scale, depth, input and ergonomics as separate axes stops the model from giving generic VR advice and makes it reason about the body.",
+		watchOut: "Platform conventions differ and change quickly; check the current guidelines for the specific headset before committing to numbers.",
+		related: [
+			"vr-ui-placement",
+			"diegetic-ui",
+			"gaze-and-dwell-selection",
+			"spatial-anchoring",
+			"world-space-ui-scaling"
+		],
+		tags: [
+			"ar",
+			"vr",
+			"mixed reality",
+			"headset",
+			"spatial computing"
+		]
+	},
+	{
+		id: "reality-blending",
+		name: "Reality Blending",
+		aka: [
+			"reality-virtuality continuum",
+			"passthrough mixed reality",
+			"virtual and real mixing",
+			"immersion dial"
+		],
+		origin: "Paul Milgram and Fumio Kishino's reality-virtuality continuum, 1994; current passthrough headset practice",
+		domains: ["design", "engineering"],
+		intents: ["decide", "plan"],
+		oneLiner: "Decide deliberately how much of the real world a person sees versus virtual content, and how the two are lit, occluded and transitioned between.",
+		useWhen: [
+			"virtual objects look pasted on rather than in the room",
+			"people feel cut off from their surroundings in the headset",
+			"should this be fully immersive or show the room",
+			"the transition into and out of the app is jarring",
+			"virtual panels sit in front of real people and objects"
+		],
+		prompt: "Plan the blend between real and virtual for this experience. Place each part of the experience on the reality-virtuality continuum and justify it by task and safety: what must the person keep seeing (people, obstacles, their hands, their keyboard), and what benefits from being replaced. For blended content, specify how it fits the room: lighting and shadows that match, occlusion by real objects and hands, scale against known references, and colour consistency against passthrough. Define the transitions: how immersion is dialled up and down, what brings the real world back automatically (someone approaching, the person standing up, a boundary), and how the person controls it. Flag passthrough limits that affect design: latency, distortion close up, low light, and colour shifts. End with a short table of states (mostly real, blended, mostly virtual) with what triggers each and what the person sees.",
+		why: "Framing it as a continuum with explicit states and triggers turns a vague goal (\"feel present but safe\") into decisions engineers can implement.",
+		watchOut: "Convincing blending depends heavily on hardware, scene understanding and lighting estimation; the design may need to degrade gracefully on weaker devices.",
+		related: [
+			"spatial-interface-design",
+			"spatial-anchoring",
+			"presence-and-plausibility",
+			"diegetic-ui",
+			"graceful-degradation"
+		],
+		tags: [
+			"mixed reality",
+			"passthrough",
+			"ar",
+			"immersion",
+			"headset"
+		]
+	},
+	{
+		id: "spatial-anchoring",
+		name: "Spatial Anchoring",
+		aka: [
+			"spatial anchors",
+			"AR anchors",
+			"persistent AR content",
+			"plane and image anchoring",
+			"world tracking"
+		],
+		origin: "AR platform tracking and scene understanding practice",
+		domains: ["design", "engineering"],
+		intents: ["plan", "diagnose"],
+		oneLiner: "Attach virtual content to real surfaces, objects or locations so it stays put, persists between sessions and recovers gracefully when tracking is lost.",
+		useWhen: [
+			"the AR content drifts or jumps around",
+			"labels float in the wrong place after a while",
+			"content does not reappear where we left it next time",
+			"what happens when the camera loses track",
+			"sharing the same virtual object between two devices"
+		],
+		prompt: "Specify the anchoring strategy for this AR feature. For each piece of content, choose what it is attached to (a detected plane, a recognised image or object, a mesh point, a geo-location, the person's body, or the device) and justify the choice by how stable that reference is and how far the content sits from it, since error grows with distance from the anchor. Define persistence: what is saved, how it is relocalised on return, and what the person sees while relocalising. Define failure handling: what happens on tracking loss, low light, featureless surfaces or moved furniture, and how content fades, freezes or re-places itself rather than jumping. For shared experiences, describe how anchors are shared and how disagreement between devices is shown. Include the user-facing guidance (scan this area, point at a surface) and the diagnostics engineers should log to debug drift.",
+		why: "Naming anchor type, distance from anchor, persistence and failure as separate decisions gets a model past \"place the object on the table\" to the parts that break in the field.",
+		watchOut: "Tracking quality varies widely by device and environment; validate in real rooms, not only in the office where it was tuned.",
+		related: [
+			"spatial-interface-design",
+			"reality-blending",
+			"world-space-ui-scaling",
+			"diegetic-ui",
+			"connection-error-ux"
+		],
+		tags: [
+			"ar",
+			"tracking",
+			"persistence",
+			"mixed reality",
+			"mobile ar"
+		]
+	},
+	{
+		id: "proxemic-interaction",
+		name: "Proxemic Interaction",
+		aka: [
+			"proxemics in HCI",
+			"distance-aware interfaces",
+			"proximity-based interaction"
+		],
+		origin: "Edward T. Hall's proxemics (1960s); applied to ubiquitous computing by Saul Greenberg, Nicolai Marquardt and colleagues",
+		domains: ["design", "product"],
+		intents: ["ideate", "plan"],
+		oneLiner: "Let a device change what it shows and how it responds based on how near people are, which way they face, and who they are.",
+		useWhen: [
+			"the screen shows the same thing whether you are across the room or right in front of it",
+			"the kiosk should react when someone approaches",
+			"private information shows on a shared display",
+			"designing a smart display, TV or signage",
+			"multiple people stand around the device at once"
+		],
+		prompt: "Design proxemic behaviour for this device. Define zones by distance and orientation (far and passing by, approaching and attending, near and interacting, and personal close range) and for each zone specify: what is displayed, at what size and density, what input is available, and what is hidden for privacy. Cover the five proxemic dimensions: distance, orientation, movement, identity and location, and say which the device can actually sense and how reliably. Handle transitions smoothly so content does not flicker as someone hovers at a boundary, and add hysteresis. Address multiple people: who gets control, what happens when a second person approaches, and how private content is protected from onlookers. Include how a person can tell the device is sensing them and how to opt out, and list misfires to test for (pets, people walking past, mirrors).",
+		why: "Explicit zones with per-zone content, input and privacy rules, plus the hysteresis requirement, produce a buildable spec instead of a general \"it reacts to you\" idea.",
+		watchOut: "Sensing people raises privacy and consent concerns, and over-eager reactions feel creepy; default to subtle responses.",
+		related: [
+			"context-aware-interfaces",
+			"embodied-interaction",
+			"calm-technology",
+			"legibility-at-distance",
+			"adaptive-vs-adaptable-ui"
+		],
+		tags: [
+			"ubiquitous computing",
+			"sensing",
+			"smart display",
+			"privacy",
+			"context"
+		]
+	},
+	{
+		id: "gaze-and-dwell-selection",
+		name: "Gaze and Dwell Selection",
+		aka: [
+			"Midas touch problem",
+			"eye-tracking selection",
+			"dwell-time selection",
+			"look and pinch",
+			"gaze input"
+		],
+		origin: "Robert Jacob's work on eye-movement-based interaction, around 1990, which named the Midas touch problem",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Use where people look as input while avoiding the Midas touch problem, where everything you look at gets activated.",
+		useWhen: [
+			"things activate just because I looked at them",
+			"eye tracking selection is slow or tiring",
+			"designing an eye-controlled interface for accessibility",
+			"hover states flicker as the eyes move around",
+			"how long should someone stare before it clicks"
+		],
+		prompt: "Design or audit gaze input for this interface with the Midas touch problem in mind. Separate looking from committing: specify whether selection is confirmed by dwell, by a separate trigger (pinch, button, blink, voice), or by a gaze gesture, and justify the choice for this user group and task frequency. If dwell is used, make the dwell time adjustable, show progress so the person can look away to cancel, and prevent re-triggering. Set target sizes and spacing from eye-tracking accuracy rather than pixel size, and add snapping or magnification where precision matters. Make hover feedback subtle so it does not pull the eye and cause a loop. Handle tracking noise, calibration drift, glasses and drooping eyelids, and reading versus selecting (text should not become clickable just because it was read). Note privacy: gaze data reveals interest, so say what is processed on device and what is exposed to apps.",
+		why: "Naming the Midas touch problem makes the model separate attention from intent first, which is the design decision everything else depends on.",
+		watchOut: "Gaze accuracy and comfort vary a lot between people and devices; assistive-technology users may need very different settings from headset users.",
+		related: [
+			"spatial-interface-design",
+			"fitts-law",
+			"multimodal-interaction",
+			"accessibility-audit",
+			"intentional-friction"
+		],
+		tags: [
+			"eye tracking",
+			"headset",
+			"accessibility",
+			"input",
+			"selection"
+		]
+	},
+	{
+		id: "gesture-vocabulary",
+		name: "Gesture Vocabulary",
+		aka: [
+			"gesture set",
+			"gesture language",
+			"mid-air gestures",
+			"gesture elicitation"
+		],
+		origin: "HCI research on gesture design, including Jacob Wobbrock and colleagues' user-defined gesture studies, around 2009",
+		domains: ["design", "research"],
+		intents: ["structure", "critique"],
+		oneLiner: "Define a small, consistent, learnable set of gestures with clear meanings, so hand and touch input does not become an accidental, unmemorable grab bag.",
+		useWhen: [
+			"nobody remembers which swipe does what",
+			"hand tracking keeps triggering commands by accident",
+			"every feature team invents its own swipe or pinch",
+			"how do we teach people the hand controls",
+			"two motions are too similar and get confused"
+		],
+		prompt: "Define the gesture vocabulary for this product. List every command that needs a gesture and every gesture currently in use, then build a mapping table: gesture, meaning, context where it is valid, feedback on recognition, and how to undo. Apply these tests: is each gesture physically distinct enough to be recognised reliably (and from what it might be confused with), does it map to a sensible metaphor, is the same gesture used for the same meaning everywhere, is it comfortable to repeat without fatigue, does it work for left-handed people and those with limited mobility, and can it be performed accidentally during normal movement? Keep the core set small and put rare commands behind menus or voice. Describe how gestures are discovered and taught (signifiers, coaching, cheat sheet) and how recognition confidence is shown. Recommend an elicitation study to check that the mappings match what people would guess.",
+		why: "A mapping table with confusability, consistency, fatigue and accidental-trigger tests gives the model a structure that exposes collisions a feature-by-feature list hides.",
+		watchOut: "Gestures elicited from users are not always the most recognisable or comfortable; balance guessability against recognition accuracy and ergonomics.",
+		related: [
+			"natural-user-interfaces",
+			"signifiers",
+			"multimodal-interaction",
+			"mode-errors",
+			"feedforward"
+		],
+		tags: [
+			"gesture",
+			"hand tracking",
+			"touch",
+			"consistency",
+			"input"
+		]
+	},
+	{
+		id: "multimodal-interaction",
+		name: "Multimodal Interaction",
+		aka: [
+			"multimodal interface",
+			"put that there",
+			"voice plus pointing",
+			"modality fusion"
+		],
+		origin: "Richard Bolt's Put-That-There system at MIT, 1980; Sharon Oviatt's ten myths of multimodal interaction, 1999",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["plan", "critique"],
+		oneLiner: "Combine voice, touch, gaze, gesture and physical controls so each does what it is best at, and the system fuses them into one intent.",
+		useWhen: [
+			"voice works but saying where is awkward",
+			"should this be voice, touch or both",
+			"people want to switch between talking and tapping",
+			"the car or headset has several input methods that fight each other",
+			"designing input for people who cannot use one of the senses"
+		],
+		prompt: "Design the multimodal input for this product. For each task, say which modality fits best and why: voice for naming and commands, pointing or gaze for location, touch for precise adjustment, physical controls for eyes-free repetition. Specify how modalities combine: complementary (say \"move that\" while pointing), redundant (either works), or sequential (start by voice, finish by touch), and define the fusion rules, including the time window in which a gesture and an utterance are treated as one command. Cover conflict resolution when inputs disagree, how the system shows what it understood, and how to correct one part without redoing everything. Address Oviatt's myths: people do not always use multiple modes, do not always combine them simultaneously, and speech is not always primary. Include accessibility: every task should be completable with at least two independent modalities.",
+		why: "Asking for fusion rules, time windows and conflict handling pushes the model past \"support voice and touch\" into the integration problems that make multimodal systems fail.",
+		watchOut: "Every added modality multiplies the test matrix and the chances of misrecognition; add one only when it clearly helps a real task.",
+		related: [
+			"voice-user-interface",
+			"gaze-and-dwell-selection",
+			"gesture-vocabulary",
+			"feedback-layering",
+			"accessibility-audit"
+		],
+		tags: [
+			"input",
+			"voice",
+			"gesture",
+			"accessibility",
+			"automotive"
+		]
+	},
+	{
+		id: "voice-user-interface",
+		name: "Voice User Interface",
+		aka: [
+			"VUI",
+			"voice interface design",
+			"voice assistant design",
+			"speech interface"
+		],
+		origin: "Michael Cohen, James Giangola and Jennifer Balogh, Voice User Interface Design, 2004; Cathy Pearl, Designing Voice User Interfaces, 2016",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Design spoken interactions around the limits of listening: no visible menu, short memory, recognition errors and the need for clear confirmation.",
+		useWhen: [
+			"the assistant keeps misunderstanding people",
+			"users do not know what they can ask",
+			"our voice prompts are long and people tune out",
+			"designing a feature for a smart speaker or in-car assistant",
+			"error handling just says sorry I did not get that"
+		],
+		prompt: "Design or audit this voice interface. Write sample dialogues for the happy path and for at least three failure paths (no input, no match, partial match) before any flow diagram. Keep prompts short and put the most important information last where it is remembered; offer no more than a few options at a time. Design for discoverability without a screen: example phrasing, progressive help, and gentle hints after failure rather than repeating the same prompt. Choose confirmation by risk: implicit for low-stakes, explicit for anything costly or irreversible. Handle a wide range of phrasings for each intent and list the ones you expect. Define escalating error recovery that changes strategy rather than looping. Specify persona and tone consistently, and how the system handles interruptions, corrections (\"no, I said Tuesday\") and context carried between turns. Flag accessibility needs (speech differences, accents, hearing) and privacy around always-listening devices.",
+		why: "Starting from sample dialogues and failure paths makes the model write for the ear and confront recognition errors, instead of designing a screen flow read aloud.",
+		watchOut: "Voice is poor for browsing, comparing and private information in shared spaces; pair it with a screen when the task needs it.",
+		related: [
+			"conversational-turn-taking",
+			"multimodal-interaction",
+			"zero-ui",
+			"error-message-design",
+			"voice-profile"
+		],
+		tags: [
+			"voice",
+			"conversation design",
+			"smart speaker",
+			"assistant",
+			"dialogue"
+		]
+	},
+	{
+		id: "conversational-turn-taking",
+		name: "Conversational Turn-Taking",
+		aka: [
+			"turn-taking",
+			"barge-in",
+			"endpointing",
+			"floor management in dialogue"
+		],
+		origin: "Harvey Sacks, Emanuel Schegloff and Gail Jefferson's conversation analysis of turn-taking, 1974; applied in voice interface design",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Manage who speaks when in a voice exchange: detecting when the person has finished, allowing interruption, and handing the turn back clearly.",
+		useWhen: [
+			"the assistant cuts people off mid-sentence",
+			"it waits awkwardly long before answering",
+			"you cannot cut in once the voice assistant starts speaking",
+			"people are not sure whether it is still listening",
+			"the voice agent talks over the user on phone calls"
+		],
+		prompt: "Audit and specify turn-taking for this voice system. Cover end-of-turn detection: how silence, intonation and incomplete grammar are used to decide the person has finished, and how this differs for long dictation versus short commands. Cover barge-in: when the person can interrupt, how quickly output stops, and how the system recovers what was being said. Cover the gap: acceptable response latency, and what fills it (a short acknowledgement, a sound) when processing takes longer. Cover signalling: how the system shows it is listening, thinking and speaking (light, sound, on-screen state), and how it hands the turn back. Address overlaps, backchannels (\"mm-hm\") that should not count as interruptions, and background speech. List the failure cases you expect (cutting off slow speakers, waiting forever on noisy lines) and the tuning or design change for each, noting the trade-off between responsiveness and cutting people off.",
+		why: "Breaking turn-taking into endpointing, barge-in, gap and signalling gives the model concrete levers instead of vague advice to \"sound more natural\".",
+		watchOut: "Turn-taking norms vary across cultures, ages and speech conditions; tune with diverse speakers, not just the team.",
+		related: [
+			"voice-user-interface",
+			"perceived-performance",
+			"doherty-threshold",
+			"multimodal-interaction",
+			"instant-feedback"
+		],
+		tags: [
+			"voice",
+			"dialogue",
+			"latency",
+			"speech",
+			"conversation design"
+		]
+	},
+	{
+		id: "driver-distraction-budget",
+		name: "Driver Distraction Budget",
+		aka: [
+			"glance time budget",
+			"eyes-off-road time",
+			"in-vehicle distraction",
+			"driver workload"
+		],
+		origin: "Automotive human factors research and government and industry visual-manual distraction guidelines for in-vehicle systems",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["critique", "estimate"],
+		oneLiner: "Treat a driver's attention as a strict budget of short glances and brief manual actions, and design in-car interfaces to fit within it.",
+		useWhen: [
+			"the infotainment screen needs too many taps while driving",
+			"should this feature be locked out when the car is moving",
+			"everything moved from buttons to the touchscreen",
+			"drivers look down too long to adjust the climate",
+			"reviewing a dashboard or car app for safety"
+		],
+		prompt: "Review this in-vehicle interface against a driver distraction budget. Break each task into steps and estimate, for each step, the number of glances away from the road, the length of each glance, and whether a hand leaves the wheel. Flag any single glance or total task time that is long, and any task that cannot be paused and resumed safely. Distinguish visual, manual, auditory and cognitive demand, and do not assume voice is free: it still adds cognitive load. Recommend: which tasks to lock out or simplify while moving, which controls should be physical with tactile landmarks for eyes-free use, larger targets with fixed positions to build muscle memory, and information that belongs on a head-up or cluster display rather than the centre screen. Reference the relevant current guidelines and test methods for the target market rather than quoting thresholds from memory, and propose an occlusion or driving-simulator test to validate.",
+		why: "Framing attention as a budget of glances and hands-off time makes the model count costs per step, which exposes tasks that look simple but need many long glances.",
+		watchOut: "Estimates on paper are not a substitute for measured glance behaviour in a simulator or on road; regulations and thresholds differ by market and change over time.",
+		related: [
+			"heads-up-display",
+			"situation-awareness",
+			"multimodal-interaction",
+			"cognitive-load-types",
+			"locus-of-attention"
+		],
+		tags: [
+			"automotive",
+			"safety",
+			"in-car",
+			"attention",
+			"human factors"
+		]
+	},
+	{
+		id: "presence-and-plausibility",
+		name: "Presence and Plausibility",
+		aka: [
+			"place illusion",
+			"plausibility illusion",
+			"sense of presence",
+			"immersion versus presence"
+		],
+		origin: "Mel Slater's distinction between place illusion and plausibility illusion in virtual reality, 2009",
+		domains: ["design", "research"],
+		intents: ["diagnose", "explain"],
+		oneLiner: "Separate feeling that you are in a place from believing that what happens there is really happening, and design for both in immersive experiences.",
+		useWhen: [
+			"the virtual training does not feel real enough to matter",
+			"people feel like they are watching rather than being there",
+			"the virtual meeting room feels hollow",
+			"the simulation looks great but people do not react naturally",
+			"one glitch and the whole experience falls apart"
+		],
+		prompt: "Diagnose this immersive experience using Slater's distinction. For place illusion, check the sensorimotor contingencies: does the view, sound and touch respond correctly to head and body movement, are latency and tracking good enough, is the person's own body represented, and what breaks it (clipping, frame drops, lack of a body)? For plausibility illusion, check whether the environment responds to the person (others notice them, objects react, events are caused by their actions) and whether events are credible and consistent with expectations. List the breaks in presence you expect, ranked by how often they happen and how badly they undermine the purpose (training transfer, empathy, collaboration, therapy). Propose fixes for each and say how you would measure presence beyond a questionnaire, for example behavioural or physiological responses.",
+		why: "The two-illusion split stops the model from equating presence with graphics fidelity and directs attention to responsiveness and credibility.",
+		watchOut: "Presence is hard to measure and does not by itself mean the experience works; aim for the level of presence the purpose needs.",
+		related: [
+			"reality-blending",
+			"spatial-interface-design",
+			"input-to-photon-latency",
+			"diegetic-ui",
+			"social-presence"
+		],
+		tags: [
+			"vr",
+			"immersion",
+			"simulation",
+			"training",
+			"research"
+		]
+	},
+	{
+		id: "haptic-patterns",
+		name: "Haptic Patterns",
+		aka: [
+			"haptic language",
+			"vibration patterns",
+			"tactons",
+			"haptic design system",
+			"tactile vocabulary"
+		],
+		origin: "Stephen Brewster and Lorna Brown's tactons research, early 2000s; mobile and wearable platform haptic guidelines",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["structure", "critique"],
+		oneLiner: "Build a small, consistent set of vibration patterns with distinct meanings, so touch feedback across a phone, watch or device is informative rather than random buzzing.",
+		useWhen: [
+			"every notification buzzes the same way",
+			"the vibration feels cheap and rattly",
+			"people cannot tell success from error by feel",
+			"designers and engineers pick vibrations ad hoc",
+			"the watch should tell me what happened without looking"
+		],
+		prompt: "Create a haptic pattern library for this product. List every moment that currently vibrates or could, then group them into a small number of meanings (confirmation, warning, error, selection tick, incoming attention, progress) and design one pattern per meaning using the parameters available: intensity, sharpness, duration, rhythm and spatial location if there are several actuators. Make patterns distinguishable without looking, and keep subtle feedback (ticks, detents) clearly different from attention-grabbing alerts. Pair each haptic with its visual and sound counterpart and say when it should play alone. Specify rules: no haptic without a cause the person initiated or cares about, rate limits, respect for system settings and silent modes, and battery cost. Note hardware differences between actuators and how patterns degrade on weaker motors. Deliver a table of meaning, pattern description, trigger, and paired feedback.",
+		why: "Treating haptics as a vocabulary of meanings rather than per-feature effects yields a consistent system and exposes overuse, which is the most common complaint.",
+		watchOut: "Perception of vibration varies with how the device is held or worn and with the person; some people find haptics unpleasant and must be able to turn them off.",
+		related: [
+			"haptic-feedback",
+			"feedback-layering",
+			"microinteractions",
+			"sound-branding",
+			"tangible-user-interfaces"
+		],
+		tags: [
+			"haptics",
+			"wearables",
+			"mobile",
+			"feedback",
+			"design system"
+		]
+	},
+	{
+		id: "sonification",
+		name: "Sonification",
+		aka: [
+			"auditory display",
+			"data sonification",
+			"parameter mapping sonification",
+			"audification"
+		],
+		origin: "The auditory display research community (ICAD), including Gregory Kramer; The Sonification Handbook edited by Thomas Hermann, Andy Hunt and John Neuhoff, 2011",
+		domains: [
+			"design",
+			"data",
+			"research"
+		],
+		intents: ["ideate", "plan"],
+		oneLiner: "Represent data or system state as non-speech sound, so people can monitor trends and changes with their ears while their eyes are busy or unavailable.",
+		useWhen: [
+			"operators cannot watch the screen all the time",
+			"making a chart accessible to blind users",
+			"we want to hear when something changes in a stream of data",
+			"a monitoring room full of beeps nobody can tell apart",
+			"could sound show the trend in this data"
+		],
+		prompt: "Design a sonification for this data or system. State the listening task first: monitoring for change, spotting anomalies, comparing values, or following a trend. Choose the technique (parameter mapping, earcons for discrete events, auditory icons, model-based, or direct audification of a signal) and justify it. For parameter mapping, specify which data dimension maps to pitch, tempo, loudness, timbre or stereo position, the polarity (does higher pitch mean more?), the scaling, and why it is perceptually sensible. Provide a reference such as a baseline tone or tick so values can be judged, not just changes. Address masking by other sounds, listening fatigue over long periods, how to move from sound back to the exact value, and accessibility for people with hearing loss. Describe a quick test with listeners to check they can do the task.",
+		why: "Starting from the listening task and making the model state mapping and polarity explicitly avoids the common outcome of pleasant but uninterpretable sound.",
+		watchOut: "Sound is poor at precise values and can annoy people around the listener; it usually complements a visual display rather than replacing it.",
+		related: [
+			"ambient-displays",
+			"ui-sound-design",
+			"spatial-audio",
+			"accessibility-audit",
+			"alert-fatigue"
+		],
+		tags: [
+			"audio",
+			"accessibility",
+			"data",
+			"monitoring",
+			"sound design"
+		]
+	},
+	{
+		id: "sound-branding",
+		name: "Sound Branding",
+		aka: [
+			"sonic branding",
+			"sonic identity",
+			"audio logo",
+			"product sound language"
+		],
+		origin: "Brand and product sound design practice",
+		domains: ["design", "product"],
+		intents: ["structure", "plan"],
+		oneLiner: "Create a coherent family of product sounds (start-up, alerts, confirmations) that share a recognisable character while each remains functional.",
+		useWhen: [
+			"our device sounds are a random mix from different suppliers",
+			"the alert tones sound cheap or harsh",
+			"people cannot tell our product sound from a phone notification",
+			"designing the start-up chime and alerts for new hardware",
+			"marketing wants an audio logo and the product team wants usable alerts"
+		],
+		prompt: "Develop a sound identity for this product. Start with brand attributes and translate them into sonic qualities (timbre, tempo, key or mode, material feel, rhythm) and a small motif that can be varied. Then build the functional family: list every sound event, assign each a role (identity moment, confirmation, attention, warning, error, ambient state), and design them so the family feels related while each role stays unmistakable; urgency must come from function, not just from the brand. Check sounds against their environment: speaker quality, noise level, how often they play, and whether they clash with system or other device sounds. Define rules for loudness, duration, silence and repetition, and for accessibility (pair with visual and haptic cues, avoid relying on pitch alone). Deliver a sound map table and a short brief a sound designer could execute.",
+		why: "Separating the identity motif from functional roles stops the model from making every sound a jingle and keeps warnings working as warnings.",
+		watchOut: "Brand ambition can make sounds longer and more frequent than people tolerate; test in the real setting over days, not in a studio.",
+		related: [
+			"ui-sound-design",
+			"haptic-patterns",
+			"feedback-layering",
+			"calm-technology",
+			"voice-profile"
+		],
+		tags: [
+			"sound design",
+			"branding",
+			"audio",
+			"hardware",
+			"identity"
+		]
+	},
+	{
+		id: "see-through-display-legibility",
+		name: "See-Through Display Legibility",
+		aka: [
+			"AR text readability",
+			"optical see-through legibility",
+			"additive display contrast",
+			"text over the real world"
+		],
+		origin: "AR human factors research, including Joseph Gabbard and J. Edward Swan's studies of text legibility on optical see-through displays",
+		domains: ["design", "engineering"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Keep text and symbols readable when they are drawn over a changing real-world background, especially on optical displays that can only add light.",
+		useWhen: [
+			"text on the AR glasses disappears against bright sky",
+			"dark UI looks invisible on the smart glasses",
+			"labels are readable indoors and unreadable outside",
+			"the overlay clashes with whatever is behind it",
+			"colours look washed out on the glasses"
+		],
+		prompt: "Audit the legibility of this see-through display UI. First state the display type: optical see-through, which is additive and cannot show black or darken the world, or video passthrough, which can. For additive displays, remove reliance on dark colours and dark backgrounds, since black renders as transparent, and use brightness, weight and outlines for contrast instead. Evaluate against varied backgrounds: bright sky, snow, textured foliage, dark rooms and busy streets. Recommend techniques: placing text against stable or dimmer regions, billboard backing plates where the display supports them, heavier type weights and larger angular sizes, adaptive brightness and colour, outlines or drop shadows, and reducing text to short labels. Address colour shifts and how colour is used for meaning, and check readability for people with low vision. Specify a test matrix of backgrounds and lighting levels to validate.",
+		why: "Forcing the model to name the display type first prevents the classic mistake of applying screen dark-mode advice to a display that cannot render black.",
+		watchOut: "Hardware brightness and optics set hard limits; some content may not be legible in direct sunlight on any current optical display.",
+		related: [
+			"heads-up-display",
+			"spatial-interface-design",
+			"high-contrast-mode",
+			"legibility-at-distance",
+			"redundant-encoding"
+		],
+		tags: [
+			"ar",
+			"smart glasses",
+			"legibility",
+			"contrast",
+			"typography"
+		]
+	},
+	{
+		id: "heads-up-display",
+		name: "Heads-Up Display",
+		aka: [
+			"head-up display",
+			"windshield display",
+			"combiner display",
+			"conformal symbology"
+		],
+		origin: "Military and civil aviation, later automotive and AR glasses; Christopher Wickens and colleagues on attention capture and cognitive tunnelling",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Show essential information in the line of sight so people keep their eyes on the world, while guarding against clutter and attention capture.",
+		useWhen: [
+			"what should we project on the windscreen",
+			"pilots or drivers stare at the overlay and miss what is outside",
+			"the glasses show too much in the middle of the view",
+			"the overlay distracts more than it helps",
+			"should this information be on the dashboard or in front of the driver"
+		],
+		prompt: "Design or review this head-up display. List candidate information and keep only what is needed often and quickly while looking outside; everything else stays on head-down displays. Distinguish conformal symbology, which is registered to the world (lane guidance, horizon lines), from non-conformal readouts, and check that conformal elements stay aligned under motion, latency and head movement. Specify optical distance so the eyes do not refocus between the display and the world, and placement that avoids blocking critical areas of the view. Review clutter and the risk of attention capture or cognitive tunnelling, where people fixate on the symbology and miss unexpected events in the world; propose decluttering modes and priority rules. Check legibility across lighting from night to direct sun. Finish with a prioritised content list and the events that should change what is shown.",
+		why: "Naming conformal versus non-conformal symbology and the cognitive tunnelling risk pushes the model beyond \"show speed on the windscreen\" to the trade-offs aviation learned the hard way.",
+		watchOut: "The right design depends heavily on optics, field of view and the vehicle; validate with simulator or flight-test data rather than mockups.",
+		related: [
+			"driver-distraction-budget",
+			"see-through-display-legibility",
+			"situation-awareness",
+			"dark-cockpit",
+			"dynamic-hud"
+		],
+		tags: [
+			"aviation",
+			"automotive",
+			"ar",
+			"displays",
+			"human factors"
+		]
+	},
+	{
+		id: "dark-cockpit",
+		name: "Dark Cockpit",
+		aka: [
+			"quiet dark cockpit",
+			"lights-out philosophy",
+			"annunciate by exception",
+			"quiet when normal"
+		],
+		origin: "Civil flight deck design philosophy, notably at Airbus; also used in control rooms and process industries",
+		domains: ["design", "engineering"],
+		intents: ["critique", "structure"],
+		oneLiner: "Keep displays and indicators dark and quiet when everything is normal, so anything that lights up or sounds is by definition worth attention.",
+		useWhen: [
+			"the control panel is a wall of green lights",
+			"nobody notices the one indicator that matters",
+			"every status shows something even when nothing is wrong",
+			"operators ignore the dashboard because it is always busy",
+			"redesigning a monitoring or control room display"
+		],
+		prompt: "Apply the dark cockpit philosophy to this interface. Inventory every indicator, light, badge, sound and status message, and classify each as normal state, advisory, caution or warning. Remove or dim indications that merely confirm normal operation, unless the person needs to verify state on demand, in which case make them available but quiet. For abnormal states, define a clear hierarchy: colour, position, sound and persistence for each level, and the rule for what is shown when several fire at once. Check that a dark indicator cannot be confused with a failed or unpowered one, and provide a lamp test or self-check. Make sure the person can still build situation awareness during normal operation, without relying on lights to confirm everything. Deliver the before and after indicator list and the alerting hierarchy.",
+		why: "Classifying every indicator by state and stripping the normal ones makes the model act on signal-to-noise rather than adding yet another warning colour.",
+		watchOut: "Dark is ambiguous if a failed indicator looks the same as a normal one, and some operators rely on positive confirmation; provide self-tests and state on demand.",
+		related: [
+			"alert-fatigue",
+			"calm-technology",
+			"situation-awareness",
+			"signal-detection-theory",
+			"heads-up-display"
+		],
+		tags: [
+			"aviation",
+			"alerts",
+			"control room",
+			"monitoring",
+			"human factors"
+		]
+	},
+	{
+		id: "ecological-interface-design",
+		name: "Ecological Interface Design",
+		aka: [
+			"EID",
+			"abstraction hierarchy",
+			"work domain analysis",
+			"skills rules knowledge framework"
+		],
+		origin: "Kim Vicente and Jens Rasmussen, early 1990s, building on Rasmussen's abstraction hierarchy and skills-rules-knowledge framework",
+		domains: [
+			"design",
+			"engineering",
+			"research"
+		],
+		intents: ["structure", "reframe"],
+		oneLiner: "Design displays for complex systems that make the underlying constraints and relationships visible, so operators can handle situations nobody anticipated.",
+		useWhen: [
+			"the operators cope with routine cases but freeze in unusual ones",
+			"the screen shows hundreds of numbers and none of the relationships",
+			"our process control or energy dashboard is just a list of sensors",
+			"we cannot write procedures for every possible failure",
+			"designing for engineers monitoring a complex physical system"
+		],
+		prompt: "Apply ecological interface design to this system. Start with a work domain analysis using the abstraction hierarchy: functional purpose, abstract function (mass, energy, information balances), generalised functions, physical functions, and physical form. Identify the key constraints and relationships that govern the system, independent of any particular task or procedure. Then design displays that make those constraints directly perceivable: show relationships and limits graphically so violations are visible, support skill-based behaviour through direct manipulation and perception, rule-based behaviour through consistent signs, and knowledge-based problem solving through a faithful representation of the domain. Compare with the current display and point out where operators must compute or remember relationships in their head. Highlight how the design supports novel, unanticipated faults. Deliver the abstraction hierarchy, a list of display elements, and the constraint each one reveals.",
+		why: "Requiring the abstraction hierarchy first makes the model represent the domain rather than the current procedures, which is what makes EID robust to unforeseen events.",
+		watchOut: "Work domain analysis takes real expertise and time, and the resulting displays need training; it pays off for complex, safety-critical systems, not simple apps.",
+		related: [
+			"situation-awareness",
+			"abstraction-laddering",
+			"direct-manipulation",
+			"mental-model",
+			"dark-cockpit"
+		],
+		tags: [
+			"human factors",
+			"process control",
+			"complex systems",
+			"displays",
+			"safety"
+		]
+	}
+];
+// src/data/concepts/humanfactors.ts
+var humanFactors = [
+	{
+		id: "situation-awareness",
+		name: "Situation Awareness",
+		aka: [
+			"Endsley model",
+			"SA levels",
+			"perception comprehension projection",
+			"operator awareness"
+		],
+		origin: "Mica Endsley, human factors research on pilots and operators, 1990s",
+		domains: [
+			"design",
+			"data",
+			"product"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Design displays so operators can perceive what is happening, understand what it means, and project what will happen next.",
+		useWhen: [
+			"the dashboard shows every number but nobody knows if things are fine",
+			"operators keep missing that a problem is building until it is too late",
+			"people can read the screen but cannot tell what it means for them",
+			"the control room relies on one expert who just knows",
+			"our monitoring tells us what happened, never what is about to happen"
+		],
+		prompt: "Audit this display for situation awareness using Endsley's three levels. Level 1, perception: list the elements the operator must notice and say whether each is visible, salient and current, or buried, stale or off screen. Level 2, comprehension: for each element, does the display say what it means against a goal or threshold, or does the operator have to do the arithmetic in their head? Level 3, projection: what does the operator need to anticipate in the next few minutes, and does anything show trend, rate of change or time to limit? Map each operator goal to the information requirements at all three levels, then mark gaps. Flag classic demons: attention tunnelling, data overload, misplaced salience, complexity creep, errant mental models and out-of-the-loop syndrome. Finish with the five changes that most raise level 2 and level 3 awareness, not just level 1.",
+		why: "Naming three levels stops the model treating awareness as \"show more data\". Most dashboards stop at perception, and asking explicitly for comprehension and projection exposes that.",
+		watchOut: "It assumes you know the operator's goals. Without a goal-directed task analysis the information requirements are guesses, and the audit inherits them.",
+		related: [
+			"dashboard-design",
+			"ecological-interface-design",
+			"dark-cockpit",
+			"automation-surprise",
+			"preattentive-attributes"
+		],
+		tags: [
+			"human factors",
+			"monitoring",
+			"control room",
+			"dashboards",
+			"operators"
+		]
+	},
+	{
+		id: "signal-detection-theory",
+		name: "Signal Detection Theory",
+		aka: [
+			"SDT",
+			"d prime",
+			"hit rate and false alarm rate",
+			"response criterion",
+			"sensitivity and bias"
+		],
+		origin: "Tanner, Swets and Green, psychophysics and radar research, 1950s and 1960s",
+		domains: [
+			"data",
+			"design",
+			"research"
+		],
+		intents: ["diagnose", "decide"],
+		oneLiner: "Separate how well a detector can tell signal from noise from where it sets the threshold, so you tune the right thing.",
+		useWhen: [
+			"we keep arguing about where to set the threshold",
+			"lowering the cutoff catches more problems but buries us in false positives",
+			"the reviewers miss real issues and we cannot tell if they need training or a nudge",
+			"our classifier looks good overall but the trade-off feels wrong",
+			"people say the alerts are both too noisy and missing things"
+		],
+		prompt: "Analyse this as a signal detection problem. First lay out the four outcomes: hits, misses, false alarms and correct rejections, with what each one costs in this context and who pays. Then separate the two quantities that people conflate: sensitivity (how well signal and noise can be told apart at all, d prime or the area under the ROC curve) and criterion (where the yes or no line sits). Say which one the current complaint is really about. If the distributions overlap badly, moving the threshold only trades misses for false alarms, so recommend ways to raise sensitivity: better features, more context, combining cues. If sensitivity is fine, set the criterion from base rates and the cost ratio of a miss to a false alarm, and show the expected outcome counts at two or three candidate thresholds. Note how a low base rate makes even a good detector produce mostly false alarms.",
+		why: "The sensitivity versus criterion split is the expert move. Without it, a model treats every detection complaint as threshold tuning, which cannot fix overlapping distributions.",
+		watchOut: "The costs of misses and false alarms are value judgements, not outputs of the maths, and base rates often shift. Revisit the criterion when either changes.",
+		related: [
+			"alert-fatigue",
+			"anomaly-detection-alerting",
+			"human-in-the-loop-review",
+			"calibrated-uncertainty"
+		],
+		tags: [
+			"thresholds",
+			"false positives",
+			"detection",
+			"roc",
+			"base rates"
+		]
+	},
+	{
+		id: "automation-surprise",
+		name: "Automation Surprise",
+		aka: [
+			"mode awareness",
+			"what is it doing now",
+			"mode confusion",
+			"automation transparency"
+		],
+		origin: "Sarter and Woods, cockpit automation research, 1990s; Bainbridge, Ironies of Automation, 1983",
+		domains: [
+			"design",
+			"product",
+			"meta"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Find the moments when an automated system does something its user did not expect, because its mode, intent or limits were hidden.",
+		useWhen: [
+			"users ask why did it do that after the system acts on its own",
+			"the agent changed something and nobody noticed until later",
+			"people do not know which settings the autopilot is following",
+			"the tool silently switches behaviour depending on conditions",
+			"when the automation gives up, the human is suddenly left holding a mess"
+		],
+		prompt: "Audit this automated system for automation surprise. List every mode, state or autonomy level it can be in, and for each: what triggers entry and exit, whether the change is commanded by the user or by the system, and how the user is told. Mark uncommanded mode transitions and silent ones first, because those produce surprise. For each action the system takes on its own, ask: can the user see what it is about to do, why, and how to stop it? Check the hand-back: when the automation reaches its limits, does it warn early, explain the state it is leaving, and give the human time to re-engage, or does it drop control at the worst moment? Give a table of surprise risks with the scenario, the user's likely mistaken belief, the consequence, and a fix: announce the transition, show intent ahead of action, reduce modes, or make limits visible.",
+		why: "Framing it as \"the user's mistaken belief\" forces the model to reason from the human's mental model rather than the system spec, which is where surprises actually live.",
+		watchOut: "Announcing every transition causes its own noise. Prioritise uncommanded and safety-relevant transitions over cosmetic ones.",
+		related: [
+			"mode-errors",
+			"trust-calibration",
+			"situation-awareness",
+			"human-in-the-loop-review",
+			"act-or-advise-dial"
+		],
+		tags: [
+			"automation",
+			"ai agents",
+			"modes",
+			"transparency",
+			"handover"
+		]
+	},
+	{
+		id: "trust-calibration",
+		name: "Trust Calibration",
+		aka: [
+			"appropriate reliance",
+			"overtrust and undertrust",
+			"automation bias",
+			"calibrated reliance"
+		],
+		origin: "Lee and See, Trust in Automation, 2004; Parasuraman and Riley on use, misuse and disuse",
+		domains: [
+			"design",
+			"product",
+			"meta"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Design so people rely on an automated or AI system exactly as much as its real reliability deserves, case by case.",
+		useWhen: [
+			"users accept the AI suggestions without checking them",
+			"nobody uses the recommendation feature because it got one thing wrong once",
+			"people rubber-stamp the model output in review",
+			"how do we show users when the assistant might be wrong",
+			"the tool is right most of the time but the wrong cases are costly"
+		],
+		prompt: "Assess trust calibration for this system. Start from where the system is actually reliable and where it is not: by input type, data quality, edge case or task. Then describe how much users currently rely on it in each of those regions, and mark overtrust (misuse, automation bias, rubber-stamping) and undertrust (disuse, redoing the work by hand). For each mismatch, propose design levers: showing uncertainty or confidence in a form users can act on, explaining the basis for an output, making verification cheap (sources, diffs, previews), adding friction only where error cost is high, and giving users feedback on past accuracy. Distinguish calibrating trust in the system overall from calibrating it per output, since the second is usually what matters. End with how you would measure calibration: agreement rates split by whether the system was right or wrong.",
+		why: "Asking for overtrust and undertrust separately prevents the default answer of \"build more trust\", which makes overreliance worse in the regions where the system fails.",
+		watchOut: "Confidence scores are only useful if they are themselves calibrated. A poorly calibrated percentage misleads users more than no number at all.",
+		related: [
+			"automation-surprise",
+			"calibrated-uncertainty",
+			"human-in-the-loop-review",
+			"intentional-friction",
+			"evidence-not-claims"
+		],
+		tags: [
+			"ai ux",
+			"trust",
+			"automation bias",
+			"reliance",
+			"uncertainty"
+		]
+	},
+	{
+		id: "interruption-timing",
+		name: "Interruption Timing",
+		aka: [
+			"breakpoint notification",
+			"notification deferral",
+			"notification bundling",
+			"attention-aware notifications"
+		],
+		origin: "HCI research on interruption cost, notably Iqbal and Bailey, and Mark, Gudith and Klocke",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Deliver notifications at natural task breakpoints, defer or bundle the rest, so interruptions cost less attention.",
+		useWhen: [
+			"our notifications arrive in the middle of whatever people are doing",
+			"users turn off all notifications because there are too many",
+			"people lose their place every time a message pops up",
+			"we need to tell users something but not derail them",
+			"everything we send is marked urgent"
+		],
+		prompt: "Design an interruption timing policy for these notifications. First classify each type by urgency (must act now, should act today, informational) and by the cost of delay. Then identify the natural breakpoints in the user's tasks: finishing a step, saving, switching apps, closing a dialog, idle time. Specify which notifications interrupt immediately, which wait for the next coarse breakpoint, which are bundled into a digest at a set time, and which are only pulled when the user looks. For each immediate interruption, justify why waiting until a breakpoint is unacceptable. Add resumption support: how the user gets back to exactly where they were after being interrupted. Include user controls for quiet periods, and a rule for escalating a deferred item if it becomes urgent. Finish with what you would measure: dismissal rates, response latency and opt-out rates per notification type.",
+		why: "Breakpoints, deferral and bundling give the model three concrete delivery options instead of the binary send or do not send, and the resumption step is often forgotten.",
+		watchOut: "Detecting breakpoints automatically is imprecise. Start with coarse, reliable signals such as task completion rather than inferred mental state.",
+		related: [
+			"alert-fatigue",
+			"interrupt-management",
+			"calm-technology",
+			"zeigarnik-effect",
+			"locus-of-attention"
+		],
+		tags: [
+			"notifications",
+			"attention",
+			"interruptions",
+			"focus",
+			"messaging"
+		]
+	},
+	{
+		id: "jakobs-law",
+		name: "Jakob's Law",
+		aka: [
+			"users spend most time on other sites",
+			"convention over novelty",
+			"familiar patterns",
+			"design conventions"
+		],
+		origin: "Jakob Nielsen, Nielsen Norman Group",
+		domains: ["design", "product"],
+		intents: ["critique", "decide"],
+		oneLiner: "Users spend most of their time in other products, so they expect yours to work the way those already do.",
+		useWhen: [
+			"we invented our own way of doing navigation and people are confused",
+			"the redesign is original but users hate it",
+			"should we follow the standard pattern or do something different",
+			"people keep looking for the settings in the wrong place",
+			"our checkout works differently from every other shop"
+		],
+		prompt: "Review this design against established conventions. List every interaction and layout pattern it uses: navigation, search, account menu, forms, checkout, tables, keyboard shortcuts, icons. For each, name the convention users will bring from the products they use most, and mark where this design departs from it. For every departure, ask what the novelty buys: is it a measurable improvement for this task, or just different? Recommend reverting departures that only add learning cost, and keep the ones that earn their place, with a note on how to teach them (affordance, onboarding hint, gradual migration). Be specific about which reference products the target users actually use, because conventions differ between, say, consumer apps and enterprise software. If a convention is genuinely poor, suggest migrating users gradually rather than breaking it outright.",
+		why: "Asking what each departure buys turns a vague \"follow conventions\" into a cost-benefit check, so the model neither defends every novelty nor flattens genuine improvements.",
+		watchOut: "Conventions vary by audience and platform. Following web conventions in a desktop power tool, or consumer conventions in a specialist domain, can be its own mistake.",
+		related: [
+			"heuristic-evaluation",
+			"interface-metaphor",
+			"gulfs-of-execution-and-evaluation",
+			"spatial-memory",
+			"think-aloud-usability-test"
+		],
+		tags: [
+			"conventions",
+			"usability",
+			"ux laws",
+			"familiarity",
+			"redesign"
+		]
+	},
+	{
+		id: "doherty-threshold",
+		name: "Doherty Threshold",
+		aka: [
+			"400 millisecond rule",
+			"sub-second response",
+			"interactive response time",
+			"system response time and productivity"
+		],
+		origin: "Walter Doherty and Ahrvind Thadani, IBM Systems Journal, 1982",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["critique", "plan"],
+		oneLiner: "Keep system responses under roughly 400 milliseconds so users stay in flow instead of waiting on the machine.",
+		useWhen: [
+			"every click feels sluggish even though nothing is technically slow",
+			"people lose their train of thought waiting for the tool",
+			"users click twice because nothing seems to happen",
+			"the product feels heavy compared to competitors",
+			"how fast does this interaction actually need to be"
+		],
+		prompt: "Audit the interaction latency of this product against the Doherty threshold. List the core interactions in a typical session (typing, filtering, navigating, saving, searching) and estimate or measure the time from input to useful response for each. Classify them against bands: under 100 milliseconds feels instantaneous, under about 400 keeps the user in flow, around one second is noticed, and beyond several seconds needs progress feedback and lets attention wander. For each interaction over the threshold, propose fixes in order of cost: optimistic updates, immediate acknowledgement while work continues, prefetching likely next steps, caching, doing the work in the background, and only then backend speedups. Separate acknowledgement latency from completion latency, because a fast acknowledgement often matters more. End with a short latency budget per interaction type.",
+		why: "Separating acknowledgement from completion gives the model cheap design fixes to offer, rather than defaulting to \"make the backend faster\".",
+		watchOut: "The 400 millisecond figure is a rule of thumb from mainframe-era work, not a hard law. Optimistic updates also need a clear failure path when the work later fails.",
+		related: [
+			"perceived-performance",
+			"skeleton-vs-spinner",
+			"performance-budget",
+			"core-web-vitals",
+			"microinteractions"
+		],
+		tags: [
+			"latency",
+			"responsiveness",
+			"performance",
+			"flow",
+			"ux laws"
+		]
+	},
+	{
+		id: "aesthetic-usability-effect",
+		name: "Aesthetic-Usability Effect",
+		aka: [
+			"attractive things work better",
+			"beauty bias in usability",
+			"visual polish halo"
+		],
+		origin: "Kurosu and Kashimura, Hitachi Design Center, 1995; popularised by Don Norman",
+		domains: [
+			"design",
+			"research",
+			"product"
+		],
+		intents: ["critique", "diagnose"],
+		oneLiner: "People perceive attractive designs as easier to use and forgive their problems, which helps adoption and hides flaws in testing.",
+		useWhen: [
+			"users say they love it but they keep failing the tasks",
+			"the ugly internal tool gets more complaints than the pretty one despite working better",
+			"test participants rate it highly and then cannot complete checkout",
+			"is visual polish worth the time before launch",
+			"stakeholders judge the prototype on how it looks"
+		],
+		prompt: "Apply the aesthetic-usability effect to this design and its research. First, separate stated satisfaction from observed performance: list where users rate the experience well but task success, time or error rates say otherwise, and treat those as problems the polish is masking. Second, look at the reverse: places where a plain or dated visual treatment is causing users to perceive a working feature as broken or untrustworthy. Recommend where visual polish will genuinely pay off (first impressions, trust-sensitive moments, conversion steps) and where it is lipstick on a usability problem. For research, suggest how to reduce the bias: test lower-fidelity versions for task flow, rely on behavioural measures over ratings, and ask about specific moments rather than overall liking.",
+		why: "Pointing the model at the gap between ratings and behaviour turns a pop-psychology effect into a concrete test of whether your research is being fooled.",
+		watchOut: "The effect is about perception. It does not mean beautiful designs are actually more usable, and it is a poor argument for polish over fixing real friction.",
+		related: [
+			"think-aloud-usability-test",
+			"heuristic-evaluation",
+			"peak-end-rule",
+			"design-critique"
+		],
+		tags: [
+			"aesthetics",
+			"perception",
+			"usability testing",
+			"ux laws",
+			"visual design"
+		]
+	},
+	{
+		id: "peak-end-rule",
+		name: "Peak-End Rule",
+		aka: [
+			"peak end effect",
+			"remembered experience",
+			"duration neglect",
+			"experiencing versus remembering self"
+		],
+		origin: "Daniel Kahneman, Barbara Fredrickson and colleagues, 1990s",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["prioritize", "plan"],
+		oneLiner: "People judge an experience mostly by its most intense moment and how it ended, not by the average or the duration.",
+		useWhen: [
+			"the onboarding is fine overall but people still describe it as painful",
+			"which part of the flow should we polish first",
+			"support calls end on a sour note even when solved",
+			"our cancellation process leaves a bad taste",
+			"people remember the one awful step and nothing else"
+		],
+		prompt: "Map this experience using the peak-end rule. Walk through it step by step and mark the emotional intensity of each moment, positive and negative, based on what users actually say or do. Identify the negative peak (the single worst moment), any positive peak, and the ending. Recommend changes in this order: soften or remove the worst negative peak, deliberately design the ending (confirmation, summary of what was achieved, a clear next step, a graceful exit even when cancelling or failing), and create one positive peak if none exists. Note where shortening the experience would not help much because duration is largely neglected in memory. Be explicit about which endings matter: the end of a task, a session and a relationship can all be redesigned separately.",
+		why: "It reorders priorities away from averaging everything. The model concentrates fixes on two specific moments instead of spreading polish thinly across the whole flow.",
+		watchOut: "Remembered experience drives return intent, but bad middle steps still cause drop-off in the moment. Do not polish the ending while people abandon halfway.",
+		related: [
+			"user-journey-mapping",
+			"goal-gradient-effect",
+			"aesthetic-usability-effect",
+			"serial-position-effect"
+		],
+		tags: [
+			"memory",
+			"experience design",
+			"onboarding",
+			"endings",
+			"behavioural psychology"
+		]
+	},
+	{
+		id: "serial-position-effect",
+		name: "Serial Position Effect",
+		aka: [
+			"primacy and recency effect",
+			"first and last items remembered",
+			"list position bias"
+		],
+		origin: "Hermann Ebbinghaus, memory research; later Murdock and others",
+		domains: [
+			"design",
+			"writing",
+			"product"
+		],
+		intents: ["structure", "critique"],
+		oneLiner: "People best remember the first and last items in a sequence, so put what matters at the ends and not in the middle.",
+		useWhen: [
+			"nobody notices the middle items in our navigation",
+			"people only remember the first and last thing in the presentation",
+			"the important option is buried in the middle of the list",
+			"how should I order these menu items or bullet points",
+			"users always pick the first or the last choice"
+		],
+		prompt: "Reorder this sequence using the serial position effect. List the items as they stand, then rank them by how much it matters that users notice or remember each one. Place the most important items at the start (primacy) and the end (recency), and push routine or low-stakes items into the middle. Where the list is long, split it into shorter groups so each group gets its own beginning and end. For navigation, put key destinations at the outer positions of the bar. For a talk, report or onboarding sequence, make the opening and closing statements carry the one message to remember. Flag any case where order also implies ranking or recommendation, because position effects can bias choice in ways that are unfair to users, and say when a neutral or randomised order is more appropriate.",
+		why: "Ranking by importance before reordering keeps the model from shuffling for its own sake, and the bias check stops it from turning a memory effect into a manipulation.",
+		watchOut: "Position effects compete with grouping, visual emphasis and user expectations. A conventional order (alphabetical, chronological) often beats an importance order for lookup tasks.",
+		related: [
+			"von-restorff-effect",
+			"visual-hierarchy",
+			"hicks-law",
+			"scanning-patterns",
+			"pyramid-principle"
+		],
+		tags: [
+			"memory",
+			"ordering",
+			"lists",
+			"navigation",
+			"ux laws"
+		]
+	},
+	{
+		id: "von-restorff-effect",
+		name: "Von Restorff Effect",
+		aka: [
+			"isolation effect",
+			"distinctiveness effect",
+			"the odd one out is remembered"
+		],
+		origin: "Hedwig von Restorff, 1933",
+		domains: [
+			"design",
+			"data",
+			"writing"
+		],
+		intents: ["critique", "structure"],
+		oneLiner: "An item that differs clearly from its surroundings is noticed and remembered, but only while it stays the exception.",
+		useWhen: [
+			"the main call to action does not stand out",
+			"everything is highlighted so nothing is",
+			"users miss the one warning that actually matters",
+			"the key number in the chart gets lost",
+			"every button on the page is the same bright colour"
+		],
+		prompt: "Apply the isolation principle to this screen, chart or document. List everything that is currently emphasised: colour, weight, size, badges, icons, borders, animation. Count them, then decide the one or two things that genuinely need to stand out, given the user's main task. Strip emphasis from the rest so the chosen items are truly isolated. For each chosen item, specify how it differs (colour, size, shape, position or motion) and check that the difference survives colour blindness, greyscale printing and dark mode. Do not rely on colour alone. For charts, highlight the one series or data point that carries the message and grey the context. Watch for distinctiveness that becomes noise over time, such as a badge that is always present, and say how to keep the exception rare.",
+		why: "Counting current emphasis before adding any makes the model confront over-highlighting, which is the usual reason something important fails to stand out.",
+		watchOut: "Highly distinctive items can be skipped if they look like ads or decoration. Distinct does not mean loud, and accessibility contrast still applies.",
+		related: [
+			"visual-hierarchy",
+			"preattentive-attributes",
+			"banner-blindness",
+			"serial-position-effect",
+			"data-ink-ratio"
+		],
+		tags: [
+			"emphasis",
+			"call to action",
+			"highlighting",
+			"attention",
+			"ux laws"
+		]
+	},
+	{
+		id: "zeigarnik-effect",
+		name: "Zeigarnik Effect",
+		aka: [
+			"unfinished tasks are remembered",
+			"open loops",
+			"incompletion tension"
+		],
+		origin: "Bluma Zeigarnik, Kurt Lewin's lab, 1927",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "People remember and feel pulled back to unfinished tasks, which you can use to help them resume or abuse to nag them.",
+		useWhen: [
+			"people start setting up their account and never come back",
+			"users lose their half-finished work and give up",
+			"how do we get people to complete their profile without spamming them",
+			"our product keeps showing incomplete badges and users find it stressful",
+			"nobody remembers where they left off"
+		],
+		prompt: "Use the Zeigarnik effect to design how this product handles unfinished work. First list the multi-step tasks users can abandon midway, and what is currently lost or kept when they do. Then specify: autosave and draft states so nothing is lost; a clear resume point that shows exactly what is done and what remains; reminders that name the specific next step rather than a generic nudge; and a way to dismiss or close a loop the user no longer wants. Separate helpful open loops (the user wants to finish, we make resuming easy) from manipulative ones (artificial incompleteness, nagging badges, streak pressure), and remove the latter. Finish with the reminder cadence and the stop rule: when the product should give up asking.",
+		why: "Forcing the split between helpful and manipulative open loops stops the model reaching straight for completion badges and nag emails.",
+		watchOut: "The original memory finding has replicated inconsistently. Use it as a design heuristic about resumption, not as a guarantee that open loops motivate.",
+		related: [
+			"goal-gradient-effect",
+			"interruption-timing",
+			"dark-patterns",
+			"empty-state-design"
+		],
+		tags: [
+			"task completion",
+			"resumption",
+			"drafts",
+			"reminders",
+			"behavioural psychology"
+		]
+	},
+	{
+		id: "goal-gradient-effect",
+		name: "Goal-Gradient Effect",
+		aka: [
+			"goal gradient hypothesis",
+			"progress acceleration",
+			"endowed progress",
+			"closer to the finish"
+		],
+		origin: "Clark Hull, 1932; applied to loyalty programmes by Kivetz, Urminsky and Zheng, 2006",
+		domains: ["design", "product"],
+		intents: ["plan", "critique"],
+		oneLiner: "Effort and motivation rise as people get closer to a goal, so visible progress and a shorter apparent distance help completion.",
+		useWhen: [
+			"people drop out of the setup flow halfway",
+			"users do not know how many steps are left",
+			"the form feels endless",
+			"how do we encourage people to finish onboarding",
+			"our progress bar starts at zero and crawls"
+		],
+		prompt: "Apply the goal-gradient effect to this multi-step flow. Identify the goal from the user's point of view, not ours. Show how progress is currently communicated and where people drop off. Then redesign: make the remaining distance visible and honest (steps left, time left), count genuinely completed work as progress so users do not start at zero (endowed progress, such as account creation counting as step one), chunk long flows so each chunk ends near a visible milestone, and move optional steps after the main goal. Put the hardest or most tedious steps early, while motivation is still building, or late, when it peaks, but not in the sagging middle. State where the effect could tip into manipulation, such as fake progress, and avoid it.",
+		why: "Specifying honest remaining distance and endowed progress gives the model concrete levers beyond \"add a progress bar\".",
+		watchOut: "Progress indicators that lie, or that jump backwards when steps appear, damage trust more than having no indicator at all.",
+		related: [
+			"zeigarnik-effect",
+			"peak-end-rule",
+			"form-ux-validation",
+			"progressive-disclosure-ui"
+		],
+		tags: [
+			"progress",
+			"onboarding",
+			"motivation",
+			"completion",
+			"forms"
+		]
+	},
+	{
+		id: "teslers-law",
+		name: "Tesler's Law",
+		aka: [
+			"law of conservation of complexity",
+			"irreducible complexity",
+			"who absorbs the complexity"
+		],
+		origin: "Larry Tesler, Xerox PARC and Apple, 1980s",
+		domains: [
+			"design",
+			"product",
+			"engineering"
+		],
+		intents: ["reframe", "decide"],
+		oneLiner: "Every task has complexity that cannot be removed, only moved, so decide whether the system or the user carries it.",
+		useWhen: [
+			"we simplified the interface and now support tickets went up",
+			"leadership wants it simpler but the domain is genuinely complicated",
+			"we hid the options and power users are furious",
+			"the settings page keeps growing",
+			"simple to use but impossible to configure"
+		],
+		prompt: "Apply Tesler's law to this product decision. List the inherent complexity of the task itself: the decisions, inputs and edge cases that exist whatever the interface looks like. Separate that from accidental complexity introduced by our design, which we should simply remove. For each piece of inherent complexity, say who currently carries it: the user (fields, settings, choices), the system (defaults, inference, automation), or a third party (support, admins, documentation). Recommend where each piece should live, based on who is best placed to resolve it and how often it varies by user. Call out complexity that a previous simplification merely pushed onto support or onto rare users. Finish with the trade-off: engineering cost of absorbing complexity versus repeated cost to every user of exposing it.",
+		why: "Asking \"who carries it\" reframes simplification as relocation, which stops the model from proposing cuts that quietly move work elsewhere.",
+		watchOut: "Absorbing complexity with smart defaults or inference can produce automation surprise. Hidden complexity still needs an escape hatch for when the system guesses wrong.",
+		related: [
+			"progressive-disclosure-ui",
+			"cognitive-load-types",
+			"automation-surprise",
+			"api-ergonomics",
+			"adaptive-vs-adaptable-ui"
+		],
+		tags: [
+			"complexity",
+			"simplicity",
+			"trade-offs",
+			"defaults",
+			"ux laws"
+		]
+	},
+	{
+		id: "scanning-patterns",
+		name: "Scanning Patterns",
+		aka: [
+			"Z-pattern layout",
+			"layer-cake scanning",
+			"eye-tracking reading patterns",
+			"how people scan web pages"
+		],
+		origin: "Nielsen Norman Group eye-tracking studies, from Jakob Nielsen's 2006 work onwards",
+		domains: ["design", "writing"],
+		intents: ["critique", "structure"],
+		oneLiner: "People scan rather than read, in predictable shapes driven by layout and headings, so design the page for the scan.",
+		useWhen: [
+			"nobody reads past the first paragraph",
+			"people miss information that is clearly on the page",
+			"the right-hand side of the page is ignored",
+			"our help article is accurate but people still ask the question",
+			"the landing page has a lot of text and low engagement"
+		],
+		prompt: "Audit this page for how people will actually scan it. Identify which scanning pattern the current layout invites: the F-shape of dense unformatted text, the Z-shape of sparse marketing layouts, the layer-cake pattern of reading headings and skipping body, the spotted pattern of hunting for a specific word or number, or commitment reading for motivated users. Say whether that pattern matches the user's goal. Then restructure for the desired pattern: front-load the information-carrying words in headings, links and the first two words of each paragraph; make headings descriptive rather than clever; break long blocks so layer-cake scanning works; place the key action where the scan naturally ends. List the five things a scanning user currently misses, and what they would see first after your changes.",
+		why: "Naming several patterns, not just the famous F, lets the model diagnose which one the layout is causing and pick the pattern that fits the task.",
+		watchOut: "Patterns come from eye-tracking on specific content and devices. They describe tendencies, and a highly motivated user will read thoroughly regardless.",
+		related: [
+			"visual-hierarchy",
+			"information-scent",
+			"inverted-pyramid",
+			"banner-blindness",
+			"serial-position-effect"
+		],
+		tags: [
+			"reading",
+			"layout",
+			"content design",
+			"eye tracking",
+			"web"
+		]
+	},
+	{
+		id: "preattentive-attributes",
+		name: "Preattentive Attributes",
+		aka: [
+			"preattentive processing",
+			"pop-out effect",
+			"visual encoding channels",
+			"visual salience"
+		],
+		origin: "Anne Treisman's feature integration work; applied to visualisation by Colin Ware and Stephen Few",
+		domains: ["data", "design"],
+		intents: ["critique", "structure"],
+		oneLiner: "Colour, size, position, orientation and motion are processed before conscious attention, so use them for what must be seen instantly.",
+		useWhen: [
+			"the dashboard takes ages to read",
+			"people cannot spot the outlier in the chart",
+			"the important status is shown only as a number in small text",
+			"which colour or shape should I use to make this stand out",
+			"operators have to read every row to find the problem"
+		],
+		prompt: "Review this chart or display for its use of preattentive attributes. List what the viewer must notice within a glance (an outlier, a breached threshold, a change in state). For each, say which visual channel currently encodes it: hue, intensity, size, position, length, orientation, shape, enclosure or motion. Flag anything important that relies on reading text or numbers rather than a preattentive channel. Recommend one channel per message, giving the strongest channels (position and length) to the most important quantitative comparisons, and saving hue and motion for categorical alerts. Remove channels that compete with each other, because two pop-out cues at once cancel the effect. Check colour choices for colour-vision deficiency and pair them with a second channel. End with a before and after description of what the eye lands on first.",
+		why: "Tying each must-see message to one named visual channel gives the model a precise encoding decision rather than a vague \"make it stand out\".",
+		watchOut: "Preattentive pop-out works for one target at a time. Combinations of features (red and large) require serial search and are not instant.",
+		related: [
+			"von-restorff-effect",
+			"data-ink-ratio",
+			"dashboard-design",
+			"situation-awareness",
+			"accessibility-audit"
+		],
+		tags: [
+			"data visualisation",
+			"perception",
+			"colour",
+			"charts",
+			"dashboards"
+		]
+	},
+	{
+		id: "data-ink-ratio",
+		name: "Data-Ink Ratio",
+		aka: [
+			"chartjunk",
+			"Tufte minimalism",
+			"remove non-data ink",
+			"erase redundant ink"
+		],
+		origin: "Edward Tufte, The Visual Display of Quantitative Information, 1983",
+		domains: ["data", "design"],
+		intents: ["critique"],
+		oneLiner: "Maximise the share of a chart's ink that represents data, and erase gridlines, borders and decoration that do not.",
+		useWhen: [
+			"the chart looks busy and the point is lost",
+			"our report has 3D pie charts and gradient bars",
+			"the gridlines are louder than the data",
+			"someone said the slides look cluttered",
+			"too many legends, labels and borders on one graph"
+		],
+		prompt: "Critique this chart using the data-ink ratio. Inventory every visual element: axes, gridlines, tick marks, borders, backgrounds, legends, labels, shading, 3D effects, icons, and the data marks themselves. Classify each as data ink, supporting ink (helps read the data) or non-data ink. Recommend erasing non-data ink and lightening supporting ink, for example: remove the border and background, mute gridlines or drop them, label lines directly instead of using a legend, remove redundant axis labels, and replace 3D with flat marks. Keep anything that genuinely aids comparison or accuracy, even if it is not data. Then check the chart still answers its question at a glance. Give a numbered list of deletions and a sentence on what the reader now sees first.",
+		why: "Classifying every element into three bins makes the model justify each piece of ink, rather than applying \"minimal\" as a style.",
+		watchOut: "Taken to extremes it strips useful context and memorability. Research suggests some embellishment can help recall, so judge against the reader, not the ratio alone.",
+		related: [
+			"preattentive-attributes",
+			"small-multiples",
+			"sparklines",
+			"dashboard-design",
+			"von-restorff-effect"
+		],
+		tags: [
+			"data visualisation",
+			"charts",
+			"clutter",
+			"tufte",
+			"reports"
+		]
+	},
+	{
+		id: "small-multiples",
+		name: "Small Multiples",
+		aka: [
+			"trellis chart",
+			"lattice plot",
+			"faceted chart",
+			"panel chart",
+			"grid of charts"
+		],
+		origin: "Edward Tufte, Envisioning Information, 1990; trellis displays by William Cleveland and colleagues",
+		domains: ["data", "design"],
+		intents: ["structure", "communicate"],
+		oneLiner: "Repeat the same small chart across categories with shared scales, so comparison happens by eye instead of by legend.",
+		useWhen: [
+			"the line chart has twelve overlapping series and is unreadable",
+			"I need to compare the same metric across regions or segments",
+			"people keep toggling filters to compare one group against another",
+			"the legend has more colours than anyone can tell apart",
+			"spaghetti chart"
+		],
+		prompt: "Redesign this as small multiples. Choose the dimension to split by (segment, region, product, time period) and the single chart type to repeat. Specify: a shared x and y scale across all panels, unless you justify independent scales and label them loudly; a consistent order for the panels (by value, by a meaningful sequence, or alphabetical for lookup); minimal per-panel ink with axes shown only on the outer edge; and the grid shape suited to the medium. Add a faint background copy of the overall total or of all series in each panel, if that aids comparison. State how many panels are practical before the grid stops working and how to handle a long tail (group into other, or page). Describe what comparison now pops out that the original chart hid.",
+		why: "Specifying shared scales, ordering and edge-only axes covers the decisions that separate useful small multiples from a wall of unrelated tiny charts.",
+		watchOut: "Shared scales can flatten small groups into nothing next to a large one. Sometimes an indexed or percentage view is needed to make the panels comparable.",
+		related: [
+			"data-ink-ratio",
+			"sparklines",
+			"cohort-analysis",
+			"dashboard-design",
+			"overview-zoom-filter"
+		],
+		tags: [
+			"data visualisation",
+			"comparison",
+			"charts",
+			"faceting",
+			"tufte"
+		]
+	},
+	{
+		id: "sparklines",
+		name: "Sparklines",
+		aka: [
+			"word-sized graphics",
+			"inline trend chart",
+			"micro chart",
+			"trend in a table cell"
+		],
+		origin: "Edward Tufte, Beautiful Evidence, 2006",
+		domains: ["data", "design"],
+		intents: ["structure", "communicate"],
+		oneLiner: "Put tiny, word-sized trend lines next to numbers so readers see the history and context without opening a chart.",
+		useWhen: [
+			"the table shows current values but not whether they are going up or down",
+			"the KPI tile says 4.2 percent and I cannot tell if that is good",
+			"we have too many charts on the dashboard and no space",
+			"people want a trend for every row without clicking in",
+			"a number without context is meaningless"
+		],
+		prompt: "Design sparklines for this table or set of metrics. For each metric, decide the time window that shows meaningful context, and whether all sparklines share a y scale (for comparing magnitude) or each has its own (for comparing shape), and label that choice. Specify the mark: a thin line, with dots on the first, last, minimum and maximum points if useful, and an optional shaded band for the normal range or target. Place the current value as a number beside the line. Keep them the height of a line of text, with no axes or gridlines. Say which metrics benefit (trends, volatility, seasonality) and which do not (rare events, categorical states, very short histories). Describe what a reader can now answer from a glance at the table that they could not before.",
+		why: "Forcing the shared-versus-independent scale decision and the normal-range band turns a decorative squiggle into a readable comparison.",
+		watchOut: "Without a labelled scale, sparklines show shape, not magnitude. Readers will misjudge small changes that look dramatic on an autoscaled axis.",
+		related: [
+			"small-multiples",
+			"data-ink-ratio",
+			"dashboard-design",
+			"glanceable-interfaces"
+		],
+		tags: [
+			"data visualisation",
+			"kpis",
+			"trends",
+			"tables",
+			"tufte"
+		]
+	},
+	{
+		id: "overview-zoom-filter",
+		name: "Overview, Zoom and Filter",
+		aka: [
+			"Shneiderman mantra",
+			"visual information seeking mantra",
+			"details on demand",
+			"overview first"
+		],
+		origin: "Ben Shneiderman, The Eyes Have It, 1996",
+		domains: [
+			"data",
+			"design",
+			"product"
+		],
+		intents: ["structure", "plan"],
+		oneLiner: "Show the whole dataset first, let users zoom and filter to what interests them, then give details on demand.",
+		useWhen: [
+			"the analytics tool opens on a giant table and people get lost",
+			"users cannot see the big picture before drilling in",
+			"there is no way to narrow down thousands of records",
+			"every detail is shown at once",
+			"people export to a spreadsheet because the tool will not let them explore"
+		],
+		prompt: "Design the exploration flow for this data interface using the visual information seeking mantra: overview first, zoom and filter, then details on demand. Overview: specify a single view that shows the whole collection at once, with its shape, distribution and outliers visible, and say what aggregation makes that possible. Zoom and filter: list the dimensions users need to narrow by, with the control for each (range slider, facet, search, brush on a chart), and make filtering fast enough to feel direct. Details on demand: define what appears when a user selects one item, and keep it beside the overview rather than replacing it. Also cover the remaining tasks Shneiderman listed: relate items, keep a history of steps so users can go back, and extract results. Note where the current design skips a stage.",
+		why: "The three stages give the model a sequence to check the design against, and naming the extra tasks (relate, history, extract) covers what most exploratory tools forget.",
+		watchOut: "An overview of truly massive or high-dimensional data needs aggregation that can hide important outliers. Say what the overview leaves out.",
+		related: [
+			"focus-plus-context",
+			"semantic-zoom",
+			"small-multiples",
+			"progressive-disclosure-ui",
+			"dashboard-design"
+		],
+		tags: [
+			"data visualisation",
+			"exploration",
+			"analytics",
+			"filtering",
+			"shneiderman"
+		]
+	},
+	{
+		id: "focus-plus-context",
+		name: "Focus Plus Context",
+		aka: [
+			"fisheye view",
+			"distortion display",
+			"detail in context",
+			"degree of interest"
+		],
+		origin: "George Furnas, generalised fisheye views, 1986; Card, Mackinlay and Shneiderman readings in visualisation",
+		domains: ["data", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Show the item of interest in full detail while keeping its surroundings visible in compressed form, so users never lose their place.",
+		useWhen: [
+			"when users open a detail they lose sight of where it sits in the whole",
+			"zooming in on the timeline hides everything else",
+			"people keep zooming in and out to stay oriented",
+			"the large diagram is unreadable at full size and meaningless when zoomed",
+			"I want detail and the big picture on one screen"
+		],
+		prompt: "Design a focus plus context view for this interface. Identify the focus (what the user is working on in detail) and the context (what they need to keep in peripheral view to stay oriented, such as neighbours, hierarchy, time range or position in the whole). Choose a technique and justify it: an overview plus detail pair (minimap, linked panels), a distortion such as a fisheye lens, collapsing distant items into summaries, or degree-of-interest filtering that keeps important distant items visible. Specify how the transition between focus areas works and how the user always knows where the focus sits within the whole. Point out the costs: distortion breaks distance and size judgements, so avoid it where users must compare magnitudes. End with what users can now do without zooming back out.",
+		why: "Listing the competing techniques with their costs stops the model defaulting to a fancy fisheye when a linked minimap would serve better.",
+		watchOut: "Distortion techniques often test poorly with general users because they disturb spatial memory. Overview plus detail is usually the safer first choice.",
+		related: [
+			"overview-zoom-filter",
+			"semantic-zoom",
+			"spatial-memory",
+			"information-architecture"
+		],
+		tags: [
+			"data visualisation",
+			"navigation",
+			"orientation",
+			"fisheye",
+			"detail"
+		]
+	},
+	{
+		id: "semantic-zoom",
+		name: "Semantic Zoom",
+		aka: [
+			"level of detail by zoom",
+			"zoomable user interface",
+			"meaningful zoom levels",
+			"ZUI"
+		],
+		origin: "Ken Perlin and colleagues, Pad zoomable interface, 1993; Bederson's Pad++ and later zoomable UIs",
+		domains: ["design", "data"],
+		intents: ["structure", "plan"],
+		oneLiner: "Change what is shown, not just its size, as users zoom, so each level displays the representation that suits it.",
+		useWhen: [
+			"zoomed out, the map is a blur of unreadable labels",
+			"zoomed in, the diagram shows nothing more than a bigger version",
+			"our canvas tool shows every detail at every scale",
+			"how should the calendar look at year, month and day level",
+			"the graph becomes a hairball when there are too many nodes"
+		],
+		prompt: "Design semantic zoom levels for this interface. Define three to five scale levels that match real user tasks (for example, portfolio, project, task, detail). For each level, specify what objects are shown, how they are represented (dots, clusters, cards, full forms), which attributes are labelled, and which interactions are available. Make the representation change at each threshold rather than simply scaling: aggregate into clusters or counts when far out, reveal labels, then attributes, then editable fields as users come closer. Define the transitions so objects keep a stable identity and position across levels, which protects orientation. Specify what happens to search results and selections when the level changes. Finish with the one task that is now faster at each level.",
+		why: "Defining levels from tasks and demanding a different representation at each stops the model from treating zoom as magnification.",
+		watchOut: "Thresholds that switch representation abruptly can disorient. Users also need a way to jump to a level directly, not just scroll through every one.",
+		related: [
+			"focus-plus-context",
+			"overview-zoom-filter",
+			"progressive-disclosure-ui",
+			"spatial-memory"
+		],
+		tags: [
+			"zoom",
+			"canvas",
+			"maps",
+			"data visualisation",
+			"level of detail"
+		]
+	},
+	{
+		id: "isotype-pictograms",
+		name: "Isotype Pictograms",
+		aka: [
+			"Isotype",
+			"International System of Typographic Picture Education",
+			"pictorial statistics",
+			"icon arrays"
+		],
+		origin: "Otto Neurath, Marie Neurath and Gerd Arntz, Vienna, 1920s and 1930s",
+		domains: [
+			"data",
+			"design",
+			"writing"
+		],
+		intents: ["communicate", "explain"],
+		oneLiner: "Show quantities as rows of repeated, identical symbols, each standing for a fixed amount, so non-experts can count and compare.",
+		useWhen: [
+			"the audience does not read charts",
+			"I need to explain risk numbers to patients or the public",
+			"one in a thousand means nothing to people",
+			"our infographic scales up icons and looks misleading",
+			"how do I make statistics in a public report understandable"
+		],
+		prompt: "Design an Isotype-style pictogram chart for these figures. Choose one simple, recognisable symbol per category and fix what one symbol represents (for example, one figure equals 1,000 people), stating that unit clearly. Show larger quantities with more symbols, never with bigger symbols. Arrange symbols in rows of a consistent count, such as tens, so totals can be read without counting individually. Use partial symbols only when unavoidable and say how they are cut. For risk communication, use an icon array of 100 or 1,000 with affected cases highlighted, and give the matching natural frequency in words. Limit colours to a few meaningful categories. Check the symbols are culturally neutral for the audience. End with the one sentence the chart should let a reader say aloud.",
+		why: "The \"more symbols, never bigger symbols\" rule is the core of Neurath's method, and stating it keeps the model from producing area-distorted infographics.",
+		watchOut: "Pictograms do not scale to precise or many-category data, and a cute icon can trivialise serious numbers. Use them for a few big comparisons.",
+		related: [
+			"data-ink-ratio",
+			"audience-ladder",
+			"preattentive-attributes",
+			"small-multiples"
+		],
+		tags: [
+			"data visualisation",
+			"infographics",
+			"risk communication",
+			"public audiences",
+			"icons"
+		]
+	},
+	{
+		id: "desire-paths",
+		name: "Desire Paths",
+		aka: [
+			"desire lines",
+			"paving the cow paths",
+			"observed workarounds",
+			"emergent user behaviour"
+		],
+		origin: "Urban planning and landscape architecture; adopted into product and UX design",
+		domains: [
+			"design",
+			"product",
+			"research"
+		],
+		intents: ["diagnose", "ideate"],
+		oneLiner: "Find the routes users create around your intended design, then pave the ones that reveal a real need.",
+		useWhen: [
+			"users keep using the product in a way we never intended",
+			"people paste things into the notes field because there is no proper place",
+			"everyone exports to a spreadsheet to do the real work",
+			"support sees the same workaround over and over",
+			"the hacky shortcut is more popular than the official feature"
+		],
+		prompt: "Look for the user-made routes in this product. Gather evidence of workarounds: misused fields, repeated exports, copy-paste between screens, browser extensions, saved searches used as navigation, features used for an unintended purpose, and shadow spreadsheets. For each one, describe the path users take, the intended path they are avoiding, and the underlying need it reveals. Rate each by how many users take it and how much friction it costs them. Then decide: pave it (make the workaround an official, supported flow), redirect it (the need is real but the path is risky, so offer a better route), or leave it (niche and harmless). Be careful not to pave paths that exist only because the official design is broken elsewhere; fix the cause instead. End with the top three paths to pave and how you would confirm demand.",
+		why: "The pave, redirect or leave decision turns an observation into an action, and the check on root cause stops the model enshrining symptoms of other bugs.",
+		watchOut: "Visible workarounds come from your most engaged users. Silent users who gave up leave no path, so pair this with drop-off data.",
+		related: [
+			"think-aloud-usability-test",
+			"jobs-to-be-done",
+			"user-journey-mapping",
+			"forgiving-input-formats"
+		],
+		tags: [
+			"user research",
+			"workarounds",
+			"behaviour",
+			"discovery",
+			"product"
+		]
+	},
+	{
+		id: "cognitive-load-types",
+		name: "Cognitive Load Types",
+		aka: [
+			"cognitive load theory",
+			"intrinsic extraneous germane load",
+			"Sweller load types",
+			"mental effort in interfaces"
+		],
+		origin: "John Sweller, cognitive load theory, 1988 onwards; applied to interface design",
+		domains: [
+			"design",
+			"learning",
+			"product"
+		],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Split mental effort into the task's own difficulty, effort wasted on the presentation, and effort that builds understanding, then cut the waste.",
+		useWhen: [
+			"users say the tool is overwhelming but every feature is needed",
+			"people have to remember things from one screen on the next",
+			"the setup is hard and we cannot tell if the problem is the domain or our design",
+			"experts love it and newcomers drown",
+			"the documentation is accurate but nobody can follow it"
+		],
+		prompt: "Analyse this interface or material in terms of the three types of cognitive load. Intrinsic: what is genuinely hard about the task itself, given the user's expertise? Do not try to remove it; sequence it, chunk it, or offer worked examples. Extraneous: list everything that consumes effort without helping the task, such as remembering values across screens, split attention between a diagram and distant text, inconsistent terminology, decoding unclear icons, hunting for controls, and redundant information. Remove or redesign each item. Germane: where does effort build a useful mental model, such as seeing a consistent structure or a meaningful example? Protect and support that. Note how the balance differs for novices and experts, because guidance that helps novices can burden experts. Finish with a ranked list of extraneous load to cut first.",
+		why: "Separating the three types stops the model from \"simplifying\" away the real task, and gives it named extraneous culprits like split attention to hunt for.",
+		watchOut: "The germane load category is contested in the research and hard to measure. Use the split as a design lens, not as a precise metric.",
+		related: [
+			"teslers-law",
+			"progressive-disclosure-ui",
+			"worked-example-fading",
+			"hicks-law",
+			"information-density"
+		],
+		tags: [
+			"cognitive load",
+			"complexity",
+			"learnability",
+			"onboarding",
+			"mental effort"
+		]
+	}
+];
+// src/data/concepts/narrativecraft.ts
+var narrativeCraft = [
+	{
+		id: "diegetic-sound",
+		name: "Diegetic Sound",
+		aka: [
+			"source sound",
+			"actual sound",
+			"non-diegetic sound",
+			"source music versus score",
+			"trans-diegetic sound"
+		],
+		origin: "Film sound theory; the diegesis term comes from narratology (Genette, Souriau), applied to sound by film scholars such as Claudia Gorbman and Michel Chion",
+		domains: ["writing", "design"],
+		intents: ["critique", "plan"],
+		oneLiner: "Sort every sound by whether the characters in the world can hear it or only the audience can, and use the line between the two deliberately.",
+		useWhen: [
+			"the music in my video feels like it is telling people what to feel",
+			"should this song be playing on the radio in the scene or over the top",
+			"the sound mix feels flat and generic",
+			"my product video has music wall to wall and nothing else",
+			"I want a moment where the soundtrack becomes real"
+		],
+		prompt: "Do a diegetic sound pass on this script, cut or storyboard. List every sound cue and label it diegetic (the characters can hear it: dialogue, room tone, a radio, footsteps), non-diegetic (only the audience hears it: score, narration, stingers) or deliberately ambiguous. For each, say what job it is doing: building place, carrying information, setting emotion or covering a cut. Flag score that is doing emotional work the images and performances should be doing, and stretches with no in-world sound at all, which usually feel weightless. Suggest at least one crossing: a source cue that swells into score, score that turns out to be playing in the room, or a hard drop to silence. Also check sound perspective: does the volume and colour of each diegetic sound match where the camera or listener is? Return a cue sheet with timing, category, purpose and the change you recommend.",
+		why: "Forcing a label on every cue exposes the default habit of laying generic score over everything, and asking for the purpose of each cue makes the model reason about sound as storytelling rather than decoration.",
+		watchOut: "The categories blur on purpose in good work, and some forms (music videos, explainers) are rightly non-diegetic throughout. Use the split to make choices visible, not to police them.",
+		related: [
+			"diegetic-ui",
+			"adaptive-music",
+			"ui-sound-design",
+			"breaking-the-fourth-wall"
+		],
+		tags: [
+			"film",
+			"sound design",
+			"video",
+			"music",
+			"editing"
+		]
+	},
+	{
+		id: "breaking-the-fourth-wall",
+		name: "Breaking the Fourth Wall",
+		aka: [
+			"direct address",
+			"aside to camera",
+			"metafiction",
+			"talking to the audience"
+		],
+		origin: "Theatre term from the imagined wall between stage and audience, associated with Diderot; direct address runs from Shakespearean asides to Brecht and modern television",
+		domains: ["writing", "design"],
+		intents: ["critique", "ideate"],
+		oneLiner: "Have a character or the work itself acknowledge the audience directly, which buys intimacy or comedy at the cost of immersion.",
+		useWhen: [
+			"should my narrator talk directly to the viewer",
+			"the host looking into camera feels cheesy",
+			"I want the brand video to wink at the audience",
+			"the self-aware joke landed once and then got annoying",
+			"how do I make the presenter feel like they are in on it with us"
+		],
+		prompt: "Review every moment in this piece where it addresses the audience directly or acknowledges that it is a story, a video or an advert. For each one, say what it buys (complicity, a laugh, a confession, a shortcut through exposition, credibility through candour) and what it costs (immersion, stakes, the sense that the world continues without us). Distinguish a convention the form already permits, such as a presenter speaking to camera, from a true break that violates a frame the piece set up earlier; only the second carries real charge. Check that the rules are established early: if the narrator will turn to us, do it in the first minute. Flag breaks that are repeated so often they stop being breaks, and any that undercut an emotional beat that needed belief. Recommend which to keep, which to cut, and one place where a single well-timed break would do more work.",
+		why: "Separating conventional direct address from a genuine frame violation stops the model treating every look to camera as daring, and the buys and costs framing produces a decision instead of a list of examples.",
+		watchOut: "Audiences raised on knowing comedy are tired of the self-aware wink; for sincere material the cost is usually higher than it looks on the page.",
+		related: [
+			"alienation-effect",
+			"fourth-wall-ui",
+			"narrative-transportation",
+			"unreliable-narrator"
+		],
+		tags: [
+			"direct address",
+			"film",
+			"theatre",
+			"presenting",
+			"tone"
+		]
+	},
+	{
+		id: "montage",
+		name: "Montage",
+		aka: [
+			"montage sequence",
+			"Soviet montage",
+			"training montage",
+			"intellectual montage",
+			"time compression edit"
+		],
+		origin: "Soviet film theory of the 1920s (Eisenstein, Kuleshov, Pudovkin); the Hollywood montage sequence is the later compression usage",
+		domains: ["writing", "design"],
+		intents: ["plan", "structure"],
+		oneLiner: "Cut a sequence of shots so that their juxtaposition creates a meaning or a passage of time that no single shot contains.",
+		useWhen: [
+			"I need to show months of progress in thirty seconds",
+			"how do I cut a sequence that shows the team building the thing",
+			"my sizzle reel is just a pile of nice shots",
+			"the sequence has no shape, it just goes on",
+			"I want two images side by side to say something neither says alone"
+		],
+		prompt: "Plan this as a montage and say which kind it is: compression (time passes, a process completes), collision (two shots in sequence produce an idea, as in Eisenstein), or rhythmic (cutting to music or movement). For a compression montage, define the start state and end state and make every shot show measurable change between them; cut any shot that could sit anywhere in the order. For a collision montage, write each pair as A plus B equals idea and check the idea is legible without narration. Give the sequence an internal arc with a turn or setback two thirds through, otherwise it reads as a slideshow. Specify shot length trend (accelerating or slowing), the visual or sonic through-line that holds it together, and the image it lands on. Return a numbered shot list with duration, content and the change or idea each shot contributes.",
+		why: "Naming the three kinds of montage forces a decision about what the sequence is for, and the A plus B test catches the commonest failure: a reel of attractive shots that add up to nothing.",
+		watchOut: "Montage summarises, so it distances the audience from experience; if the struggle is the point, play it as a scene instead.",
+		related: [
+			"kuleshov-effect",
+			"eye-trace",
+			"show-dont-tell",
+			"story-spine"
+		],
+		tags: [
+			"editing",
+			"film",
+			"video",
+			"pacing",
+			"sequence"
+		]
+	},
+	{
+		id: "chekhovs-gun",
+		name: "Chekhov's Gun",
+		aka: [
+			"setup and payoff",
+			"planting and payoff",
+			"narrative economy",
+			"plant and pay off"
+		],
+		origin: "Advice attributed to Anton Chekhov in letters and recollections: an element prominently introduced should be used",
+		domains: ["writing"],
+		intents: ["critique", "diagnose"],
+		oneLiner: "Anything given prominence early creates a promise, so either pay it off later or stop drawing attention to it.",
+		useWhen: [
+			"readers keep asking what happened to that thing from chapter one",
+			"my ending feels like it came out of nowhere",
+			"there is a detail I lingered on and never used",
+			"the twist feels unearned",
+			"my talk introduces things it never comes back to"
+		],
+		prompt: "Audit this draft for setups and payoffs. List every element given emphasis (a lingering description, an object handled, a skill mentioned, a line repeated, a question raised) and find where, if anywhere, it pays off. Produce three lists: orphan setups that promise and never deliver; unplanted payoffs that arrive without preparation and so feel like convenience; and good pairs. For orphans, recommend either a payoff or reducing the emphasis so no promise is made. For unplanted payoffs, propose where to plant the element earlier, in a way that serves a different purpose in its own scene so the plant does not announce itself. Note the distance between plant and payoff; too close and it is obvious, too far and the reader has forgotten. Apply the same audit to a presentation or essay if that is what this is.",
+		why: "Asking for both directions, orphan setups and unplanted payoffs, catches the twin failures; most prompts only look for loose threads. The instruction that a plant should do a second job is the craft distinction that stops payoffs being telegraphed.",
+		watchOut: "Strict economy makes fiction feel engineered. Red herrings and texture are legitimate, as long as they are weighted as texture rather than as promises.",
+		related: [
+			"foreshadowing",
+			"dramatic-irony",
+			"story-spine",
+			"hero-props"
+		],
+		tags: [
+			"setup",
+			"payoff",
+			"plot",
+			"fiction",
+			"editing"
+		]
+	},
+	{
+		id: "foreshadowing",
+		name: "Foreshadowing",
+		aka: [
+			"prefiguring",
+			"planting clues",
+			"narrative hints",
+			"advance mention"
+		],
+		origin: "Long-standing literary device, discussed by narratologists such as Gérard Genette under prolepsis and advance mention",
+		domains: ["writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Hint at what is coming early enough that the later event feels inevitable in hindsight without being predictable in advance.",
+		useWhen: [
+			"the ending feels random",
+			"everyone guesses the twist by page ten",
+			"how do I prepare the reader for a dark turn without spoiling it",
+			"the tone shift in act three feels jarring",
+			"I want the second viewing to reward people"
+		],
+		prompt: "Plan the hints for the key turn in this story. First state the turn in one line. Then design three to five hints across the work at different registers: a thematic echo, an image or motif, a line of dialogue that reads one way now and another way later, a structural mirror, and a tonal tremor that prepares the audience emotionally. Each hint must have a plausible surface reason to exist so it hides in plain sight. Calibrate: say which hints a first-time reader should half-notice and which only a re-reader will catch. Flag any existing hint that is so heavy it gives the game away, and any turn that has no preparation at all. Distinguish this from setup and payoff of a specific object: here the aim is for the audience to feel the shape of the future, not to find the key. Return the hints in story order with placement and intended effect.",
+		why: "Asking for hints at different registers and calibrating first-read versus re-read visibility moves the model past the clumsy ominous-line approach it defaults to.",
+		watchOut: "Over-foreshadowing is more common than under; genre-savvy audiences read every lingering shot as a clue.",
+		related: [
+			"chekhovs-gun",
+			"dramatic-irony",
+			"in-medias-res",
+			"story-spine"
+		],
+		tags: [
+			"plot",
+			"fiction",
+			"twist",
+			"structure",
+			"screenwriting"
+		]
+	},
+	{
+		id: "dramatic-irony",
+		name: "Dramatic Irony",
+		aka: [
+			"suspense through knowledge",
+			"Hitchcock bomb under the table",
+			"audience knows more",
+			"tragic irony"
+		],
+		origin: "Greek tragedy (Sophocles' Oedipus is the classic case); Alfred Hitchcock's bomb-under-the-table explanation of suspense versus surprise",
+		domains: ["writing", "design"],
+		intents: ["plan", "critique"],
+		oneLiner: "Let the audience know something a character does not, so tension comes from watching them walk towards it.",
+		useWhen: [
+			"my scene has no tension until the reveal",
+			"should I tell the audience the secret now or save it",
+			"the surprise only works once",
+			"I want people to shout at the screen",
+			"my case study is boring because the outcome is hidden till the end"
+		],
+		prompt: "Look at where information sits in this story and whether dramatic irony would serve it better than surprise. Map, scene by scene, what the audience knows against what each character knows. For each key secret, compare two versions: hidden until the reveal (a jolt of surprise, lasting seconds) versus disclosed early to the audience only (sustained suspense for the whole stretch in between). Recommend which, and if disclosing, where and how the audience learns it. Then build the scenes that exploit the gap: moments where a character says something with a double meaning, nearly discovers the truth, or acts confidently on a false belief. Make sure the audience's knowledge is unambiguous; irony fails if viewers are unsure what they know. Return the knowledge map and revised scene beats.",
+		why: "The knowledge map is a concrete artefact the model can build and check, and the explicit surprise versus suspense trade forces a structural recommendation instead of generic tension tips.",
+		watchOut: "Disclosing early sacrifices the twist entirely; mysteries and some reveals genuinely need withholding. It also fails if the character's ignorance looks like stupidity.",
+		related: [
+			"foreshadowing",
+			"unreliable-narrator",
+			"narrative-point-of-view",
+			"chekhovs-gun"
+		],
+		tags: [
+			"suspense",
+			"plot",
+			"screenwriting",
+			"information",
+			"tension"
+		]
+	},
+	{
+		id: "suspension-of-disbelief",
+		name: "Suspension of Disbelief",
+		aka: [
+			"willing suspension of disbelief",
+			"internal consistency",
+			"plausibility",
+			"buying the premise"
+		],
+		origin: "Samuel Taylor Coleridge, Biographia Literaria (1817); Tolkien later reframed it as secondary belief in On Fairy-Stories",
+		domains: ["writing", "design"],
+		intents: ["diagnose", "critique"],
+		oneLiner: "Audiences will accept a large impossible premise but reject small inconsistencies within it, so spend credibility on the premise and keep everything else true to its rules.",
+		useWhen: [
+			"people accept the dragons but complained about the train timetable",
+			"readers say it broke the spell",
+			"the future scenario feels fake",
+			"my concept video makes people roll their eyes",
+			"a plot hole is getting all the comments"
+		],
+		prompt: "Diagnose where this piece loses the audience's belief. First write down the premise the audience is being asked to grant, the one big impossible or unproven thing. Then list everything else that asks for credit: coincidences, convenient technology, out-of-character choices, implausible logistics, glossy demo moments where nothing goes wrong, details that contradict the rules set up earlier. Rate each by how much belief it costs. Distinguish what the audience will grant freely (the premise, genre conventions) from what they will not (inconsistency with established rules, characters behaving stupidly to serve the plot, real-world details any expert would catch). For each costly item, propose a fix: plant it earlier, give it a price, show friction, or cut it. Keep one large ask; remove the small ones.",
+		why: "The one large ask principle gives the model a decision rule, and listing glossy frictionless moments makes it useful for product films and speculative pieces as well as fiction.",
+		watchOut: "Some forms run on stylisation (farce, musicals, fable) where realism checks miss the point; judge consistency against the work's own rules, not against reality.",
+		related: [
+			"narrative-transportation",
+			"world-bible",
+			"design-fiction",
+			"iceberg-theory"
+		],
+		tags: [
+			"plausibility",
+			"worldbuilding",
+			"fiction",
+			"consistency",
+			"immersion"
+		]
+	},
+	{
+		id: "narrative-transportation",
+		name: "Narrative Transportation",
+		aka: [
+			"transportation theory",
+			"being absorbed in a story",
+			"immersion in narrative",
+			"lost in a book"
+		],
+		origin: "Melanie Green and Timothy Brock's transportation-imagery model in persuasion research, building on Richard Gerrig's work on narrative experience",
+		domains: [
+			"writing",
+			"research",
+			"strategy"
+		],
+		intents: ["explain", "communicate"],
+		oneLiner: "People absorbed in a story scrutinise its claims less and are more changed by it, so persuasion through narrative depends on absorption more than argument.",
+		useWhen: [
+			"facts are not changing anyone's mind",
+			"my case study reads like a report not a story",
+			"why do anecdotes beat statistics with this audience",
+			"the campaign keeps breaking its own spell to make a point",
+			"how do I get people to actually feel the problem"
+		],
+		prompt: "Rewrite this so the audience is absorbed in it rather than evaluating it. Anchor it in one specific person in a specific situation with a concrete want and an obstacle. Build vivid imagery the reader can picture and keep the scene continuous; every aside, statistic or caveat dropped into the middle pulls them out. Move the explicit argument and data to after the story or before it, not inside. Identify the moments where the current draft breaks absorption (jargon, hedging, a sudden pitch, a change of voice) and remove or relocate them. Then state honestly what the story asks the reader to believe and check that the evidence elsewhere actually supports it, since absorbed readers check less and that is a responsibility. Return the rewrite plus a short list of what was moved and why.",
+		why: "Telling the model that interruptions break absorption gives it a concrete edit rule, and the closing honesty check stops a persuasion technique becoming manipulation.",
+		watchOut: "Effects in research vary with audience and topic, and sceptical or expert readers often resent being storied at. Do not cite it as a guaranteed persuasion boost.",
+		related: [
+			"suspension-of-disbelief",
+			"show-dont-tell",
+			"story-spine",
+			"and-but-therefore"
+		],
+		tags: [
+			"persuasion",
+			"storytelling",
+			"psychology",
+			"immersion",
+			"communication"
+		]
+	},
+	{
+		id: "frame-narrative",
+		name: "Frame Narrative",
+		aka: [
+			"frame story",
+			"story within a story",
+			"nested narrative",
+			"embedded narrative"
+		],
+		origin: "Ancient form seen in One Thousand and One Nights, the Decameron and The Canterbury Tales; later Frankenstein, Heart of Darkness, Wuthering Heights",
+		domains: ["writing"],
+		intents: ["structure", "plan"],
+		oneLiner: "Wrap the main story in an outer story about who is telling it and why, so the act of telling becomes part of the meaning.",
+		useWhen: [
+			"I need a reason the story is being told at all",
+			"my flashback-heavy plot feels disjointed",
+			"I want to bring several short stories together into one piece",
+			"the old character remembering their youth feels like a cliché",
+			"how do I tell a story from the past with a present-day hook"
+		],
+		prompt: "Design a frame for this story and test whether it earns its place. Specify the teller, the listener and the occasion: why is this story being told now, to this person, and what does the teller want from telling it? The frame must have its own small arc that the inner story changes; if the frame ends exactly as it began, cut it. Decide how often to return to the frame (bookends only, or interruptions) and what each return adds: a reaction, a correction, a doubt about the teller. Consider whether the teller is reliable and whether the listener's response reframes the inner tale. For a collection, make the frame the thing that connects and orders the pieces. Return the frame's beats, the points where it interrupts, and the line or image that closes it.",
+		why: "Most frames are inert bookends; requiring the frame to have its own arc that the inner story alters is the test that separates Heart of Darkness from a narrator clearing their throat.",
+		watchOut: "A frame adds distance, which cools emotion. If the inner story needs immediacy, a frame may be the wrong choice.",
+		related: [
+			"unreliable-narrator",
+			"epistolary-form",
+			"in-medias-res",
+			"narrative-point-of-view"
+		],
+		tags: [
+			"structure",
+			"fiction",
+			"framing",
+			"narrator",
+			"form"
+		]
+	},
+	{
+		id: "unreliable-narrator",
+		name: "Unreliable Narrator",
+		aka: [
+			"untrustworthy narrator",
+			"fallible narrator",
+			"naive narrator",
+			"biased narrator"
+		],
+		origin: "Term coined by Wayne C. Booth in The Rhetoric of Fiction (1961)",
+		domains: ["writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Tell the story through a narrator whose account the reader gradually learns not to trust, so the gap between what is said and what happened becomes the story.",
+		useWhen: [
+			"I want readers to realise the narrator is lying",
+			"my twist relies on the narrator hiding things and it feels like cheating",
+			"how do I write a character who is deluded about themselves",
+			"the reader should see through the voice before the character does",
+			"a first person voice that is not quite telling the truth"
+		],
+		prompt: "Help me build an unreliable narrator that plays fair. First decide the kind: lying (deliberate deception), self-deceived (believes their own account), naive (lacks understanding, as a child narrator might), or compromised (drunk, ill, biased by interest). Define the true events and the narrator's version side by side. Then plant the tells that let an alert reader see the gap: contradictions between statements, other characters reacting oddly, details the narrator reports without grasping their meaning, over-insistence, conspicuous omissions. Pace them so suspicion grows rather than arriving all at once. Check that the revelation, if any, recontextualises earlier scenes rather than simply negating them. Flag places where the narrator withholds something they would naturally think about, which reads as authorial cheating rather than character. Return the true and told timelines and a list of tells by chapter.",
+		why: "Distinguishing kinds of unreliability and asking for both timelines gives the model the structure it needs to keep the deception consistent, and the fair-play tells requirement stops the cheap twist.",
+		watchOut: "Readers who feel tricked rather than enlightened turn against the book; unreliability also needs a strong voice to be worth the reader's distrust.",
+		related: [
+			"narrative-point-of-view",
+			"dramatic-irony",
+			"frame-narrative",
+			"epistolary-form"
+		],
+		tags: [
+			"narrator",
+			"voice",
+			"fiction",
+			"twist",
+			"first person"
+		]
+	},
+	{
+		id: "in-medias-res",
+		name: "In Medias Res",
+		aka: [
+			"start in the middle",
+			"cold open",
+			"start with action",
+			"begin late"
+		],
+		origin: "Horace, Ars Poetica, describing Homer's method of starting in the midst of things",
+		domains: ["writing", "design"],
+		intents: ["structure", "critique"],
+		oneLiner: "Open in the middle of the action and supply the backstory later, so the audience is pulled in before they are told why to care.",
+		useWhen: [
+			"my opening is all backstory",
+			"the first ten minutes are set up and people drop off",
+			"how do I start this talk without a boring agenda slide",
+			"chapter one is the character waking up",
+			"readers say it only gets good on page forty"
+		],
+		prompt: "Find the true starting point of this piece. Identify the first moment of real change or conflict and show me what would happen if we opened there or just before it. List everything currently placed before that point and sort it: what the audience must know to follow the opening scene (keep, compressed to a line or two), what can be revealed later when it becomes relevant, and what is not needed at all. Make sure the opening is disorienting in a productive way: the audience should have questions, not confusion, so ground them with a clear who, where and want even while withholding why. Plan how and when backstory enters afterwards, preferably through conflict rather than flashback. If this is a talk or a pitch, open on the most vivid moment of the problem, not the agenda. Return a new opening and the redistribution plan.",
+		why: "Asking for the first moment of change and a triage of everything before it is more actionable than \"start with action\", which models interpret as adding an explosion.",
+		watchOut: "Starting too late can leave the audience with no baseline to measure change against; some stories need the ordinary world first.",
+		related: [
+			"frame-narrative",
+			"foreshadowing",
+			"story-spine",
+			"and-but-therefore"
+		],
+		tags: [
+			"openings",
+			"structure",
+			"hook",
+			"pacing",
+			"backstory"
+		]
+	},
+	{
+		id: "narrative-point-of-view",
+		name: "Narrative Point of View",
+		aka: [
+			"POV",
+			"narrative perspective",
+			"close third person",
+			"free indirect discourse",
+			"narrative distance"
+		],
+		origin: "Long-studied in narratology; Henry James and Percy Lubbock on point of view, Gérard Genette on focalisation",
+		domains: ["writing"],
+		intents: ["decide", "critique"],
+		oneLiner: "Choose whose eyes and mind the story comes through and at what distance, then hold it consistently, because that choice controls what the reader can know and feel.",
+		useWhen: [
+			"should I write this in first or third person",
+			"my editor says I am head hopping",
+			"the reader does not feel close to the character",
+			"I cannot decide whose story this is",
+			"the voice keeps drifting between characters within a scene"
+		],
+		prompt: "Review the point of view in this draft. Identify the person (first, second, third), the focal character for each scene, and the narrative distance, from distant omniscient to close third or free indirect style where the narration takes on the character's vocabulary. Flag every slip: knowledge the viewpoint character could not have, unexplained shifts into another head mid-scene, narration that sounds like the author rather than the character at a close distance. Then assess the choice itself: which character has the most at stake, the most to learn, or the most interesting gap between what they see and what is true? Compare two candidate POVs for one key scene by rewriting a short paragraph in each. Recommend the rules for this work (one or several viewpoints, how scene breaks mark changes, how close) and list the passages that break them.",
+		why: "Naming narrative distance and focalisation, not just person, gives the model the finer controls editors actually use, and the side-by-side paragraph makes the choice concrete.",
+		watchOut: "Omniscience and roving viewpoints are legitimate when done with control; flag inconsistency, not multiplicity.",
+		related: [
+			"unreliable-narrator",
+			"dramatic-irony",
+			"frame-narrative",
+			"show-dont-tell"
+		],
+		tags: [
+			"pov",
+			"voice",
+			"fiction",
+			"perspective",
+			"editing"
+		]
+	},
+	{
+		id: "one-eighty-degree-rule",
+		name: "180-Degree Rule",
+		aka: [
+			"axis of action",
+			"the line",
+			"crossing the line",
+			"screen direction",
+			"continuity of direction"
+		],
+		origin: "Classical continuity editing convention of the Hollywood studio era",
+		domains: ["design", "writing"],
+		intents: ["diagnose", "plan"],
+		oneLiner: "Keep the camera on one side of an imaginary line between subjects so their screen positions and directions stay consistent across cuts.",
+		useWhen: [
+			"in the edit the two people suddenly seem to be facing the same way",
+			"viewers get confused about who is where in the conversation",
+			"the car seems to reverse direction between shots",
+			"my interview two-camera setup looks wrong when cut together",
+			"storyboarding a conversation and the shots do not join up"
+		],
+		prompt: "Check the coverage of this scene against the axis of action. For each beat, identify the line (between two speakers, or along a direction of travel) and mark which side each planned or captured shot sits on. Flag every cut that crosses the line and what it will do to the viewer: swapped screen positions, eyelines that no longer meet, movement that appears to reverse. For each crossing, offer the standard fixes: a shot on the line itself, visible camera movement across it, a cutaway or neutral shot, or a character move that redraws the line. Note where crossing is deliberate and earns its disorientation, such as a power shift or a breakdown, and keep those. For multi-camera interviews or presentations, specify camera placement and the side each camera must stay on. Return an annotated shot list or overhead diagram description.",
+		why: "Asking for side-of-line labels per shot turns a vague \"continuity looks off\" into a checkable list, and listing the standard fixes keeps the model from simply saying \"reshoot\".",
+		watchOut: "It is a convention, not a law; many directors cross it on purpose, and in fast handheld or documentary work audiences tolerate more.",
+		related: [
+			"eye-trace",
+			"establishing-shot",
+			"kuleshov-effect",
+			"montage"
+		],
+		tags: [
+			"cinematography",
+			"editing",
+			"continuity",
+			"video",
+			"storyboard"
+		]
+	},
+	{
+		id: "eye-trace",
+		name: "Eye Trace",
+		aka: [
+			"cutting on the point of interest",
+			"eye tracing",
+			"eye-trace editing",
+			"visual continuity across cuts"
+		],
+		origin: "Walter Murch, In the Blink of an Eye; one of the criteria in his rule of six for choosing a cut",
+		domains: ["design", "writing"],
+		intents: ["critique", "plan"],
+		oneLiner: "Place the point of interest in the incoming shot where the viewer's eye already is at the end of the outgoing shot, so cuts feel smooth or deliberately jolting.",
+		useWhen: [
+			"the edit feels choppy even though the shots are fine",
+			"viewers miss the key detail after a cut",
+			"my motion graphics transitions feel jarring",
+			"people do not know where to look in this video",
+			"fast cutting is giving people a headache"
+		],
+		prompt: "Review the cuts in this sequence for eye trace. For each cut, note where the viewer's attention is at the end of the outgoing shot (face, moving object, bright area, text) and where the point of interest lies in the first frames of the incoming shot. Classify each as matched (the eye lands right on it), short travel, or long jump across the frame. Matched cuts feel invisible; long jumps cost the viewer a beat to re-find the subject, which hurts fast sequences and text-heavy motion graphics. Recommend fixes: reframe or reposition the element, slip the cut to a frame where the subject has moved, add a lead-in movement. Keep deliberate jumps where the jolt serves the moment. Also note Murch's other priorities so eye trace is not optimised at the expense of emotion or story. Return a cut-by-cut table with recommended adjustments.",
+		why: "Asking for a classification per cut makes an editor's intuition explicit and auditable, and the reminder about Murch's ordering stops the model over-indexing on smoothness.",
+		watchOut: "Murch ranks emotion and story above eye trace; a technically smooth cut at the wrong moment is still the wrong cut.",
+		related: [
+			"montage",
+			"one-eighty-degree-rule",
+			"kinetic-typography",
+			"visual-hierarchy"
+		],
+		tags: [
+			"editing",
+			"motion design",
+			"attention",
+			"video",
+			"cuts"
+		]
+	},
+	{
+		id: "establishing-shot",
+		name: "Establishing Shot",
+		aka: [
+			"master shot",
+			"wide shot to set the scene",
+			"scene-setting shot",
+			"opening wide"
+		],
+		origin: "Classical continuity filmmaking convention",
+		domains: ["design", "writing"],
+		intents: ["structure", "critique"],
+		oneLiner: "Open a scene or section with a view that tells the audience where they are and how the space and people relate before going close.",
+		useWhen: [
+			"viewers do not know where this scene is taking place",
+			"the video jumps straight into close-ups and people feel lost",
+			"my slide deck dives into detail without showing the big picture",
+			"readers cannot picture the room",
+			"how do I orient people at the start of a new section"
+		],
+		prompt: "Check whether each scene or section in this piece orients the audience before going into detail. For each one, ask: does the audience know where they are, when they are, who is present, and how things are arranged in space? Where the answer is no, propose an establishing beat: a wide shot, a sentence of setting, an overview diagram, a map, a title card. Make it do more than geography by setting mood or a small piece of story at the same time. Then identify places where withholding orientation is a better choice, such as opening tight for mystery and revealing the space later, and mark those as deliberate. Flag repetitive establishing beats that waste time once the location is known. Return a list of sections with current orientation, a recommendation, and the specific shot or line.",
+		why: "Breaking orientation into where, when, who and arrangement gives the model a checklist it can apply equally to film, prose and decks, and the deliberate-withholding option keeps it from adding wide shots everywhere.",
+		watchOut: "Conventional establishing shots can feel stock and slow; modern editing often establishes through detail and sound instead.",
+		related: [
+			"one-eighty-degree-rule",
+			"eye-trace",
+			"in-medias-res",
+			"environmental-storytelling"
+		],
+		tags: [
+			"orientation",
+			"cinematography",
+			"scene",
+			"video",
+			"context"
+		]
+	},
+	{
+		id: "kuleshov-effect",
+		name: "Kuleshov Effect",
+		aka: [
+			"context editing",
+			"juxtaposition effect",
+			"editing creates meaning",
+			"Mosjoukine experiment"
+		],
+		origin: "Lev Kuleshov's editing experiments in 1910s and 1920s Soviet cinema, intercutting an actor's neutral face with different images",
+		domains: ["design", "writing"],
+		intents: ["explain", "critique"],
+		oneLiner: "Viewers read the meaning of a shot from what is cut next to it, so the same image can be made to signify very different things.",
+		useWhen: [
+			"the same footage feels different depending on what follows it",
+			"my product shot looks cold in one edit and warm in another",
+			"the reaction shot is saying something I did not intend",
+			"can I change what this scene means without reshooting",
+			"why does this testimonial feel sarcastic in context"
+		],
+		prompt: "Analyse this sequence for meaning created by juxtaposition. For each pair of adjacent shots, images or slides, state what the audience is likely to infer from the combination that neither element says alone: an emotion read into a face, a cause and effect, an association between a product and a feeling. Flag unintended inferences, such as a neutral face next to something tragic reading as callousness, or a chart followed by a smiling executive reading as complacency. Then show how reordering or swapping one element would change the reading, using the existing material where possible. Recommend the sequence that produces the intended meaning, and note where an inference is doing persuasive work the audience did not consent to, so we can decide if that is fair. Return pairs, inferred meanings, and the recommended order.",
+		why: "Asking for the inference each pair creates makes a model surface implied meanings it would otherwise ignore, which is where accidental tone problems in edits come from.",
+		watchOut: "The original experiment is poorly documented and later replications show the effect is real but modest and context-dependent; treat it as a principle, not a precise law.",
+		related: [
+			"montage",
+			"eye-trace",
+			"show-dont-tell",
+			"iceberg-theory"
+		],
+		tags: [
+			"editing",
+			"context",
+			"meaning",
+			"film",
+			"juxtaposition"
+		]
+	},
+	{
+		id: "iceberg-theory",
+		name: "Iceberg Theory",
+		aka: [
+			"theory of omission",
+			"subtext",
+			"leave it unsaid",
+			"Hemingway iceberg"
+		],
+		origin: "Ernest Hemingway, Death in the Afternoon (1932)",
+		domains: ["writing"],
+		intents: ["critique", "steer"],
+		oneLiner: "Know far more than you put on the page and leave most of it out, so the reader feels the weight of what is omitted.",
+		useWhen: [
+			"my dialogue says exactly what everyone feels",
+			"the writing explains itself to death",
+			"there is no subtext",
+			"the worldbuilding is all exposition dumps",
+			"the story feels thin even though it has lots of detail"
+		],
+		prompt: "Edit this for omission. First, write out in a few lines the submerged material: what the characters feel but do not say, the history behind the scene, the rules of the world. Then go through the draft and cut or convert every sentence that states that material outright: named emotions, explained motives, characters telling each other what they both know, lore paragraphs. Replace with what remains visible above the waterline: an action, a choice of words that avoids the subject, a detail that implies a history. Keep enough that an attentive reader can infer the submerged part; omission only works if the author knows what was cut and it leaves a shape. Flag any place where cutting would leave genuine confusion rather than resonance. Return the edited passage and the list of what is now implied rather than stated.",
+		why: "Making the model write the submerged material first is the key step: it can only leave things out meaningfully if it has decided what they are. Otherwise \"add subtext\" produces vagueness.",
+		watchOut: "Omission can tip into obscurity; readers need enough signal to infer what is missing, and some genres and audiences want things said plainly.",
+		related: [
+			"show-dont-tell",
+			"kuleshov-effect",
+			"world-bible",
+			"environmental-storytelling"
+		],
+		tags: [
+			"subtext",
+			"omission",
+			"editing",
+			"dialogue",
+			"prose"
+		]
+	},
+	{
+		id: "epistolary-form",
+		name: "Epistolary Form",
+		aka: [
+			"epistolary novel",
+			"found document narrative",
+			"story in letters",
+			"found footage",
+			"documents novel"
+		],
+		origin: "Novel in letters tradition: Richardson's Pamela and Clarissa, Laclos' Les Liaisons dangereuses, Stoker's Dracula; modern forms use emails, texts and logs",
+		domains: ["writing", "design"],
+		intents: ["structure", "ideate"],
+		oneLiner: "Tell a story entirely through documents written within the world, such as letters, emails, logs, transcripts or screenshots, so the reader assembles it themselves.",
+		useWhen: [
+			"I want to tell the story through emails and chat logs",
+			"how do I make a fictional scenario feel like real evidence",
+			"my story needs several unreliable voices",
+			"a future scenario told through the documents people would leave behind",
+			"the narrator voice is getting in the way"
+		],
+		prompt: "Restructure this story as a sequence of in-world documents. Choose the document types and justify each by who would write it, to whom, and why (a letter, an incident report, a text thread, a receipt, a meeting transcript, a support ticket). Every document must have a plausible in-world reason to exist and to be written that way; nobody narrates their own feelings in a delivery note. Use the gaps between documents to carry action the reader infers, and contradictions between authors to create tension. Give each writer a distinct register and set of blind spots. Decide who assembled the collection and why, since that is an implied frame. Plan pacing by document length and type, short and urgent for climaxes. Return the document list in order with author, recipient, format, purpose and what the reader learns from each.",
+		why: "Requiring an in-world reason for every document blocks the commonest failure, letters that read as disguised narration, and asking for authors' blind spots builds in the gaps that make the form work.",
+		watchOut: "The form struggles with immediate action and climaxes; writers often cheat with impossibly detailed letters written mid-crisis.",
+		related: [
+			"frame-narrative",
+			"unreliable-narrator",
+			"hero-props",
+			"design-fiction"
+		],
+		tags: [
+			"form",
+			"documents",
+			"fiction",
+			"found footage",
+			"structure"
+		]
+	},
+	{
+		id: "alienation-effect",
+		name: "Alienation Effect",
+		aka: [
+			"Verfremdungseffekt",
+			"distancing effect",
+			"estrangement effect",
+			"V-effekt",
+			"epic theatre"
+		],
+		origin: "Bertolt Brecht, epic theatre, from the 1930s onwards",
+		domains: ["writing", "design"],
+		intents: ["reframe", "critique"],
+		oneLiner: "Deliberately prevent the audience from losing themselves in the story so they think critically about what they are shown.",
+		useWhen: [
+			"I want people to think about the issue not just feel sad",
+			"the audience cries and then forgets the message",
+			"how do I make a familiar situation look strange",
+			"my piece is too comfortable and nobody questions it",
+			"I want viewers to notice the system not just the characters"
+		],
+		prompt: "Apply Brechtian distancing to this piece. State the social or systemic point you want the audience to examine, separate from the characters' feelings. Then propose devices that interrupt absorption at chosen moments: titles or captions that announce what will happen so attention shifts from what to why; an actor stepping out to comment; visible machinery of production; songs or interludes that contrast with the scene; showing an everyday action as if it were strange or historical. For each device, name the moment, what it interrupts, and what question it should provoke. Keep enough empathy that the audience cares what happens; the aim is critical engagement, not boredom. Flag places where the current draft offers catharsis that lets the audience off the hook. Return the devices in sequence with their intended effect.",
+		why: "Separating the systemic point from the characters' feelings tells the model what the interruptions are for; otherwise it produces arbitrary gimmicks.",
+		watchOut: "Distancing done badly is just alienating; and it can feel dated or preachy. It is a political tool and the audience should be able to see the argument.",
+		related: [
+			"breaking-the-fourth-wall",
+			"narrative-transportation",
+			"speculative-design",
+			"design-fiction"
+		],
+		tags: [
+			"theatre",
+			"brecht",
+			"critical thinking",
+			"distance",
+			"political"
+		]
+	},
+	{
+		id: "fictional-user-interfaces",
+		name: "Fictional User Interfaces",
+		aka: [
+			"FUI",
+			"screen graphics",
+			"movie UI",
+			"playback graphics",
+			"sci-fi interfaces"
+		],
+		origin: "Film and television screen graphics practice; studied in Nathan Shedroff and Christopher Noessel's Make It So (2012)",
+		domains: ["design", "writing"],
+		intents: ["critique", "plan"],
+		oneLiner: "Design on-screen interfaces seen in films and videos to communicate story and character at a glance rather than to be usable.",
+		useWhen: [
+			"the screens in my short film look like generic hacker graphics",
+			"I need a computer interface for a scene that reads in two seconds",
+			"how do I show a futuristic app in a concept video",
+			"the phone screen in the scene is unreadable",
+			"the sci-fi interface looks cool but tells us nothing"
+		],
+		prompt: "Design or critique the screen graphics for this scene. Start from the story beat: what must the audience understand from this screen, and in how many seconds of screen time? Make that one piece of information dominate through scale, colour, motion and position, readable at the shot's framing and resolution. Everything else is texture that sets the world, the era, the institution and the character (a messy desktop, a corporate system, a cheap device). Make it plausible enough that domain experts do not wince, but prioritise legibility over usability. Match the interface's style to the world's technology level and the user's competence. Animate state changes so they read as events. Flag clichés like spinning globes, scrolling code and giant ACCESS DENIED unless the tone wants them. Return a screen-by-screen spec with the beat, hero information, texture elements and motion.",
+		why: "Starting from the beat and the seconds of screen time sets the real constraint, and separating hero information from texture prevents the over-busy screens models usually describe.",
+		watchOut: "FUI is not real UX; ideas that read well on screen often make terrible real products, and borrowing them back into product design needs scepticism.",
+		related: [
+			"diegetic-ui",
+			"hero-props",
+			"kinetic-typography",
+			"design-fiction"
+		],
+		tags: [
+			"screen graphics",
+			"film",
+			"motion design",
+			"interfaces",
+			"sci-fi"
+		]
+	},
+	{
+		id: "design-fiction",
+		name: "Design Fiction",
+		aka: [
+			"diegetic prototype",
+			"future artefacts",
+			"speculative prototype",
+			"near future laboratory"
+		],
+		origin: "Term coined by Bruce Sterling (Shaping Things, 2005); developed by Julian Bleecker; diegetic prototype from David Kirby",
+		domains: [
+			"design",
+			"strategy",
+			"research",
+			"writing"
+		],
+		intents: [
+			"ideate",
+			"reframe",
+			"communicate"
+		],
+		oneLiner: "Make tangible artefacts from a possible future, such as products, adverts, manuals or news stories, so people can react to that future as if it already exists.",
+		useWhen: [
+			"our future vision deck is abstract and nobody engages with it",
+			"I want stakeholders to feel what this technology would be like day to day",
+			"how do I make a strategy scenario concrete",
+			"the workshop keeps discussing the future in buzzwords",
+			"what would the instruction manual for this look like in ten years"
+		],
+		prompt: "Create a design fiction for this possible future. State the premise in one line and the date. Then design three to five artefacts that would exist in that world and imply it without explaining it: a product packaging label, a terms of service clause, a classified advert, a customer complaint, a user manual page, a news headline. Choose mundane artefacts over hero gadgets; the ordinary details of a future make it believable and reveal its consequences. Each artefact should imply who benefits, who is left out, what broke, and what new habits formed. Include at least one artefact that shows friction or unintended use. Make them specific enough to provoke a reaction and plausible enough not to be dismissed. Finish with three questions the artefacts should provoke in the audience and how to use them in a discussion.",
+		why: "Steering towards mundane artefacts and friction, a lesson from the Near Future Laboratory's work, keeps the model away from the shiny gadget utopia it defaults to.",
+		watchOut: "Polished fictions can be mistaken for plans or real products; label them clearly, and remember they provoke discussion rather than predict.",
+		related: [
+			"speculative-design",
+			"hero-props",
+			"epistolary-form",
+			"backcasting",
+			"fictional-user-interfaces"
+		],
+		tags: [
+			"futures",
+			"speculative",
+			"prototyping",
+			"strategy",
+			"artefacts"
+		]
+	},
+	{
+		id: "speculative-design",
+		name: "Speculative Design",
+		aka: [
+			"critical design",
+			"speculative and critical design",
+			"SCD",
+			"futures cone",
+			"what if design"
+		],
+		origin: "Anthony Dunne and Fiona Raby, Speculative Everything (2013) and their critical design work; futures cone from futures studies (Joseph Voros and others)",
+		domains: [
+			"design",
+			"strategy",
+			"research"
+		],
+		intents: [
+			"reframe",
+			"ideate",
+			"critique"
+		],
+		oneLiner: "Design for possible futures rather than present problems, using objects and scenarios to question assumptions instead of to solve them.",
+		useWhen: [
+			"all our ideas are incremental",
+			"we need to question what we should be building, not just how",
+			"how do I run a workshop about possible futures without it being sci-fi fluff",
+			"the roadmap assumes the world stays the same",
+			"I want a project that provokes debate rather than sells something"
+		],
+		prompt: "Run a speculative design exercise on this topic. Map the futures cone: probable, plausible, possible and preferable futures, with one short scenario for each. Pick the scenario most likely to challenge our assumptions, not the most likely one. Identify the current assumption it questions (about ownership, privacy, labour, care, value). Propose one or two speculative objects or services from that world that make the assumption visible, designed to be ambiguous rather than either utopian or dystopian, so audiences argue about them. For each, write the what if question it embodies and who in today's world would react strongly. Close by bringing it back: which present-day decisions does this speculation inform, and what would we do differently? Return scenarios, chosen object concepts and implications.",
+		why: "The futures cone forces a spread beyond the probable, and asking for ambiguity rather than utopia or dystopia is the Dunne and Raby distinction that keeps the work provocative instead of preachy.",
+		watchOut: "Speculative design has been criticised for coming from a narrow, privileged perspective and for staying in galleries; involve the people affected and tie it to decisions.",
+		related: [
+			"design-fiction",
+			"alienation-effect",
+			"backcasting",
+			"pre-mortem"
+		],
+		tags: [
+			"futures",
+			"critical design",
+			"speculative",
+			"strategy",
+			"provocation"
+		]
+	},
+	{
+		id: "transmedia-storytelling",
+		name: "Transmedia Storytelling",
+		aka: [
+			"cross-media storytelling",
+			"storyworld",
+			"multiplatform narrative",
+			"franchise storytelling"
+		],
+		origin: "Henry Jenkins, Convergence Culture (2006), building on Marsha Kinder's transmedia intertextuality",
+		domains: [
+			"writing",
+			"strategy",
+			"design"
+		],
+		intents: ["plan", "structure"],
+		oneLiner: "Spread a single story world across several media where each piece contributes something distinct, rather than retelling the same story in every channel.",
+		useWhen: [
+			"our campaign just posts the same thing on every channel",
+			"how do the podcast, the newsletter and the video fit together",
+			"we have a world big enough for more than one story",
+			"fans want more but a sequel is not the answer",
+			"every platform gets a cut-down version of the same content"
+		],
+		prompt: "Plan this as transmedia storytelling. Start with the story world: its rules, places, characters and unresolved questions. For each medium or channel, assign a distinct contribution that plays to its strengths: a video for a key emotional moment, a podcast for intimate voices, documents or a site for exploration, social posts for a character's live perspective, an event for participation. Each piece must stand alone for a newcomer and reward someone who has seen the others. Specify entry points, how audiences move between pieces, and what each adds to the whole. Keep a canon reference so details stay consistent. Distinguish this from adaptation (same story, new medium) and from simple cross-posting. Return a map of pieces with medium, audience, contribution and connections.",
+		why: "Jenkins's distinction between transmedia and adaptation gives the model a clear test, and the stand-alone plus reward requirement covers both newcomers and fans.",
+		watchOut: "It is expensive and coordination-heavy; most audiences only see one piece, so no essential information should live only in an obscure channel.",
+		related: [
+			"world-bible",
+			"epistolary-form",
+			"design-fiction",
+			"narrative-transportation"
+		],
+		tags: [
+			"multiplatform",
+			"storyworld",
+			"campaign",
+			"content strategy",
+			"media"
+		]
+	},
+	{
+		id: "kinetic-typography",
+		name: "Kinetic Typography",
+		aka: [
+			"moving type",
+			"animated text",
+			"type in motion",
+			"lyric video",
+			"motion typography"
+		],
+		origin: "Film title design (Saul Bass and others) and later motion graphics practice",
+		domains: ["design", "writing"],
+		intents: ["plan", "critique"],
+		oneLiner: "Animate words so that their motion, timing and scale carry tone and emphasis like a voice does, not just display text.",
+		useWhen: [
+			"my animated text video is hard to read",
+			"the words fly around for no reason",
+			"how do I make a quote video feel like someone speaking",
+			"text on screen goes by too fast",
+			"the explainer video needs more energy without footage"
+		],
+		prompt: "Plan or critique the animated type in this piece. Script it by phrase, and for each phrase decide the emphasis word, the emotional tone and the timing, using spoken delivery as the reference: what would a voice stress, slow down or pause on? Map that to motion: scale and weight for emphasis, speed and easing for tone, holds for pauses. Keep reading time realistic, allowing time for every line to be read comfortably after it settles, and never move text while it should be read. Limit the motion vocabulary to a few consistent behaviours so that changes signal meaning. Check hierarchy and contrast for legibility on small screens and with sound off. Flag gratuitous motion that competes with the words. Return a phrase-by-phrase timing sheet with emphasis, motion behaviour and hold duration.",
+		why: "Using a spoken reading as the reference grounds motion choices in meaning, and the readable hold rule fixes the commonest failure, text that moves while people try to read it.",
+		watchOut: "Heavy motion causes accessibility problems for people with vestibular disorders or reading difficulties; provide reduced-motion versions and captions.",
+		related: [
+			"ui-motion-timing",
+			"easing-curves",
+			"eye-trace",
+			"visual-hierarchy"
+		],
+		tags: [
+			"motion design",
+			"typography",
+			"animation",
+			"video",
+			"text"
+		]
+	},
+	{
+		id: "hero-props",
+		name: "Hero Props",
+		aka: [
+			"hero prop",
+			"story objects",
+			"key props",
+			"MacGuffin",
+			"in-world artefacts"
+		],
+		origin: "Film and theatre production practice: the hero prop is the detailed version made for close-ups and story-critical moments",
+		domains: ["design", "writing"],
+		intents: ["plan", "ideate"],
+		oneLiner: "Choose a few objects in the world to carry story, character and history, and design them in detail because the camera and the audience will look closely.",
+		useWhen: [
+			"I need an object that tells you who this character is",
+			"the key object in the story feels generic",
+			"what should be on the table in this scene",
+			"our concept video needs something people can hold",
+			"the object that matters in the plot looks like everything else"
+		],
+		prompt: "Identify and design the key story objects for this piece. Pick two to four objects that recur or matter in key moments, and for each, write a brief: what story job it does (reveal character, carry history, drive the plot, embody the theme), who made and owned it, how old it is and how it has been used, and what it looks like up close: wear, repairs, labels, personalisation. The object should carry information the audience can read without exposition, such as a cracked phone case with a child's sticker. Plan how it changes across the story, since an object that is damaged, given away or transformed marks an arc. Distinguish story objects from set dressing so effort goes where the camera goes. For a speculative piece, make the object imply its world through mundane details like packaging or instructions. Return the object briefs and the scenes where each appears.",
+		why: "Asking who made, owned and used the object produces specific, readable wear and history, which is where props carry story; a generic \"design a cool prop\" prompt yields aesthetics without meaning.",
+		watchOut: "Too many meaningful objects dilute each other, and a heavily emphasised object creates a promise that has to be paid off.",
+		related: [
+			"chekhovs-gun",
+			"environmental-storytelling",
+			"design-fiction",
+			"fictional-user-interfaces"
+		],
+		tags: [
+			"props",
+			"production design",
+			"objects",
+			"character",
+			"film"
+		]
+	}
+];
 // src/data/concepts/steering.ts
 var steering = [
 	{
@@ -64441,6 +68366,10 @@ var CONCEPTS = [
 	...research,
 	...strategy,
 	...design,
+	...interactionDesign,
+	...spatialUi,
+	...humanFactors,
+	...narrativeCraft,
 	...steering,
 	...agentCraft,
 	...testing,

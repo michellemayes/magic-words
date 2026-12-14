@@ -141,7 +141,7 @@ the site, and `/mcp` rewrites to it.
 
 ## The index
 
-1,073 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
+1,173 concepts across twelve domains: product, engineering, security & privacy, design, game development, writing,
 research, strategy, data, learning, people & career, and working with AI.
 
 Engineering is the deepest at roughly 500 entries, organised into sixteen families: architecture,

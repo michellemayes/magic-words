@@ -12,6 +12,10 @@ import { learning } from './learning'
 import { research } from './research'
 import { strategy } from './strategy'
 import { design } from './design'
+import { interactionDesign } from './interaction'
+import { spatialUi } from './spatialui'
+import { humanFactors } from './humanfactors'
+import { narrativeCraft } from './narrativecraft'
 import { steering } from './steering'
 import { testing } from './testing'
 import { patterns } from './patterns'
@@ -58,6 +62,10 @@ export const CONCEPTS: Concept[] = [
   ...research,
   ...strategy,
   ...design,
+  ...interactionDesign,
+  ...spatialUi,
+  ...humanFactors,
+  ...narrativeCraft,
   ...steering,
   ...agentCraft,
   ...testing,
