@@ -68,6 +68,31 @@ body::before {
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--accent); }
 
+a.wordmark,
+a.navlink,
+a.row,
+a.thread-word,
+a.related-chip { text-decoration: none; }
+a.wordmark,
+a.row,
+a.thread-word { color: inherit; }
+
+.skip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
 .shell {
   position: relative;
   z-index: 1;
@@ -1016,7 +1041,7 @@ details.narrow > summary .hint { display: inline; font-size: 13.5px; margin: 0; 
 /* Selection picks up the accent — small, but it is a site about a highlight. */
 ::selection { background: var(--accent-dim); color: var(--text); }
 
-/* One visible focus style everywhere, since almost every control is a button. */
+/* One visible focus style for every link and control. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
