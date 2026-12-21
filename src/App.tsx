@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { getConcept } from './data/concepts'
 import { warmSemanticSpace } from './lib/search'
 import { triage } from './lib/triage'
-import { useRoute } from './lib/router'
+import { conceptHref, toHash, useRoute } from './lib/router'
 import { useRouteAnnouncement } from './lib/useRouteAnnouncement'
 import { ConceptCard } from './components/ConceptCard'
 import { SearchForm, type FormValue } from './components/SearchForm'
@@ -44,46 +44,58 @@ export default function App() {
     return triage(route.text, { domains: route.domains, intents: route.intents, limit: 3 })
   }, [route])
 
-  const openConcept = (id: string) => navigate({ name: 'concept', id })
   const runSearch = (v: FormValue) =>
     navigate({ name: 'search', text: v.text, domains: v.domains, intents: v.intents })
 
   return (
     <div className="shell">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          const target = main.current?.querySelector<HTMLElement>('h1') ?? main.current
+          if (!target) return
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+          target.focus()
+        }}
+      >
+        Skip to content
+      </a>
       <header className="masthead">
-        <button className="wordmark" onClick={() => navigate({ name: 'home' })}>
-          <span className="glyph">✦</span>
+        <a className="wordmark" href={toHash({ name: 'home' })}>
+          <span className="glyph" aria-hidden="true">✦</span>
           <span>
             Magic <em>Words</em>
           </span>
-        </button>
+        </a>
         <nav>
-          <button
+          <a
             className="navlink"
+            href={toHash({ name: 'home' })}
             aria-current={route.name === 'home' || route.name === 'search' ? 'page' : undefined}
-            onClick={() => navigate({ name: 'home' })}
           >
             Search
-          </button>
-          <button
+          </a>
+          <a
             className="navlink"
+            href={toHash({ name: 'browse' })}
             aria-current={route.name === 'browse' ? 'page' : undefined}
-            onClick={() => navigate({ name: 'browse' })}
           >
             Browse all
-          </button>
-          <button
+          </a>
+          <a
             className="navlink"
+            href={toHash({ name: 'plugin' })}
             aria-current={route.name === 'plugin' ? 'page' : undefined}
-            onClick={() => navigate({ name: 'plugin' })}
           >
             Plugin
-          </button>
+          </a>
           <GitHubStar />
         </nav>
       </header>
 
-      <main ref={main}>
+      <main id="main" ref={main}>
         {route.name === 'home' && (
           <>
             <section className="hero">
@@ -122,13 +134,9 @@ export default function App() {
               <McpInstall />
               <p className="pitch-foot">
                 Hosted needs nothing installed; local keeps everything on your machine.{' '}
-                <button
-                  type="button"
-                  className="linkish"
-                  onClick={() => navigate({ name: 'plugin' })}
-                >
+                <a className="linkish" href={toHash({ name: 'plugin' })}>
                   Using Claude Code? Get the plugin →
-                </button>
+                </a>
               </p>
             </section>
           </>
@@ -138,17 +146,16 @@ export default function App() {
           <SearchResults
             query={route.text}
             found={found}
-            onOpenConcept={openConcept}
             initial={{ text: route.text, domains: route.domains, intents: route.intents }}
             onSubmit={runSearch}
           />
         )}
 
         {route.name === 'concept' && (
-          <ConceptPage id={route.id} onOpenConcept={openConcept} onBack={() => window.history.back()} />
+          <ConceptPage id={route.id} onBack={() => window.history.back()} />
         )}
 
-        {route.name === 'browse' && <Browse onOpenConcept={openConcept} />}
+        {route.name === 'browse' && <Browse />}
 
         {route.name === 'plugin' && <PluginPage />}
       </main>
@@ -171,13 +178,11 @@ export default function App() {
 function SearchResults({
   query,
   found,
-  onOpenConcept,
   initial,
   onSubmit,
 }: {
   query: string
   found: ReturnType<typeof triage>
-  onOpenConcept: (id: string) => void
   initial: FormValue
   onSubmit: (v: FormValue) => void
 }) {
@@ -223,7 +228,7 @@ function SearchResults({
         </h1>
       </div>
 
-      <Untangled threads={threads} picks={picks} onOpenConcept={onOpenConcept} />
+      <Untangled threads={threads} picks={picks} />
 
       <ConceptCard
         // Keyed on the concept so a new search remounts the card and the name
@@ -234,7 +239,6 @@ function SearchResults({
         looseMatch={lead?.confidence === 'tentative'}
         eyebrow={threads.length > 1 ? 'The strongest of them' : 'Closest match'}
         conjure
-        onOpenConcept={onOpenConcept}
       />
 
       <Spell key={`spell:${picks.map((p) => p.concept.id).join(',')}`} text={query} picks={picks} />
@@ -249,12 +253,7 @@ function SearchResults({
           <h2 className="section-label">The other words for this</h2>
           <div className="rows">
             {picks.slice(1).map((p) => (
-              <button
-                type="button"
-                className="row"
-                key={p.concept.id}
-                onClick={() => onOpenConcept(p.concept.id)}
-              >
+              <a className="row" key={p.concept.id} href={conceptHref(p.concept.id)}>
                 <p className="row-name">{p.concept.name}</p>
                 <p className="row-line">{p.concept.oneLiner}</p>
                 <div className="row-tags">
@@ -264,7 +263,7 @@ function SearchResults({
                     </span>
                   ))}
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </>
@@ -275,15 +274,10 @@ function SearchResults({
           <h2 className="section-label">If none of those is it</h2>
           <div className="rows">
             {rest.slice(0, 5).map((r) => (
-              <button
-                type="button"
-                className="row"
-                key={r.concept.id}
-                onClick={() => onOpenConcept(r.concept.id)}
-              >
+              <a className="row" key={r.concept.id} href={conceptHref(r.concept.id)}>
                 <p className="row-name">{r.concept.name}</p>
                 <p className="row-line">{r.concept.oneLiner}</p>
-              </button>
+              </a>
             ))}
           </div>
         </>
@@ -297,11 +291,9 @@ function SearchResults({
 
 function ConceptPage({
   id,
-  onOpenConcept,
   onBack,
 }: {
   id: string
-  onOpenConcept: (id: string) => void
   onBack: () => void
 }) {
   const concept = getConcept(id)
@@ -323,7 +315,7 @@ function ConceptPage({
         ← Back
       </button>
       <div style={{ height: 12 }} />
-      <ConceptCard concept={concept} onOpenConcept={onOpenConcept} headingLevel={1} />
+      <ConceptCard concept={concept} headingLevel={1} />
     </>
   )
 }

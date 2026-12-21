@@ -16,7 +16,7 @@ export function GitHubStar() {
       href={REPO}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Star Magic Words on GitHub"
+      aria-label="GitHub Star, Magic Words repository"
     >
       <svg className="ghstar-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
         <path

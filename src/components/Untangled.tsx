@@ -1,4 +1,5 @@
 import type { Pick } from '../lib/triage'
+import { conceptHref } from '../lib/router'
 
 /**
  * The ramble, cut up, with the word each strand summoned.
@@ -15,11 +16,9 @@ import type { Pick } from '../lib/triage'
 export function Untangled({
   threads,
   picks,
-  onOpenConcept,
 }: {
   threads: string[]
   picks: Pick[]
-  onOpenConcept: (id: string) => void
 }) {
   if (threads.length < 2) return null
 
@@ -37,17 +36,13 @@ export function Untangled({
             <li className="thread" key={`${i}-${thread.slice(0, 24)}`}>
               <p className="thread-said">“{thread}”</p>
               {pick ? (
-                <button
-                  type="button"
-                  className="thread-word"
-                  onClick={() => onOpenConcept(pick.concept.id)}
-                >
+                <a className="thread-word" href={conceptHref(pick.concept.id)}>
                   <span className="thread-arrow" aria-hidden="true">
                     ✦
                   </span>
                   <span className="thread-name">{pick.concept.name}</span>
                   <span className="thread-line">{pick.concept.oneLiner}</span>
-                </button>
+                </a>
               ) : (
                 <p className="thread-none">No word for this one.</p>
               )}
@@ -62,9 +57,9 @@ export function Untangled({
           {fromWhole.map((p, i) => (
             <span key={p.concept.id}>
               {i > 0 && ', '}
-              <button type="button" className="linkish" onClick={() => onOpenConcept(p.concept.id)}>
+              <a className="linkish" href={conceptHref(p.concept.id)}>
                 {p.concept.name}
-              </button>
+              </a>
             </span>
           ))}
           .

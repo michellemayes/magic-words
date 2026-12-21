@@ -52,11 +52,16 @@ export function toHash(route: Route): string {
   }
 }
 
+export const conceptHref = (id: string) => toHash({ name: 'concept', id })
+
 export function useRoute(): [Route, (r: Route) => void] {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
 
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash))
+    const onChange = () => {
+      setRoute(parseHash(window.location.hash))
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])

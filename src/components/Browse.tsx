@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import type { Concept, Domain } from '../data/types'
 import { DOMAIN_LABELS, DOMAINS } from '../data/types'
 import { allConcepts } from '../lib/search'
+import { conceptHref } from '../lib/router'
 
-export function Browse({ onOpenConcept }: { onOpenConcept: (id: string) => void }) {
+export function Browse() {
   const [domain, setDomain] = useState<Domain | null>(null)
   const [filter, setFilter] = useState('')
 
@@ -87,10 +88,10 @@ export function Browse({ onOpenConcept }: { onOpenConcept: (id: string) => void 
           </h2>
           <div className="rows">
             {g.items.map((c) => (
-              <button type="button" className="row" key={c.id} onClick={() => onOpenConcept(c.id)}>
+              <a className="row" key={c.id} href={conceptHref(c.id)}>
                 <p className="row-name">{c.name}</p>
                 <p className="row-line">{c.oneLiner}</p>
-              </button>
+              </a>
             ))}
           </div>
         </section>

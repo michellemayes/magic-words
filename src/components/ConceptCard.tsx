@@ -1,6 +1,7 @@
 import type { Concept } from '../data/types'
 import { DOMAIN_LABELS } from '../data/types'
 import { getConcept } from '../data/concepts'
+import { conceptHref } from '../lib/router'
 import { CopyButton } from './CopyButton'
 import { RuneReveal } from './RuneReveal'
 
@@ -13,7 +14,6 @@ interface Props {
   looseMatch?: boolean
   /** Play the arrival animation. Off for a concept opened from a link. */
   conjure?: boolean
-  onOpenConcept: (id: string) => void
   headingLevel?: 1 | 2
 }
 
@@ -23,7 +23,6 @@ export function ConceptCard({
   eyebrow,
   looseMatch,
   conjure,
-  onOpenConcept,
   headingLevel = 2,
 }: Props) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
@@ -110,14 +109,9 @@ export function ConceptCard({
             </p>
             <div className="related-inline">
               {related.map((r) => (
-                <button
-                  type="button"
-                  className="related-chip"
-                  key={r.id}
-                  onClick={() => onOpenConcept(r.id)}
-                >
+                <a className="related-chip" key={r.id} href={conceptHref(r.id)}>
                   {r.name}
-                </button>
+                </a>
               ))}
             </div>
           </>
