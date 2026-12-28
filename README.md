@@ -251,15 +251,19 @@ npm run mcp          # the MCP server on stdio
 ```
 
 Deployed on Vercel as a static build. `vercel.json` pins the framework, build command and output
-directory, adds a catch-all rewrite to `index.html`, sets immutable caching on hashed assets, and
+directory, adds a catch-all rewrite to `index.html` for everything outside `/assets`, sets immutable caching on hashed assets, and
 applies a CSP plus the usual hardening headers. Routing is hash-based (`#/search?q=…`,
 `#/c/pre-mortem`), so deep links work without server-side routing. CI runs typecheck, tests and
 build on every branch, independently of the deploy.
 
+The home page loads without the corpus. `src/IndexView.tsx` and everything under it, including the
+concepts and the ranking, is a separate chunk fetched when the browser goes idle, or straight away
+on a search, concept or browse link. The build fails if the corpus gets back into the first load.
+
 ### Adding a concept
 
 Drop it into the right file under `src/data/concepts/` and it's indexed automatically. `npm test`
-will tell you what you missed. The corpus tests check id uniqueness, that `related` ids resolve,
+will tell you what you missed. Update the count in `src/data/count.ts` and above. The corpus tests check id uniqueness, that `related` ids resolve,
 prompt length, symptom count, and domain/intent coverage.
 
 The bar is the `prompt` field. It should contain at least one instruction a reasonable person

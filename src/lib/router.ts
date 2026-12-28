@@ -9,6 +9,11 @@ export type Route =
   | { name: 'browse' }
   | { name: 'plugin' }
 
+export type IndexRoute = Extract<Route, { name: 'search' | 'concept' | 'browse' }>
+
+export const needsIndex = (route: Route): route is IndexRoute =>
+  route.name === 'search' || route.name === 'concept' || route.name === 'browse'
+
 /** Keeps searches and concepts linkable and back-button friendly. */
 export function parseHash(hash: string): Route {
   const clean = hash.replace(/^#/, '')

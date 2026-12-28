@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { CONCEPTS, CONCEPTS_BY_ID } from '../data/concepts'
+import { CONCEPT_COUNT } from '../data/count'
 import { DOMAINS, INTENTS } from '../data/types'
 import { tokenize } from './text'
+import readme from '../../README.md?raw'
 
 describe('corpus integrity', () => {
   it('has a substantial number of concepts', () => {
     expect(CONCEPTS.length).toBeGreaterThanOrEqual(60)
+  })
+
+  it('states its real size to the home page and the README', () => {
+    expect(CONCEPT_COUNT, 'update src/data/count.ts').toBe(CONCEPTS.length)
+    expect(readme, 'update the count in README.md').toContain(
+      `${CONCEPTS.length.toLocaleString('en-US')} concepts across`,
+    )
   })
 
   it('has unique ids', () => {

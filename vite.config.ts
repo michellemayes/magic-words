@@ -40,8 +40,32 @@ function siteUrl(): Plugin {
   }
 }
 
+/**
+ * One stray static import of the corpus puts all of it back in front of first
+ * paint without breaking anything visible, so the build refuses.
+ */
+function corpusStaysLazy(): Plugin {
+  return {
+    name: 'magic-words:corpus-stays-lazy',
+    generateBundle(_, bundle) {
+      const initial = new Set(
+        Object.values(bundle)
+          .filter((c) => c.type === 'chunk' && c.isEntry)
+          .map((c) => c.fileName),
+      )
+      for (const name of initial) {
+        const chunk = bundle[name]
+        if (chunk?.type !== 'chunk') continue
+        chunk.imports.forEach((dep) => initial.add(dep))
+        const leaked = chunk.moduleIds.find((id) => id.includes('/src/data/concepts/'))
+        if (leaked) this.error(`${leaked} is in the initial load; import it from IndexView instead`)
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), siteUrl()],
+  plugins: [react(), siteUrl(), corpusStaysLazy()],
   base: '/',
   test: {
     globals: true,

@@ -60,8 +60,8 @@ export function SearchForm({
   const [domains, setDomains] = useState<Domain[]>(initial.domains)
   const [intents, setIntents] = useState<Intent[]>(initial.intents)
 
-  // Purely the flourish on the button. Results are synchronous — this is not a
-  // loading state and must never gate them, so it is set and forgotten.
+  // Purely the flourish on the button. This is not a loading state and
+  // must never gate the results, so it is set and forgotten.
   const [casting, setCasting] = useState(false)
   const castTimer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(castTimer.current), [])
