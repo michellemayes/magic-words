@@ -531,6 +531,8 @@ details.variant > summary:hover { color: var(--text); }
   padding: 48px 20px;
   color: var(--text-dim);
 }
+.index-loading { min-height: 100vh; animation: index-loading-in 200ms 300ms both; }
+@keyframes index-loading-in { from { opacity: 0; } }
 .empty p { margin: 0 0 8px; }
 .empty-title { margin: 0 0 8px; font-size: inherit; font-weight: inherit; line-height: inherit; }
 

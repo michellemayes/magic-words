@@ -1,11 +1,13 @@
-import { getConcept } from '../data/concepts'
 import type { Route } from './router'
 
 export const SITE_TITLE = 'Magic Words — the phrase that steers Claude'
 
 const MAX_QUERY = 60
 
-export function routeTitle(route: Route): string {
+export type ConceptName = (id: string) => string | undefined
+
+/** `conceptName` is absent until the concept index has loaded. */
+export function routeTitle(route: Route, conceptName?: ConceptName): string {
   switch (route.name) {
     case 'home':
       return SITE_TITLE
@@ -14,8 +16,8 @@ export function routeTitle(route: Route): string {
     case 'plugin':
       return 'Claude Code plugin — Magic Words'
     case 'concept': {
-      const concept = getConcept(route.id)
-      return `${concept ? concept.name : 'Concept not found'} — Magic Words`
+      if (!conceptName) return SITE_TITLE
+      return `${conceptName(route.id) ?? 'Concept not found'} — Magic Words`
     }
     case 'search': {
       const q = route.text.trim().replace(/\s+/g, ' ')

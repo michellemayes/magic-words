@@ -9,7 +9,7 @@
       "destination": "/api/mcp"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
   ],

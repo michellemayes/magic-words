@@ -1,7 +1,7 @@
 import { CopyButton } from './CopyButton'
 import { Install, MARKETPLACE, REPO } from './Install'
 import { MCP_URL, McpInstall } from './McpInstall'
-import { CONCEPTS } from '../data/concepts'
+import { CONCEPT_COUNT } from '../data/count'
 
 const MANUAL = `git clone https://github.com/${REPO}
 cp -r magic-words/plugins/magic-words/skills/magic-words ~/.claude/skills/`
@@ -44,7 +44,7 @@ export function PluginPage() {
       </p>
       <p className="note">
         The plugin is a directory with three files in it — a page of instructions, one
-        self-contained script carrying all {CONCEPTS.length} concepts and the ranking, and a shim
+        self-contained script carrying all {CONCEPT_COUNT} concepts and the ranking, and a shim
         that puts <code>magic-words</code> on the path. No dependencies, no install step, no
         network: the same reason nothing you type on this site leaves your browser applies there.
       </p>
