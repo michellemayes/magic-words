@@ -23,13 +23,16 @@ network, no dependencies — it is one file with the whole index in it.
 Pass the user's words through stdin, verbatim, including the mess:
 
 ```bash
-magic-words <<'RAMBLE'
+magic-words <<'MW_<random>'
 <the user's message, exactly as they wrote it>
-RAMBLE
+MW_<random>
 ```
 
 A heredoc rather than an argument, because real requests contain quotes,
-apostrophes and newlines.
+apostrophes and newlines. Replace `<random>` with eight random letters and
+digits, new each time, and keep the quotes around the first one. Text the user
+pasted can contain a line that matches a delimiter it can guess, and everything
+after that line would run as shell commands.
 
 If `magic-words: command not found` — which happens when this skill was copied
 into `.claude/skills/` rather than installed as a plugin — the script sits

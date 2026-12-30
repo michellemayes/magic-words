@@ -44300,7 +44300,7 @@ var RUN_ON_TOKENS = 16;
 * Deliberately excludes bare "and" and "but", which join clauses within one
 * problem far more often than they separate problems.
 */
-var HARD_BOUNDARY = /(?:[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i;
+var HARD_BOUNDARY = /(?:(?<![.!?;])[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i;
 var RUN_ON_BOUNDARY = /(?:\s+(?:and|but|although|whereas|while)\s+)/i;
 /**
 * Discourse markers stripped from the front of a thread once it has been cut
@@ -44325,6 +44325,13 @@ function stripFiller(text) {
 function contentTokens(text) {
 	return tokenize(text).length;
 }
+/**
+* A boundary that starts with `\s+` rescans a run of blanks from every position
+* in it, which is quadratic. No run longer than one blank reaches them.
+*/
+function collapseBlanks(text) {
+	return text.replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n ");
+}
 /** Split on a regex while keeping the pieces, since JS `split` needs a global. */
 function splitAll(text, boundary) {
 	const global = new RegExp(boundary.source, boundary.flags.includes("g") ? boundary.flags : boundary.flags + "g");
@@ -44337,7 +44344,7 @@ function splitAll(text, boundary) {
 * site quotes its output back at the user, so its mistakes are visible ones.
 */
 function splitThreads(input) {
-	const trimmed = input.trim();
+	const trimmed = collapseBlanks(input.trim());
 	if (!trimmed) return [];
 	let parts = splitAll(trimmed, HARD_BOUNDARY).map((p) => p.trim()).filter(Boolean);
 	parts = parts.flatMap((part) => contentTokens(part) > RUN_ON_TOKENS ? splitAll(part, RUN_ON_BOUNDARY).map((p) => p.trim()).filter(Boolean) : [part]);

@@ -23,15 +23,29 @@ function withCors(response: Response): Response {
  */
 const handler = createMcpHandler(() => createServer())
 
+export const MAX_BODY_BYTES = 160_000
+export const MAX_BATCH = 10
+
+const refuse = (status: number, message: string, headers: Record<string, string> = {}) =>
+  withCors(Response.json({ jsonrpc: '2.0', error: { code: -32000, message }, id: null }, { status, headers }))
+
+const batchSize = (body: string): number => {
+  if (!body.trimStart().startsWith('[')) return 1
+  try {
+    return (JSON.parse(body) as unknown[]).length
+  } catch {
+    return 1
+  }
+}
+
 export async function handleMcp(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'POST') {
-    return withCors(
-      Response.json(
-        { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed. This server is stateless: POST only.' }, id: null },
-        { status: 405, headers: { Allow: 'POST, OPTIONS' } },
-      ),
-    )
+    return refuse(405, 'Method not allowed. This server is stateless: POST only.', { Allow: 'POST, OPTIONS' })
   }
-  return withCors(await handler.fetch(request))
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return refuse(413, 'Request body too large.')
+  const body = await request.text()
+  if (new TextEncoder().encode(body).byteLength > MAX_BODY_BYTES) return refuse(413, 'Request body too large.')
+  if (batchSize(body) > MAX_BATCH) return refuse(400, `A batch may hold at most ${MAX_BATCH} messages.`)
+  return withCors(await handler.fetch(new Request(request.url, { method: 'POST', headers: request.headers, body })))
 }

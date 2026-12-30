@@ -71564,6 +71564,8 @@ function createMcpHandler(factory, options = {}) {
 		}
 	};
 }
+// src/data/limits.ts
+var MAX_TEXT = 2e4;
 // src/lib/compose.ts
 /** The one line of scaffolding the composed prompt is allowed. */
 var INJECTION_HEADER = "Apply these named techniques as you do it:";
@@ -71617,7 +71619,7 @@ var RUN_ON_TOKENS = 16;
 * Deliberately excludes bare "and" and "but", which join clauses within one
 * problem far more often than they separate problems.
 */
-var HARD_BOUNDARY = /(?:[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i;
+var HARD_BOUNDARY = /(?:(?<![.!?;])[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i;
 var RUN_ON_BOUNDARY = /(?:\s+(?:and|but|although|whereas|while)\s+)/i;
 /**
 * Discourse markers stripped from the front of a thread once it has been cut
@@ -71642,6 +71644,13 @@ function stripFiller(text) {
 function contentTokens(text) {
 	return tokenize(text).length;
 }
+/**
+* A boundary that starts with `\s+` rescans a run of blanks from every position
+* in it, which is quadratic. No run longer than one blank reaches them.
+*/
+function collapseBlanks(text) {
+	return text.replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n ");
+}
 /** Split on a regex while keeping the pieces, since JS `split` needs a global. */
 function splitAll(text, boundary) {
 	const global = new RegExp(boundary.source, boundary.flags.includes("g") ? boundary.flags : boundary.flags + "g");
@@ -71654,7 +71663,7 @@ function splitAll(text, boundary) {
 * site quotes its output back at the user, so its mistakes are visible ones.
 */
 function splitThreads(input) {
-	const trimmed = input.trim();
+	const trimmed = collapseBlanks(input.trim());
 	if (!trimmed) return [];
 	let parts = splitAll(trimmed, HARD_BOUNDARY).map((p) => p.trim()).filter(Boolean);
 	parts = parts.flatMap((part) => contentTokens(part) > RUN_ON_TOKENS ? splitAll(part, RUN_ON_BOUNDARY).map((p) => p.trim()).filter(Boolean) : [part]);
@@ -71807,6 +71816,8 @@ function filterConcepts(filter = "") {
 * tool is read-only and local; nothing in this file touches the network.
 */
 var SITE = "https://magic-words-xi.vercel.app";
+var MAX_NEEDLE = 200;
+var MAX_PAGE = 200;
 var DOMAINS = Object.keys(DOMAIN_LABELS);
 var INSTRUCTIONS = `Magic Words is an index of ${CONCEPTS.length} named techniques (pre-mortem, least privilege, Chesterton's fence, cost of delay, ...) with the exact phrasing that steers a model into applying each one.
 
@@ -71924,9 +71935,9 @@ function createServer() {
 		title: "Find magic words",
 		description: "Find the named techniques that answer what the user is actually stuck on, and return their request with the steering phrases folded in. Pass the message verbatim, rambles included: it is split into separate problems and each gets its own pick.",
 		inputSchema: object({
-			text: string().min(1).describe("The user's message, verbatim"),
+			text: string().min(1).max(MAX_TEXT).describe("The user's message, verbatim"),
 			limit: number().int().min(1).max(10).default(3).describe("How many picks to return"),
-			domains: array(_enum(DOMAINS)).optional().describe("Boost these domains; does not exclude others")
+			domains: array(_enum(DOMAINS)).max(DOMAINS.length).optional().describe("Boost these domains; does not exclude others")
 		}),
 		outputSchema: object({
 			threads: array(string()).describe("The separate problems found in the input"),
@@ -71947,7 +71958,7 @@ function createServer() {
 	server.registerTool("get_concept", {
 		title: "Get concept",
 		description: "One technique in full: its prompt, variants, why it works, where it misfires, and related ids.",
-		inputSchema: object({ id: string().min(1).describe("Concept id, e.g. pre-mortem") }),
+		inputSchema: object({ id: string().min(1).max(MAX_NEEDLE).describe("Concept id, e.g. pre-mortem") }),
 		outputSchema: object({ concept: conceptShape }),
 		annotations: READ_ONLY
 	}, async ({ id }) => {
@@ -71974,9 +71985,9 @@ function createServer() {
 		title: "List concepts",
 		description: "Browse the index alphabetically, optionally filtered by a substring of the name, aliases, one-liner or tags, and by domain.",
 		inputSchema: object({
-			filter: string().optional().describe("Substring to match, e.g. \"security\""),
+			filter: string().max(MAX_NEEDLE).optional().describe("Substring to match, e.g. \"security\""),
 			domain: _enum(DOMAINS).optional(),
-			limit: number().int().min(1).max(CONCEPTS.length).default(50),
+			limit: number().int().min(1).max(MAX_PAGE).default(50),
 			offset: number().int().min(0).default(0)
 		}),
 		outputSchema: object({
@@ -72012,7 +72023,7 @@ function createServer() {
 	server.registerPrompt("magic-words", {
 		title: "Magic Words",
 		description: "Fold the named techniques your problem needs into the request, then do the work.",
-		argsSchema: object({ request: string().describe("What you are trying to do, however it comes out") })
+		argsSchema: object({ request: string().max(MAX_TEXT).describe("What you are trying to do, however it comes out") })
 	}, ({ request }) => {
 		const { picks, composed } = find(request);
 		const strong = picks.filter((p) => p.confidence === "strong");
@@ -72049,23 +72060,40 @@ function withCors(response) {
 * module-level, so a warm instance reuses them.
 */
 var handler = createMcpHandler(() => createServer());
+var refuse = (status, message, headers = {}) => withCors(Response.json({
+	jsonrpc: "2.0",
+	error: {
+		code: -32e3,
+		message
+	},
+	id: null
+}, {
+	status,
+	headers
+}));
+var batchSize = (body) => {
+	if (!body.trimStart().startsWith("[")) return 1;
+	try {
+		return JSON.parse(body).length;
+	} catch {
+		return 1;
+	}
+};
 async function handleMcp(request) {
 	if (request.method === "OPTIONS") return new Response(null, {
 		status: 204,
 		headers: CORS
 	});
-	if (request.method !== "POST") return withCors(Response.json({
-		jsonrpc: "2.0",
-		error: {
-			code: -32e3,
-			message: "Method not allowed. This server is stateless: POST only."
-		},
-		id: null
-	}, {
-		status: 405,
-		headers: { Allow: "POST, OPTIONS" }
-	}));
-	return withCors(await handler.fetch(request));
+	if (request.method !== "POST") return refuse(405, "Method not allowed. This server is stateless: POST only.", { Allow: "POST, OPTIONS" });
+	if (Number(request.headers.get("content-length")) > 16e4) return refuse(413, "Request body too large.");
+	const body = await request.text();
+	if (new TextEncoder().encode(body).byteLength > 16e4) return refuse(413, "Request body too large.");
+	if (batchSize(body) > 10) return refuse(400, `A batch may hold at most 10 messages.`);
+	return withCors(await handler.fetch(new Request(request.url, {
+		method: "POST",
+		headers: request.headers,
+		body
+	})));
 }
 // src/mcp/main.ts
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

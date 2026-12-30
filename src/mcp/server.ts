@@ -10,12 +10,15 @@
 import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { CONCEPTS, getConcept } from '../data/concepts'
+import { MAX_TEXT } from '../data/limits'
 import { DOMAIN_LABELS, type Concept, type Domain } from '../data/types'
 import { composePrompt } from '../lib/compose'
 import { triage } from '../lib/triage'
 import { filterConcepts, renderConcept, renderPick } from '../skill/render'
 
 const SITE = 'https://magic-words-xi.vercel.app'
+const MAX_NEEDLE = 200
+const MAX_PAGE = 200
 const DOMAINS = Object.keys(DOMAIN_LABELS) as [Domain, ...Domain[]]
 
 const INSTRUCTIONS = `Magic Words is an index of ${CONCEPTS.length} named techniques (pre-mortem, least privilege, Chesterton's fence, cost of delay, ...) with the exact phrasing that steers a model into applying each one.
@@ -133,9 +136,9 @@ export function createServer(): McpServer {
       description:
         'Find the named techniques that answer what the user is actually stuck on, and return their request with the steering phrases folded in. Pass the message verbatim, rambles included: it is split into separate problems and each gets its own pick.',
       inputSchema: z.object({
-        text: z.string().min(1).describe("The user's message, verbatim"),
+        text: z.string().min(1).max(MAX_TEXT).describe("The user's message, verbatim"),
         limit: z.number().int().min(1).max(10).default(3).describe('How many picks to return'),
-        domains: z.array(z.enum(DOMAINS)).optional().describe('Boost these domains; does not exclude others'),
+        domains: z.array(z.enum(DOMAINS)).max(DOMAINS.length).optional().describe('Boost these domains; does not exclude others'),
       }),
       outputSchema: z.object({
         threads: z.array(z.string()).describe('The separate problems found in the input'),
@@ -155,7 +158,7 @@ export function createServer(): McpServer {
     {
       title: 'Get concept',
       description: 'One technique in full: its prompt, variants, why it works, where it misfires, and related ids.',
-      inputSchema: z.object({ id: z.string().min(1).describe('Concept id, e.g. pre-mortem') }),
+      inputSchema: z.object({ id: z.string().min(1).max(MAX_NEEDLE).describe('Concept id, e.g. pre-mortem') }),
       outputSchema: z.object({ concept: conceptShape }),
       annotations: READ_ONLY,
     },
@@ -187,9 +190,9 @@ export function createServer(): McpServer {
       description:
         'Browse the index alphabetically, optionally filtered by a substring of the name, aliases, one-liner or tags, and by domain.',
       inputSchema: z.object({
-        filter: z.string().optional().describe('Substring to match, e.g. "security"'),
+        filter: z.string().max(MAX_NEEDLE).optional().describe('Substring to match, e.g. "security"'),
         domain: z.enum(DOMAINS).optional(),
-        limit: z.number().int().min(1).max(CONCEPTS.length).default(50),
+        limit: z.number().int().min(1).max(MAX_PAGE).default(50),
         offset: z.number().int().min(0).default(0),
       }),
       outputSchema: z.object({
@@ -219,7 +222,7 @@ export function createServer(): McpServer {
     {
       title: 'Magic Words',
       description: 'Fold the named techniques your problem needs into the request, then do the work.',
-      argsSchema: z.object({ request: z.string().describe('What you are trying to do, however it comes out') }),
+      argsSchema: z.object({ request: z.string().max(MAX_TEXT).describe('What you are trying to do, however it comes out') }),
     },
     ({ request }) => {
       const { picks, composed } = find(request)

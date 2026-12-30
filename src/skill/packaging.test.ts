@@ -127,4 +127,20 @@ describe('the MCP server', () => {
   it('is the only bin, so npx github:michellemayes/magic-words runs it', () => {
     expect(Object.keys(pkg.bin)).toEqual(['magic-words-mcp'])
   })
+
+  it('gives npx nothing to install or run on a user machine', () => {
+    expect(pkg.dependencies).toBeUndefined()
+    for (const script of ['build', 'prepare', 'prepack', 'preinstall', 'install', 'postinstall']) {
+      expect(pkg.scripts, `npm prepares a git package that has a "${script}" script`).not.toHaveProperty(script)
+    }
+  })
+})
+
+describe('the skill instructions', () => {
+  it('never teach a heredoc delimiter that pasted text could close', () => {
+    const skill = read('plugins/magic-words/skills/magic-words/SKILL.md')
+    const delimiters = [...skill.matchAll(/<<'?([^'\n]+)'?/g)].map((m) => m[1])
+    expect(delimiters.length).toBeGreaterThan(0)
+    for (const d of delimiters) expect(d).toContain('<random>')
+  })
 })

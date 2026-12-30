@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { handleMcp } from './http'
+import { MAX_TEXT } from '../data/limits'
+import { MAX_BATCH, MAX_BODY_BYTES, handleMcp } from './http'
 
 const SITE = 'https://magic-words-xi.vercel.app'
 const HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }
@@ -87,5 +88,31 @@ describe('the MCP endpoint', () => {
     const res = await handleMcp(new Request('https://example.test/mcp', { method: 'OPTIONS' }))
     expect(res.status).toBe(204)
     expect(res.headers.get('access-control-allow-headers')).toContain('Mcp-Method')
+  })
+})
+
+describe('what one request may cost', () => {
+  const list = (id: number) => ({ jsonrpc: '2.0', id, method: 'tools/call', params: { name: 'list_concepts', arguments: { limit: 200 } } })
+
+  it('refuses a batch that would multiply one small request', async () => {
+    expect((await post(Array.from({ length: MAX_BATCH + 1 }, (_, i) => list(i)))).status).toBe(400)
+    expect((await post([list(1), list(2)])).status).toBe(200)
+  })
+
+  it('refuses an oversized body, whatever its length header claims', async () => {
+    const huge = { jsonrpc: '2.0', id: 1, method: 'ping', params: { pad: 'a'.repeat(MAX_BODY_BYTES) } }
+    expect((await post(huge)).status).toBe(413)
+    expect((await post({}, { 'Content-Length': String(MAX_BODY_BYTES + 1) })).status).toBe(413)
+    const wide = { jsonrpc: '2.0', id: 1, method: 'ping', params: { pad: '€'.repeat(MAX_BODY_BYTES / 2) } }
+    expect((await post(wide)).status).toBe(413)
+  })
+
+  it('refuses text past the limit and accepts text at it', async () => {
+    const find = (text: string) =>
+      post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_magic_words', arguments: { text } } })
+    expect((await result(await find('slow deploy '.repeat(MAX_TEXT / 12)))).isError).toBeFalsy()
+    const over = await (await find('a'.repeat(MAX_TEXT + 1))).text()
+    expect(over).toMatch(/too_big|too big|20000/i)
+    expect(over).not.toContain('structuredContent')
   })
 })

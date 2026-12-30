@@ -167,3 +167,16 @@ describe('composing the prompt', () => {
     expect(named([])).toBe('')
   })
 })
+
+describe('adversarial input', () => {
+  it.each([
+    ['blanks', 'a' + ' '.repeat(100_000) + 'b'],
+    ['punctuation', 'a' + '.'.repeat(100_000) + 'b'],
+    ['blank lines', 'a' + ' \n'.repeat(50_000) + 'b'],
+    ['filler', 'so '.repeat(30_000) + 'x'],
+  ])('splits a long run of %s in linear time', (_, text) => {
+    const start = performance.now()
+    splitThreads(text)
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+})

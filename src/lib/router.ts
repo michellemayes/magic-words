@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Domain, Intent } from '../data/types'
 import { DOMAINS, INTENTS } from '../data/types'
+import { MAX_TEXT } from '../data/limits'
 
 export type Route =
   | { name: 'home' }
@@ -14,6 +15,14 @@ export type IndexRoute = Extract<Route, { name: 'search' | 'concept' | 'browse' 
 export const needsIndex = (route: Route): route is IndexRoute =>
   route.name === 'search' || route.name === 'concept' || route.name === 'browse'
 
+function decodeId(raw: string): string {
+  try {
+    return decodeURIComponent(raw)
+  } catch {
+    return raw
+  }
+}
+
 /** Keeps searches and concepts linkable and back-button friendly. */
 export function parseHash(hash: string): Route {
   const clean = hash.replace(/^#/, '')
@@ -21,14 +30,14 @@ export function parseHash(hash: string): Route {
   const params = new URLSearchParams(qs ?? '')
 
   if (path.startsWith('/c/')) {
-    return { name: 'concept', id: decodeURIComponent(path.slice(3)) }
+    return { name: 'concept', id: decodeId(path.slice(3)) }
   }
   if (path === '/browse') return { name: 'browse' }
   if (path === '/plugin') return { name: 'plugin' }
   if (path === '/search') {
     return {
       name: 'search',
-      text: params.get('q') ?? '',
+      text: (params.get('q') ?? '').slice(0, MAX_TEXT),
       domains: (params.getAll('d') as Domain[]).filter((d) => DOMAINS.includes(d)),
       intents: (params.getAll('i') as Intent[]).filter((i) => INTENTS.includes(i)),
     }
