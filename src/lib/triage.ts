@@ -132,7 +132,7 @@ const RUN_ON_TOKENS = 16
  * problem far more often than they separate problems.
  */
 const HARD_BOUNDARY =
-  /(?:[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i
+  /(?:(?<![.!?;])[.!?;]+\s+|\n+|\s+[—–]\s+|\s+(?:and then|and also|and now|and separately|oh and|another thing|on top of that|at the same time|meanwhile|separately|anyway|also|plus)\s+)/i
 
 const RUN_ON_BOUNDARY = /(?:\s+(?:and|but|although|whereas|while)\s+)/i
 
@@ -163,6 +163,14 @@ function contentTokens(text: string): number {
   return tokenize(text).length
 }
 
+/**
+ * A boundary that starts with `\s+` rescans a run of blanks from every position
+ * in it, which is quadratic. No run longer than one blank reaches them.
+ */
+function collapseBlanks(text: string): string {
+  return text.replace(/[^\S\n]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n ')
+}
+
 /** Split on a regex while keeping the pieces, since JS `split` needs a global. */
 function splitAll(text: string, boundary: RegExp): string[] {
   const global = new RegExp(boundary.source, boundary.flags.includes('g') ? boundary.flags : boundary.flags + 'g')
@@ -176,7 +184,7 @@ function splitAll(text: string, boundary: RegExp): string[] {
  * site quotes its output back at the user, so its mistakes are visible ones.
  */
 export function splitThreads(input: string): string[] {
-  const trimmed = input.trim()
+  const trimmed = collapseBlanks(input.trim())
   if (!trimmed) return []
 
   let parts = splitAll(trimmed, HARD_BOUNDARY)

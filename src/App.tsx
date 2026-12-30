@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { CONCEPT_COUNT } from './data/count'
+import { withoutUserText } from './lib/analytics'
 import { needsIndex, toHash, useRoute } from './lib/router'
 import { useConceptIndex } from './lib/useConceptIndex'
 import { useRouteAnnouncement } from './lib/useRouteAnnouncement'
@@ -145,7 +146,7 @@ export default function App() {
           <a href="https://github.com/michellemayes/magic-words">Add it on GitHub.</a>
         </p>
       </footer>
-      <Analytics />
+      <Analytics beforeSend={withoutUserText} />
     </div>
   )
 }

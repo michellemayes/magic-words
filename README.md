@@ -244,7 +244,7 @@ npm run dev          # local dev server
 npm test             # corpus integrity + retrieval quality + triage
 npm run bench        # relevancy and triage reports (prints, never fails)
 npm run typecheck
-npm run build        # static output in dist/
+npm run build:site   # static output in dist/
 npm run build:skill  # regenerate the plugin's bundle of src/
 npm run skill -- "the plan looks fine and nobody is objecting"
 npm run mcp          # the MCP server on stdio

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Domain, Intent } from '../data/types'
+import { MAX_TEXT } from '../data/limits'
 import { DOMAIN_LABELS, DOMAINS, INTENTS, INTENT_HINTS, INTENT_LABELS } from '../data/types'
 
 export interface FormValue {
@@ -107,6 +108,7 @@ export function SearchForm({
           id="problem"
           className="problem"
           value={text}
+          maxLength={MAX_TEXT}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             // A long ramble and a mouse trip to the button is a bad trade.
