@@ -42787,7 +42787,7 @@ var STOPWORDS = /* @__PURE__ */ new Set([
 * British/American and other spelling variants, normalised to one form so a
 * search for "prioritise" hits a corpus entry written as "prioritize".
 */
-var SPELLING = {
+var SPELLING = new Map(Object.entries({
 	prioritise: "prioritize",
 	prioritisation: "prioritization",
 	prioritised: "prioritized",
@@ -42829,7 +42829,7 @@ var SPELLING = {
 	modelled: "modeled",
 	cancelled: "canceled",
 	travelling: "traveling"
-};
+}));
 /**
 * Colloquial term -> corpus vocabulary. Expansion terms are scored at a reduced
 * weight so a literal match always outranks an inferred one.
@@ -43865,7 +43865,7 @@ var EXPANSIONS = {
 var EXPANSION_INDEX = (() => {
 	const index = /* @__PURE__ */ new Map();
 	for (const [word, targets] of Object.entries(EXPANSIONS)) {
-		const key = stem(SPELLING[word] ?? word);
+		const key = stem(SPELLING.get(word) ?? word);
 		const existing = index.get(key);
 		if (existing) {
 			for (const t of targets) if (!existing.includes(t)) existing.push(t);
@@ -43879,7 +43879,7 @@ function tokenizeDetailed(input) {
 	const out = [];
 	for (const word of input.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9]+/)) {
 		if (!word) continue;
-		const normalized = SPELLING[word] ?? word;
+		const normalized = SPELLING.get(word) ?? word;
 		if (STOPWORDS.has(normalized)) continue;
 		if (normalized.length < 2 && !DIGIT.test(normalized)) continue;
 		const term = stem(normalized);
@@ -44166,6 +44166,8 @@ function search(query) {
 	const literal = detailed.map((t) => t.term);
 	const expanded = expand(literal);
 	const hasText = literal.length > 0;
+	const counts = /* @__PURE__ */ new Map();
+	for (const term of literal) counts.set(term, (counts.get(term) ?? 0) + 1);
 	const spoken = /* @__PURE__ */ new Map();
 	for (const t of detailed) if (!spoken.has(t.term)) spoken.set(t.term, t.original);
 	const tuning = {
@@ -44177,13 +44179,13 @@ function search(query) {
 	const lexicalPass = INDEX.docs.map((doc) => {
 		let value = 0;
 		const contributions = [];
-		for (const term of literal) {
+		for (const [term, count] of counts) {
 			const termValue = INDEX.termScore(doc, term);
 			if (termValue > 0) contributions.push({
 				term,
 				value: termValue
 			});
-			value += termValue;
+			value += termValue * count;
 		}
 		for (const term of expanded) value += INDEX.termScore(doc, term) * EXPANSION_WEIGHT;
 		contributions.sort((a, b) => b.value - a.value);
@@ -44226,7 +44228,7 @@ function search(query) {
 		let score = base + tuning.relatedDiffusion * vouched;
 		let exactNameMatch = false;
 		for (const phrase of doc.phrases) {
-			if (!containsSequence(literal, phrase.tokens)) continue;
+			if (!phrase.tokens.every((t) => counts.has(t)) || !containsSequence(literal, phrase.tokens)) continue;
 			const coverage = Math.min(1, phrase.tokens.length / literal.length);
 			score += (phrase.isName ? PHRASE_BONUS : ALIAS_PHRASE_BONUS) * coverage;
 			exactNameMatch = coverage >= PHRASE_PIN_COVERAGE;

@@ -137,6 +137,11 @@ describe('retrieval quality', () => {
 })
 
 describe('search behaviour', () => {
+  it('quotes a repeated word once', () => {
+    const [top] = search({ text: 'slow deploy '.repeat(1500) })
+    expect(top.matchedTerms).toEqual([...new Set(top.matchedTerms)])
+  })
+
   it('ranks an exact concept name first', () => {
     expect(ids('abstraction laddering')[0]).toBe('abstraction-laddering')
     expect(ids('what is a pre-mortem')[0]).toBe('pre-mortem')
@@ -286,6 +291,10 @@ describe('search behaviour', () => {
 })
 
 describe('text normalisation', () => {
+  it('indexes words that name members of Object', () => {
+    for (const word of ['constructor', 'toString', 'valueOf']) expect(tokenize(word)).toHaveLength(1)
+  })
+
   it('normalises British and American spellings to the same token', () => {
     expect(tokenize('prioritise')).toEqual(tokenize('prioritize'))
     expect(tokenize('behaviour')).toEqual(tokenize('behavior'))

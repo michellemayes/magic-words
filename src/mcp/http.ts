@@ -24,28 +24,58 @@ function withCors(response: Response): Response {
 const handler = createMcpHandler(() => createServer())
 
 export const MAX_BODY_BYTES = 160_000
-export const MAX_BATCH = 10
 
-const refuse = (status: number, message: string, headers: Record<string, string> = {}) =>
-  withCors(Response.json({ jsonrpc: '2.0', error: { code: -32000, message }, id: null }, { status, headers }))
+const refuse = (status: number, message: string, code = -32000, headers: Record<string, string> = {}) =>
+  withCors(Response.json({ jsonrpc: '2.0', error: { code, message }, id: null }, { status, headers }))
 
-const batchSize = (body: string): number => {
-  if (!body.trimStart().startsWith('[')) return 1
-  try {
-    return (JSON.parse(body) as unknown[]).length
-  } catch {
-    return 1
+async function readCapped(request: Request): Promise<string | null> {
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return null
+  if (!request.body) return ''
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let text = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) return text + decoder.decode()
+    size += value.byteLength
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel()
+      return null
+    }
+    text += decoder.decode(value, { stream: true })
   }
 }
 
+/**
+ * The body is parsed once, here, and the parsed value is what the SDK serves:
+ * a check on one reading of the bytes says nothing about another.
+ *
+ * Batches left the spec in 2025-06-18. They are refused because one request
+ * would otherwise buy many calls, and because a batch that cancels its own
+ * request leaves a stream that nothing closes.
+ */
 export async function handleMcp(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'POST') {
-    return refuse(405, 'Method not allowed. This server is stateless: POST only.', { Allow: 'POST, OPTIONS' })
+    return refuse(405, 'Method not allowed. This server is stateless: POST only.', -32000, { Allow: 'POST, OPTIONS' })
   }
-  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return refuse(413, 'Request body too large.')
-  const body = await request.text()
-  if (new TextEncoder().encode(body).byteLength > MAX_BODY_BYTES) return refuse(413, 'Request body too large.')
-  if (batchSize(body) > MAX_BATCH) return refuse(400, `A batch may hold at most ${MAX_BATCH} messages.`)
-  return withCors(await handler.fetch(new Request(request.url, { method: 'POST', headers: request.headers, body })))
+
+  const body = await readCapped(request)
+  if (body === null) return refuse(413, 'Request body too large.')
+
+  let message: unknown
+  try {
+    message = JSON.parse(body)
+  } catch {
+    return refuse(400, 'Parse error: the body is not JSON.', -32700)
+  }
+  if (typeof message !== 'object' || message === null || Array.isArray(message)) {
+    return refuse(400, 'Send one JSON-RPC message per request; batches are not supported.', -32600)
+  }
+
+  const { url, headers, signal } = request
+  return withCors(
+    await handler.fetch(new Request(url, { method: 'POST', headers, body, signal }), { parsedBody: message }),
+  )
 }

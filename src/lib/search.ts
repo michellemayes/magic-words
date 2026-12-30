@@ -385,6 +385,9 @@ export function search(query: Query): Result[] {
   const expanded = expand(literal)
   const hasText = literal.length > 0
 
+  const counts = new Map<string, number>()
+  for (const term of literal) counts.set(term, (counts.get(term) ?? 0) + 1)
+
   // Stemmed terms are unreadable ("lik", "prd"), so quote the user's own words back.
   const spoken = new Map<string, string>()
   for (const t of detailed) if (!spoken.has(t.term)) spoken.set(t.term, t.original)
@@ -402,10 +405,10 @@ export function search(query: Query): Result[] {
     let value = 0
     const contributions: { term: string; value: number }[] = []
 
-    for (const term of literal) {
+    for (const [term, count] of counts) {
       const termValue = INDEX.termScore(doc, term)
       if (termValue > 0) contributions.push({ term, value: termValue })
-      value += termValue
+      value += termValue * count
     }
     for (const term of expanded) {
       value += INDEX.termScore(doc, term) * EXPANSION_WEIGHT
@@ -460,7 +463,7 @@ export function search(query: Query): Result[] {
     // Someone who types the concept's name wants that concept, full stop.
     let exactNameMatch = false
     for (const phrase of doc.phrases) {
-      if (!containsSequence(literal, phrase.tokens)) continue
+      if (!phrase.tokens.every((t) => counts.has(t)) || !containsSequence(literal, phrase.tokens)) continue
       const coverage = Math.min(1, phrase.tokens.length / literal.length)
       score += (phrase.isName ? PHRASE_BONUS : ALIAS_PHRASE_BONUS) * coverage
       exactNameMatch = coverage >= PHRASE_PIN_COVERAGE
