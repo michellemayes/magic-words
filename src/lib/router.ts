@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Domain, Intent } from '../data/types'
 import { DOMAINS, INTENTS } from '../data/types'
 import { MAX_TEXT } from '../data/limits'
+import { visibleText } from './visible'
 
 export type Route =
   | { name: 'home' }
@@ -37,9 +38,9 @@ export function parseHash(hash: string): Route {
   if (path === '/search') {
     return {
       name: 'search',
-      text: (params.get('q') ?? '').slice(0, MAX_TEXT),
-      domains: (params.getAll('d') as Domain[]).filter((d) => DOMAINS.includes(d)),
-      intents: (params.getAll('i') as Intent[]).filter((i) => INTENTS.includes(i)),
+      text: visibleText((params.get('q') ?? '').slice(0, MAX_TEXT)),
+      domains: DOMAINS.filter((d) => params.getAll('d').includes(d)),
+      intents: INTENTS.filter((i) => params.getAll('i').includes(i)),
     }
   }
   return { name: 'home' }

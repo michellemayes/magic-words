@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_TEXT } from '../data/limits'
-import { MAX_BATCH, MAX_BODY_BYTES, handleMcp } from './http'
+import { MAX_BODY_BYTES, handleMcp } from './http'
 
 const SITE = 'https://magic-words-xi.vercel.app'
 const HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }
@@ -92,11 +92,40 @@ describe('the MCP endpoint', () => {
 })
 
 describe('what one request may cost', () => {
-  const list = (id: number) => ({ jsonrpc: '2.0', id, method: 'tools/call', params: { name: 'list_concepts', arguments: { limit: 200 } } })
+  const raw = (body: string | ReadableStream) =>
+    handleMcp(new Request('https://example.test/mcp', { method: 'POST', headers: HEADERS, body, duplex: 'half' } as RequestInit))
+  const ping = (id: number) => ({ jsonrpc: '2.0', id, method: 'ping' })
 
-  it('refuses a batch that would multiply one small request', async () => {
-    expect((await post(Array.from({ length: MAX_BATCH + 1 }, (_, i) => list(i)))).status).toBe(400)
-    expect((await post([list(1), list(2)])).status).toBe(200)
+  it.each(['', '\uFEFF', '\uFEFF\uFEFF', '\uFEFF\uFEFF\uFEFF', ' \uFEFF', '\n\t '])('refuses a batch behind the prefix %j', async (prefix) => {
+    expect((await raw(prefix + JSON.stringify([ping(1), ping(2)]))).status).toBe(400)
+  })
+
+  it('refuses a batch that cancels its own request, which would never close', async () => {
+    const res = await post([ping(1), { jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 1 } }])
+    expect(res.status).toBe(400)
+  })
+
+  it.each(['', '{', 'null', '1', '"ping"'])('refuses the body %j', async (body) => {
+    expect((await raw(body)).status).toBe(400)
+  })
+
+  it('stops reading a stream at the limit', async () => {
+    let sent = 0
+    const endless = new ReadableStream({
+      pull(controller) {
+        sent += 10_000
+        controller.enqueue(new Uint8Array(10_000).fill(32))
+      },
+    })
+    expect((await raw(endless)).status).toBe(413)
+    expect(sent).toBeLessThan(MAX_BODY_BYTES * 2)
+  })
+
+  it('leaves no subscription stream open, since nothing here ever changes', async () => {
+    const filter = { toolsListChanged: true, promptsListChanged: true, resourcesListChanged: true, resourceSubscriptions: ['x:y'] }
+    const res = await modern('subscriptions/listen', { notifications: filter })
+    const closed = res.text().then(() => 'closed')
+    expect(await Promise.race([closed, new Promise((done) => setTimeout(done, 1000, 'open'))])).toBe('closed')
   })
 
   it('refuses an oversized body, whatever its length header claims', async () => {

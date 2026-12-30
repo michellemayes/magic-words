@@ -20,7 +20,7 @@ const STOPWORDS = new Set([
  * British/American and other spelling variants, normalised to one form so a
  * search for "prioritise" hits a corpus entry written as "prioritize".
  */
-const SPELLING: Record<string, string> = {
+const SPELLING = new Map(Object.entries({
   prioritise: 'prioritize', prioritisation: 'prioritization', prioritised: 'prioritized',
   organise: 'organize', organisation: 'organization', organised: 'organized',
   optimise: 'optimize', optimisation: 'optimization', optimised: 'optimized',
@@ -32,7 +32,7 @@ const SPELLING: Record<string, string> = {
   honour: 'honor', labour: 'labor', rumour: 'rumor', humour: 'humor', endeavour: 'endeavor',
   defence: 'defense', licence: 'license', practise: 'practice', judgement: 'judgment',
   modelling: 'modeling', modelled: 'modeled', cancelled: 'canceled', travelling: 'traveling',
-}
+}))
 
 /**
  * Colloquial term -> corpus vocabulary. Expansion terms are scored at a reduced
@@ -285,7 +285,7 @@ const EXPANSIONS: Record<string, string[]> = {
 const EXPANSION_INDEX: Map<string, string[]> = (() => {
   const index = new Map<string, string[]>()
   for (const [word, targets] of Object.entries(EXPANSIONS)) {
-    const key = stem(SPELLING[word] ?? word)
+    const key = stem(SPELLING.get(word) ?? word)
     const existing = index.get(key)
     if (existing) {
       for (const t of targets) if (!existing.includes(t)) existing.push(t)
@@ -310,7 +310,7 @@ export function tokenizeDetailed(input: string): Token[] {
   const out: Token[] = []
   for (const word of input.toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/)) {
     if (!word) continue
-    const normalized = SPELLING[word] ?? word
+    const normalized = SPELLING.get(word) ?? word
     if (STOPWORDS.has(normalized)) continue
     // A lone letter is noise; a lone digit is not. Dropping it collapsed the
     // alias "5 whys" to the single token "why", which any concept mentioning

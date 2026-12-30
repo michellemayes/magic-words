@@ -136,7 +136,7 @@ return structured output alongside the text, and the server's instructions tell 
 thing the skill does: drop weak picks, keep two or three, say which ones it used.
 
 The stdio server is bundled by `npm run build:skill` into one checked-in file, like the skill. CI
-rebuilds it and calls it over stdio. The hosted one is `api/mcp.ts`, a Vercel function deployed with
+rebuilds it and calls it over stdio. The hosted one is `api/mcp.js`, a Vercel function deployed with
 the site, and `/mcp` rewrites to it.
 
 ## The index
